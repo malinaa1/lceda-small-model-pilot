@@ -158,6 +158,8 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "add_net_label",
         "add_power_port",
         "get_schematic_components",
+        "get_schematic_component_pins",
+        "get_schematic_wires",
         "read_schematic_netlist",
         "delete_schematic_primitives",
     }
@@ -165,7 +167,11 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         open_result = execute_action("open_schematic", {}, session_id)
         if not open_result.get("ok"):
             return open_result
-        if action in {"add_net_label", "delete_schematic_primitives"}:
+        if action in {
+            "add_net_label",
+            "get_schematic_component_pins",
+            "delete_schematic_primitives",
+        }:
             workspace_file = ROOT / "workspace.json"
             if workspace_file.exists():
                 workspace = json.loads(workspace_file.read_text(encoding="utf-8"))

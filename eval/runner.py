@@ -14,16 +14,18 @@ from actions import executor
 from actions.guard_gate import GateConfig, run_sequence
 
 
-def _cleanup_designators(session_id: str, designators: list[str]) -> dict[str, Any]:
-    removed: dict[str, list[str]] = {"pcb": [], "schematic": []}
+def _clear_board(session_id: str) -> dict[str, Any]:
+    removed: dict[str, list[str]] = {
+        "pcb": [],
+        "schematic": [],
+        "tracks": [],
+        "vias": [],
+        "wires": [],
+    }
 
     pcb = executor.execute_action("get_pcb_components", {}, session_id)
     if pcb.get("ok"):
-        pcb_ids = [
-            c["primitiveId"]
-            for c in pcb.get("value", {}).get("items", [])
-            if c.get("designator") in designators
-        ]
+        pcb_ids = [c["primitiveId"] for c in pcb.get("value", {}).get("items", [])]
         if pcb_ids:
             executor.execute_action("delete_primitives", {"type": "component", "primitiveIds": pcb_ids}, session_id)
             removed["pcb"] = pcb_ids
@@ -33,7 +35,7 @@ def _cleanup_designators(session_id: str, designators: list[str]) -> dict[str, A
         sch_ids = [
             c["primitiveId"]
             for c in sch.get("value", {}).get("items", [])
-            if c.get("designator") in designators
+            if c.get("componentType") != "sheet"
         ]
         if sch_ids:
             executor.execute_action(
@@ -41,23 +43,48 @@ def _cleanup_designators(session_id: str, designators: list[str]) -> dict[str, A
             )
             removed["schematic"] = sch_ids
 
+    wires = executor.execute_action("get_schematic_wires", {}, session_id)
+    if wires.get("ok"):
+        wire_ids = [w["primitiveId"] for w in wires.get("value", {}).get("items", [])]
+        if wire_ids:
+            executor.execute_action(
+                "delete_schematic_primitives", {"type": "wire", "primitiveIds": wire_ids}, session_id
+            )
+            removed["wires"] = wire_ids
+
+    tracks = executor.execute_action("get_pcb_tracks", {}, session_id)
+    if tracks.get("ok"):
+        track_ids = [t["primitiveId"] for t in tracks.get("value", {}).get("items", [])]
+        if track_ids:
+            executor.execute_action("delete_primitives", {"type": "line", "primitiveIds": track_ids}, session_id)
+            removed["tracks"] = track_ids
+
+    vias = executor.execute_action("get_pcb_vias", {}, session_id)
+    if vias.get("ok"):
+        via_ids = [v["primitiveId"] for v in vias.get("value", {}).get("items", [])]
+        if via_ids:
+            executor.execute_action("delete_primitives", {"type": "via", "primitiveIds": via_ids}, session_id)
+            removed["vias"] = via_ids
+
     return removed
 
 
 def run_task(
     session_id: str,
     task: dict[str, Any],
-    cleanup_designators: list[str] | None = None,
+    keep: bool = False,
 ) -> dict[str, Any]:
     gate_cfg = GateConfig(**(task.get("gate") or {}))
     result = run_sequence(session_id, task.get("steps", []), gate_cfg)
 
     cleanup = {
-        "requested_designators": cleanup_designators or task.get("cleanup_designators", []),
+        "mode": task.get("cleanup_mode", "clear_board"),
         "removed": {},
     }
-    if cleanup["requested_designators"]:
-        cleanup["removed"] = _cleanup_designators(session_id, cleanup["requested_designators"])
+    if keep:
+        cleanup["mode"] = "keep"
+    if cleanup["mode"] == "clear_board":
+        cleanup["removed"] = _clear_board(session_id)
 
     return {
         "task_id": task.get("id"),
@@ -77,11 +104,13 @@ def main() -> int:
         pass
     tasks_file = ROOT / "eval" / "tasks.json"
     tasks = json.loads(tasks_file.read_text(encoding="utf-8"))
-    session_id = sys.argv[1] if len(sys.argv) > 1 else "574959b6-3e34-421e-bcbc-87fb8f1342f8"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    keep = "--keep" in sys.argv
+    session_id = args[0] if args else "574959b6-3e34-421e-bcbc-87fb8f1342f8"
 
     results = []
     for task in tasks:
-        results.append(run_task(session_id, task))
+        results.append(run_task(session_id, task, keep=keep))
 
     out_file = ROOT / "eval" / "last_run.json"
     out_file.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

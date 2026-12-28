@@ -5,6 +5,7 @@ for (const c of comps || []) {
     primitiveId: c.getState_PrimitiveId(),
     designator: c.getState_Designator(),
     name: c.getState_Name(),
+    componentType: c.getState_ComponentType ? c.getState_ComponentType() : null,
     x: c.getState_X(),
     y: c.getState_Y(),
     rotation: c.getState_Rotation(),
