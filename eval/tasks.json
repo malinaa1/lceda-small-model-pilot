@@ -1,0 +1,17 @@
+[
+  {
+    "id": "lceda_smoke_resistor",
+    "name": "单电阻：原理图放件 -> 导入PCB -> 移入板框 -> 闸门验收",
+    "cleanup_designators": ["R1"],
+    "steps": [
+      {"action": "open_schematic", "arguments": {}},
+      {"action": "place_symbol", "arguments": {"lcsc": "C5879572", "designator": "R1", "x": 2000, "y": 2000, "rotation": 0}},
+      {"action": "import_netlist", "arguments": {"force": true}},
+      {"action": "move_component", "arguments": {"designator": "R1", "x": 2000, "y": 2000}}
+    ],
+    "gate": {
+      "required_checks": ["outline", "placement_inside_outline", "component_spacing", "drc"],
+      "allow_skip": false
+    }
+  }
+]

@@ -1,0 +1,308 @@
+[
+  {
+    "name": "list_sessions",
+    "description": "列出当前所有嘉立创EDA会话。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "close_session",
+    "description": "关闭指定会话，可同时销毁窗口。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "session_id": {"type": "string"},
+        "destroy": {"type": "boolean", "description": "是否同时关闭窗口，默认 true"}
+      },
+      "required": ["session_id"]
+    }
+  },
+  {
+    "name": "list_projects",
+    "description": "列出当前工作区所有工程的 UUID。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "get_project_info",
+    "description": "获取工程详细信息。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"project_uuid": {"type": "string"}},
+      "required": ["project_uuid"]
+    }
+  },
+  {
+    "name": "open_project",
+    "description": "打开指定工程。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"project_uuid": {"type": "string"}},
+      "required": ["project_uuid"]
+    }
+  },
+  {
+    "name": "new_project",
+    "description": "在隔离测试文件夹中创建新工程。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "file_format": {"type": "string", "enum": ["eprj2", "eprj3"]}
+      },
+      "required": ["name"]
+    }
+  },
+  {
+    "name": "open_schematic",
+    "description": "打开隔离工程中的原理图图页。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "open_pcb",
+    "description": "打开隔离工程中的 PCB 文档。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "get_document_info",
+    "description": "获取当前打开文档的信息。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "search_library",
+    "description": "在嘉立创EDA综合库中搜索器件，返回名称、UUID 与 LCSC 编号。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string"},
+        "limit": {"type": "number", "description": "返回数量，默认 10"}
+      },
+      "required": ["query"]
+    }
+  },
+  {
+    "name": "place_symbol",
+    "description": "在原理图中按 LCSC 编号放置器件并设置位号。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lcsc": {"type": "string", "description": "嘉立创 C 编号"},
+        "designator": {"type": "string", "description": "位号，如 R1"},
+        "x": {"type": "number", "description": "锚点 X，单位 10mil"},
+        "y": {"type": "number", "description": "锚点 Y，单位 10mil"},
+        "rotation": {"type": "number", "description": "旋转角，默认 0"},
+        "mirror": {"type": "boolean", "description": "是否镜像，默认 false"}
+      },
+      "required": ["lcsc", "designator", "x", "y"]
+    }
+  },
+  {
+    "name": "add_wire",
+    "description": "在原理图中添加正交导线。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "折线顶点 [[x,y],...]，单位 10mil，相邻点必须水平或垂直",
+          "items": {"type": "array", "items": {"type": "number"}}
+        },
+        "net": {"type": "string"},
+        "lineWidth": {"type": "number", "description": "线宽 1-10"}
+      },
+      "required": ["points"]
+    }
+  },
+  {
+    "name": "add_net_label",
+    "description": "在原理图中添加网络标签。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "net_name": {"type": "string"},
+        "x": {"type": "number", "description": "标签锚点 X，单位 10mil"},
+        "y": {"type": "number", "description": "标签锚点 Y，单位 10mil"}
+      },
+      "required": ["net_name", "x", "y"]
+    }
+  },
+  {
+    "name": "add_power_port",
+    "description": "在原理图中添加电源或地标识。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "net_name": {"type": "string", "description": "如 VCC、GND"},
+        "style": {"type": "string", "enum": ["power", "gnd", "agnd", "pgnd"]},
+        "x": {"type": "number", "description": "单位 10mil"},
+        "y": {"type": "number", "description": "单位 10mil"},
+        "rotation": {"type": "number"}
+      },
+      "required": ["net_name", "x", "y"]
+    }
+  },
+  {
+    "name": "read_schematic_netlist",
+    "description": "读取当前原理图的 JLCEDA 网表。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"type": {"type": "string", "description": "默认 JLCEDA"}}
+    }
+  },
+  {
+    "name": "delete_schematic_primitives",
+    "description": "删除原理图中的器件、导线或网络标签。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string", "enum": ["component", "wire", "netlabel"]},
+        "primitiveIds": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["type", "primitiveIds"]
+    }
+  },
+  {
+    "name": "set_board_outline",
+    "description": "在 PCB Outline 层设置矩形板框。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "x": {"type": "number", "description": "左上角 X，单位 mil"},
+        "y": {"type": "number", "description": "左上角 Y，单位 mil"},
+        "width": {"type": "number", "description": "宽，单位 mil"},
+        "height": {"type": "number", "description": "高，单位 mil"},
+        "lineWidth": {"type": "number", "description": "线宽，默认 5 mil"}
+      },
+      "required": ["x", "y", "width", "height"]
+    }
+  },
+  {
+    "name": "place_footprint",
+    "description": "在 PCB 中按 LCSC 编号放置封装。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lcsc": {"type": "string"},
+        "designator": {"type": "string"},
+        "x": {"type": "number", "description": "单位 mil"},
+        "y": {"type": "number", "description": "单位 mil"},
+        "rotation": {"type": "number"},
+        "layer": {"type": "number", "description": "1 顶层，2 底层"}
+      },
+      "required": ["lcsc", "designator", "x", "y"]
+    }
+  },
+  {
+    "name": "move_component",
+    "description": "按位号移动 PCB 器件。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "designator": {"type": "string"},
+        "x": {"type": "number", "description": "单位 mil"},
+        "y": {"type": "number", "description": "单位 mil"}
+      },
+      "required": ["designator", "x", "y"]
+    }
+  },
+  {
+    "name": "import_netlist",
+    "description": "把关联原理图的变更导入当前 PCB。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"force": {"type": "boolean", "description": "无确认导入，默认 true"}}
+    }
+  },
+  {
+    "name": "add_via",
+    "description": "在 PCB 中创建过孔。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "net": {"type": "string"},
+        "x": {"type": "number", "description": "单位 mil"},
+        "y": {"type": "number", "description": "单位 mil"},
+        "holeDiameter": {"type": "number", "description": "孔径，单位 mil"},
+        "diameter": {"type": "number", "description": "外径，单位 mil"}
+      },
+      "required": ["x", "y", "holeDiameter", "diameter"]
+    }
+  },
+  {
+    "name": "route_net",
+    "description": "对指定网络的焊盘锚点做正交布线。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "net_name": {"type": "string"},
+        "width": {"type": "number", "description": "线宽，默认 10 mil"},
+        "layer": {"type": "number", "description": "1 顶层，2 底层"}
+      },
+      "required": ["net_name"]
+    }
+  },
+  {
+    "name": "delete_primitives",
+    "description": "删除 PCB 中的器件、走线、折线或过孔。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string", "enum": ["component", "line", "polyline", "via"]},
+        "primitiveIds": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["type", "primitiveIds"]
+    }
+  },
+  {
+    "name": "get_pcb_components",
+    "description": "读取当前 PCB 的器件、位号、坐标与焊盘信息。",
+    "input_schema": {"type": "object", "properties": {"layer": {"type": "number"}}}
+  },
+  {
+    "name": "get_pcb_tracks",
+    "description": "读取当前 PCB 的铜层走线。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "layer": {"type": "number"},
+        "net": {"type": "string"}
+      }
+    }
+  },
+  {
+    "name": "get_pcb_vias",
+    "description": "读取当前 PCB 的过孔。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"net": {"type": "string"}}
+    }
+  },
+  {
+    "name": "get_pcb_polylines",
+    "description": "读取当前 PCB 的折线（含板框）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"layer": {"type": "number"}}
+    }
+  },
+  {
+    "name": "get_pcb_netlist",
+    "description": "读取当前 PCB 的网络与长度信息。",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "run_drc",
+    "description": "运行 PCB 设计规则检查。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "strict": {"type": "boolean", "description": "默认 true"},
+        "includeVerboseError": {"type": "boolean", "description": "默认 true"}
+      }
+    }
+  },
+  {
+    "name": "get_drc_result",
+    "description": "读取最近一次 DRC 结果。",
+    "input_schema": {"type": "object", "properties": {}}
+  }
+]

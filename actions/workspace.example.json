@@ -1,0 +1,13 @@
+{
+  "team_uuid": "REPLACE_WITH_TEAM_UUID",
+  "folder_uuid": "REPLACE_WITH_FOLDER_UUID",
+  "folder_name": "LCEDA-AI-TEST",
+  "project_uuid": "REPLACE_WITH_PROJECT_UUID",
+  "project_name": "LCEDA-AI-TEST-PCB",
+  "board_name": "Board1",
+  "schematic_uuid": "REPLACE_WITH_SCHEMATIC_UUID",
+  "schematic_name": "Schematic1",
+  "schematic_page_uuid": "REPLACE_WITH_PAGE_UUID",
+  "schematic_page_name": "P1",
+  "pcb_uuid": "REPLACE_WITH_PCB_UUID"
+}

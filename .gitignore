@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local machine / cloud project identifiers (copy from workspace.example.json)
+actions/workspace.json
+
+# Generated evaluation outputs
+eval/last_run.json
+
+# Model weights and large artifacts
+artifacts/
+runs/
+
+# OS noise
+Thumbs.db
+Desktop.ini
