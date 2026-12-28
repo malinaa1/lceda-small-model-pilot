@@ -29,6 +29,7 @@
 - M0 环境检查通过。
 - M1 原理图与 PCB 核心动作已实现，闭环烟测通过。
 - 闸门层、评测回放器、Gerber/BOM/STEP 导出已落地。
+- 首个 LCEDA Adapter 已用 3 条真实 EDA 验证样本完成 QLoRA 烟测训练，结果见 `runs/lceda_train_report.json`。
 
 ## 目标
 

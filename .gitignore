@@ -13,6 +13,7 @@ eval/exports/
 # Model weights and large artifacts
 artifacts/
 runs/
+!runs/lceda_train_report.json
 
 # OS noise
 Thumbs.db

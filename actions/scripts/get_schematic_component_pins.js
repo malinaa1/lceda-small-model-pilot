@@ -41,6 +41,7 @@ for (const c of comps || []) {
   items.push({
     primitiveId,
     designator: d,
+    net: c.getState_Net ? c.getState_Net() : null,
     x: c.getState_X(),
     y: c.getState_Y(),
     pins,

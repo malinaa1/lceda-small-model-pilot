@@ -136,6 +136,7 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "move_component",
         "add_via",
         "route_net",
+        "route_path",
         "import_netlist",
         "delete_primitives",
         "export_gerber",
