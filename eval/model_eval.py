@@ -35,7 +35,7 @@ DEFAULT_OUTLINE = {"x": 1000, "y": 3000, "width": 3000, "height": 2000}
 WRITE_ACTIONS = {
     "set_board_outline", "place_symbol", "add_wire", "add_net_label", "add_power_port",
     "place_footprint", "move_component", "import_netlist", "route_net", "route_path",
-    "add_via", "run_drc", "run_sch_drc",
+    "add_via", "run_drc", "run_sch_drc", "change_footprint",
 }
 QUERY_ACTIONS = {
     "get_pcb_components", "get_pcb_tracks", "get_pcb_vias", "get_pcb_polylines",
@@ -51,19 +51,8 @@ FORBIDDEN = {
 
 TOOLS = json.loads((ROOT / "actions" / "tools.json").read_text(encoding="utf-8"))
 
-SYSTEM_PROMPT = """你是嘉立创EDA专业版助手。用户给一句中文指令，你要输出一个 JSON 数组，每个元素是一次工具调用：
-{"action": "<工具名>", "arguments": {<参数>}}
-
-只能使用下面列出的工具，参数名和类型必须严格一致。不要输出任何解释、不要用 markdown 代码块。
-
-可用工具：
-__TOOLS__
-
-坐标约定：
-- 原理图坐标单位 10mil，A4 图框宽 1170、高 825，常用器件放在 x 300~900、y 300~700。
-- PCB 坐标单位 mil，测试板框范围 x 1000~4000、y 1000~3000。
-- 电阻符号 R1 放在 (x,y) 时，1 脚在 (x-20,y)，2 脚在 (x+20,y)；旋转 180 度的 LED D1 放在 (x,y) 时，1 脚(A) 在 (x-20,y)，2 脚(K) 在 (x+20,y)。
-"""
+# 系统提示词与训练共用同一来源（actions/prompt.py），避免训评分布不一致
+from actions.prompt import SYSTEM_PROMPT  # noqa: E402
 
 
 def _tools_brief() -> str:
@@ -123,17 +112,17 @@ _TYPE_MAP = {
 }
 
 
-def validate_action(action: Any) -> list[str]:
+def validate_action(action: Any, check_forbidden: bool = True) -> list[str]:
+    """按 tools.json 校验动作。check_forbidden=False 时只查 schema（造数据自检用）。"""
     issues: list[str] = []
     if not isinstance(action, dict):
         return ["action 不是对象"]
     name = action.get("action")
     if not isinstance(name, str):
         return ["缺少 action 字段"]
-    if name in FORBIDDEN:
-        issues.append(f"禁止动作 {name}")
-        return issues
-    if name not in WRITE_ACTIONS | QUERY_ACTIONS | set(EXPORT_ACTIONS):
+    if check_forbidden and name in FORBIDDEN:
+        return [f"禁止动作 {name}"]
+    if name not in {t["name"] for t in TOOLS}:
         return [f"未知工具 {name}"]
     spec = next((t for t in TOOLS if t["name"] == name), None)
     if spec is None:

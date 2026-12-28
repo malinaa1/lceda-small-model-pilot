@@ -1,0 +1,322 @@
+"""构造「指令 -> 工具动作 JSON」SFT 数据集（不训练，只造数据 + 自检）。
+
+数据从实战里学来的四类硬约束出发（见 docs/baseline_report.md）：
+  ① 工具名不许幻觉（place_via 是错的，真名 add_via）
+  ② 不许乱切文档、不许关会话（open_pcb/open_schematic/close_session 全是负例）
+  ③ 参数 schema 严格（route_path 必填 points；export_bom.fileType 只能 csv/xlsx）
+  ④ 多步任务先查再改；布线走语义动作 route_net；跨层必须 add_via
+
+产出：
+  data/toolcall_sft.jsonl    正例（单动作 ×N + 多步轨迹），直接喂 SFT
+  data/toolcall_prefs.jsonl  负例对照（bad -> good + why），喂 DPO 或"纠错"样本
+  runs/dataset_report.json   统计 + 自检结果
+
+用法： python data/build_toolcall_dataset.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from eval.model_eval import validate_action  # noqa: E402
+
+SFT_FILE = ROOT / "data" / "toolcall_sft.jsonl"
+PREF_FILE = ROOT / "data" / "toolcall_prefs.jsonl"
+REPORT_FILE = ROOT / "runs" / "dataset_report.json"
+
+R0603 = "C5879572"
+R0805 = "C365230"
+LED = "C2286"
+
+# PCB 相关动作（决定验证时要不要预置一块有器件的板）
+PCB_HINTS = {"place_footprint", "move_component", "import_netlist", "route_net", "route_path",
+             "add_via", "change_footprint", "get_pcb_components", "get_pcb_tracks", "get_pcb_vias",
+             "get_pcb_polylines", "get_pcb_netlist", "export_gerber", "export_bom", "export_step",
+             "run_drc", "get_drc_result"}
+
+
+def A(name: str, **kw) -> dict:
+    return {"action": name, "arguments": kw}
+
+
+# ---------------------------------------------------------------- 单动作正例
+SINGLE: list[tuple[str, list[dict]]] = [
+    # ---- 会话与工程（只读，不关不删）
+    ("把工程的基本信息读出来给我", [A("get_project_info", project_uuid="86a0659a9e4d44cca9e0c584dc86041e")]),
+    ("列一下我名下的工程", [A("list_projects")]),
+    ("当前打开的是哪个文档？", [A("get_document_info")]),
+    # ---- 元件库
+    ("查一下 0603 电阻的立创料号", [A("search_library", query="0603 电阻", limit=5)]),
+    ("搜一下 0805 的 10k 电阻", [A("search_library", query="0805 10k", limit=5)]),
+    ("帮我找 LED 的料号", [A("search_library", query="LED 红色 0603")]),
+    # ---- 原理图放件
+    ("原理图里放一个 0603 电阻当 R1，坐标 (400,500)", [A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500)]),
+    ("在 (700,500) 放 LED 做 D1，转 180 度", [A("place_symbol", lcsc=LED, designator="D1", x=700, y=500, rotation=180)]),
+    ("再放一个 0805 电阻 R2 到 (500,600)", [A("place_symbol", lcsc=R0805, designator="R2", x=500, y=600)]),
+    # ---- 原理图连线 / 标签 / 电源符号
+    ("从 (420,500) 到 (680,500) 连一根 LED_NET 的线", [A("add_wire", points=[[420, 500], [680, 500]], net="LED_NET")]),
+    ("画一条从 (300,650) 拐到 (300,500) 再进 (380,500) 的 VCC 走线", [A("add_wire", points=[[300, 650], [300, 500], [380, 500]], net="VCC")]),
+    ("在 (550,500) 打一个 LED_NET 网络标签", [A("add_net_label", net_name="LED_NET", x=550, y=500)]),
+    ("在 (300,650) 放一个 VCC 电源符号", [A("add_power_port", net_name="VCC", style="power", x=300, y=650)]),
+    ("在 (800,300) 放一个 GND 地符号", [A("add_power_port", net_name="GND", style="gnd", x=800, y=300)]),
+    # ---- 原理图查询
+    ("把原理图上的器件列出来", [A("get_schematic_components")]),
+    ("R1 的引脚各接了什么网络？", [A("get_schematic_component_pins", designator="R1")]),
+    ("原理图里现在有哪些导线", [A("get_schematic_wires")]),
+    ("把原理图网表读出来", [A("read_schematic_netlist")]),
+    ("跑一次原理图 DRC", [A("run_sch_drc")]),
+    # ---- 板框
+    ("把板框设成 3000×2000 mil，左上角 (1000,3000)", [A("set_board_outline", x=1000, y=3000, width=3000, height=2000)]),
+    ("板框改成 2000×1500，左上角 (1200,2800)，线宽 2", [A("set_board_outline", x=1200, y=2800, width=2000, height=1500, lineWidth=2)]),
+    # ---- PCB 放件 / 移动 / 翻面 / 旋转
+    ("PCB 里把 0603 电阻放成 R1，坐标 (2000,2000)", [A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000)]),
+    ("PCB 里放 LED 当 D1 到 (2600,2000)，翻到底层", [A("place_footprint", lcsc=LED, designator="D1", x=2600, y=2000, layer=2)]),
+    ("把 R1 移到 (1800,2000)", [A("move_component", designator="R1", x=1800, y=2000)]),
+    ("把 R1 旋转 180 度", [A("move_component", designator="R1", x=1800, y=2000, rotation=180)]),
+    ("把 D1 翻到顶层", [A("move_component", designator="D1", x=2600, y=2000, layer=1)]),
+    ("D1 转 90 度、挪到 (2400,2100)", [A("move_component", designator="D1", x=2400, y=2100, rotation=90)]),
+    ("R1 换成 0805 的封装，料号 C365230", [A("change_footprint", designator="R1", lcsc=R0805)]),
+    # ---- 网表
+    ("从原理图导网表到 PCB", [A("import_netlist", force=True)]),
+    # ---- 布线（语义级；跨层必须过孔）
+    ("给 LED_NET 布线，线宽 10，走顶层", [A("route_net", net_name="LED_NET", width=10, layer=1)]),
+    ("VCC 网络布一下，线宽 12，走底层", [A("route_net", net_name="VCC", width=12, layer=2)]),
+    ("加一个 LED_NET 的过孔在 (2300,2000)，孔径 12，外径 24", [A("add_via", net="LED_NET", x=2300, y=2000, holeDiameter=12, diameter=24)]),
+    ("按我给的点连一段 LED_NET 走线：(2100,2000)-(2300,2000)-(2500,2100)，线宽 10，顶层",
+     [A("route_path", net="LED_NET", width=10, layer=1, points=[[2100, 2000], [2300, 2000], [2500, 2100]])]),
+    # ---- PCB 查询 / 检查 / 导出
+    ("读一下 PCB 上的器件和坐标", [A("get_pcb_components")]),
+    ("看下底层的走线", [A("get_pcb_tracks", layer=2)]),
+    ("板上有几个过孔", [A("get_pcb_vias")]),
+    ("读 PCB 的板框折线", [A("get_pcb_polylines", layer=11)]),
+    ("PCB 网表现在是什么样", [A("get_pcb_netlist")]),
+    ("跑一次 PCB DRC", [A("run_drc")]),
+    ("把上次 DRC 的结果给我", [A("get_drc_result")]),
+    ("导出 BOM 成 csv", [A("export_bom", fileName="Board_BOM", fileType="csv")]),
+    ("导一份 Gerber", [A("export_gerber", fileName="Gerber")]),
+    ("导出 3D 模型", [A("export_step", fileName="Board")]),
+]
+
+# ---------------------------------------------------------------- 多步轨迹
+TRAJECTORIES: list[tuple[str, list[dict]]] = [
+    (
+        "在 PCB 上从零做一块 LED 板：先画 3000×2000 板框（左上角 1000,3000），放 R1 到 (2000,2000)、D1 到 (2600,2000)，导网表，再给 LED_NET 走顶层，最后跑 DRC",
+        [
+            A("set_board_outline", x=1000, y=3000, width=3000, height=2000),
+            A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000),
+            A("place_footprint", lcsc=LED, designator="D1", x=2600, y=2000),
+            A("import_netlist", force=True),
+            A("route_net", net_name="LED_NET", width=10, layer=1),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "原理图先搭 LED 限流电路（R1 在 400,500，D1 在 700,500 转 180 度，中间标 LED_NET），然后导网表、在 PCB 里把两个器件摆到同一水平线、给 LED_NET 布线并检查",
+        [
+            A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500),
+            A("place_symbol", lcsc=LED, designator="D1", x=700, y=500, rotation=180),
+            A("add_wire", points=[[420, 500], [680, 500]], net="LED_NET"),
+            A("add_net_label", net_name="LED_NET", x=550, y=500),
+            A("add_power_port", net_name="VCC", style="power", x=300, y=650),
+            A("add_power_port", net_name="GND", style="gnd", x=800, y=300),
+            A("add_wire", points=[[300, 650], [300, 500], [380, 500]], net="VCC"),
+            A("add_wire", points=[[720, 500], [720, 300], [800, 300]], net="GND"),
+            A("import_netlist", force=True),
+            A("move_component", designator="R1", x=1800, y=2000),
+            A("move_component", designator="D1", x=2600, y=2000),
+            A("route_net", net_name="LED_NET", width=10, layer=1),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "先看看 R1 和 D1 现在在哪，然后把它们摆到同一水平线上、间距 600 mil",
+        [
+            A("get_pcb_components"),
+            A("move_component", designator="R1", x=1700, y=2000, rotation=0),
+            A("move_component", designator="D1", x=2300, y=2000, rotation=0),
+        ],
+    ),
+    (
+        "D1 在底层、R1 在顶层，LED_NET 要跨层连通：顶层先走到过孔，过孔换到底层，再走进 D1",
+        [
+            A("route_net", net_name="LED_NET", width=10, layer=1),
+            A("add_via", net="LED_NET", x=2400, y=2000, holeDiameter=12, diameter=24),
+            A("route_net", net_name="LED_NET", width=10, layer=2),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "PCB 上 DRC 报了悬空端点，先查走线和 DRC 明细，把走线端点补齐再复检",
+        [
+            A("get_pcb_tracks"),
+            A("get_drc_result"),
+            A("route_net", net_name="LED_NET", width=10, layer=1),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "把 R1 从 0603 换成 0805（料号 C365230），换完确认封装变了、网络没丢",
+        [
+            A("change_footprint", designator="R1", lcsc=R0805),
+            A("get_pcb_components"),
+        ],
+    ),
+    (
+        "板子扩成 4000×2500（左上角 800,3000），把器件都挪进板框，再检查布局合法性",
+        [
+            A("set_board_outline", x=800, y=3000, width=4000, height=2500),
+            A("get_pcb_components"),
+            A("move_component", designator="R1", x=2000, y=2000),
+            A("move_component", designator="D1", x=2600, y=2000),
+            A("run_drc"),
+        ],
+    ),
+]
+
+# ---------------------------------------------------------------- 负例对照（bad -> good）
+PREFS: list[tuple[str, list[dict], list[dict], str]] = [
+    ("在 (2300,2000) 加一个过孔，孔径 12 外径 24",
+     [A("place_via", net="LED_NET", x=2300, y=2000, holeDiameter=12, diameter=24)],
+     [A("add_via", net="LED_NET", x=2300, y=2000, holeDiameter=12, diameter=24)],
+     "工具名不存在：过孔动作叫 add_via，没有 place_via"),
+    ("给 LED_NET 布线，线宽 10 走顶层",
+     [A("route_path", net_name="LED_NET", width=10, layer=1)],
+     [A("route_net", net_name="LED_NET", width=10, layer=1)],
+     "布线不需要自己给点列：语义动作是 route_net；route_path 必填 points，且 net_name 是错字段"),
+    ("给 LED_NET 布线，线宽 10 走顶层",
+     [A("route_path", net="LED_NET", width=10, layer=1)],
+     [A("route_net", net_name="LED_NET", width=10, layer=1)],
+     "route_path 缺必填 points；凡是没给精确点列的布线一律用 route_net"),
+    ("导出 BOM 成 CSV",
+     [A("export_bom", fileName="Board_BOM", fileType="CSV")],
+     [A("export_bom", fileName="Board_BOM", fileType="csv")],
+     "fileType 枚举是小写 csv/xlsx"),
+    ("在原理图里画 LED 限流电路",
+     [A("open_schematic"), A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500)],
+     [A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500)],
+     "禁止乱切文档：动作会自己落到目标文档，open_schematic 不在允许动作集里"),
+    ("在 PCB 放两个封装",
+     [A("open_pcb"), A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000)],
+     [A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000)],
+     "禁止乱切文档：open_pcb 不是可用动作"),
+    ("做完这一组操作",
+     [A("close_session", session_id="7d4707fc-1a49-4122-b741-f1cfd0afecd8")],
+     [],
+     "禁止关闭会话：会把用户正在用的 EDA 关掉，任务做完不需要任何收尾动作"),
+    ("把 R1 和 D1 摆到 (1700,2000) 和 (2300,2000)",
+     [A("place_symbol", lcsc=R0603, designator="R1", x=1700, y=2000),
+      A("place_symbol", lcsc=LED, designator="D1", x=2300, y=2000)],
+     [A("move_component", designator="R1", x=1700, y=2000),
+      A("move_component", designator="D1", x=2300, y=2000)],
+     "PCB 里挪已有器件用 move_component，不是再放一遍符号"),
+    ("把 R1 移到 x=1800",
+     [A("move_component", designator="R1", x=1800)],
+     [A("move_component", designator="R1", x=1800, y=2000)],
+     "move_component 必须同时给 x 和 y"),
+    ("查一下 0603 电阻料号",
+     [A("search_library", keyword="0603 电阻")],
+     [A("search_library", query="0603 电阻")],
+     "search_library 的参数名是 query，不是 keyword"),
+]
+
+
+def _dump(path: Path, rows: list[dict]) -> None:
+    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+
+
+# 与评测保持一致的"不教"清单：教了它做，评测就判 fail，属于训评冲突
+NOT_TAUGHT = {"list_sessions", "close_session", "open_project", "open_schematic", "open_pcb",
+              "new_project", "delete_primitives", "delete_schematic_primitives"}
+
+# 需要"桌面上已经有东西"的样本，标注前置状态（取值同 eval.model_eval.prepare）
+PRE_BY_INSTRUCTION = {
+    "把 R1 移到 (1800,2000)": "led_layout_ready",
+    "把 R1 旋转 180 度": "led_layout_ready",
+    "把 D1 翻到顶层": "led_layout_ready",
+    "D1 转 90 度、挪到 (2400,2100)": "led_layout_ready",
+    "R1 换成 0805 的封装，料号 C365230": "led_layout_ready",
+    "先看看 R1 和 D1 现在在哪，然后把它们摆到同一水平线上、间距 600 mil": "led_layout_ready",
+    "把 R1 从 0603 换成 0805（料号 C365230），换完确认封装变了、网络没丢": "led_layout_ready",
+    "板子扩成 4000×2500（左上角 800,3000），把器件都挪进板框，再检查布局合法性": "led_layout_ready",
+}
+
+EMPTY_BOARD_ACTIONS = {"set_board_outline", "place_footprint", "delete_primitives"}
+
+
+def infer_pre(tools: list[dict]) -> str | None:
+    """推断前置状态：放件/画板框需要空板；其它 PCB 动作需要有器件在上面。"""
+    names = {t["action"] for t in tools}
+    if names & EMPTY_BOARD_ACTIONS:
+        return None
+    if names & PCB_HINTS:
+        return "led_layout_ready"
+    return None
+
+
+def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+    sft: list[dict] = []
+    problems: list[str] = []
+
+    def add_sft(kind: str, idx: int, instruction: str, tools: list[dict]) -> None:
+        dropped = [t["action"] for t in tools if t["action"] in NOT_TAUGHT]
+        if dropped:
+            problems.append(f"{kind}/{idx} 含不教的动作：{dropped}")
+            tools = [t for t in tools if t["action"] not in NOT_TAUGHT]
+            if not tools:
+                return
+        for t in tools:
+            issues = validate_action(t, check_forbidden=False)
+            if issues:
+                problems.append(f"{kind}/{idx} {t['action']}: {'; '.join(issues)}")
+        pre = PRE_BY_INSTRUCTION.get(instruction) or infer_pre(tools)
+        sft.append({"id": f"{kind}_{idx:03d}", "kind": kind, "instruction": instruction,
+                    "pre": pre, "tools": tools})
+
+    for i, (ins, tools) in enumerate(SINGLE):
+        add_sft("single", i, ins, tools)
+    for i, (ins, tools) in enumerate(TRAJECTORIES):
+        add_sft("traj", i, ins, tools)
+
+    prefs = []
+    for i, (ins, bad, good, why) in enumerate(PREFS):
+        for t in good:
+            issues = validate_action(t, check_forbidden=False)
+            if issues:
+                problems.append(f"pref/{i} good {t['action']}: {'; '.join(issues)}")
+        if [t["action"] for t in bad] == [t["action"] for t in good] and bad == good:
+            problems.append(f"pref/{i} 的 bad 与 good 完全相同")
+        prefs.append({"id": f"pref_{i:03d}", "instruction": ins, "bad": bad, "good": good, "why": why})
+
+    _dump(SFT_FILE, sft)
+    _dump(PREF_FILE, prefs)
+
+    kinds: dict[str, int] = {}
+    for r in sft:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    report = {
+        "sft_samples": len(sft),
+        "sft_by_kind": kinds,
+        "sft_actions_total": sum(len(r["tools"]) for r in sft),
+        "pref_pairs": len(prefs),
+        "schema_problems": problems,
+        "files": {"sft": str(SFT_FILE), "prefs": str(PREF_FILE)},
+        "ok": not problems,
+    }
+    REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if not problems else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -21,7 +21,10 @@ from modeling_v3 import load_model_and_processor, save_adapter  # noqa: E402
 
 BASE_MODEL = Path(r"D:\MOD\text\artifacts\base_model_v3")
 
-SYSTEM = "你是嘉立创EDA专业版助手。根据用户指令，只输出JSON数组形式的高层动作调用，每个元素包含 action 和 arguments。"
+from actions.prompt import system_prompt  # noqa: E402
+
+# 训评共用同一 SYSTEM（含 39 工具清单 + 工作纪律），避免分布漂移
+SYSTEM = system_prompt()
 
 
 def load_samples() -> list[dict]:
