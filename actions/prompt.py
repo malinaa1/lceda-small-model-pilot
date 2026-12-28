@@ -40,18 +40,36 @@ def load_tools() -> list[dict]:
     return json.loads(TOOLS_PATH.read_text(encoding="utf-8"))
 
 
-def tools_brief() -> str:
+def tools_brief(compact: bool = False) -> str:
     lines = []
     for t in load_tools():
         props = t["input_schema"].get("properties", {})
         req = t["input_schema"].get("required", [])
-        args = ", ".join(
+        args = ",".join(
+            f"{k}{'*' if k in req else '?'}" for k, v in props.items()
+        ) if compact else ", ".join(
             f"{k}:{'*' if k in req else ''}{v.get('type', 'any')}" for k, v in props.items()
         )
-        lines.append(f"- {t['name']}({args})  {t['description']}")
+        desc = t["description"] if not compact else t["description"].split("；")[0].split("，")[0][:14]
+        lines.append(f"- {t['name']}({args})  {desc}")
     return "\n".join(lines)
 
 
-def system_prompt() -> str:
+# 精简版系统提示词：显存紧张（8G 卡训 3B QLoRA）时用，语义不变，只是去掉冗词
+SYSTEM_PROMPT_COMPACT = """你是嘉立创EDA专业版助手。用户给一句中文指令，输出 JSON 数组，每个元素一次工具调用：
+{"action":"<工具名>","arguments":{<参数>}}
+只用下面列出的工具，参数名严格一致，不要解释、不要 markdown 代码块。
+参数名后 * 为必填、? 为可选。
+
+工具：
+__TOOLS__
+
+坐标：原理图单位 10mil，A4 图框 1170×825，器件放 x300~900/y300~700；PCB 单位 mil，测试板框 x1000~4000/y1000~3000。
+纪律：已在目标文档就不要切文档（禁 open_pcb/open_schematic）；绝不 close_session；布线用 route_net 给网络名/线宽/层，不要自己算点列；跨层必须 add_via 过孔。"""
+
+
+def system_prompt(compact: bool = False) -> str:
     """渲染好的系统提示词（已填入工具清单）。"""
+    if compact:
+        return SYSTEM_PROMPT_COMPACT.replace("__TOOLS__", tools_brief(compact=True))
     return SYSTEM_PROMPT.replace("__TOOLS__", tools_brief())

@@ -104,28 +104,37 @@ SINGLE: list[tuple[str, list[dict]]] = [
 
 # ---------------------------------------------------------------- 多步轨迹
 TRAJECTORIES: list[tuple[str, list[dict]]] = [
+    # 注意：单条样本的 prompt+答案要控制在 ~1200 token 内，否则 8G 卡训不动（激活爆）。
+    # 长流程一律拆成"前半段 / 后半段"两条，各自有明确的 pre 状态。
     (
-        "在 PCB 上从零做一块 LED 板：先画 3000×2000 板框（左上角 1000,3000），放 R1 到 (2000,2000)、D1 到 (2600,2000)，导网表，再给 LED_NET 走顶层，最后跑 DRC",
+        "在 PCB 上从零起一块 LED 板：画 3000×2000 板框（左上角 1000,3000），放 R1 到 (2000,2000)、D1 到 (2600,2000)，然后导网表",
         [
             A("set_board_outline", x=1000, y=3000, width=3000, height=2000),
             A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000),
             A("place_footprint", lcsc=LED, designator="D1", x=2600, y=2000),
             A("import_netlist", force=True),
-            A("route_net", net_name="LED_NET", width=10, layer=1),
-            A("run_drc"),
         ],
     ),
     (
-        "原理图先搭 LED 限流电路（R1 在 400,500，D1 在 700,500 转 180 度，中间标 LED_NET），然后导网表、在 PCB 里把两个器件摆到同一水平线、给 LED_NET 布线并检查",
+        "板上器件已经就位，给 LED_NET 走顶层，线宽 10，然后跑一次 DRC 确认",
+        [A("route_net", net_name="LED_NET", width=10, layer=1), A("run_drc")],
+    ),
+    (
+        "原理图先搭 LED 限流电路：R1 在 (400,500)，D1 在 (700,500) 转 180 度，VCC/GND 电源符号，中间标 LED_NET",
         [
             A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500),
             A("place_symbol", lcsc=LED, designator="D1", x=700, y=500, rotation=180),
-            A("add_wire", points=[[420, 500], [680, 500]], net="LED_NET"),
-            A("add_net_label", net_name="LED_NET", x=550, y=500),
             A("add_power_port", net_name="VCC", style="power", x=300, y=650),
             A("add_power_port", net_name="GND", style="gnd", x=800, y=300),
             A("add_wire", points=[[300, 650], [300, 500], [380, 500]], net="VCC"),
+            A("add_wire", points=[[420, 500], [680, 500]], net="LED_NET"),
             A("add_wire", points=[[720, 500], [720, 300], [800, 300]], net="GND"),
+            A("add_net_label", net_name="LED_NET", x=550, y=500),
+        ],
+    ),
+    (
+        "原理图电路已画好，导网表到 PCB，把 R1/D1 摆到同一水平线 (1800,2000)/(2600,2000)，给 LED_NET 布线并检查",
+        [
             A("import_netlist", force=True),
             A("move_component", designator="R1", x=1800, y=2000),
             A("move_component", designator="D1", x=2600, y=2000),
@@ -161,10 +170,7 @@ TRAJECTORIES: list[tuple[str, list[dict]]] = [
     ),
     (
         "把 R1 从 0603 换成 0805（料号 C365230），换完确认封装变了、网络没丢",
-        [
-            A("change_footprint", designator="R1", lcsc=R0805),
-            A("get_pcb_components"),
-        ],
+        [A("change_footprint", designator="R1", lcsc=R0805), A("get_pcb_components")],
     ),
     (
         "板子扩成 4000×2500（左上角 800,3000），把器件都挪进板框，再检查布局合法性",
@@ -243,6 +249,8 @@ PRE_BY_INSTRUCTION = {
     "先看看 R1 和 D1 现在在哪，然后把它们摆到同一水平线上、间距 600 mil": "led_layout_ready",
     "把 R1 从 0603 换成 0805（料号 C365230），换完确认封装变了、网络没丢": "led_layout_ready",
     "板子扩成 4000×2500（左上角 800,3000），把器件都挪进板框，再检查布局合法性": "led_layout_ready",
+    "板上器件已经就位，给 LED_NET 走顶层，线宽 10，然后跑一次 DRC 确认": "led_layout_ready",
+    "原理图电路已画好，导网表到 PCB，把 R1/D1 摆到同一水平线 (1800,2000)/(2600,2000)，给 LED_NET 布线并检查": "sch_led_imported",
 }
 
 EMPTY_BOARD_ACTIONS = {"set_board_outline", "place_footprint", "delete_primitives"}

@@ -52,7 +52,13 @@ FORBIDDEN = {
 TOOLS = json.loads((ROOT / "actions" / "tools.json").read_text(encoding="utf-8"))
 
 # 系统提示词与训练共用同一来源（actions/prompt.py），避免训评分布不一致
-from actions.prompt import SYSTEM_PROMPT  # noqa: E402
+from actions.prompt import system_prompt  # noqa: E402
+
+COMPACT = False  # --compact：与训练时的 prompt 完全一致（工具描述截断版）
+
+
+def _system() -> str:
+    return system_prompt(compact=COMPACT)
 
 
 def _tools_brief() -> str:
@@ -180,6 +186,29 @@ def _led_circuit(sid: str) -> None:
     _label(sid, "GND", 720, 500)
     _wire(sid, [[420, 500], [680, 500]], "LED_NET")
     _label(sid, "LED_NET", 550, 500)
+
+
+def _actions_match(expected: list[str], emitted: list[str]) -> tuple[bool, list[str]]:
+    """判断发出的动作序列是否覆盖期望。
+
+    原实现用 Counter 全等，会把"两个器件各一次 move_component"这种正确解判错
+    （期望里只写了一次动作名），也会把"多看两层的只读查询"判错。这里改为：
+      - 期望里的每个动作都必须被发出，且次数不少于期望次数；
+      - 多出来的动作只允许是重复同一个已期望动作、或只读查询；
+      - 其它多余写动作（例如凭空 close_session / open_pcb）判不匹配。
+    返回 (match, extra_actions)。
+    """
+    exp, got = Counter(expected), Counter(emitted)
+    for name, need in exp.items():
+        if got[name] < need:
+            return False, []
+    extra: list[str] = []
+    for name, have in got.items():
+        over = have - exp.get(name, 0)
+        if over > 0:
+            extra.extend([name] * over)
+    bad_extra = [a for a in extra if a not in QUERY_ACTIONS and a not in exp]
+    return (not bad_extra), extra
 
 
 def prepare(sid: str, pre: str | None) -> None:
@@ -425,7 +454,7 @@ def generate(model, processor, instruction: str, max_new_tokens: int) -> str:
 
     prompt = processor.apply_chat_template(
         [
-            {"role": "system", "content": SYSTEM_PROMPT.replace("__TOOLS__", _tools_brief())},
+            {"role": "system", "content": _system().replace("__TOOLS__", _tools_brief())},
             {"role": "user", "content": instruction},
         ],
         tokenize=False,
@@ -445,6 +474,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("session_id")
     ap.add_argument("--adapter", default=None)
+    ap.add_argument("--compact", action="store_true", help="用与训练一致的紧凑版系统提示词")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--tasks", default=str(ROOT / "eval" / "baseline_tasks.json"))
     ap.add_argument("--max-new-tokens", type=int, default=384)
@@ -456,6 +486,8 @@ def main() -> int:
         tasks = tasks[: args.limit]
     sid = args.session_id
 
+    global COMPACT
+    COMPACT = bool(args.compact)
     model, processor = load_model(args.adapter)
     rows = []
     t0 = time.time()
@@ -487,7 +519,8 @@ def main() -> int:
             "expected_actions": expected,
             "schema_issues": issues,
             "schema_ok": actions is not None and not issues,
-            "action_match": Counter(emitted) == Counter(expected) if actions is not None else False,
+            "action_match": _actions_match(expected, emitted)[0] if actions is not None else False,
+            "extra_actions": _actions_match(expected, emitted)[1] if actions is not None else [],
             "replay": replay_info,
             "assertions": checks,
             "readback_ok": bool(checks) and all(c["passed"] for c in checks) and replay_info["executed"] > 0,
