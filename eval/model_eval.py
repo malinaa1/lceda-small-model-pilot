@@ -83,17 +83,35 @@ def _strip_think(text: str) -> str:
 
 
 def parse_actions(text: str) -> tuple[list[dict] | None, str | None]:
+    """宽松解析动作 JSON。
+
+    2026-12-28 修：原来的 `re.search(r"\\[.*\\]", ...)` 只认数组，导致 22/36 条把
+    「单个对象 {action,arguments}」误判成解析失败（假阴性）。现在按顺序尝试：
+    代码围栏 → 整段 → 首个数组 → 首个对象（自动包成数组）。
+    """
     text = _strip_think(text)
-    m = re.search(r"\[.*\]", text, re.S)
-    if not m:
-        return None, "no_json_array"
-    try:
-        data = json.loads(m.group(0))
-    except Exception as e:  # noqa: BLE001
-        return None, f"json_error: {e}"
-    if not isinstance(data, list):
-        return None, "not_a_list"
-    return data, None
+    if not text:
+        return None, "empty_output"
+    cands: list[str] = [m.group(1) for m in re.finditer(r"```(?:json)?\s*(.*?)```", text, re.S)]
+    if text[0] in "[{":
+        cands.append(text)
+    for pat in (r"\[.*\]", r"\{.*\}"):
+        m = re.search(pat, text, re.S)
+        if m:
+            cands.append(m.group(0))
+    last_err = "no_json"
+    for c in cands:
+        try:
+            data = json.loads(c.strip())
+        except Exception as e:  # noqa: BLE001
+            last_err = f"json_error: {e}"
+            continue
+        if isinstance(data, dict):
+            return [data], "single_object"
+        if isinstance(data, list) and all(isinstance(x, dict) for x in data):
+            return data, None
+        last_err = "not_action_list"
+    return None, last_err
 
 
 _TYPE_MAP = {
