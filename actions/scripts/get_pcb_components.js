@@ -27,6 +27,7 @@ for (const c of comps) {
     primitiveId: c.getState_PrimitiveId(),
     designator: c.getState_Designator(),
     name: c.getState_Name(),
+    footprint: c.getState_Footprint ? c.getState_Footprint() : null,
     x: c.getState_X(),
     y: c.getState_Y(),
     rotation: c.getState_Rotation(),

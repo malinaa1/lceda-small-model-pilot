@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import math
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -238,6 +239,83 @@ def _check_placement(snapshot: dict[str, Any], cfg: VerifierConfig) -> list[Find
     return findings
 
 
+def _check_trace_angle(copper: list[dict[str, Any]]) -> list[Finding]:
+    """PCB 走线角度规范：只允许 0/45/90/135 度；锐角回头判 fail，直角判 warn。
+
+    依据：PCB 蚀刻工艺下锐角会残留铜（酸角）、高速线在直角处阻抗突变，
+    所以工程上统一用 45° 折线；90° 直角能用但不是推荐做法。
+    """
+    if not copper:
+        return []
+
+    def ang(dx: float, dy: float) -> float:
+        return math.degrees(math.atan2(dy, dx)) % 180.0
+
+    legal = (0.0, 45.0, 90.0, 135.0)
+    bad_angle: list[float] = []
+    right_angle = 0
+    for t in copper:
+        dx = float(t["endX"]) - float(t["startX"])
+        dy = float(t["endY"]) - float(t["startY"])
+        if abs(dx) < 0.01 and abs(dy) < 0.01:
+            continue
+        a = ang(dx, dy)
+        if min(abs(a - k) for k in legal) > 1.0:
+            bad_angle.append(round(a, 1))
+        elif abs(a - 90.0) <= 1.0:
+            right_angle += 1
+
+    # 锐角：同一网络、同一层上两条线段共用端点，从该点出发的两条射线夹角 < 90°
+    acute = 0
+    by_layer: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    for t in copper:
+        by_layer.setdefault((t.get("net") or "", int(t.get("layer") or 0)), []).append(t)
+    for segs in by_layer.values():
+        for i in range(len(segs)):
+            for j in range(i + 1, len(segs)):
+                s1, s2 = segs[i], segs[j]
+                p1 = [(float(s1["startX"]), float(s1["startY"])), (float(s1["endX"]), float(s1["endY"]))]
+                p2 = [(float(s2["startX"]), float(s2["startY"])), (float(s2["endX"]), float(s2["endY"]))]
+                shared = None
+                for pa in p1:
+                    for pb in p2:
+                        if abs(pa[0] - pb[0]) <= 1.0 and abs(pa[1] - pb[1]) <= 1.0:
+                            shared = pa
+                if shared is None:
+                    continue
+                v1 = [(q[0] - shared[0], q[1] - shared[1]) for q in p1 if q != shared]
+                v2 = [(q[0] - shared[0], q[1] - shared[1]) for q in p2 if q != shared]
+                if not v1 or not v2:
+                    continue
+                d1, d2 = v1[0], v2[0]
+                n1 = math.hypot(*d1) or 1.0
+                n2 = math.hypot(*d2) or 1.0
+                cos = (d1[0] * d2[0] + d1[1] * d2[1]) / (n1 * n2)
+                degree = math.degrees(math.acos(max(-1.0, min(1.0, cos))))
+                if degree < 89.0:
+                    acute += 1
+
+    findings: list[Finding] = []
+    if bad_angle:
+        findings.append(
+            Finding("trace_angle", "fail", f"存在非 0/45/90/135 度的走线角度：{sorted(set(bad_angle))[:6]}")
+        )
+    elif acute:
+        findings.append(Finding("trace_angle", "fail", f"存在 {acute} 处锐角走线（夹角 < 90°），蚀刻会残留铜。"))
+    else:
+        findings.append(Finding("trace_angle", "pass", "走线角度全部落在 0/45/90/135 度，且无锐角。"))
+
+    if right_angle:
+        findings.append(
+            Finding(
+                "trace_angle_right_angle",
+                "warn",
+                f"有 {right_angle} 段直角（90°）走线：DRC 不报错，但高速/阻抗控制场合建议改 45° 折角。",
+            )
+        )
+    return findings
+
+
 def _check_routing(snapshot: dict[str, Any], cfg: VerifierConfig) -> list[Finding]:
     tracks = snapshot["tracks"]["items"]
     vias = snapshot["vias"]["items"]
@@ -248,6 +326,8 @@ def _check_routing(snapshot: dict[str, Any], cfg: VerifierConfig) -> list[Findin
     if not copper and not vias:
         findings.append(Finding("routing", "skip", "当前 PCB 没有铜层走线或过孔，跳过布线检查。"))
         return findings
+
+    findings.extend(_check_trace_angle(copper))
 
     thin = [t for t in copper if float(t.get("lineWidth") or 0) < cfg.min_trace_width_mil]
     if thin:
@@ -274,39 +354,68 @@ def _check_routing(snapshot: dict[str, Any], cfg: VerifierConfig) -> list[Findin
     else:
         findings.append(Finding("via_annular_ring", "pass", "过孔环宽满足要求。"))
 
-    # 悬空线：端点未连接到焊盘/过孔/其它铜线端点。
-    anchors = set()
+    # 悬空线：把每个走线端点与焊盘、过孔、其它走线端点一起计数；
+    # 某端点在全图中只出现 1 次（即只有它自己），说明这个线头没接任何东西。
+    tol = max(float(cfg.dangling_tolerance_mil), 0.5)
+
+    def _key(x: float, y: float) -> tuple[int, int]:
+        return (int(round(float(x) / tol)), int(round(float(y) / tol)))
+
+    point_counts: Counter[tuple[int, int]] = Counter()
     for v in vias:
-        anchors.add((round(float(v["x"]), 2), round(float(v["y"]), 2)))
+        point_counts[_key(v["x"], v["y"])] += 1
     for c in comps:
         for p in c.get("pads") or []:
-            anchors.add((round(float(p["x"]), 2), round(float(p["y"]), 2)))
-    anchors.update(
-        (round(float(t["startX"]), 2), round(float(t["startY"]), 2)) for t in copper
-    )
-    anchors.update(
-        (round(float(t["endX"]), 2), round(float(t["endY"]), 2)) for t in copper
-    )
+            point_counts[_key(p["x"], p["y"])] += 1
+    for t in copper:
+        point_counts[_key(t["startX"], t["startY"])] += 1
+        point_counts[_key(t["endX"], t["endY"])] += 1
 
     dangling = 0
     for t in copper:
-        for ex, ey in ((t["startX"], t["endY"]), (t["endX"], t["endY"])):
-            # 自身两端总在 anchors 中，需判断端点附近是否只有自己这一个连接。
-            sx, sy = round(float(t["startX"]), 2), round(float(t["startY"]), 2)
-            tx, ty = round(float(t["endX"]), 2), round(float(t["endY"]), 2)
-            if (sx, sy) == (round(float(ex), 2), round(float(ey), 2)):
-                continue
-            near = any(
-                math.hypot(ax - float(ex), ay - float(ey)) <= cfg.dangling_tolerance_mil
-                for ax, ay in anchors
-            )
-            if not near:
+        start = _key(t["startX"], t["startY"])
+        end = _key(t["endX"], t["endY"])
+        if start == end:
+            continue  # 零长度线段，由 DRC 负责报错
+        for p in (start, end):
+            if point_counts[p] <= 1:
                 dangling += 1
     if dangling:
-        findings.append(Finding("dangling_tracks", "warn", f"疑似悬空走线端点 {dangling} 个，建议人工复核。"))
+        findings.append(Finding("dangling_tracks", "warn", f"悬空走线端点 {dangling} 个，建议人工复核。"))
     else:
-        findings.append(Finding("dangling_tracks", "pass", "未检测到明显悬空走线端点。"))
+        findings.append(Finding("dangling_tracks", "pass", "未检测到悬空走线端点。"))
+
+    findings.extend(_check_layer_transition(copper, vias))
     return findings
+
+
+def _check_layer_transition(copper: list[dict[str, Any]], vias: list[dict[str, Any]]) -> list[Finding]:
+    """同一网络既有顶层又有底层走线时，两层之间必须有该网络的过孔，否则等于没连上。
+
+    SMD 焊盘只能从它所在层接出，换层只能靠过孔——这是真实 PCB 的物理约束，
+    所以"跨层无过孔"必须判失败，而不是只给一条警告。
+    """
+    by_net: dict[str, set[int]] = {}
+    for t in copper:
+        net = (t.get("net") or "").strip()
+        layer = t.get("layer")
+        if net and layer in COPPER_LAYERS:
+            by_net.setdefault(net, set()).add(int(layer))
+
+    via_nets = {(v.get("net") or "").strip() for v in vias}
+    missing = sorted(net for net, layers in by_net.items() if len(layers) > 1 and net not in via_nets)
+    if missing:
+        return [
+            Finding(
+                "layer_transition_via",
+                "fail",
+                f"这些网络在顶层和底层都有走线却没有过孔连接：{missing}（换层必须打过孔）",
+            )
+        ]
+    crossed = sorted(net for net, layers in by_net.items() if len(layers) > 1)
+    if crossed:
+        return [Finding("layer_transition_via", "pass", f"跨层网络 {crossed} 均已通过过孔换层。")]
+    return [Finding("layer_transition_via", "pass", "无跨层走线，不需要过孔。")]
 
 
 def _check_drc(session_id: str) -> list[Finding]:

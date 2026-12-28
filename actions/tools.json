@@ -2,7 +2,10 @@
   {
     "name": "list_sessions",
     "description": "列出当前所有嘉立创EDA会话。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "close_session",
@@ -10,24 +13,40 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "session_id": {"type": "string"},
-        "destroy": {"type": "boolean", "description": "是否同时关闭窗口，默认 true"}
+        "session_id": {
+          "type": "string"
+        },
+        "destroy": {
+          "type": "boolean",
+          "description": "是否同时关闭窗口，默认 true"
+        }
       },
-      "required": ["session_id"]
+      "required": [
+        "session_id"
+      ]
     }
   },
   {
     "name": "list_projects",
     "description": "列出当前工作区所有工程的 UUID。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "get_project_info",
     "description": "获取工程详细信息。",
     "input_schema": {
       "type": "object",
-      "properties": {"project_uuid": {"type": "string"}},
-      "required": ["project_uuid"]
+      "properties": {
+        "project_uuid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_uuid"
+      ]
     }
   },
   {
@@ -35,8 +54,14 @@
     "description": "打开指定工程。",
     "input_schema": {
       "type": "object",
-      "properties": {"project_uuid": {"type": "string"}},
-      "required": ["project_uuid"]
+      "properties": {
+        "project_uuid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_uuid"
+      ]
     }
   },
   {
@@ -45,27 +70,48 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "name": {"type": "string"},
-        "description": {"type": "string"},
-        "file_format": {"type": "string", "enum": ["eprj2", "eprj3"]}
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "file_format": {
+          "type": "string",
+          "enum": [
+            "eprj2",
+            "eprj3"
+          ]
+        }
       },
-      "required": ["name"]
+      "required": [
+        "name"
+      ]
     }
   },
   {
     "name": "open_schematic",
     "description": "打开隔离工程中的原理图图页。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "open_pcb",
     "description": "打开隔离工程中的 PCB 文档。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "get_document_info",
     "description": "获取当前打开文档的信息。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "search_library",
@@ -73,10 +119,17 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "query": {"type": "string"},
-        "limit": {"type": "number", "description": "返回数量，默认 10"}
+        "query": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number",
+          "description": "返回数量，默认 10"
+        }
       },
-      "required": ["query"]
+      "required": [
+        "query"
+      ]
     }
   },
   {
@@ -85,14 +138,37 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "lcsc": {"type": "string", "description": "嘉立创 C 编号"},
-        "designator": {"type": "string", "description": "位号，如 R1"},
-        "x": {"type": "number", "description": "锚点 X，单位 10mil"},
-        "y": {"type": "number", "description": "锚点 Y，单位 10mil"},
-        "rotation": {"type": "number", "description": "旋转角，默认 0"},
-        "mirror": {"type": "boolean", "description": "是否镜像，默认 false"}
+        "lcsc": {
+          "type": "string",
+          "description": "嘉立创 C 编号"
+        },
+        "designator": {
+          "type": "string",
+          "description": "位号，如 R1"
+        },
+        "x": {
+          "type": "number",
+          "description": "锚点 X，单位 10mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "锚点 Y，单位 10mil"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角，默认 0"
+        },
+        "mirror": {
+          "type": "boolean",
+          "description": "是否镜像，默认 false"
+        }
       },
-      "required": ["lcsc", "designator", "x", "y"]
+      "required": [
+        "lcsc",
+        "designator",
+        "x",
+        "y"
+      ]
     }
   },
   {
@@ -104,12 +180,24 @@
         "points": {
           "type": "array",
           "description": "折线顶点 [[x,y],...]，单位 10mil，相邻点必须水平或垂直",
-          "items": {"type": "array", "items": {"type": "number"}}
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
         },
-        "net": {"type": "string"},
-        "lineWidth": {"type": "number", "description": "线宽 1-10"}
+        "net": {
+          "type": "string"
+        },
+        "lineWidth": {
+          "type": "number",
+          "description": "线宽 1-10"
+        }
       },
-      "required": ["points"]
+      "required": [
+        "points"
+      ]
     }
   },
   {
@@ -118,11 +206,23 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "net_name": {"type": "string"},
-        "x": {"type": "number", "description": "标签锚点 X，单位 10mil"},
-        "y": {"type": "number", "description": "标签锚点 Y，单位 10mil"}
+        "net_name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "标签锚点 X，单位 10mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "标签锚点 Y，单位 10mil"
+        }
       },
-      "required": ["net_name", "x", "y"]
+      "required": [
+        "net_name",
+        "x",
+        "y"
+      ]
     }
   },
   {
@@ -131,13 +231,36 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "net_name": {"type": "string", "description": "如 VCC、GND"},
-        "style": {"type": "string", "enum": ["power", "gnd", "agnd", "pgnd"]},
-        "x": {"type": "number", "description": "单位 10mil"},
-        "y": {"type": "number", "description": "单位 10mil"},
-        "rotation": {"type": "number"}
+        "net_name": {
+          "type": "string",
+          "description": "如 VCC、GND"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "power",
+            "gnd",
+            "agnd",
+            "pgnd"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "description": "单位 10mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "单位 10mil"
+        },
+        "rotation": {
+          "type": "number"
+        }
       },
-      "required": ["net_name", "x", "y"]
+      "required": [
+        "net_name",
+        "x",
+        "y"
+      ]
     }
   },
   {
@@ -145,7 +268,58 @@
     "description": "读取当前原理图的 JLCEDA 网表。",
     "input_schema": {
       "type": "object",
-      "properties": {"type": {"type": "string", "description": "默认 JLCEDA"}}
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "默认 JLCEDA"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_schematic_components",
+    "description": "读取原理图器件列表（位号、坐标、旋转、图页属性）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "get_schematic_component_pins",
+    "description": "读取原理图器件引脚几何（引脚连接点坐标、引脚名、本体包围盒）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "designator": {
+          "type": "string",
+          "description": "可选，只查某一位号"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_schematic_wires",
+    "description": "读取原理图导线（网络名与折线坐标）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "run_sch_drc",
+    "description": "运行原理图 DRC 检查，返回是否通过与违规明细。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "strict": {
+          "type": "boolean",
+          "description": "默认 true"
+        },
+        "includeVerboseError": {
+          "type": "boolean",
+          "description": "默认 true"
+        }
+      }
     }
   },
   {
@@ -154,10 +328,25 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "type": {"type": "string", "enum": ["component", "wire", "netlabel"]},
-        "primitiveIds": {"type": "array", "items": {"type": "string"}}
+        "type": {
+          "type": "string",
+          "enum": [
+            "component",
+            "wire",
+            "netlabel"
+          ]
+        },
+        "primitiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "required": ["type", "primitiveIds"]
+      "required": [
+        "type",
+        "primitiveIds"
+      ]
     }
   },
   {
@@ -166,13 +355,33 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "x": {"type": "number", "description": "左上角 X，单位 mil"},
-        "y": {"type": "number", "description": "左上角 Y，单位 mil"},
-        "width": {"type": "number", "description": "宽，单位 mil"},
-        "height": {"type": "number", "description": "高，单位 mil"},
-        "lineWidth": {"type": "number", "description": "线宽，默认 5 mil"}
+        "x": {
+          "type": "number",
+          "description": "左上角 X，单位 mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "左上角 Y，单位 mil"
+        },
+        "width": {
+          "type": "number",
+          "description": "宽，单位 mil"
+        },
+        "height": {
+          "type": "number",
+          "description": "高，单位 mil"
+        },
+        "lineWidth": {
+          "type": "number",
+          "description": "线宽，默认 5 mil"
+        }
       },
-      "required": ["x", "y", "width", "height"]
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
     }
   },
   {
@@ -181,27 +390,67 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "lcsc": {"type": "string"},
-        "designator": {"type": "string"},
-        "x": {"type": "number", "description": "单位 mil"},
-        "y": {"type": "number", "description": "单位 mil"},
-        "rotation": {"type": "number"},
-        "layer": {"type": "number", "description": "1 顶层，2 底层"}
+        "lcsc": {
+          "type": "string"
+        },
+        "designator": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "layer": {
+          "type": "number",
+          "description": "1 顶层，2 底层"
+        }
       },
-      "required": ["lcsc", "designator", "x", "y"]
+      "required": [
+        "lcsc",
+        "designator",
+        "x",
+        "y"
+      ]
     }
   },
   {
     "name": "move_component",
-    "description": "按位号移动 PCB 器件。",
+    "description": "按位号移动 PCB 器件，可选同时旋转（0/90/180/270 度）与翻面（layer=2 放到底层）。",
     "input_schema": {
       "type": "object",
       "properties": {
-        "designator": {"type": "string"},
-        "x": {"type": "number", "description": "单位 mil"},
-        "y": {"type": "number", "description": "单位 mil"}
+        "designator": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转角度，单位度，常用 0/90/180/270；不传则保持原角度"
+        },
+        "layer": {
+          "type": "number",
+          "description": "1=顶层（默认），2=底层（翻面）；不传则不改层"
+        }
       },
-      "required": ["designator", "x", "y"]
+      "required": [
+        "designator",
+        "x",
+        "y"
+      ]
     }
   },
   {
@@ -209,7 +458,37 @@
     "description": "把关联原理图的变更导入当前 PCB。",
     "input_schema": {
       "type": "object",
-      "properties": {"force": {"type": "boolean", "description": "无确认导入，默认 true"}}
+      "properties": {
+        "force": {
+          "type": "boolean",
+          "description": "无确认导入，默认 true"
+        }
+      }
+    }
+  },
+  {
+    "name": "change_footprint",
+    "description": "换器件封装：把原理图里该位号的器件换成新 LCSC 料号（保持原坐标/角度），再导网表，PCB 侧封装随之更新且网络保持。注意只在 PCB 侧删了重放会被网表覆盖回原封装。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "designator": {
+          "type": "string",
+          "description": "位号，例如 R1"
+        },
+        "lcsc": {
+          "type": "string",
+          "description": "新封装的立创料号，例如 C365230（0805 10k）"
+        },
+        "force": {
+          "type": "boolean",
+          "description": "导入网表时无确认导入，默认 true"
+        }
+      },
+      "required": [
+        "designator",
+        "lcsc"
+      ]
     }
   },
   {
@@ -218,13 +497,32 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "net": {"type": "string"},
-        "x": {"type": "number", "description": "单位 mil"},
-        "y": {"type": "number", "description": "单位 mil"},
-        "holeDiameter": {"type": "number", "description": "孔径，单位 mil"},
-        "diameter": {"type": "number", "description": "外径，单位 mil"}
+        "net": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "y": {
+          "type": "number",
+          "description": "单位 mil"
+        },
+        "holeDiameter": {
+          "type": "number",
+          "description": "孔径，单位 mil"
+        },
+        "diameter": {
+          "type": "number",
+          "description": "外径，单位 mil"
+        }
       },
-      "required": ["x", "y", "holeDiameter", "diameter"]
+      "required": [
+        "x",
+        "y",
+        "holeDiameter",
+        "diameter"
+      ]
     }
   },
   {
@@ -233,11 +531,55 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "net_name": {"type": "string"},
-        "width": {"type": "number", "description": "线宽，默认 10 mil"},
-        "layer": {"type": "number", "description": "1 顶层，2 底层"}
+        "net_name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "description": "线宽，默认 10 mil"
+        },
+        "layer": {
+          "type": "number",
+          "description": "1 顶层，2 底层"
+        }
       },
-      "required": ["net_name"]
+      "required": [
+        "net_name"
+      ]
+    }
+  },
+  {
+    "name": "route_path",
+    "description": "按给定折线点对指定网络布线，点必须横平竖直（单位 mil）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "net": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "description": "线宽，默认 10 mil"
+        },
+        "layer": {
+          "type": "number",
+          "description": "1 顶层，2 底层"
+        },
+        "points": {
+          "type": "array",
+          "description": "折线顶点 [[x,y],...]",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "net",
+        "points"
+      ]
     }
   },
   {
@@ -246,16 +588,39 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "type": {"type": "string", "enum": ["component", "line", "polyline", "via"]},
-        "primitiveIds": {"type": "array", "items": {"type": "string"}}
+        "type": {
+          "type": "string",
+          "enum": [
+            "component",
+            "line",
+            "polyline",
+            "via"
+          ]
+        },
+        "primitiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "required": ["type", "primitiveIds"]
+      "required": [
+        "type",
+        "primitiveIds"
+      ]
     }
   },
   {
     "name": "get_pcb_components",
     "description": "读取当前 PCB 的器件、位号、坐标与焊盘信息。",
-    "input_schema": {"type": "object", "properties": {"layer": {"type": "number"}}}
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "number"
+        }
+      }
+    }
   },
   {
     "name": "get_pcb_tracks",
@@ -263,8 +628,12 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "layer": {"type": "number"},
-        "net": {"type": "string"}
+        "layer": {
+          "type": "number"
+        },
+        "net": {
+          "type": "string"
+        }
       }
     }
   },
@@ -273,7 +642,11 @@
     "description": "读取当前 PCB 的过孔。",
     "input_schema": {
       "type": "object",
-      "properties": {"net": {"type": "string"}}
+      "properties": {
+        "net": {
+          "type": "string"
+        }
+      }
     }
   },
   {
@@ -281,13 +654,20 @@
     "description": "读取当前 PCB 的折线（含板框）。",
     "input_schema": {
       "type": "object",
-      "properties": {"layer": {"type": "number"}}
+      "properties": {
+        "layer": {
+          "type": "number"
+        }
+      }
     }
   },
   {
     "name": "get_pcb_netlist",
     "description": "读取当前 PCB 的网络与长度信息。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "run_drc",
@@ -295,22 +675,36 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "strict": {"type": "boolean", "description": "默认 true"},
-        "includeVerboseError": {"type": "boolean", "description": "默认 true"}
+        "strict": {
+          "type": "boolean",
+          "description": "默认 true"
+        },
+        "includeVerboseError": {
+          "type": "boolean",
+          "description": "默认 true"
+        }
       }
     }
   },
   {
     "name": "get_drc_result",
     "description": "读取最近一次 DRC 结果。",
-    "input_schema": {"type": "object", "properties": {}}
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
   },
   {
     "name": "export_gerber",
     "description": "导出 PCB 制版文件 Gerber，返回文件数据。",
     "input_schema": {
       "type": "object",
-      "properties": {"fileName": {"type": "string", "description": "文件名，默认 Board_Gerber"}}
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "description": "文件名，默认 Board_Gerber"
+        }
+      }
     }
   },
   {
@@ -319,8 +713,18 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "fileName": {"type": "string", "description": "文件名，默认 Board_BOM"},
-        "fileType": {"type": "string", "enum": ["csv", "xlsx"], "description": "默认 csv"}
+        "fileName": {
+          "type": "string",
+          "description": "文件名，默认 Board_BOM"
+        },
+        "fileType": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "xlsx"
+          ],
+          "description": "默认 csv"
+        }
       }
     }
   },
@@ -330,8 +734,18 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "fileName": {"type": "string", "description": "文件名，默认 Board_3D"},
-        "fileType": {"type": "string", "enum": ["step", "obj"], "description": "默认 step"}
+        "fileName": {
+          "type": "string",
+          "description": "文件名，默认 Board_3D"
+        },
+        "fileType": {
+          "type": "string",
+          "enum": [
+            "step",
+            "obj"
+          ],
+          "description": "默认 step"
+        }
       }
     }
   }

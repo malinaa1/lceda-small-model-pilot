@@ -18,7 +18,7 @@
 
 ## 方案入口
 
-详见 [LCEDA/PLAN.md](D:/MOD/text/LCEDA/PLAN.md)。
+详见 [PLAN.md](../PLAN.md)（修订版为 [PLAN_V2.md](../PLAN_V2.md)）。
 
 ## 当前进度
 

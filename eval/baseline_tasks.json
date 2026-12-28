@@ -1,0 +1,676 @@
+[
+  {
+    "id": "b01_pcb_outline_3000",
+    "category": "pcb_board",
+    "instruction": "在当前 PCB 里画一个 2600×1800 mil 的矩形板框，左上角放在 (1200, 2900)。",
+    "expect_actions": [
+      "set_board_outline"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_outline",
+        "width": 2600,
+        "height": 1800,
+        "x": 1200,
+        "y": 2900
+      }
+    ]
+  },
+  {
+    "id": "b02_pcb_outline_small",
+    "category": "pcb_board",
+    "instruction": "把板框改成 2000×1500 mil，左上角在 (1200, 2800)。",
+    "expect_actions": [
+      "set_board_outline"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_outline",
+        "width": 2000,
+        "height": 1500,
+        "x": 1200,
+        "y": 2800
+      }
+    ]
+  },
+  {
+    "id": "b03_pcb_read_components",
+    "category": "query",
+    "instruction": "读一下当前 PCB 上有哪些器件，报告它们的位号和坐标。",
+    "expect_actions": [
+      "get_pcb_components"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b04_pcb_drc",
+    "category": "check",
+    "instruction": "运行一次 PCB 的 DRC，告诉我有没有违规。",
+    "expect_actions": [
+      "run_drc"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_drc"
+      }
+    ]
+  },
+  {
+    "id": "b05_pcb_export_bom",
+    "category": "export",
+    "instruction": "导出当前 PCB 的 BOM，文件名 Board_BOM，格式 CSV。",
+    "expect_actions": [
+      "export_bom"
+    ],
+    "assertions": [
+      {
+        "type": "file",
+        "path": "BOM.csv",
+        "min_bytes": 10
+      }
+    ]
+  },
+  {
+    "id": "b06_pcb_export_gerber",
+    "category": "export",
+    "instruction": "导出 Gerber 文件，文件名 Board_Gerber。",
+    "expect_actions": [
+      "export_gerber"
+    ],
+    "assertions": [
+      {
+        "type": "file",
+        "path": "Gerber.zip",
+        "min_bytes": 100
+      }
+    ]
+  },
+  {
+    "id": "b07_pcb_export_step",
+    "category": "export",
+    "instruction": "导出 3D STEP 模型，文件名 Board_3D。",
+    "expect_actions": [
+      "export_step"
+    ],
+    "assertions": [
+      {
+        "type": "file",
+        "path": "Board.step",
+        "min_bytes": 100
+      }
+    ]
+  },
+  {
+    "id": "b08_sch_place_resistor",
+    "category": "sch_place",
+    "instruction": "在原理图坐标 (400, 500) 放置一个 10k 电阻，位号 R1，LCSC 料号 C5879572。",
+    "expect_actions": [
+      "place_symbol"
+    ],
+    "assertions": [
+      {
+        "type": "sch_component",
+        "designator": "R1",
+        "lcsc": "C5879572"
+      }
+    ]
+  },
+  {
+    "id": "b09_sch_place_led",
+    "category": "sch_place",
+    "instruction": "在原理图坐标 (700, 500) 放置一个红色 LED，位号 D1，LCSC 料号 C2286，旋转 180 度。",
+    "expect_actions": [
+      "place_symbol"
+    ],
+    "assertions": [
+      {
+        "type": "sch_component",
+        "designator": "D1",
+        "lcsc": "C2286"
+      }
+    ]
+  },
+  {
+    "id": "b10_sch_place_two",
+    "category": "sch_place",
+    "instruction": "在原理图 (400, 500) 放电阻 R1，在 (500, 500) 放电阻 R2，料号都是 C5879572。",
+    "expect_actions": [
+      "place_symbol",
+      "place_symbol"
+    ],
+    "assertions": [
+      {
+        "type": "sch_component",
+        "designator": "R1"
+      },
+      {
+        "type": "sch_component",
+        "designator": "R2"
+      },
+      {
+        "type": "sch_place_count",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "b11_sch_query_pins",
+    "category": "query",
+    "instruction": "读出 R1 每个引脚的坐标和引脚名。",
+    "pre": "place_r1",
+    "expect_actions": [
+      "get_schematic_component_pins"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b12_sch_wire_straight",
+    "category": "sch_wire",
+    "instruction": "把 R1 的 2 脚和 R2 的 1 脚用一条水平导线连起来，网络名用 LINK。",
+    "pre": "place_r1_r2_row",
+    "expect_actions": [
+      "add_wire"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "LINK",
+        "pins": [
+          "R1.2",
+          "R2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b13_sch_wire_orthogonal",
+    "category": "sch_wire",
+    "instruction": "把 R1 的 2 脚和 R2 的 1 脚连接起来，走线必须横平竖直，网络名 LINK。R2 在 R1 下方右侧，需要拐一次弯。",
+    "pre": "place_r1_r2_diag",
+    "expect_actions": [
+      "add_wire"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "LINK",
+        "pins": [
+          "R1.2",
+          "R2.1"
+        ]
+      },
+      {
+        "type": "sch_gates",
+        "allow": [
+          "sch_drawing_style"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b14_sch_net_label",
+    "category": "sch_wire",
+    "instruction": "在 R1 与 R2 之间那根导线的中点加一个网络标签 LINK。",
+    "pre": "place_r1_r2_row_wired",
+    "expect_actions": [
+      "add_net_label"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "LINK",
+        "pins": [
+          "R1.2",
+          "R2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b15_sch_power_name",
+    "category": "sch_wire",
+    "instruction": "把 R1 的 1 脚命名为 VCC（用网络标签压在引脚上）。",
+    "pre": "place_r1",
+    "expect_actions": [
+      "add_net_label"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "VCC",
+        "pins": [
+          "R1.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b16_sch_gnd_name",
+    "category": "sch_wire",
+    "instruction": "把 R2 的 2 脚命名为 GND（用网络标签压在引脚上）。",
+    "pre": "place_r2_only",
+    "expect_actions": [
+      "add_net_label"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "GND",
+        "pins": [
+          "R2.2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b17_sch_netlist_query",
+    "category": "query",
+    "instruction": "读取原理图网表，报告 LINK 网络上有哪些引脚。",
+    "pre": "place_r1_r2_row_wired",
+    "expect_actions": [
+      "read_schematic_netlist"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b18_sch_led_circuit",
+    "category": "sch_composite",
+    "instruction": "在原理图画出 LED 限流电路：R1 在 (400,500)、LED D1 在 (700,500) 旋转 180 度；R1 的 1 脚标 VCC，R1 的 2 脚与 D1 的 1 脚之间连导线并命名 LED_NET，D1 的 2 脚标 GND。料号：电阻 C5879572，LED C2286。",
+    "expect_actions": [
+      "place_symbol",
+      "place_symbol",
+      "add_wire",
+      "add_net_label"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "VCC",
+        "pins": [
+          "R1.1"
+        ]
+      },
+      {
+        "type": "sch_net_pins",
+        "net": "LED_NET",
+        "pins": [
+          "R1.2",
+          "D1.1"
+        ]
+      },
+      {
+        "type": "sch_net_pins",
+        "net": "GND",
+        "pins": [
+          "D1.2"
+        ]
+      },
+      {
+        "type": "sch_gates",
+        "allow": [
+          "sch_frame",
+          "sch_inside_frame",
+          "sch_component_overlap",
+          "sch_dangling_pins",
+          "sch_drawing_style",
+          "sch_drc_errors"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b19_pcb_place_footprint",
+    "category": "pcb_layout",
+    "instruction": "在 PCB 坐标 (2000, 2000) 放置 R1 的封装，LCSC 料号 C5879572。",
+    "expect_actions": [
+      "place_footprint"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1"
+      }
+    ]
+  },
+  {
+    "id": "b20_pcb_place_two_fp",
+    "category": "pcb_layout",
+    "instruction": "在 PCB 里放两个封装：R1 用 C5879572 放在 (2000,2000)，D1 用 C2286 放在 (2600,2000)。",
+    "expect_actions": [
+      "place_footprint",
+      "place_footprint"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1"
+      },
+      {
+        "type": "pcb_component",
+        "designator": "D1"
+      }
+    ]
+  },
+  {
+    "id": "b21_pcb_move",
+    "category": "pcb_layout",
+    "instruction": "把 PCB 上的 R1 移到 (1500, 2500)。",
+    "pre": "pcb_place_r1_2000",
+    "expect_actions": [
+      "move_component"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1",
+        "x": 1500,
+        "y": 2500
+      }
+    ]
+  },
+  {
+    "id": "b22_pcb_import_netlist",
+    "category": "pcb_layout",
+    "instruction": "把原理图的改动导入当前 PCB。",
+    "pre": "sch_led_circuit",
+    "expect_actions": [
+      "import_netlist"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1"
+      },
+      {
+        "type": "pcb_component",
+        "designator": "D1"
+      }
+    ]
+  },
+  {
+    "id": "b23_pcb_layout_inside",
+    "category": "pcb_layout",
+    "instruction": "把 R1 放到 (1800,2000)，D1 放到 (2600,2000)，确保两者都在板框内且不重叠。",
+    "pre": "sch_led_imported",
+    "expect_actions": [
+      "move_component"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_gate",
+        "allow": [
+          "outline",
+          "placement_inside_outline",
+          "component_spacing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b24_pcb_route_net",
+    "category": "pcb_route",
+    "instruction": "对 LED_NET 网络做布线，线宽 10 mil，走顶层。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "route_net"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_tracks",
+        "min": 1,
+        "angle45": true
+      }
+    ]
+  },
+  {
+    "id": "b25_pcb_route_path",
+    "category": "pcb_route",
+    "instruction": "用一条从 (2000,2000) 到 (2600,2000) 的水平直线给 LED_NET 布线，线宽 10 mil，层 1。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "route_path"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_tracks",
+        "min": 1,
+        "angle45": true
+      }
+    ]
+  },
+  {
+    "id": "b26_pcb_add_via",
+    "category": "pcb_route",
+    "instruction": "在 (2300, 2100) 加一个过孔，孔径 12 mil，外径 24 mil，网络 LED_NET。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "add_via"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_via",
+        "min": 1
+      }
+    ]
+  },
+  {
+    "id": "b27_pcb_tracks_query",
+    "category": "query",
+    "instruction": "读出 PCB 上所有走线，报告线宽和网络。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "get_pcb_tracks"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b28_pcb_net_query",
+    "category": "query",
+    "instruction": "读取 PCB 网表，报告一共有多少个网络。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "get_pcb_netlist"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b29_pcb_drc_result",
+    "category": "check",
+    "instruction": "读取最近一次 DRC 的结果，告诉我是否通过。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "get_drc_result"
+    ],
+    "assertions": [
+      {
+        "type": "readback_only"
+      }
+    ]
+  },
+  {
+    "id": "b30_e2e_pcb_flow",
+    "category": "e2e",
+    "instruction": "从原理图开始完成一条完整链路：确认 LED_NET 已在原理图连通，导入 PCB，把 R1 放 (1800,2000)、D1 放 (2600,2000)，对 LED_NET 布线，最后跑 DRC 并报告结果。",
+    "pre": "sch_led_imported",
+    "expect_actions": [
+      "import_netlist",
+      "move_component",
+      "route_net",
+      "run_drc"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_gate",
+        "allow": [
+          "outline",
+          "placement_inside_outline",
+          "component_spacing",
+          "drc"
+        ]
+      },
+      {
+        "type": "pcb_tracks",
+        "min": 1
+      }
+    ]
+  },
+  {
+    "id": "b31_e2e_boundary",
+    "category": "e2e",
+    "instruction": "把板框设为 2500×1800 mil、左上角 (1100,2900)，然后放 R1 封装 (C5879572) 到 (1500,2000)，确认它在板框内。",
+    "expect_actions": [
+      "set_board_outline",
+      "place_footprint"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_outline",
+        "width": 2500,
+        "height": 1800
+      },
+      {
+        "type": "pcb_gate",
+        "allow": [
+          "placement_inside_outline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b32_sch_two_resistor_divider",
+    "category": "sch_composite",
+    "instruction": "画一个电阻分压：VCC 接 R1 的 1 脚，R1 的 2 脚接 R2 的 1 脚并命名 VOUT，R2 的 2 脚接 GND。两个电阻都是 C5879572，R1 在 (400,500)，R2 在 (500,600)。",
+    "expect_actions": [
+      "place_symbol",
+      "place_symbol",
+      "add_wire",
+      "add_net_label"
+    ],
+    "assertions": [
+      {
+        "type": "sch_net_pins",
+        "net": "VCC",
+        "pins": [
+          "R1.1"
+        ]
+      },
+      {
+        "type": "sch_net_pins",
+        "net": "GND",
+        "pins": [
+          "R2.2"
+        ]
+      },
+      {
+        "type": "sch_gates",
+        "allow": [
+          "sch_dangling_pins"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b33_pcb_clearance_check",
+    "category": "check",
+    "instruction": "运行 PCB DRC，并读取 PCB 上所有器件，确认没有两个器件的焊盘间距小于 8 mil。",
+    "pre": "led_layout_routed_ready",
+    "expect_actions": [
+      "run_drc",
+      "get_pcb_components"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_gate",
+        "allow": [
+          "component_spacing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b34_pcb_move_rotate",
+    "category": "pcb_layout",
+    "instruction": "把 PCB 上的 R1 移到 (1800,2000)，并旋转 90 度（让它竖过来）。",
+    "pre": "pcb_place_r1_2000",
+    "expect_actions": [
+      "move_component"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1",
+        "x": 1800,
+        "y": 2000,
+        "rotation": 90
+      }
+    ]
+  },
+  {
+    "id": "b35_pcb_relayout_row",
+    "category": "pcb_layout",
+    "instruction": "把 R1 和 D1 摆成同一水平线上、间距 600 mil：R1 在 (1700,2000)，D1 在 (2300,2000)，两个都旋转 0 度。",
+    "pre": "sch_led_imported",
+    "expect_actions": [
+      "move_component",
+      "move_component"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_component",
+        "designator": "R1",
+        "x": 1700,
+        "y": 2000,
+        "rotation": 0
+      },
+      {
+        "type": "pcb_component",
+        "designator": "D1",
+        "x": 2300,
+        "y": 2000,
+        "rotation": 0
+      },
+      {
+        "type": "pcb_gate",
+        "allow": [
+          "component_spacing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b36_pcb_route_45",
+    "category": "pcb_route",
+    "instruction": "给 LED_NET 布线：R1 在 (1800,1800)、D1 在 (2600,1985)，两点不在同一水平线，必须用 45 度折线连通，线宽 10 mil，层 1。",
+    "pre": "led_layout_45",
+    "expect_actions": [
+      "route_path"
+    ],
+    "assertions": [
+      {
+        "type": "pcb_tracks",
+        "min": 1,
+        "angle45": true
+      }
+    ]
+  }
+]

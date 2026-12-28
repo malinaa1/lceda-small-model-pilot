@@ -9,6 +9,8 @@ for (const c of comps || []) {
     x: c.getState_X(),
     y: c.getState_Y(),
     rotation: c.getState_Rotation(),
+    mirror: c.getState_Mirror ? c.getState_Mirror() : null,
+    props: c.getState_OtherProperty ? c.getState_OtherProperty() : null,
   });
 }
 return { count: items.length, items };

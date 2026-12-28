@@ -138,6 +138,7 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "route_net",
         "route_path",
         "import_netlist",
+        "change_footprint",
         "delete_primitives",
         "export_gerber",
         "export_bom",
@@ -147,7 +148,7 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         open_result = execute_action("open_pcb", {}, session_id)
         if not open_result.get("ok"):
             return open_result
-        if action == "import_netlist":
+        if action in {"import_netlist", "change_footprint"}:
             workspace_file = ROOT / "workspace.json"
             if workspace_file.exists():
                 workspace = json.loads(workspace_file.read_text(encoding="utf-8"))
@@ -163,6 +164,7 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "get_schematic_wires",
         "read_schematic_netlist",
         "delete_schematic_primitives",
+        "run_sch_drc",
     }
     if action in sch_actions:
         open_result = execute_action("open_schematic", {}, session_id)
@@ -183,8 +185,94 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
                     "schematic_page_name": workspace["schematic_page_name"],
                 }
 
+    if action == "change_footprint":
+        return _change_footprint(session_id, arguments)
+
     code = _js(action)
     return invoke(session_id, code, arguments)
+
+
+def _change_footprint(session_id: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """换封装：改原理图器件（真源）→ 导网表 → PCB 封装跟着变。
+
+    实测结论：只在 PCB 侧删旧器件再放新封装，`importChanges` 会按原理图把封装覆盖回原值；
+    反过来先改原理图料号再导入，PCB 侧封装真的会变成新封装，且网络保持连接。
+    """
+    designator = arguments.get("designator")
+    lcsc = arguments.get("lcsc")
+    if not designator or not lcsc:
+        return {"ok": False, "error": {"code": "BAD_ARGS", "message": "change_footprint 需要 designator 与 lcsc"}}
+
+    sch = execute_action("get_schematic_components", {}, session_id)
+    if not sch.get("ok"):
+        return sch
+    before = next((c for c in sch["value"]["items"] if c.get("designator") == designator), None)
+    if not before:
+        return {"ok": False, "error": {"code": "NOT_FOUND", "message": f"原理图里找不到 {designator}"}}
+
+    old_pcb = execute_action("get_pcb_components", {}, session_id)
+    old_fp = None
+    if old_pcb.get("ok"):
+        old_item = next((c for c in old_pcb["value"]["items"] if c.get("designator") == designator), None)
+        if old_item:
+            old_fp = (old_item.get("footprint") or {}).get("name")
+
+    deleted = execute_action(
+        "delete_schematic_primitives",
+        {"type": "component", "primitiveIds": [before["primitiveId"]]},
+        session_id,
+    )
+    if not deleted.get("ok"):
+        return deleted
+
+    placed = execute_action(
+        "place_symbol",
+        {
+            "lcsc": lcsc,
+            "designator": designator,
+            "x": before["x"],
+            "y": before["y"],
+            "rotation": before.get("rotation") or 0,
+        },
+        session_id,
+    )
+    if not placed.get("ok"):
+        return placed
+
+    imported = execute_action("import_netlist", {"force": True}, session_id)
+    if not imported.get("ok"):
+        return imported
+
+    pcb = execute_action("get_pcb_components", {}, session_id)
+    after = None
+    if pcb.get("ok"):
+        item = next((c for c in pcb["value"]["items"] if c.get("designator") == designator), None)
+        if item:
+            after = {
+                "primitiveId": item["primitiveId"],
+                "footprint": (item.get("footprint") or {}).get("name"),
+                "x": item["x"],
+                "y": item["y"],
+                "rotation": item["rotation"],
+                "pads": [(p["padNumber"], p["net"]) for p in item["pads"]],
+            }
+
+    nets_ok = bool(after) and any(net for _, net in after["pads"])
+    changed = bool(after) and after["footprint"] != old_fp
+    return {
+        "ok": changed and nets_ok,
+        "value": {
+            "designator": designator,
+            "lcsc": lcsc,
+            "footprintBefore": old_fp,
+            "after": after,
+            "footprintChanged": changed,
+            "netsKept": nets_ok,
+        },
+        "error": None
+        if changed and nets_ok
+        else {"code": "NOT_APPLIED", "message": f"封装未变化或网络丢失（before={old_fp}, after={after}）"},
+    }
 
 
 def load_tools() -> list[dict]:

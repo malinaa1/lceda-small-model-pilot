@@ -6,7 +6,7 @@
     "steps": [
       {"action": "open_schematic", "arguments": {}},
       {"action": "place_symbol", "arguments": {"lcsc": "C5879572", "designator": "R1", "x": 400, "y": 500, "rotation": 0}},
-      {"action": "place_symbol", "arguments": {"lcsc": "C9900019100", "designator": "D1", "x": 700, "y": 500, "rotation": 0}},
+      {"action": "place_symbol", "arguments": {"lcsc": "C2286", "designator": "D1", "x": 700, "y": 500, "rotation": 0}},
       {"action": "add_power_port", "arguments": {"net_name": "VCC", "style": "power", "x": 300, "y": 650}},
       {"action": "add_power_port", "arguments": {"net_name": "GND", "style": "gnd", "x": 800, "y": 300}},
       {"action": "add_wire", "arguments": {"points": [[300, 650], [300, 500], [380, 500]], "net": "VCC"}},
