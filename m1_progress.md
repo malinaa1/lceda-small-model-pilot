@@ -36,6 +36,7 @@
 - `delete_primitives`：清理器件/走线/折线/过孔。
 - 查询：`get_pcb_components`、`get_pcb_tracks`、`get_pcb_vias`、`get_pcb_polylines`、`get_pcb_netlist`。
 - 检查：`run_drc`、`get_drc_result`。
+- 导出：`export_gerber`、`export_bom`、`export_step`，通过 `actions/exporter.py` 免弹窗落盘。
 
 ### 验证器
 
@@ -68,7 +69,6 @@
 
 ## 待办
 
-- 补齐 `export_gerber`、`export_bom`、`export_step` 导出动作。
 - 用真实多器件电路训练“原理图→PCB”完整任务链。
 - 扩充 `eval/tasks.json` 到 20~50 个真实任务探针。
 - 建立未训练底座的工具调用基线，再训练 LCEDA Adapter 做对照。

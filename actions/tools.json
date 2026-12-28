@@ -304,5 +304,35 @@
     "name": "get_drc_result",
     "description": "读取最近一次 DRC 结果。",
     "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "export_gerber",
+    "description": "导出 PCB 制版文件 Gerber，返回文件数据。",
+    "input_schema": {
+      "type": "object",
+      "properties": {"fileName": {"type": "string", "description": "文件名，默认 Board_Gerber"}}
+    }
+  },
+  {
+    "name": "export_bom",
+    "description": "导出 PCB BOM，返回文件数据。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "fileName": {"type": "string", "description": "文件名，默认 Board_BOM"},
+        "fileType": {"type": "string", "enum": ["csv", "xlsx"], "description": "默认 csv"}
+      }
+    }
+  },
+  {
+    "name": "export_step",
+    "description": "导出 PCB 3D STEP 模型，返回文件数据。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "fileName": {"type": "string", "description": "文件名，默认 Board_3D"},
+        "fileType": {"type": "string", "enum": ["step", "obj"], "description": "默认 step"}
+      }
+    }
   }
 ]

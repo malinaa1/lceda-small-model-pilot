@@ -138,6 +138,9 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "route_net",
         "import_netlist",
         "delete_primitives",
+        "export_gerber",
+        "export_bom",
+        "export_step",
     }
     if action in pcb_query_actions or action in pcb_write_actions:
         open_result = execute_action("open_pcb", {}, session_id)

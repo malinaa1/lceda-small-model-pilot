@@ -8,6 +8,7 @@ actions/workspace.json
 
 # Generated evaluation outputs
 eval/last_run.json
+eval/exports/
 
 # Model weights and large artifacts
 artifacts/

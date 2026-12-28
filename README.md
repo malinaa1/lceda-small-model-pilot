@@ -13,6 +13,7 @@
 - `actions/`：高层动作层。`tools.json` 定义工具，`executor.py` 调用 lceda-pro，`scripts/` 存放每个动作的 JS 实现。
 - `actions/verifier.py`：PCB 工程化验证器。
 - `actions/guard_gate.py`：训练与评测闸门。
+- `actions/exporter.py`：把 EDA 返回的文件数据落盘，免弹保存对话框。
 - `eval/`：真实 EDA 动作序列回放评测。
 - `docs/`：方案、复盘与需求文档。
 - `PLAN.md`：总体训练方案。
@@ -27,7 +28,7 @@
 
 - M0 环境检查通过。
 - M1 原理图与 PCB 核心动作已实现，闭环烟测通过。
-- 闸门层与评测回放器已落地，首个真实任务通过。
+- 闸门层、评测回放器、Gerber/BOM/STEP 导出已落地。
 
 ## 目标
 
