@@ -163,9 +163,8 @@ def report(session_id: str) -> dict[str, Any]:
         des = (c.get("designator") or (c.get("props") or {}).get("Designator") or "").strip()
         if not des:
             continue
-        res = executor.execute_action("get_schematic_component_pins", {"designator": des}, session_id)
-        item = next((x for x in ((res.get("value") or {}).get("items") or []) if x.get("designator") == des), None)
-        pts = [(float(p["x"]), float(p["y"])) for p in (item or {}).get("pins") or []]
+        comp_pins = executor._pins_of_component(session_id, c)
+        pts = [(float(p["x"]), float(p["y"])) for p in comp_pins]
         if len(pts) < 2:
             continue
         xs = [p[0] for p in pts]

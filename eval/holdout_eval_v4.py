@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from actions.prompt_v4 import system_prompt_v4  # noqa: E402
+from template import snap  # noqa: E402
 
 LIB_IDS = {p.stem for p in (ROOT / "template" / "library").glob("*.json")}
 
@@ -103,7 +104,14 @@ def judge(task: dict, text: str) -> dict[str, Any]:
             else "refuse" if "refuse" in obj
             else None)
     got_tpl = obj.get("template")
+    snap_rule = None
+    if got_tpl:
+        # 模型只负责"提议"，拼写噪声由确定性层吸附到库 id（H09 曾输出 liion_charger_3v3Guard）
+        snapped, snap_rule = snap.snap(str(got_tpl), LIB_IDS)
+        if snapped:
+            got_tpl = snapped
     out = {**base, "parse_ok": True, "kind": kind, "got_template": got_tpl,
+           "got_template_raw": obj.get("template"), "snap_rule": snap_rule,
            "got_params": obj.get("params") or {},
            "text_field": obj.get("ask") or obj.get("refuse") or ""}
 

@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from actions import geometry
+from actions import pin_table
 
 ROOT = Path(__file__).resolve().parent
 TOOLS_FILE = ROOT / "tools.json"
@@ -218,7 +219,12 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         return _semantic_sch_action(action, session_id, arguments)
 
     code = _js(action)
-    return invoke(session_id, code, arguments)
+    res = invoke(session_id, code, arguments)
+    # 会改变器件坐标/料号的动作之后，立即让坐标快照失效，避免下一步用旧坐标布线
+    if action in {"place_symbol", "move_component", "delete_schematic_primitives", "clear_schematic",
+                  "change_footprint", "open_schematic", "open_project"}:
+        invalidate_comp_cache(session_id)
+    return res
 
 
 SHEET_W, SHEET_H = 1170.0, 825.0  # A4 图框，单位 0.01inch
@@ -240,21 +246,121 @@ def _coord_out_of_sheet(arguments: dict[str, Any]) -> str | None:
 
 
 def _pin_xy(session_id: str, designator: str, pin_number: str) -> dict[str, Any]:
-    """查一个器件某个引脚的端点坐标；找不到就返回错误对象。"""
+    """查一个器件某个引脚的端点坐标；找不到就返回错误对象。
+
+    双通道，顺序是**先离线表、后 EDA API**：
+      - 实测脚位表（actions/pin_table.py）是确定性的，一次查表 1 毫秒；
+      - EDA 的 sch_SourcePin.getGeometry 在云端重载过的工程里会栈溢出，
+        严重时不是报错而是**把调用挂死**（2026-12-30 实测：一次版面检查挂了 13 分钟没动静）。
+    所以只要料号在表里就用表；表里没有才去问 API（新料号第一次用时的正常路径）。
+    设 LCEDA_PIN_SOURCE=api 可强制走 API。
+    """
+    prefer_api = (os.environ.get("LCEDA_PIN_SOURCE") or "").strip().lower() == "api"
+    if not prefer_api:
+        got = _table_pin(session_id, designator, pin_number)
+        if got:
+            return {"ok": True, "value": got}
+
     res = execute_action("get_schematic_component_pins", {"designator": designator}, session_id)
+    if res.get("ok"):
+        item = next((c for c in res["value"]["items"] if c.get("designator") == designator), None)
+        pin = next((p for p in (item or {}).get("pins") or [] if str(p.get("pinNumber")) == str(pin_number)), None)
+        if pin:
+            return {"ok": True, "value": {"x": int(pin["x"]), "y": int(pin["y"]), "side": pin.get("side")}}
+
+    if prefer_api:
+        got = _table_pin(session_id, designator, pin_number)
+        if got:
+            return {"ok": True, "value": got}
+
+    # 两个通道都没有才报错，并把现场信息带上
     if not res.get("ok"):
         return {"ok": False, "error": {"code": "PIN_QUERY_FAILED", "message": str(res.get("error"))}}
-    item = next((c for c in res["value"]["items"] if c.get("designator") == designator), None)
+    item = next((c for c in (res.get("value") or {}).get("items") or [] if c.get("designator") == designator), None)
     if not item:
         return {"ok": False, "error": {"code": "NOT_FOUND", "message": f"原理图里没有 {designator}"}}
-    pin = next((p for p in item.get("pins") or [] if str(p.get("pinNumber")) == str(pin_number)), None)
-    if not pin:
-        have = [p.get("pinNumber") for p in item.get("pins") or []]
-        return {
-            "ok": False,
-            "error": {"code": "NO_SUCH_PIN", "message": f"{designator} 没有 {pin_number} 脚，实际有 {have}"},
+    have = [p.get("pinNumber") for p in item.get("pins") or []]
+    return {
+        "ok": False,
+        "error": {
+            "code": "NO_SUCH_PIN",
+            "message": f"{designator} 没有 {pin_number} 脚（引脚表未收录该料号，API 返回 {have}）",
+        },
+    }
+
+
+# 会话级缓存：LCSC 料号表 + 器件坐标快照
+_LCSC_CACHE: dict[str, dict[str, str]] = {}
+_COMP_CACHE: dict[str, tuple[float, dict[str, dict[str, Any]]]] = {}
+COMP_CACHE_TTL = 3.0  # 秒：布线过程中器件不会自己动，3 秒足够挡住成百次重复查询
+
+
+def invalidate_comp_cache(session_id: str | None = None) -> None:
+    """摆放/移动/删除器件之后调用，强制下次重新取坐标。"""
+    if session_id is None:
+        _COMP_CACHE.clear()
+        _LCSC_CACHE.clear()
+    else:
+        _COMP_CACHE.pop(session_id, None)
+        _LCSC_CACHE.pop(session_id, None)
+
+
+def _comp_entries(session_id: str) -> dict[str, dict[str, Any]]:
+    """{designator: {x, y, rotation, mirror, componentType}}，带 3 秒快照缓存。"""
+    hit = _COMP_CACHE.get(session_id)
+    if hit and time.time() - hit[0] <= COMP_CACHE_TTL:
+        return hit[1]
+    comps = execute_action("get_schematic_components", {}, session_id).get("value") or {}
+    out: dict[str, dict[str, Any]] = {}
+    for c in comps.get("items") or []:
+        des = (c.get("designator") or (c.get("props") or {}).get("Designator") or "").strip()
+        if not des:
+            continue
+        out[des] = {
+            "x": c.get("x"),
+            "y": c.get("y"),
+            "rotation": c.get("rotation") or 0,
+            "mirror": bool(c.get("mirror")),
+            "componentType": c.get("componentType"),
         }
-    return {"ok": True, "value": {"x": int(pin["x"]), "y": int(pin["y"]), "side": pin.get("side")}}
+    _COMP_CACHE[session_id] = (time.time(), out)
+    return out
+
+
+def _lcsc_map(session_id: str, refresh: bool = False) -> dict[str, str]:
+    """{designator: LCSC}，从网表 props.Supplier Part 提取（get_schematic_components 不带料号）。"""
+    if not refresh and session_id in _LCSC_CACHE:
+        return _LCSC_CACHE[session_id]
+    raw = (execute_action("read_schematic_netlist", {}, session_id).get("value") or {}).get("netlist") or "{}"
+    mapping: dict[str, str] = {}
+    try:
+        data = json.loads(raw or "{}")
+    except Exception:
+        data = {}
+    for comp in (data.get("components") or {}).values():
+        p = comp.get("props") or {}
+        des = (p.get("Designator") or "").strip()
+        lcsc = (p.get("Supplier Part") or "").strip()
+        if des and lcsc:
+            mapping[des] = lcsc
+    _LCSC_CACHE[session_id] = mapping
+    return mapping
+
+
+def _table_pin(session_id: str, designator: str, pin_number: str) -> dict[str, Any] | None:
+    """用实测脚位表算引脚坐标；表里没有该料号/角度就返回 None。"""
+    entry = _comp_entries(session_id).get(designator)
+    if not entry:
+        return None
+    lcsc = _lcsc_map(session_id).get(designator)
+    got = pin_table.pin_xy(lcsc or "", entry["x"], entry["y"], entry["rotation"], pin_number, entry["mirror"])
+    if got is None and not lcsc:
+        got = pin_table.pin_xy(
+            _lcsc_map(session_id, refresh=True).get(designator) or "",
+            entry["x"], entry["y"], entry["rotation"], pin_number, entry["mirror"],
+        )
+    return got
+
 
 
 LEAD = geometry.LEAD  # 引脚外侧引出长度，避免走线压到同一器件的另一个引脚
@@ -313,6 +419,42 @@ def _seg_hits_seg(p1, p2, q1, q2) -> bool:
     return geometry.seg_intersect(p1, p2, q1, q2)
 
 
+def _pins_of_component(session_id: str, comp: dict[str, Any], lcsc_map: dict[str, str] | None = None) -> list[dict]:
+    """取一个器件的引脚几何：料号在实测表里就用表，否则问 API。两处调用方共用，判定口径一致。"""
+    des = (comp.get("designator") or (comp.get("props") or {}).get("Designator") or "").strip()
+    if not des:
+        return []
+    prefer_api = (os.environ.get("LCEDA_PIN_SOURCE") or "").strip().lower() == "api"
+    if not prefer_api:
+        lcsc = (lcsc_map if lcsc_map is not None else _lcsc_map(session_id)).get(des)
+        got = pin_table.pins_of(
+            lcsc or "", int(comp.get("x") or 0), int(comp.get("y") or 0),
+            int(comp.get("rotation") or 0), bool(comp.get("mirror")),
+        )
+        if got is None and not lcsc:
+            got = pin_table.pins_of(
+                (_lcsc_map(session_id, refresh=True).get(des) or ""),
+                int(comp.get("x") or 0), int(comp.get("y") or 0),
+                int(comp.get("rotation") or 0), bool(comp.get("mirror")),
+            )
+        if got:
+            return got
+
+    res = execute_action("get_schematic_component_pins", {"designator": des}, session_id)
+    item = next(
+        (x for x in ((res.get("value") or {}).get("items") or []) if x.get("designator") == des),
+        None,
+    )
+    raw = (item or {}).get("pins") or []
+    if raw:
+        return raw
+    lcsc = (lcsc_map if lcsc_map is not None else _lcsc_map(session_id)).get(des)
+    return pin_table.pins_of(
+        lcsc or "", int(comp.get("x") or 0), int(comp.get("y") or 0),
+        int(comp.get("rotation") or 0), bool(comp.get("mirror")),
+    ) or []
+
+
 def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, list]:
     """收集原理图上所有引脚点、已有导线线段、器件本体，作为布线障碍。
 
@@ -325,19 +467,16 @@ def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, l
     pins: list[tuple[int, int, str]] = []
     bodies: list[tuple[str, tuple[float, float, float, float]]] = []
     comps = (execute_action("get_schematic_components", {}, session_id).get("value") or {})
+    lcsc_map = _lcsc_map(session_id)
     for c in comps.get("items", []):
         if c.get("componentType") == "sheet":
             continue
         des = (c.get("designator") or (c.get("props") or {}).get("Designator") or "").strip()
         if not des:
             continue
-        res = execute_action("get_schematic_component_pins", {"designator": des}, session_id)
-        item = next(
-            (x for x in ((res.get("value") or {}).get("items") or []) if x.get("designator") == des),
-            None,
-        )
+        raw_pins = _pins_of_component(session_id, c, lcsc_map)
         pts: list[tuple[float, float]] = []
-        for p in (item or {}).get("pins") or []:
+        for p in raw_pins:
             try:
                 pins.append((int(p["x"]), int(p["y"]), f"{des}.{p.get('pinNumber')}"))
                 pts.append((float(p["x"]), float(p["y"])))

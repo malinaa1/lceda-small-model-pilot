@@ -38,6 +38,10 @@
 {"id": "V052", "instruction": "想要一块能调闪烁快慢的灯板：NE555 做振荡，旋钮拧一下就快慢变化，另外再给一颗灯常亮做电源指示。", "target": {"template": "dual_led_555_pot", "params": {}}}
 {"id": "V053", "instruction": "帮我做 5V 供电的双灯电路，一颗灯由 555 控制慢慢亮灭、速度用可调电阻调；另一颗直接常亮。", "target": {"template": "dual_led_555_pot", "params": {}}}
 {"id": "V054", "instruction": "做个小灯板，555 定时器出一路闪灯，频率靠 100k 可调电阻调，另外并一路常亮指示灯。", "target": {"template": "dual_led_555_pot", "params": {}}}
+{"id": "V055", "instruction": "做一块锂电供电的 3.3V 小板：Type-C 进来给充电芯片，电池经开关送 LDO 出 3.3V，再要三颗灯分别表示电源正常、正在充电、电量偏低（偏低时那颗红点亮）。", "target": {"template": "liion_charger_3v3_guard", "params": {}}}
+{"id": "V056", "instruction": "帮我加电池保护：18650 掉到 3V 左右就把 3.3V 输出关掉，插上充电器能自动恢复，另外要有充电指示和低电指示两颗灯。", "target": {"template": "liion_charger_3v3_guard", "params": {}}}
+{"id": "V057", "instruction": "单节锂电的完整供电链板：USB-C 充电管理、电池座、拨动开关、3.3V 稳压，外加电量三灯和欠压比较电路，欠压时切断负载。", "target": {"template": "liion_charger_3v3_guard", "params": {}}}
+{"id": "V058", "instruction": "一块带过放保护的锂电池稳压板，充电灯和低电灯都要有，3.3V 给后面的负载用。", "target": {"template": "liion_charger_3v3_guard", "params": {}}}
 {"id": "V026", "instruction": "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。", "target": {"template": "single_ldo_with_indicator", "params": {"vout_net": "V1V8"}}}
 {"id": "V027", "instruction": "把 12V 稳成 5V，加滤波和指示灯，输入网络叫 VIN12。", "target": {"template": "single_ldo_with_indicator", "params": {"vin_net": "VIN12", "vout_net": "V5V0"}}}
 {"id": "V028", "instruction": "5V 降到 3.3V 再降到 1.2V 的级联稳压，末端加灯。", "target": {"template": "cascade_ldo_5v_33_25", "params": {"vout_net": "V1V2"}}}

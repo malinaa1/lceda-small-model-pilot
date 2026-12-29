@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from template.retriever import load_library  # noqa: E402
+from template.snap import snap  # noqa: E402
 
 # 需求侧概念词表：只要需求里出现任一关键词，就认为这条需求"要"这个概念。
 # 每条都对应一个真实的电路能力，不是泛泛的同义词堆。
@@ -112,6 +113,16 @@ def satisfied(t: dict) -> set[str]:
         out.add("rc")
     if any("EN" == n or n.startswith("EN_") or n.endswith("_EN") for n in nets) or "使能" in text:
         out.add("enable")
+    # 电池保护：比较器 + 可调基准 是"过充/过放保护"的最小可判据结构
+    # （H09：TL431 出 2.5V 基准，LM393 比电池分压中点 vs 基准，LBO 翻转）。
+    # 不按 id 硬编码，按 bom 类别推导，后续同类板自动获得该能力。
+    if "双比较器" in cats or "比较器" in cats:
+        if "可调基准" in cats or "基准" in cats:
+            out.add("protect_ic")
+    # 电量指示：由 LBO/LVD 这类"低电标志"网络驱动一颗 LED 才算，
+    # 光有电池座 + LED 不算（否则任何充电板都会被当成有电量计量）。
+    if any(n.startswith(("LBO", "LVD", "LOB", "LOWBAT")) for n in nets) and "led" in out:
+        out.add("fuelgauge")
     return out
 
 
@@ -177,6 +188,11 @@ def evaluate(rows_path: Path) -> int:
         fixed = "（已截断修复）" if raw.get("repaired") else ""
         model_kind = "refuse" if "refuse" in raw else ("ask" if "ask" in raw else ("template" if "template" in raw else "bad"))
         model_tpl = raw.get("template")
+        if model_tpl:
+            # 同 eval：先把拼写噪声吸附到库 id，再进闸门（否则驼峰写法会被当成"库外模板"误拒）
+            snapped, _rule = snap(str(model_tpl), {t["id"] for t in lib})
+            if snapped:
+                model_tpl = snapped
 
         if expect == "generate":
             exp_tpl = task.get("expect_template")
