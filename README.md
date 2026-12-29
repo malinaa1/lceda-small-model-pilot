@@ -6,6 +6,20 @@
 
 核心思路：**不追求像素级 GUI 控制，把模型限定为"只说画什么"，坐标、几何、避障、验收全部交给确定性的动作层。** 模型只输出高层动作 JSON，脚本生成与校验由确定性服务端完成，最终验收只认真实 EDA 回读结果（网表、ERC/DRC、几何检查），不看任何合成分数。
 
+> ## ⚠️ 当前执行规划
+>
+> **见 [`PLAN_V3.md`](PLAN_V3.md) —— 2026-12-29 起唯一权威版本。** 旧规划 `PLAN.md` / `PLAN_V2.md` 已归档至 `archive/`。
+>
+> 本文件记录的是**已达成现状**；`PLAN_V3.md` 定义的是**下一阶段的路线变更**：
+>
+> | 维度 | 现状（本 README 记录） | 规划（PLAN_V3） |
+> |---|---|---|
+> | 底座 | Qwen2.5-VL-3B-Instruct | **Qwen3-VL-4B-Instruct**（视觉定位代际跃迁 25.9→59.3） |
+> | 泛化来源 | 权重记忆（SFT） | **电路模板库 + 检索 + 参数绑定** |
+> | PCB | 仅能力验证 | **PCB 评分器 + 45° 布线器，双面板 DRC 0** |
+> | 训练法 | 纯 SFT | **SFD 蒸馏冷启动 + early-init RL**（避免 OOD 退化） |
+> | 器件规模 | 8~11 器件（T1~T3） | **30~48 器件（T4/T5）** |
+
 ## 这个工具解决什么问题
 
 | 痛点 | 现有做法 | 本项目的做法 |
@@ -175,7 +189,7 @@ python scratch/export_sch_png.py <sessionId> out.png  # 整页高清导出
 ## 目录结构
 
 ```
-actions/            高层动作层
+actions/            高层动作层（确定性执行）
   tools.json        工具定义（43 条）
   executor.py       动作执行（含退避重试、避障、T 接）
   geometry.py       引脚几何表 / 避障 / 正交路径 / 路径冲突
@@ -183,10 +197,15 @@ actions/            高层动作层
   tests_geometry.py 几何层 29 条单测
   schematic_verifier.py  网表与线形验证
   scripts/          各动作的 JS 实现
-eval/               评测：36 题基线 + L2 十题阶梯 + 断言
+template/           电路模板库（PLAN_V3 L4 知识层）
+  library/          参考设计：网表 + 布局骨架 + 参数槽位
+pcb/                PCB 评分器与 45° 布线器（PLAN_V3 P2）
+eval/               评测：36 题基线 + L2 十题阶梯 + holdout 留出集
 data/               SFT / 偏好数据集
-scratch/            设计脚本与现场勘查工具（3 个可运行案例在此）
+scratch/           设计脚本与现场勘查工具（3 个可运行案例在此）
 docs/               方案与复盘
+archive/           历史规划与旧 adapter（不再作为执行依据）
+PLAN_V3.md         当前唯一权威规划
 m2_progress.md      逐题开发记录（含失败现场与可复用规则）
 train_lceda.py      QLoRA 训练入口
 ```
