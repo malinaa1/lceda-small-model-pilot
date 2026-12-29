@@ -182,10 +182,14 @@ def main() -> int:
     ap.add_argument("--tasks", default=str(ROOT / "eval" / "holdout_tasks.json"))
     ap.add_argument("--max-new-tokens", type=int, default=768)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--ids", default=None, help="逗号分隔题目 id，只跑这些（排查单题用）")
     args = ap.parse_args()
 
     data = json.loads(Path(args.tasks).read_text(encoding="utf-8"))
     tasks = data["tasks"] if isinstance(data, dict) else data
+    if args.ids:
+        keep = {x.strip() for x in args.ids.split(",") if x.strip()}
+        tasks = [t for t in tasks if t["id"] in keep]
     if args.limit:
         tasks = tasks[: args.limit]
 
