@@ -32,6 +32,7 @@ REPORT_FILE = ROOT / "runs" / "dataset_report.json"
 R0603 = "C5879572"
 R0805 = "C365230"
 LED = "C2286"
+C0603 = "C183163"  # 村田 C1608X5R1H104KT000N，0603 100nF，立创商城真实料号
 
 # PCB 相关动作（决定验证时要不要预置一块有器件的板）
 PCB_HINTS = {"place_footprint", "move_component", "import_netlist", "route_net", "route_path",
@@ -47,7 +48,7 @@ def A(name: str, **kw) -> dict:
 # ---------------------------------------------------------------- 单动作正例
 SINGLE: list[tuple[str, list[dict]]] = [
     # ---- 会话与工程（只读，不关不删）
-    ("把工程的基本信息读出来给我", [A("get_project_info", project_uuid="86a0659a9e4d44cca9e0c584dc86041e")]),
+    ("把工程的基本信息读出来给我", [A("get_project_info")]),
     ("列一下我名下的工程", [A("list_projects")]),
     ("当前打开的是哪个文档？", [A("get_document_info")]),
     # ---- 元件库
@@ -100,6 +101,23 @@ SINGLE: list[tuple[str, list[dict]]] = [
     ("导出 BOM 成 csv", [A("export_bom", fileName="Board_BOM", fileType="csv")]),
     ("导一份 Gerber", [A("export_gerber", fileName="Gerber")]),
     ("导出 3D 模型", [A("export_step", fileName="Board")]),
+    # ---- 语义级连线：谁连谁由模型说，坐标由服务端算
+    ("把 R1 的 2 脚和 R2 的 1 脚连起来，网络叫 LINK", [A("connect_pins", a_designator="R1", a_pin="2", b_designator="R2", b_pin="1", net="LINK")]),
+    ("R1 的 2 脚接到 D1 的 1 脚，网络 LED_NET，线上标一下名字", [A("connect_pins", a_designator="R1", a_pin="2", b_designator="D1", b_pin="1", net="LED_NET", label=True)]),
+    ("把 D1 的 1 脚和 C1 的 1 脚接起来，网络 OUT", [A("connect_pins", a_designator="D1", a_pin="1", b_designator="C1", b_pin="1", net="OUT")]),
+    ("R2 的 2 脚接到 C1 的 2 脚，网络 FB", [A("connect_pins", a_designator="R2", a_pin="2", b_designator="C1", b_pin="2", net="FB")]),
+    ("R1 的 1 脚和 C1 的 1 脚连一起，网络叫 VIN", [A("connect_pins", a_designator="R1", a_pin="1", b_designator="C1", b_pin="1", net="VIN")]),
+    # ---- 语义级标签：标签自动压引脚
+    ("把 R1 的 1 脚标成 VCC", [A("label_pin", designator="R1", pin="1", net_name="VCC")]),
+    ("D1 的 2 脚命名为 GND", [A("label_pin", designator="D1", pin="2", net_name="GND")]),
+    ("把 R2 的 1 脚命名为 VOUT", [A("label_pin", designator="R2", pin="1", net_name="VOUT")]),
+    ("C1 的 2 脚标 GND", [A("label_pin", designator="C1", pin="2", net_name="GND")]),
+    ("R1 的 2 脚和 D1 的 1 脚用标签都叫 LED_NET", [A("label_pin", designator="R1", pin="2", net_name="LED_NET"), A("label_pin", designator="D1", pin="1", net_name="LED_NET")]),
+    # ---- 语义级电源/地符号
+    ("R1 的 1 脚接 VCC 电源符号", [A("attach_port", designator="R1", pin="1", net_name="VCC", style="power")]),
+    ("D1 的 2 脚接 GND 地符号", [A("attach_port", designator="D1", pin="2", net_name="GND", style="gnd")]),
+    ("给 C1 的 2 脚接 GND", [A("attach_port", designator="C1", pin="2", net_name="GND", style="gnd")]),
+    ("R2 的 2 脚接模拟地 AGND", [A("attach_port", designator="R2", pin="2", net_name="AGND", style="agnd")]),
 ]
 
 # ---------------------------------------------------------------- 多步轨迹
@@ -118,19 +136,6 @@ TRAJECTORIES: list[tuple[str, list[dict]]] = [
     (
         "板上器件已经就位，给 LED_NET 走顶层，线宽 10，然后跑一次 DRC 确认",
         [A("route_net", net_name="LED_NET", width=10, layer=1), A("run_drc")],
-    ),
-    (
-        "原理图先搭 LED 限流电路：R1 在 (400,500)，D1 在 (700,500) 转 180 度，VCC/GND 电源符号，中间标 LED_NET",
-        [
-            A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500),
-            A("place_symbol", lcsc=LED, designator="D1", x=700, y=500, rotation=180),
-            A("add_power_port", net_name="VCC", style="power", x=300, y=650),
-            A("add_power_port", net_name="GND", style="gnd", x=800, y=300),
-            A("add_wire", points=[[300, 650], [300, 500], [380, 500]], net="VCC"),
-            A("add_wire", points=[[420, 500], [680, 500]], net="LED_NET"),
-            A("add_wire", points=[[720, 500], [720, 300], [800, 300]], net="GND"),
-            A("add_net_label", net_name="LED_NET", x=550, y=500),
-        ],
     ),
     (
         "原理图电路已画好，导网表到 PCB，把 R1/D1 摆到同一水平线 (1800,2000)/(2600,2000)，给 LED_NET 布线并检查",
@@ -182,6 +187,72 @@ TRAJECTORIES: list[tuple[str, list[dict]]] = [
             A("run_drc"),
         ],
     ),
+    # ---- 复杂设计：语义动作直接画完整电路（坐标全由服务端算）
+    (
+        "画一个 LED 限流电路：R1 放 (400,500)、LED 做 D1 放 (700,500) 转 180 度；VCC 接 R1 的 1 脚，R1 的 2 脚接 D1 的 1 脚（网络 LED_NET），D1 的 2 脚接 GND",
+        [
+            A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500),
+            A("place_symbol", lcsc=LED, designator="D1", x=700, y=500, rotation=180),
+            A("attach_port", designator="R1", pin="1", net_name="VCC", style="power"),
+            A("connect_pins", a_designator="R1", a_pin="2", b_designator="D1", b_pin="1", net="LED_NET", label=True),
+            A("attach_port", designator="D1", pin="2", net_name="GND", style="gnd"),
+        ],
+    ),
+    (
+        "画个电阻分压：R1 放 (400,500)、R2 放 (400,650)。R1 的 1 脚接 VCC，中间节点叫 VOUT，R2 的 2 脚接 GND，中间用网络标签连、不要拉长线",
+        [
+            A("place_symbol", lcsc=R0603, designator="R1", x=400, y=500),
+            A("place_symbol", lcsc=R0603, designator="R2", x=400, y=650),
+            A("attach_port", designator="R1", pin="1", net_name="VCC", style="power"),
+            A("label_pin", designator="R1", pin="2", net_name="VOUT"),
+            A("label_pin", designator="R2", pin="1", net_name="VOUT"),
+            A("attach_port", designator="R2", pin="2", net_name="GND", style="gnd"),
+        ],
+    ),
+    (
+        "画个 RC 低通：R1 在 (400,400)、0603 电容 C1 在 (700,400)；R1 的 1 脚叫 IN，R1 的 2 脚和 C1 的 1 脚都叫 OUT，C1 的 2 脚叫 GND",
+        [
+            A("place_symbol", lcsc=R0603, designator="R1", x=400, y=400),
+            A("place_symbol", lcsc=C0603, designator="C1", x=700, y=400),
+            A("label_pin", designator="R1", pin="1", net_name="IN"),
+            A("label_pin", designator="R1", pin="2", net_name="OUT"),
+            A("label_pin", designator="C1", pin="1", net_name="OUT"),
+            A("label_pin", designator="C1", pin="2", net_name="GND"),
+        ],
+    ),
+    (
+        "原理图 LED 电路已画好，导网表到 PCB，R1 摆 (1800,2000)、D1 摆 (2600,2000) 转 180 度，给 LED_NET 走顶层线宽 10，最后跑 DRC",
+        [
+            A("import_netlist", force=True),
+            A("move_component", designator="R1", x=1800, y=2000),
+            A("move_component", designator="D1", x=2600, y=2000, rotation=180),
+            A("route_net", net_name="LED_NET", width=10, layer=1),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "PCB 上 D1 要翻到底层、把 LED_NET 用底层连过去：D1 翻面，打一个 LED_NET 过孔，再给 LED_NET 走底层，最后 DRC",
+        [
+            A("move_component", designator="D1", x=2600, y=2000, layer=2),
+            A("add_via", net="LED_NET", x=2400, y=2000, holeDiameter=12, diameter=24),
+            A("route_net", net_name="LED_NET", width=10, layer=2),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "R1 在 (1800,1800)、D1 在 (2600,1985)，两点不在一条线上，按 45 度折线连 LED_NET：(1800,1800) 先水平走到 (2415,1800)，再 45 度进 (2600,1985)，线宽 10 层 1，然后 DRC",
+        [
+            A("route_path", net="LED_NET", width=10, layer=1, points=[[1800, 1800], [2415, 1800], [2600, 1985]]),
+            A("run_drc"),
+        ],
+    ),
+    (
+        "原理图里先读 R1 的引脚网络，然后把它 1 脚命名成 VCC",
+        [
+            A("get_schematic_component_pins", designator="R1"),
+            A("label_pin", designator="R1", pin="1", net_name="VCC"),
+        ],
+    ),
 ]
 
 # ---------------------------------------------------------------- 负例对照（bad -> good）
@@ -228,6 +299,32 @@ PREFS: list[tuple[str, list[dict], list[dict], str]] = [
      [A("search_library", keyword="0603 电阻")],
      [A("search_library", query="0603 电阻")],
      "search_library 的参数名是 query，不是 keyword"),
+    # ---- 语义动作 vs 自己算坐标
+    ("把 R1 的 2 脚和 R2 的 1 脚用一条线连起来，网络 LINK",
+     [A("add_wire", points=[[420, 500], [480, 500]], net="LINK")],
+     [A("connect_pins", a_designator="R1", a_pin="2", b_designator="R2", b_pin="1", net="LINK")],
+     "引脚坐标不该由模型算：器件一挪位置点列就错，必须用 connect_pins 让服务端查引脚"),
+    ("把 R1 的 1 脚命名为 VCC",
+     [A("add_net_label", net_name="VCC", x=260, y=200)],
+     [A("label_pin", designator="R1", pin="1", net_name="VCC")],
+     "标签必须压在引脚上：label_pin 会查引脚坐标，猜坐标会得到空网络"),
+    ("给 D1 的 2 脚接 GND",
+     [A("add_power_port", net_name="GND", style="gnd", x=800, y=300)],
+     [A("attach_port", designator="D1", pin="2", net_name="GND", style="gnd")],
+     "电源符号要贴到引脚外侧并连上：attach_port 一步做完，手摆符号接不上网络"),
+    ("画 RC 低通，R1 的 2 脚和 C1 的 1 脚都叫 OUT",
+     [A("add_net_label", net_name="OUT", x=550, y=400)],
+     [A("label_pin", designator="R1", pin="2", net_name="OUT"),
+      A("label_pin", designator="C1", pin="1", net_name="OUT")],
+     "两个引脚都要挂同名标签才算同网；只在中间打一个标签两端都悬空"),
+    ("R1 在 (1800,1800)、D1 在 (2600,1985)，用 45 度折线连",
+     [A("route_path", net="LED_NET", width=10, layer=1, points=[[1800, 1800], [2600, 1985]])],
+     [A("route_path", net="LED_NET", width=10, layer=1, points=[[1800, 1800], [2415, 1800], [2600, 1985]])],
+     "两点斜线角度不是 45 度（这里算出 13 度）；必须补一个 dx=dy 的中间点"),
+    ("在 PCB 里放两个封装",
+     [A("place_footprint", lcsc="C5788888", designator="R1", x=2000, y=2000)],
+     [A("place_footprint", lcsc=R0603, designator="R1", x=2000, y=2000)],
+     "料号必须是库里真实存在的 C5879572/C365230/C2286/C183163，编造料号会放不进去"),
 ]
 
 
@@ -251,6 +348,9 @@ PRE_BY_INSTRUCTION = {
     "板子扩成 4000×2500（左上角 800,3000），把器件都挪进板框，再检查布局合法性": "led_layout_ready",
     "板上器件已经就位，给 LED_NET 走顶层，线宽 10，然后跑一次 DRC 确认": "led_layout_ready",
     "原理图电路已画好，导网表到 PCB，把 R1/D1 摆到同一水平线 (1800,2000)/(2600,2000)，给 LED_NET 布线并检查": "sch_led_imported",
+    "PCB 上 D1 要翻到底层、把 LED_NET 用底层连过去：D1 翻面，打一个 LED_NET 过孔，再给 LED_NET 走底层，最后 DRC": "led_layout_ready",
+    "原理图 LED 电路已画好，导网表到 PCB，R1 摆 (1800,2000)、D1 摆 (2600,2000) 转 180 度，给 LED_NET 走顶层线宽 10，最后跑 DRC": "sch_led_circuit",
+    "原理图里先读 R1 的引脚网络，然后把它 1 脚命名成 VCC": "place_r1",
 }
 
 EMPTY_BOARD_ACTIONS = {"set_board_outline", "place_footprint", "delete_primitives"}
@@ -287,6 +387,8 @@ def main() -> int:
             if issues:
                 problems.append(f"{kind}/{idx} {t['action']}: {'; '.join(issues)}")
         pre = PRE_BY_INSTRUCTION.get(instruction) or infer_pre(tools)
+        if pre is None and {t["action"] for t in tools} & {"connect_pins", "label_pin", "attach_port"}:
+            pre = "sch_parts"  # 语义动作要桌面上真有那几颗器件
         sft.append({"id": f"{kind}_{idx:03d}", "kind": kind, "instruction": instruction,
                     "pre": pre, "tools": tools})
 
