@@ -44,9 +44,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "project_uuid"
-      ]
+      "required": []
     }
   },
   {
@@ -747,6 +745,136 @@
           "description": "默认 step"
         }
       }
+    }
+  },
+  {
+    "name": "connect_pins",
+    "description": "按引脚把两个器件连起来，正交路径由服务端按引脚坐标生成。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a_designator": {
+          "type": "string"
+        },
+        "a_pin": {
+          "type": "string"
+        },
+        "b_designator": {
+          "type": "string"
+        },
+        "b_pin": {
+          "type": "string"
+        },
+        "net": {
+          "type": "string"
+        },
+        "label": {
+          "type": "boolean",
+          "description": "是否同时在连线中点打同名网络标签"
+        }
+      },
+      "required": [
+        "a_designator",
+        "a_pin",
+        "b_designator",
+        "b_pin",
+        "net"
+      ]
+    }
+  },
+  {
+    "name": "connect_bus",
+    "description": "把一个网络的多个引脚（3 个以上）接到同一条竖直干线上，形成单干线 + T 接，比逐个 connect_pins 更整齐、不会散成多段标签。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "形如 [\"R1.1\",\"R2.1\",\"R3.1\",\"C2.1\"]，至少 3 个"
+        },
+        "net": {
+          "type": "string"
+        },
+        "trunk_x": {
+          "type": "integer",
+          "description": "干线所在 x 坐标；不给则由服务端取所有引脚引出点的最左侧"
+        }
+      },
+      "required": [
+        "pins",
+        "net"
+      ]
+    }
+  },
+  {
+    "name": "label_pin",
+    "description": "把某个器件的某个引脚标注成指定网络（标签自动压在引脚上）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "designator": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "net_name": {
+          "type": "string"
+        },
+        "lead": {
+          "type": "number",
+          "description": "先引出的短线长度，默认 0；密集引脚用 40~60 避免标签压到相邻脚"
+        },
+        "offset": {
+          "type": "number",
+          "description": "引出线末端的垂直偏移，默认 0"
+        }
+      },
+      "required": [
+        "designator",
+        "pin",
+        "net_name"
+      ]
+    }
+  },
+  {
+    "name": "attach_port",
+    "description": "在引脚外侧摆电源/地符号并连到该引脚。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "designator": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "net_name": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "power",
+            "gnd",
+            "agnd",
+            "pgnd"
+          ],
+          "description": "符号样式"
+        },
+        "offset": {
+          "type": "number",
+          "description": "沿垂直于引脚方向错开距离，默认 40，防止与同器件另一引脚的导线合并"
+        }
+      },
+      "required": [
+        "designator",
+        "pin",
+        "net_name"
+      ]
     }
   }
 ]

@@ -10,8 +10,11 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
+
+from actions import geometry
 
 ROOT = Path(__file__).resolve().parent
 TOOLS_FILE = ROOT / "tools.json"
@@ -120,6 +123,13 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
             key = "schematic_page_uuid" if action == "open_schematic" else "pcb_uuid"
             arguments = {**arguments, "document_uuid": workspace[key]}
 
+    # 工程级 UUID 一律由服务端注入：32 位 hex 模型记不住，让它填就会编造出 8888…
+    if action == "get_project_info":
+        workspace_file = ROOT / "workspace.json"
+        if workspace_file.exists() and not arguments.get("project_uuid"):
+            workspace = json.loads(workspace_file.read_text(encoding="utf-8"))
+            arguments = {**arguments, "project_uuid": workspace["project_uuid"]}
+
     # PCB 查询与检查动作：统一确保当前激活的是 PCB 文档。
     pcb_query_actions = {
         "get_pcb_components",
@@ -153,6 +163,11 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
             if workspace_file.exists():
                 workspace = json.loads(workspace_file.read_text(encoding="utf-8"))
                 arguments = {**arguments, "schematic_uuid": workspace["schematic_uuid"]}
+        # 实测：PCB 上已有同位的旧封装时，importChanges(force) 会删旧但不建新，
+        # 结果板上器件变 0 个、网表 netCount=0、route_net 报"锚点不足"。
+        # 所以强制导入前先由服务端清空 PCB，保证从零重建（模型全程无感）。
+        if action == "import_netlist" and arguments.get("force", True):
+            invoke(session_id, _js("reset_pcb"), {})
 
     sch_actions = {
         "place_symbol",
@@ -185,11 +200,550 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
                     "schematic_page_name": workspace["schematic_page_name"],
                 }
 
+    # 空气坐标硬拦：A4 图框 1170x825（单位 0.01inch）。模型常拍脑袋给 (2000,2000)，
+    # 符号会飘到图框外悬空、看着"放成功了"其实零连接。这里直接拒绝，逼它放到引脚附近。
+    if action in {"add_power_port", "add_net_label", "place_symbol"}:
+        off_sheet = _coord_out_of_sheet(arguments)
+        if off_sheet:
+            return {
+                "ok": False,
+                "value": None,
+                "error": {"code": "COORD_OUT_OF_SHEET", "message": off_sheet},
+            }
+
     if action == "change_footprint":
         return _change_footprint(session_id, arguments)
 
+    if action in {"connect_pins", "connect_bus", "label_pin", "attach_port"}:
+        return _semantic_sch_action(action, session_id, arguments)
+
     code = _js(action)
     return invoke(session_id, code, arguments)
+
+
+SHEET_W, SHEET_H = 1170.0, 825.0  # A4 图框，单位 0.01inch
+
+
+def _coord_out_of_sheet(arguments: dict[str, Any]) -> str | None:
+    """坐标落在 A4 图框外就返回原因；坐标缺失或不可解析不在此拦（交给动作自身校验）。"""
+    try:
+        x = float(arguments.get("x"))
+        y = float(arguments.get("y"))
+    except (TypeError, ValueError):
+        return None
+    if not (0 <= x <= SHEET_W and 0 <= y <= SHEET_H):
+        return (
+            f"坐标 ({x:g},{y:g}) 超出 A4 图框范围 "
+            f"x∈[0,{SHEET_W:g}]、y∈[0,{SHEET_H:g}]；请放到目标器件引脚附近，不要凭猜测给大数"
+        )
+    return None
+
+
+def _pin_xy(session_id: str, designator: str, pin_number: str) -> dict[str, Any]:
+    """查一个器件某个引脚的端点坐标；找不到就返回错误对象。"""
+    res = execute_action("get_schematic_component_pins", {"designator": designator}, session_id)
+    if not res.get("ok"):
+        return {"ok": False, "error": {"code": "PIN_QUERY_FAILED", "message": str(res.get("error"))}}
+    item = next((c for c in res["value"]["items"] if c.get("designator") == designator), None)
+    if not item:
+        return {"ok": False, "error": {"code": "NOT_FOUND", "message": f"原理图里没有 {designator}"}}
+    pin = next((p for p in item.get("pins") or [] if str(p.get("pinNumber")) == str(pin_number)), None)
+    if not pin:
+        have = [p.get("pinNumber") for p in item.get("pins") or []]
+        return {
+            "ok": False,
+            "error": {"code": "NO_SUCH_PIN", "message": f"{designator} 没有 {pin_number} 脚，实际有 {have}"},
+        }
+    return {"ok": True, "value": {"x": int(pin["x"]), "y": int(pin["y"]), "side": pin.get("side")}}
+
+
+LEAD = geometry.LEAD  # 引脚外侧引出长度，避免走线压到同一器件的另一个引脚
+
+
+def _lead_point(pt: dict[str, Any], length: int = LEAD) -> list[int]:
+    """转发到确定性几何内核 actions/geometry.py。"""
+    return geometry.lead_point(pt, length)
+
+
+WIRE_TRIES = 6
+
+
+def _add_wire(session_id: str, points: list[list[int]], net: str | None, tries: int = WIRE_TRIES) -> dict[str, Any]:
+    """导线创建带退避重试。
+
+    实测（L2_06 v4）：完全相同的参数和位置，第一次调用连续 3 次返回
+    "原理图导线创建失败"（sch_PrimitiveWire.create 返回 null），
+    单独重放同一动作立刻成功 —— 是 EDA 侧偶发拒绝，不是几何冲突。
+    所以导线这种高频写操作必须在动作层自带走重试，否则整条设计流程会随机翻车。
+    """
+    last: dict[str, Any] = {"ok": False, "error": {"code": "NO_ATTEMPT", "message": "未尝试"}}
+    for i in range(tries):
+        w = execute_action("add_wire", {"points": points, "net": net}, session_id)
+        if w.get("ok"):
+            return w
+        last = w
+        time.sleep(0.5 * (i + 1))
+    return last
+
+
+def _ortho_path(a: dict[str, Any], b: dict[str, Any]) -> list[list[int]]:
+    """转发到确定性几何内核（外侧引出 + 竖直段贴目标引出点）。"""
+    return geometry.ortho_path(a, b)
+
+
+def _pin_nets(session_id: str) -> dict[str, str]:
+    """回读原理图网表，得到 {Designator.pin: net}。"""
+    res = execute_action("read_schematic_netlist", {}, session_id)
+    value = res.get("value") or {}
+    raw = value.get("netlist") if isinstance(value, dict) else None
+    try:
+        data = json.loads(raw or "{}")
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for comp in (data.get("components") or {}).values():
+        des = (comp.get("props") or {}).get("Designator")
+        for num, info in (comp.get("pinInfoMap") or {}).items():
+            out[f"{des}.{num}"] = (info.get("net") or "").strip()
+    return out
+
+
+def _seg_hits_seg(p1, p2, q1, q2) -> bool:
+    """转发到确定性几何内核。"""
+    return geometry.seg_intersect(p1, p2, q1, q2)
+
+
+def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, list]:
+    """收集原理图上所有引脚点、已有导线线段、器件本体，作为布线障碍。
+
+    本体范围不能直接用引脚包围盒：引脚端点就在本体边缘上。
+    实测符号几何（与 layout_check 同一套规则）：水平器件本体在引脚之间 x 内缩 6、上下各 8；
+    竖直器件本体在引脚之间 y 内缩 6、左右各 8。
+    """
+    from actions.schematic_verifier import _wire_segments
+
+    pins: list[tuple[int, int, str]] = []
+    bodies: list[tuple[str, tuple[float, float, float, float]]] = []
+    comps = (execute_action("get_schematic_components", {}, session_id).get("value") or {})
+    for c in comps.get("items", []):
+        if c.get("componentType") == "sheet":
+            continue
+        des = ((c.get("props") or {}).get("Designator") or "").strip()
+        if not des:
+            continue
+        res = execute_action("get_schematic_component_pins", {"designator": des}, session_id)
+        item = next(
+            (x for x in ((res.get("value") or {}).get("items") or []) if x.get("designator") == des),
+            None,
+        )
+        pts: list[tuple[float, float]] = []
+        for p in (item or {}).get("pins") or []:
+            try:
+                pins.append((int(p["x"]), int(p["y"]), f"{des}.{p.get('pinNumber')}"))
+                pts.append((float(p["x"]), float(p["y"])))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if len(pts) >= 2:
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            sx, sy = max(xs) - min(xs), max(ys) - min(ys)
+            if sx >= sy:
+                bodies.append((des, (min(xs) + 6, min(ys) - 8, max(xs) - 6, max(ys) + 8)))
+            else:
+                bodies.append((des, (min(xs) - 8, min(ys) + 6, max(xs) + 8, max(ys) - 6)))
+    wires = (execute_action("get_schematic_wires", {}, session_id).get("value") or {})
+    return pins, _wire_segments(wires), bodies
+
+
+def _path_conflict(path: list[list[int]], pins, segs, endpoints: set[str], bodies=None) -> str | None:
+    """转发到确定性几何内核。"""
+    return geometry.path_conflict(path, pins, segs, endpoints, bodies)
+
+
+def _path_candidates(a: dict[str, Any], b: dict[str, Any]) -> list[list[list[int]]]:
+    """转发到确定性几何内核。"""
+    return geometry.path_candidates(a, b)
+
+
+def _semantic_sch_action(action: str, session_id: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """语义级原理图动作：模型只说"谁连谁"，坐标和正交路径由这里算。
+
+    这些动作是为 3B 小模型设计的——它算不出引脚坐标（评测里 b12/b15/b16 全挂在这），
+    但完全能说清"R1 的 2 脚连 R2 的 1 脚、网络叫 LINK"。
+    """
+    if action == "connect_bus":
+        # 单干线 + T 接：把一个网络上的多个引脚接到同一条竖直干线上。
+        # 为什么需要它：connect_pins 只能连两个引脚，多引脚同网时第 3 个引脚
+        # 要么拉长线（与已有导线共线短路）要么退化成 join_net_via_port 各起标签，
+        # 于是同一网络在图上散成 N 个符号、N 条互不相连的短线段（L2_03 OR_OUT 4 处、
+        # L2_04 N2 2 处、L2_05 VIN5V 3 处都是这个原因）。
+        raw = arguments.get("pins")
+        net = arguments.get("net")
+        if not isinstance(raw, list) or len(raw) < 3 or not net:
+            return {
+                "ok": False,
+                "error": {"code": "BAD_ARGS", "message": "connect_bus 需要 pins（至少 3 个 'R1.1'）和 net"},
+            }
+        items: list[dict[str, Any]] = []
+        for entry in raw:
+            s = str(entry).strip()
+            if "." not in s:
+                return {"ok": False, "error": {"code": "BAD_ARGS", "message": f"pins 里 '{s}' 不是 Designator.pin 形式"}}
+            des, pin = s.rsplit(".", 1)
+            p = _pin_xy(session_id, des, pin)
+            if not p.get("ok"):
+                return p
+            lx, ly = _lead_point(p["value"])
+            items.append({"name": f"{des}.{pin}", "pin": [int(p["value"]["x"]), int(p["value"]["y"])], "lead": [int(lx), int(ly)]})
+
+        nets_now = _pin_nets(session_id)
+        names = {i["name"] for i in items}
+        if all(nets_now.get(n) == net for n in names):
+            return {"ok": True, "value": {"pins": sorted(names), "net": net, "mode": "already_connected"}, "error": None}
+
+        gx = arguments.get("trunk_x")
+        gx = int(gx) if gx is not None else min(i["lead"][0] for i in items)
+        pins_all, segs, bodies_all = _sch_obstacles(session_id)
+
+        def _bad(path: list[list[int]]) -> str | None:
+            for k in range(len(path) - 1):
+                a, b = tuple(path[k]), tuple(path[k + 1])
+                for px, py, label in pins_all:
+                    if label in names:
+                        continue
+                    if (px, py) in (a, b) or geometry.point_on_segment(px, py, a, b):
+                        return f"段 {a}->{b} 压过别的引脚 {label}@({px},{py})"
+                for bname, rect in bodies_all:
+                    if geometry._seg_crosses_rect(a, b, rect):
+                        return f"段 {a}->{b} 穿过 {bname} 本体 {rect}"
+                for q1, q2 in segs:
+                    if not geometry.seg_intersect(a, b, q1, q2):
+                        continue
+                    # 新线端点落在已有导线上属于正常 T 接/接入；穿越才算冲突
+                    if geometry.point_on_segment(a[0], a[1], q1, q2) or geometry.point_on_segment(b[0], b[1], q1, q2):
+                        continue
+                    return f"段 {a}->{b} 穿越已有导线 {q1}->{q2}"
+            return None
+
+        ys = [i["lead"][1] for i in items]
+        trunk = [[gx, min(ys)], [gx, max(ys)]]
+        why = _bad(trunk)
+        if why:
+            return {"ok": False, "error": {"code": "NO_CLEAN_TRUNK", "message": f"干线 x={gx} 不干净：{why}"}}
+
+        before = _pin_nets(session_id)
+        drawn = []
+        trunk_wire = _add_wire(session_id, trunk, net)
+        if not trunk_wire.get("ok"):
+            return trunk_wire
+        drawn.append({"kind": "trunk", "points": trunk})
+        for it in items:
+            px, py = it["pin"]
+            lx, ly = it["lead"]
+            seg = [[px, py], [lx, ly]]
+            if gx != lx:
+                seg.append([gx, ly])
+            if len(seg) < 2:
+                continue
+            why = _bad(seg)
+            if why:
+                return {"ok": False, "error": {"code": "NO_CLEAN_BRANCH", "message": f"{it['name']} 支路不干净：{why}"}}
+            w = _add_wire(session_id, seg, net)
+            if not w.get("ok"):
+                return w
+            drawn.append({"kind": "branch", "pin": it["name"], "points": seg})
+
+        after = _pin_nets(session_id)
+        on_net = {n for n in names if after.get(n) == net}
+        stole = [
+            p
+            for p in set(before) | set(after)
+            if before.get(p) and before.get(p) != net and after.get(p, "") != before.get(p)
+        ]
+        if len(on_net) != len(names) or stole:
+            return {
+                "ok": False,
+                "error": {
+                    "code": "READBACK_MISMATCH",
+                    "message": (
+                        f"接完回读 {net} 只到 {sorted(on_net)}（应 {sorted(names)}）"
+                        + (f"，且改动了别的网络引脚 {stole}" if stole else "")
+                    ),
+                },
+            }
+        return {"ok": True, "value": {"net": net, "pins": sorted(names), "trunk_x": gx, "drawn": drawn}, "error": None}
+
+    if action == "connect_pins":
+        a_des, a_pin = arguments.get("a_designator"), str(arguments.get("a_pin"))
+        b_des, b_pin = arguments.get("b_designator"), str(arguments.get("b_pin"))
+        net = arguments.get("net")
+        if not (a_des and a_pin and b_des and b_pin and net):
+            return {
+                "ok": False,
+                "error": {"code": "BAD_ARGS", "message": "connect_pins 需要 a_designator/a_pin/b_designator/b_pin/net"},
+            }
+        pa, pb = _pin_xy(session_id, a_des, a_pin), _pin_xy(session_id, b_des, b_pin)
+        # 一端不是器件而是「网络名」时按「引脚接网络」处理，不要直接报 NOT_FOUND。
+        # 实测（L2 分压题）：模型发 connect_pins{b_designator:"GND", b_pin:"1", net:"GND"}，
+        # 电气直觉完全正确（把 R2.2 接到 GND），只是工具集里没有「引脚→网络」这个动作。
+        # 这里由服务端裁决：判定它是网络后自动改摆电源/地符号，模型不必知道该用哪个工具。
+        if not (pa.get("ok") and pb.get("ok")):
+            if not pa.get("ok") and not pb.get("ok"):
+                return {
+                    "ok": False,
+                    "error": {
+                        "code": "NOT_FOUND",
+                        "message": (
+                            f"两端都不是器件：a_designator={a_des}(a_pin={a_pin}) "
+                            f"b_designator={b_des}(b_pin={b_pin})；"
+                            "a/b 端要么填原理图里的位号，要么把整端换成网络名并把另一端留给器件"
+                        ),
+                    },
+                }
+            good_des, good_pin = (a_des, a_pin) if pa.get("ok") else (b_des, b_pin)
+            bad_name = b_des if pa.get("ok") else a_des
+            name_up = str(bad_name or "").upper()
+            net_up = str(net or "").upper()
+            common = {"GND", "AGND", "DGND", "PGND", "VCC", "VDD", "VIN", "VBAT", "VSS"}
+            if not net or not (name_up == net_up or name_up in common or name_up.startswith("V")):
+                return {
+                    "ok": False,
+                    "error": {
+                        "code": "NOT_FOUND",
+                        "message": (
+                            f"{bad_name} 既不是原理图里的器件，也不像与 net 同名的电源网络"
+                            f"（a_designator={a_des}, b_designator={b_des}, net={net}）"
+                        ),
+                    },
+                }
+            style = "gnd" if "GND" in name_up else "power"
+            port = _semantic_sch_action(
+                "attach_port",
+                session_id,
+                {
+                    "designator": good_des,
+                    "pin": good_pin,
+                    "net_name": net,
+                    "style": style,
+                    "offset": int(arguments.get("offset", 40)),
+                },
+            )
+            if not port.get("ok"):
+                return port
+            return {
+                "ok": True,
+                "value": {
+                    "from": f"{good_des}.{good_pin}",
+                    "to": f"{bad_name}",
+                    "net": net,
+                    "mode": "pin_to_net",
+                    "degraded_to": "attach_port",
+                    "port": port["value"],
+                },
+                "error": None,
+            }
+        # 生成-回读-回退：只靠几何避让无法保证不压到别的网络导线，
+        # 所以每条候选路径都真的画上去、回读网表校验，不合格就删掉换下一条。
+        # 若一端已经在目标网络上，正确做法不是拉一条横穿整图的长线（必然与已有导线共线短路），
+        # 而是给另一端接同名网络标号 —— 电气等价，且符合真实原理图习惯。
+        nets_now = _pin_nets(session_id)
+        ea, eb = f"{a_des}.{a_pin}", f"{b_des}.{b_pin}"
+        if net and nets_now.get(ea) == net and nets_now.get(eb) == net:
+            return {
+                "ok": True,
+                "value": {"from": ea, "to": eb, "net": net, "mode": "already_connected"},
+                "error": None,
+            }
+        # 显式 via="wire" 时不做符号降级，改为画实体线 T 接到已有导线。
+        # 为什么需要：一个节点带支路的拓扑（L2_07 的 NODE_A 同时挂 R2 支路和 R3 主线）
+        # 若走符号降级，同一网络会在图上散成多个孤立电源符号、节点隔空跳区，视觉割裂且
+        # DRC 报重复标签；而全局电源网（GND/VCC）摆符号本就是真实原理图习惯，不受影响。
+        want_wire = str(arguments.get("via") or "").lower() == "wire"
+        if net and not want_wire:
+            for near, far, des, pin in ((ea, eb, b_des, b_pin), (eb, ea, a_des, a_pin)):
+                if nets_now.get(near) == net and nets_now.get(far) != net:
+                    style = "gnd" if "GND" in str(net).upper() else "power"
+                    port = _semantic_sch_action(
+                        "attach_port",
+                        session_id,
+                        {
+                            "designator": des,
+                            "pin": pin,
+                            "net_name": net,
+                            "style": style,
+                            "offset": int(arguments.get("offset", 40)),
+                        },
+                    )
+                    if port.get("ok"):
+                        return {
+                            "ok": True,
+                            "value": {
+                                "from": ea,
+                                "to": eb,
+                                "net": net,
+                                "mode": "join_net_via_port",
+                                "joined": far,
+                                "port": port["value"],
+                            },
+                            "error": None,
+                        }
+
+        candidates = _path_candidates(pa["value"], pb["value"])
+        before = _pin_nets(session_id)
+        expect_a, expect_b = f"{a_des}.{a_pin}", f"{b_des}.{b_pin}"
+        # 先做本地几何避障：嘉立创导线只要几何相交就电气相连，
+        # 而一旦画上去，线会被合并进已有图元、删除无法恢复，所以必须在画之前筛掉冲突路径。
+        pins, segs, bodies = _sch_obstacles(session_id)
+        endpoints = {expect_a, expect_b}
+        clean, rejected = [], []
+        for cand in candidates:
+            why = _path_conflict(cand, pins, segs, endpoints, bodies)
+            if why:
+                rejected.append(why)
+            else:
+                clean.append(cand)
+        if not clean:
+            return {
+                "ok": False,
+                "error": {
+                    "code": "NO_CLEAN_PATH",
+                    "message": f"{expect_a}->{expect_b} 找不到不压线不压脚的路径，冲突：{rejected}",
+                },
+            }
+        last_err = None
+        for idx, cand in enumerate(clean):
+            wire = _add_wire(session_id, cand, net)
+            if not wire.get("ok"):
+                last_err = wire.get("error")
+                continue
+            after = _pin_nets(session_id)
+            good = net and after.get(expect_a, "") == net and after.get(expect_b, "") == net
+            if good:
+                # 关键判据：原本已经属于别的网络的引脚，归属不许被这条线改动。
+                # （短路时整网会被改名成目标网络，被吞的引脚看起来也"等于 net"，
+                #  所以不能只看两端引脚是不是等于 net。）
+                stole = [
+                    p for p in set(before) | set(after)
+                    if before.get(p) and before.get(p) != net and after.get(p, "") != before.get(p)
+                ]
+                if stole:
+                    good = False
+                    last_err = {
+                        "code": "NET_SHORT",
+                        "message": f"候选路径 {idx} 改动了别的网络引脚 {stole}（{[(p, before.get(p), after.get(p)) for p in stole]}），判定为短路",
+                    }
+            if not good:
+                wid = (wire.get("value") or {})
+                wid = wid.get("primitiveId") or wid.get("id") if isinstance(wid, dict) else wid
+                if wid:
+                    execute_action(
+                        "delete_schematic_primitives",
+                        {"type": "wire", "primitiveIds": [wid]},
+                        session_id,
+                    )
+                if not last_err:
+                    last_err = {
+                        "code": "READBACK_MISMATCH",
+                        "message": f"候选路径 {idx} 回读后 {expect_a}={after.get(expect_a)!r}、{expect_b}={after.get(expect_b)!r}，不等于 {net!r}",
+                    }
+                continue
+            out = {"from": f"{a_des}.{a_pin}", "to": f"{b_des}.{b_pin}", "net": net, "points": cand, "wire": wire["value"], "path_try": idx}
+            break
+        else:
+            return {"ok": False, "error": last_err or {"code": "CONNECT_FAILED", "message": "所有候选路径都未通过回读"}}
+        if arguments.get("label"):
+            path = cand
+            mid = [(path[0][0] + path[1][0]) // 2, (path[0][1] + path[1][1]) // 2]
+            lab = execute_action("add_net_label", {"net_name": net, "x": mid[0], "y": mid[1]}, session_id)
+            out["label"] = lab.get("value") if lab.get("ok") else lab.get("error")
+        return {"ok": True, "value": out, "error": None}
+
+    if action == "label_pin":
+        des, pin = arguments.get("designator"), str(arguments.get("pin"))
+        net = arguments.get("net_name")
+        if not (des and pin and net):
+            return {"ok": False, "error": {"code": "BAD_ARGS", "message": "label_pin 需要 designator/pin/net_name"}}
+        p = _pin_xy(session_id, des, pin)
+        if not p.get("ok"):
+            return p
+        x, y, side = p["value"]["x"], p["value"]["y"], p["value"]["side"]
+        # lead>0 时先引一段短线到空白处再打标签：SOT 这类密集引脚（间距 10）直接压标签
+        # 会盖住相邻引脚，官方 DRC 报 ONENETNAME（一个节点两个网络名）。
+        lead = int(arguments.get("lead", 0))
+        off = int(arguments.get("offset", 0))
+        if lead > 0:
+            if side == "right":
+                ex, ey, pts = x + lead, y + off, [[x, y], [x + lead, y], [x + lead, y + off]]
+            elif side in {"bottom", "down"}:
+                ex, ey, pts = x + off, y - lead, [[x, y], [x, y - lead], [x + off, y - lead]]
+            elif side in {"top", "up"}:
+                ex, ey, pts = x + off, y + lead, [[x, y], [x, y + lead], [x + off, y + lead]]
+            else:
+                ex, ey, pts = x - lead, y + off, [[x, y], [x - lead, y], [x - lead, y + off]]
+            if off == 0:
+                pts = [[x, y], [ex, ey]]
+            w = _add_wire(session_id, pts, net)
+            if not w.get("ok"):
+                return w
+        else:
+            ex, ey, pts = x, y, None
+        lab = execute_action("add_net_label", {"net_name": net, "x": ex, "y": ey}, session_id)
+        if not lab.get("ok"):
+            return lab
+        return {
+            "ok": True,
+            "value": {"designator": des, "pin": pin, "net_name": net, "at": [ex, ey],
+                      "lead": lead, "offset": off, "points": pts},
+            "error": None,
+        }
+
+    # attach_port：在引脚外侧摆电源/地符号，并把它连到该引脚
+    des, pin = arguments.get("designator"), str(arguments.get("pin"))
+    style = arguments.get("style") or "power"
+    net = arguments.get("net_name")
+    if not (des and pin and net):
+        return {"ok": False, "error": {"code": "BAD_ARGS", "message": "attach_port 需要 designator/pin/net_name"}}
+    if style not in {"power", "gnd", "agnd", "pgnd"}:
+        return {"ok": False, "error": {"code": "BAD_ARGS", "message": f"style 只能是 power/gnd/agnd/pgnd，收到 {style}"}}
+    p = _pin_xy(session_id, des, pin)
+    if not p.get("ok"):
+        return p
+    x, y, side = p["value"]["x"], p["value"]["y"], p["value"]["side"]
+    # 关键：符号不能在引脚的延长线上正对着摆。
+    # 实测（L2 LDO 电路）：C2 的 1 脚在上、2 脚在下，GND 符号正对 2 脚画一条竖线后，
+    # 嘉立创把这条 GND 线与 C2.1 的 V3V3 线合并成同一图元，并自动补一段
+    # (760,480)→(760,520)，等于把电容短路，整个 V3V3 网络被 GND 吞掉。
+    # 所以默认沿垂直方向错开 40，连线走 L 形。
+    off = int(arguments.get("offset", 40))
+    # 实测（2026-12-29 受控实验，offset=0）：
+    #   power 与 gnd 两种样式，只要符号连接点与导线端点完全重合，嘉立创一律报
+    #   SHOWDANDLING（悬空），而改成 L 形偏 40 后同样的电气连接 DRC 就干净。
+    # 这正是早期 VINA/VINB "符号与端点重合却悬空" 的真因，不是坐标算错。
+    # 所以这里不再允许 0：写成 0 只会换来一条假悬空和一次无效排查。
+    if off <= 0:
+        off = 40
+    if side == "left":
+        px, py, pts = x - 40, y + off, [[x, y], [x - 40, y], [x - 40, y + off]]
+    elif side == "right":
+        px, py, pts = x + 40, y + off, [[x, y], [x + 40, y], [x + 40, y + off]]
+    elif side in {"bottom", "down"}:
+        px, py, pts = x + off, y - 40, [[x, y], [x, y - 40], [x + off, y - 40]]
+    else:
+        px, py, pts = x + off, y + 40, [[x, y], [x, y + 40], [x + off, y + 40]]
+    if off == 0:
+        pts = [[x, y], [px, py]]
+    port = execute_action("add_power_port", {"net_name": net, "style": style, "x": px, "y": py}, session_id)
+    if not port.get("ok"):
+        return port
+    wire = _add_wire(session_id, pts, net)
+    if not wire.get("ok"):
+        return wire
+    return {
+        "ok": True,
+        "value": {"designator": des, "pin": pin, "net_name": net, "style": style,
+                  "portAt": [px, py], "points": pts, "port": port["value"], "wire": wire["value"]},
+        "error": None,
+    }
 
 
 def _change_footprint(session_id: str, arguments: dict[str, Any]) -> dict[str, Any]:

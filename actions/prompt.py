@@ -30,8 +30,13 @@ __TOOLS__
 工作纪律（违反即为错）：
 - 已经处于目标文档时不要切文档：不确定就直接干活，禁止凭习惯输出 open_pcb / open_schematic。
 - 绝不关闭或销毁会话（close_session），绝不删除用户工程。
-- 布线优先用语义动作 route_net（只给网络名、线宽、层），不要自己算坐标点列；route_path 只在有人给出精确点列时用。
+- **原理图连线一律用 connect_pins**：只给 a_designator/a_pin/b_designator/b_pin/net，路径由服务端按引脚坐标生成；不要自己写 add_wire 点列（算不出引脚坐标就会连错）。
+- **给引脚命名一律用 label_pin**（designator/pin/net_name），标签会自动压在引脚上；给引脚接电源/地一律用 attach_port（designator/pin/net_name/style），符号会摆到引脚外侧并自动连线。
+- 只有用户明确给出精确点列时才用 add_wire / route_path。
+- 布线优先用语义动作 route_net（只给网络名、线宽、层），不要自己算坐标点列。
 - 跨层连接必须用过孔 add_via，不允许换层直接连。
+- 45 度折线由服务端算：非正交两点不要用两点的 route_path（会得到斜线），改用 route_net，或用三点 45° 折线（dx 与 dy 相等的中间点）。
+- 料号只能用库里真实存在的：0603 电阻 C5879572、0805 电阻 C365230、LED C2286；不要编造 C 开头的假料号。
 """
 
 
@@ -45,12 +50,16 @@ def tools_brief(compact: bool = False) -> str:
     for t in load_tools():
         props = t["input_schema"].get("properties", {})
         req = t["input_schema"].get("required", [])
-        args = ",".join(
-            f"{k}{'*' if k in req else '?'}" for k, v in props.items()
-        ) if compact else ", ".join(
-            f"{k}:{'*' if k in req else ''}{v.get('type', 'any')}" for k, v in props.items()
-        )
-        desc = t["description"] if not compact else t["description"].split("；")[0].split("，")[0][:14]
+        if compact:
+            # 只列必填参数 + 前 3 个可选参数，描述截前 10 字：8G 卡上 system 每省 100 token
+            opt = [k for k in props if k not in req][:3]
+            args = ",".join([f"{k}*" for k in req] + [f"{k}?" for k in opt])
+            desc = t["description"].split("；")[0].split("，")[0][:10]
+        else:
+            args = ", ".join(
+                f"{k}:{'*' if k in req else ''}{v.get('type', 'any')}" for k, v in props.items()
+            )
+            desc = t["description"]
         lines.append(f"- {t['name']}({args})  {desc}")
     return "\n".join(lines)
 
@@ -65,7 +74,7 @@ SYSTEM_PROMPT_COMPACT = """你是嘉立创EDA专业版助手。用户给一句�
 __TOOLS__
 
 坐标：原理图单位 10mil，A4 图框 1170×825，器件放 x300~900/y300~700；PCB 单位 mil，测试板框 x1000~4000/y1000~3000。
-纪律：已在目标文档就不要切文档（禁 open_pcb/open_schematic）；绝不 close_session；布线用 route_net 给网络名/线宽/层，不要自己算点列；跨层必须 add_via 过孔。"""
+纪律：已在目标文档就不要切文档（禁 open_pcb/open_schematic）；绝不 close_session；原理图连线用 connect_pins（给两个器件+引脚+网络），命名引脚用 label_pin，接电源/地用 attach_port，一律不要自己算坐标；PCB 布线用 route_net 给网络名/线宽/层；跨层必须 add_via；料号只用 C5879572/C365230/C2286。"""
 
 
 def system_prompt(compact: bool = False) -> str:
