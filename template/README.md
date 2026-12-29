@@ -87,6 +87,43 @@ module_full_33_adc_led V3V3   权威 6 脚，steps 里 5 脚  缺 C3.1
 那些脚本顶层有 `sid = sys.argv[1]`，直接 import 会 IndexError；更关键的是
 跑起来会动真实画布。反解只读常量，永远不会碰 EDA。
 
+---
+
+## 检索实测（2026-12-29）
+
+`python template/retriever.py --bench` 用 `eval/holdout_tasks.json` 的 12 道生成题跑：
+
+| 指标 | 值 |
+|---|---|
+| 库覆盖率 | **3/12 = 25%** |
+| 覆盖题 top-1 命中 | **3/3 = 100%** |
+| 覆盖题 top-3 命中 | **3/3 = 100%** |
+
+**结论：检索算法不是瓶颈，模板库覆盖率才是。**
+
+首版把「库缺失」和「检索错误」混成一个指标，得到 top-1 8.3% 的假分数——
+12 道题里 9 道根本没有对应模板，再怎么检索也命中不了。把两件事分开后才有可执行的结论：
+**只要有模板，检索器 100% 能选中它**；P3 的真实任务是补库，不是调算法。
+
+### 9 个待建模板（P3 backlog，按 holdout 顺序）
+
+| 缺失模板 | 级别 | 需求要点 |
+|---|---|---|
+| `resistor_divider_rc` | T1 | 12V 分压到 1.5V 给 ADC，带滤波电容 |
+| `dual_channel_adc_front` | T3 | 双通道各 5V→1.65V，各自 RC |
+| `ldo_with_enable_softstart` | T3 | 带使能、软启动电容、输出指示 |
+| `breath555_typec_liion` | T4 | **官方练习题**：锂电 555 呼吸灯 + Type-C 充电 |
+| `dual_led_555_pot` | T4 | 555 双路 LED，电位器调速 |
+| `liion_charger_3v3_guard` | T4 | 充电管理 + 电量指示 + 过放保护 |
+| `f405_min_system` | T5 | STM32F405 最小系统 + 双路电源 + I²C + 继电器 |
+| `mcu_dual_relay_isolation` | T5 | MCU + 双继电器 + 光耦隔离 |
+| `sensor_acquire_board` | T5 | 3.3V 稳压 + 双路采样 + I²C + 反接保护 |
+
+按 `PLAN_V3.md` §5，这 9 个分两批做：T1~T3 的 3 个在 P3 前半段（1/19~1/25），
+T4~T5 的 6 个在 P3 后半段（1/26~1/31）与 P4（2/1~2/7）。**T4 的 `breath555_typec_liion`
+是官方练习提示词原句，优先级最高**。
+
+
 ## 怎么新增一个模板
 
 1. 先写一个 `scratch/design_*.py`，在真实 EDA 里跑到 `RESULT: PASS`；

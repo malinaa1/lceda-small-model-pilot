@@ -1,5 +1,5 @@
 {
-  "id": "protect_chain_clamp",
+  "id": "reverse_polarity_clamp",
   "name": "反接保护 + 钳位 + 滤波",
   "level": "T2",
   "task_id": "L2_07_protect_chain",

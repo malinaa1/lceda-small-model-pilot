@@ -42,7 +42,7 @@ SCRIPT_META = {
     "design_l2_04.py": ("two_stage_rc_lowpass", "T2", "两级 RC 低通滤波", "L2_04_two_stage_rc"),
     "design_l2_05b.py": ("dual_led_state_delay", "T2", "双路 LED 状态指示 + RC 延时", "L2_05_dual_led_state"),
     "design_l2_06d.py": ("cascade_ldo_5v_33_25", "T3", "5V→3.3V→2.5V 两级稳压", "L2_06_cascade_ldo"),
-    "design_l2_07d.py": ("protect_chain_clamp", "T2", "反接保护 + 钳位 + 滤波", "L2_07_protect_chain"),
+    "design_l2_07d.py": ("reverse_polarity_clamp", "T2", "反接保护 + 钳位 + 滤波", "L2_07_protect_chain"),
     "design_l2_08f.py": ("three_tap_divider", "T3", "五电阻三级分压抽头", "L2_08_three_tap_divider"),
     # l2_09 用的是 PLACE + WIRES + PORTS（add_wire 一笔画范式），与语义动作 steps 不兼容，暂不反解
     "design_l2_10.py": ("module_full_33_adc_led", "T3", "完整小模块：稳压+采样+指示+钳位", "L2_10_module_full"),
