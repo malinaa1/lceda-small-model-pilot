@@ -100,6 +100,10 @@ def satisfied(t: dict) -> set[str]:
         out.add("cascade")
     if "发光二极管" in cats or "led" in text:
         out.add("led")
+    # 电位器：按 bom 类别判（H08 起 C5205024 登记为"电位器"），
+    # 别名里出现"可调电阻/旋钮"也算 —— 这是"可调速"能力的落点。
+    if "电位器" in cats or any(k in text for k in ("电位器", "可调电阻", "旋钮")):
+        out.add("pot")
     if "开关二极管" in cats or "反接" in text or "钳位" in text:
         out.add("protect")
     if any(n.startswith(("TAP", "ADC", "CH")) for n in nets) or "分压" in text or "采样" in text:
@@ -164,7 +168,13 @@ def evaluate(rows_path: Path) -> int:
     for r in data["rows"]:
         task = tasks[r["id"]]
         expect = task.get("expect_behavior", "generate")
-        raw = json.loads(r["raw"]) if r.get("raw") else {}
+        # 与线上同一条解析路径（含"追问复读"截断），否则管线成绩会虚高或虚低。
+        sys.path.insert(0, str(ROOT / "template"))
+        from parse_choice import parse_choice  # noqa: E402
+        raw, perr = parse_choice(r.get("raw") or "")
+        if raw is None:
+            raw = {}
+        fixed = "（已截断修复）" if raw.get("repaired") else ""
         model_kind = "refuse" if "refuse" in raw else ("ask" if "ask" in raw else ("template" if "template" in raw else "bad"))
         model_tpl = raw.get("template")
 

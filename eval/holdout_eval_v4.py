@@ -72,32 +72,19 @@ def load_model(model_dir: str, adapter: str | None):
 
 
 def parse_obj(text: str) -> tuple[dict | None, str]:
-    """把模型输出还原成 dict。容忍代码围栏、前后废话、多行。"""
-    t = text.strip()
-    if "```" in t:
-        for part in t.split("```"):
-            p = part.strip()
-            if p.startswith("json"):
-                p = p[4:].strip()
-            if p.startswith("{"):
-                t = p
-                break
-    for cand in (t,):
-        try:
-            o = json.loads(cand)
-            if isinstance(o, dict):
-                return o, ""
-        except Exception:
-            pass
-    i, j = t.find("{"), t.rfind("}")
-    if i >= 0 and j > i:
-        try:
-            o = json.loads(t[i:j + 1])
-            if isinstance(o, dict):
-                return o, ""
-        except Exception as exc:  # noqa: BLE001
-            return None, f"截取后仍不可解析: {exc}"
-    return None, "输出里没有 JSON 对象"
+    """把模型输出还原成 dict。
+
+    实际解析交给 `template/parse_choice.py` —— 那里手上有对付"语义循环式追问"的
+    确定性截断器（v7 的 H14 就是被自己的复读打断 JSON）。评测必须走同一条解析路径，
+    否则量到的分数不是线上真实表现。
+    """
+    from template.parse_choice import parse_choice
+
+    obj, err = parse_choice(text)
+    if obj is None:
+        return None, err
+    obj = {k: v for k, v in obj.items() if k != "repaired"}
+    return obj, ""
 
 
 def judge(task: dict, text: str) -> dict[str, Any]:
@@ -153,7 +140,12 @@ def generate(model, processor, instruction: str, max_new_tokens: int) -> str:
     )
     enc = processor.tokenizer(prompt, return_tensors="pt").to("cuda")
     with torch.no_grad():
-        out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False)
+        # 贪心解码在"信息太少"的短指令上会掉进重复循环（v7 的 V029 就复读
+        # "截止电压和输出电压分别是多少？" 到被截断）。两味药一起下：
+        #   no_repeat_ngram_size 硬禁 8-gram 重复（JSON 输出里不可能有合法的 8 字重复），
+        #   repetition_penalty 轻压已出现的 token，让它在岔口换词而不是原地打转。
+        out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
+                             no_repeat_ngram_size=8, repetition_penalty=1.15)
     gen = out[0][enc["input_ids"].shape[1]:]
     return processor.tokenizer.decode(gen, skip_special_tokens=True)
 

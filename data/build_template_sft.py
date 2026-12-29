@@ -134,6 +134,16 @@ ROWS = [
     ("V051", "做个能充电的锂电池灯，5V 从 Type-C 进来给充电 IC，电池经开关供 555，输出点灯。",
      T("breath555_typec_liion")),
 
+    # ---------- dual_led_555_pot（H08 族：555 振荡 + 可调电阻调速 + 双灯）----------
+    # 措辞刻意避开 holdout H08 原句（"双路 LED 板/一路呼吸一路常亮/电位器能调速度"），
+    # 换成"旋钮/可调电阻/闪灯板"这些同义但不同的说法，检验模型是按语义挑而不是背句子。
+    ("V052", "想要一块能调闪烁快慢的灯板：NE555 做振荡，旋钮拧一下就快慢变化，另外再给一颗灯常亮做电源指示。",
+     T("dual_led_555_pot")),
+    ("V053", "帮我做 5V 供电的双灯电路，一颗灯由 555 控制慢慢亮灭、速度用可调电阻调；另一颗直接常亮。",
+     T("dual_led_555_pot")),
+    ("V054", "做个小灯板，555 定时器出一路闪灯，频率靠 100k 可调电阻调，另外并一路常亮指示灯。",
+     T("dual_led_555_pot")),
+
     # ---------- 参数变体（考验"只改值不改结构"）----------
     ("V026", "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。",
      T("single_ldo_with_indicator", vout_net="V1V8")),
@@ -197,7 +207,7 @@ def main() -> int:
 
     lib_ids = {p.stem for p in (ROOT / "template" / "library").glob("*.json")}
     lib_gap = {  # 库里没有、只能 refuse 的模板族（每入库一个就删一项）
-        "dual_led_555_pot", "liion_charger_3v3_guard",
+        "liion_charger_3v3_guard",
         "f405_min_system", "mcu_dual_relay_isolation", "sensor_acquire_board",
     }
     # 防漂移：这份清单靠手工维护，每补一个模板入库就必须同步减一项。

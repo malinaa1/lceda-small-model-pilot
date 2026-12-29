@@ -235,7 +235,12 @@ def report(session_id: str) -> dict[str, Any]:
         if xs:
             center[des] = (sum(xs) / len(xs), sum(ys) / len(ys))
 
-    global_net = {"GND", "AGND", "DGND", "PGND", "VCC", "VDD", "VSS", "VBAT", "VIN"}
+    # 由电源符号驱动的网就是电源轨：它们本来就该横跨整页把电送到各处，
+    # 拿"信号跨度超 500"罚它等于罚对了设计。所以把 netflag 上的网名并入豁免表，
+    # 而不是硬编码一份 VCC/VDD 清单（新板起新名字如 VIN5V 会自动被认出来）。
+    power_nets = {e.get("net") for e in els
+                  if str(e.get("type", "")).lower() == "netflag" and e.get("net")}
+    global_net = {"GND", "AGND", "DGND", "PGND", "VCC", "VDD", "VSS", "VBAT", "VIN"} | power_nets
     net_of_comp: dict[str, set[str]] = {}
     for des, keys in pins_of.items():
         net_of_comp[des] = {pin_nets[k] for k in keys if pin_nets.get(k)}

@@ -35,6 +35,9 @@
 {"id": "V049", "instruction": "用 NE555 做个慢速闪烁的灯，电源走 18650 电池，再给我加个 Type-C 充电口和充电管理。", "target": {"template": "breath555_typec_liion", "params": {}}}
 {"id": "V050", "instruction": "电池供电的小灯板：一节锂电、USB-C 口充电、555 定时器驱动 LED 慢慢亮灭。", "target": {"template": "breath555_typec_liion", "params": {}}}
 {"id": "V051", "instruction": "做个能充电的锂电池灯，5V 从 Type-C 进来给充电 IC，电池经开关供 555，输出点灯。", "target": {"template": "breath555_typec_liion", "params": {}}}
+{"id": "V052", "instruction": "想要一块能调闪烁快慢的灯板：NE555 做振荡，旋钮拧一下就快慢变化，另外再给一颗灯常亮做电源指示。", "target": {"template": "dual_led_555_pot", "params": {}}}
+{"id": "V053", "instruction": "帮我做 5V 供电的双灯电路，一颗灯由 555 控制慢慢亮灭、速度用可调电阻调；另一颗直接常亮。", "target": {"template": "dual_led_555_pot", "params": {}}}
+{"id": "V054", "instruction": "做个小灯板，555 定时器出一路闪灯，频率靠 100k 可调电阻调，另外并一路常亮指示灯。", "target": {"template": "dual_led_555_pot", "params": {}}}
 {"id": "V026", "instruction": "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。", "target": {"template": "single_ldo_with_indicator", "params": {"vout_net": "V1V8"}}}
 {"id": "V027", "instruction": "把 12V 稳成 5V，加滤波和指示灯，输入网络叫 VIN12。", "target": {"template": "single_ldo_with_indicator", "params": {"vin_net": "VIN12", "vout_net": "V5V0"}}}
 {"id": "V028", "instruction": "5V 降到 3.3V 再降到 1.2V 的级联稳压，末端加灯。", "target": {"template": "cascade_ldo_5v_33_25", "params": {"vout_net": "V1V2"}}}

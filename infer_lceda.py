@@ -33,7 +33,9 @@ def main() -> None:
     )
     enc = processor.tokenizer(prompt, return_tensors="pt").to(device)
     with torch.no_grad():
-        out = model.generate(**enc, max_new_tokens=512, do_sample=False)
+        # 与 eval/holdout_eval_v4.py 保持同一套防复读参数：贪心解码在短指令上会原地打转。
+        out = model.generate(**enc, max_new_tokens=512, do_sample=False,
+                             no_repeat_ngram_size=8, repetition_penalty=1.15)
     text = processor.tokenizer.decode(out[0][enc["input_ids"].shape[1] :], skip_special_tokens=True)
     text = text.strip()
     m = re.search(r"\[.*\]", text, re.S)
