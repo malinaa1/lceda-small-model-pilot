@@ -119,15 +119,47 @@ def _netlist_pins(netlist_value: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def _wire_points(wires: dict[str, Any]) -> list[tuple[float, float]]:
-    pts: list[tuple[float, float]] = []
+def _wire_segments(wires: dict[str, Any]) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """把回读的导线解析成段列表。
+
+    实测结论（L2 LDO / L2_05 单干线）：
+      - 同一网络多次 create 会合并进同一个图元，`line` 变成**段列表**（每 4 个数一段）；
+      - 只画过一次的单条折线却是**点序列**（例如 5 个点 10 个数）。
+    两种格式混在一起，所以长度不总是 4 的倍数：
+      26 个数 = 6 段 + 1 个孤立点（connect_bus 的干线+支路合并后）
+      10 个数 = 2 段 + 2 个尾点（单条 Z 形折线被当成段存了前两段）
+    处理：先按 4 数切段；剩余点数 ≥2 个时，从最后一段终点开始按点序列连折线。
+    早期版本对 26 个数走"整体点序列"兜底，于是把 (320,400)->(290,180) 这种
+    跳线误判成斜线（画布上其实是正交的），属于解析假阳性。
+    """
+    segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
     for w in wires.get("items", []):
         line = w.get("line") or []
-        for i in range(0, len(line) - 1, 2):
-            try:
-                pts.append((float(line[i]), float(line[i + 1])))
-            except (TypeError, ValueError):
-                continue
+        try:
+            vals = [float(x) for x in line]
+        except (TypeError, ValueError):
+            continue
+        if len(vals) < 4:
+            continue
+        full = len(vals) // 4
+        for i in range(full):
+            segs.append(((vals[4 * i], vals[4 * i + 1]), (vals[4 * i + 2], vals[4 * i + 3])))
+        tail = vals[4 * full:]
+        if len(tail) >= 4:
+            # 尾部还能再成段（长度不是 4 倍数但剩余 ≥4）：继续按点连
+            prev = (vals[4 * full - 2], vals[4 * full - 1])
+            for i in range(0, len(tail) - 1, 2):
+                pt = (tail[i], tail[i + 1])
+                segs.append((prev, pt))
+                prev = pt
+    return segs
+
+
+def _wire_points(wires: dict[str, Any]) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for a, b in _wire_segments(wires):
+        pts.append(a)
+        pts.append(b)
     return pts
 
 
@@ -269,23 +301,26 @@ def _check_dangling_pins(
 def _check_drawing_style(wires: dict[str, Any], cfg: SchVerifierConfig) -> list[Finding]:
     """画法检查（子集）：导线必须正交，且不得出现斜线。
 
-    LCEDA 回读折线时会插入重复顶点（同一坐标连续出现两次），这里先去重再判断，
-    避免把回读格式当成零长度导线。
+    `line` 按段列表解析（每 4 个数一段），见 `_wire_segments` 的实测说明；
+    段方向可能被 EDA 打乱，不影响正交判定。
     """
     diagonal: list[str] = []
     seg_total = 0
     for w in wires.get("items", []):
         line = w.get("line") or []
-        pts: list[tuple[float, float]] = []
-        for i in range(0, len(line) - 1, 2):
-            try:
-                p = (float(line[i]), float(line[i + 1]))
-            except (TypeError, ValueError):
-                continue
-            if pts and abs(pts[-1][0] - p[0]) < 0.01 and abs(pts[-1][1] - p[1]) < 0.01:
-                continue  # 重复顶点
-            pts.append(p)
-        for a, b in zip(pts, pts[1:]):
+        try:
+            vals = [float(x) for x in line]
+        except (TypeError, ValueError):
+            continue
+        segs = []
+        if len(vals) >= 4 and len(vals) % 4 == 0:
+            segs = [((vals[i], vals[i + 1]), (vals[i + 2], vals[i + 3])) for i in range(0, len(vals), 4)]
+        elif len(vals) >= 4 and len(vals) % 2 == 0:
+            pts = [(vals[i], vals[i + 1]) for i in range(0, len(vals), 2)]
+            segs = list(zip(pts, pts[1:]))
+        for a, b in segs:
+            if abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) < 0.01:
+                continue  # 零长度段
             seg_total += 1
             if abs(a[0] - b[0]) > 0.01 and abs(a[1] - b[1]) > 0.01:
                 diagonal.append(w.get("primitiveId"))
@@ -312,8 +347,9 @@ def _check_drc(session_id: str) -> list[Finding]:
     details = result.get("details")
     items = details if isinstance(details, list) else []
 
-    real_errors = [d for d in items if str(d.get("rule")) != "SHOWDANDLING"]
+    real_errors = [d for d in items if str(d.get("rule")) not in {"SHOWDANDLING", "ONENETNAME"}]
     dangling = [d for d in items if str(d.get("rule")) == "SHOWDANDLING"]
+    dup_name = [d for d in items if str(d.get("rule")) == "ONENETNAME"]
 
     findings: list[Finding] = []
     if real_errors:
@@ -325,6 +361,16 @@ def _check_drc(session_id: str) -> list[Finding]:
         )
     else:
         findings.append(Finding("sch_drc_errors", "pass", "官方原理图 DRC 无 CHECKFLOATPIN 类错误。"))
+
+    # ONENETNAME 实测都是"同名重复标签"（例如电源符号自带 VIN5V 名字 + 导线也用 VIN5V），
+    # 网表经回读校验完全正确，属于画法冗余而不是电气错误，单列 warn。
+    if dup_name:
+        nets = [str(d.get("net")) for d in dup_name]
+        findings.append(
+            Finding("sch_drc_duplicate_label", "warn", f"官方 DRC 报 {len(dup_name)} 处同名重复标签：{nets}", nets)
+        )
+    else:
+        findings.append(Finding("sch_drc_duplicate_label", "pass", "官方 DRC 未报同名重复标签。"))
 
     if dangling:
         ids = [p.get("primitiveId") for d in dangling for p in (d.get("primitives") or [])]
