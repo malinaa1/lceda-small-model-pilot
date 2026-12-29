@@ -51,15 +51,35 @@
 | **关 EDA(-1.07G) + WebView2(-0.16G)，保留豆包** | **约 1.3 GB** | 训练标准状态 |
 | **训练可用** | **约 6.8~7.0 GB** | 上限 |
 
-### 1.3 三组 4B 训练配置（P1 实测裁决）
+### 1.3 三组 4B 训练配置（P1 已实测裁决，2026-12-29）
 
-| 配置 | max_len | LoRA r | 挂载 | 预估 reserved | 判定 |
-|---|---|---|---|---|---|
-| **A 激进** | 1440 | 16 | q/k/v/o | 5.8~6.3 G | ⚠️ 待实测（上限探针） |
-| **B 标准** | 1280 | 16 | q/k/v/o | 5.4~5.9 G | ⚠️ 待实测（**首选**） |
-| **C 保守** | 1024 | 8 | q/k/v/o | 4.7~5.2 G | ⚠️ 待实测（兜底） |
+**实测方法**：`scratch/probe_vram_4b.py` 真加载 Qwen3-VL-4B（4bit nf4）+ 真挂 LoRA +
+按 max_len 构造假 batch，跑一次 forward+backward，读 `max_memory_allocated` / `max_memory_reserved`。
+**测时嘉立创EDA 仍占 1,082 MB**，比训练标准状态更严苛，所以这组数字是保守的。
 
-**统一配置项（三组共享）**：4bit nf4 + double_quant、gradient checkpointing、batch 1、gradient_accumulation 4、**ViT 冻结**、8bit AdamW。
+| 配置 | max_len | r | 峰值 allocated | **峰值 reserved** | 可训练参数 | 判定 |
+|---|---|---|---|---|---|---|
+| A 激进 | 1440 | 16 | 7,435 MB | **8,326 MB** | 11.80 M | ❌ **排除**（reserved 超物理 8,188MB） |
+| **B 标准** | 1280 | 16 | 7,015 MB | 7,728 MB | 11.80 M | ✅ **首选**（关 EDA 后余量约 460MB） |
+| C 保守 | 1024 | 8 | 6,308 MB | 6,396 MB | 5.90 M | ✅ 兜底（余量约 1.8GB） |
+
+**裁决依据（不是估算，是 reserved 与物理上限的直接比较）：**
+
+- A 组 reserved **8,326 MB > 物理 8,188 MB**。测试时靠 Windows 共享显存才没当场崩，
+  实际训练一定 OOM。此前按「allocated 7,435 < 关 EDA 后 8,171 空闲」就判可行是**错的**——
+  torch 真正向 CUDA 索要的是 reserved，不是 allocated。
+- B 组 reserved 7,728 MB，关 EDA 后总量可抬到约 8,171 MB，**余量约 460 MB**。
+- C 组余量约 1.8 GB，最稳，但 r=8 使可训练参数减半（5.9M）。
+
+**B 组的一个硬约束**：现有训练集最长样本 **1,383 token > 1,280**，会被截断。
+处置：把那条样本拆分或改写短一点，**不要为它上 A 组**。
+
+**统一配置项（三组共享）**：4bit nf4 + double_quant、gradient checkpointing、
+batch 1、gradient_accumulation 4、**ViT 冻结（实测 209.8 M 参数）**、8bit AdamW。
+
+**实测附注**：三组 loss 均 10.6~10.8（随机 token 输入下的正常量级，不代表训练质量）；
+A 组 fwd 2.9s/bwd 8.1s，B 组 fwd 1.1s/bwd 9.4s，C 组 fwd 0.7s/bwd 2.1s。原始数据在 `runs/vram_4b.json`。
+
 
 ### 1.4 推理预算
 
@@ -68,6 +88,9 @@
 | **Qwen3-VL-4B (4bit)** | ~3.4 G | +0.9 G | **4.3 G** | ✅ 剩 1.7 G，舒适 |
 | Qwen2.5-VL-3B (4bit) | 2.9 G | +0.6 G | 3.5 G | ✅ 对照基线 |
 | 8B (4bit) | 6.5 G | +1.2 G | 7.7 G | ❌ 物理不可行 |
+
+**实测校正（2026-12-29，EDA 同时开着 1,065 MB 时）**：Qwen3-VL-4B 4bit 推理实际占 **3,607 MB**，
+比上表估的 4.3 G 更省；当时总占用 4,937 MB，仍空出 3.2 GB。14 题 holdout 跑完耗时 635 秒（45.3 s/题）。
 
 ### 1.5 资源调度铁律
 
