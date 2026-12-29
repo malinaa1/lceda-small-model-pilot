@@ -328,7 +328,7 @@ def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, l
     for c in comps.get("items", []):
         if c.get("componentType") == "sheet":
             continue
-        des = ((c.get("props") or {}).get("Designator") or "").strip()
+        des = ((c.get("designator") or (c.get("props") or {}).get("Designator") or "").strip()
         if not des:
             continue
         res = execute_action("get_schematic_component_pins", {"designator": des}, session_id)

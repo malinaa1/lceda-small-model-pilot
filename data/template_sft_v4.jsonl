@@ -23,6 +23,9 @@
 {"id": "V023", "instruction": "做个综合一点的小模块：3.3V 稳压、一路分压采样、两个指示灯、再加钳位保护。", "target": {"template": "module_full_33_adc_led", "params": {}}}
 {"id": "V024", "instruction": "我要一块把稳压、采样、指示、保护都放一起的板子，器件多一点没关系。", "target": {"template": "module_full_33_adc_led", "params": {}}}
 {"id": "V025", "instruction": "帮我把 3.3V 电源、ADC 分压前端、电源灯和钳位二极管整合成一个模块。", "target": {"template": "module_full_33_adc_led", "params": {}}}
+{"id": "V040", "instruction": "我要测一个 12V 的电压，不能直接进 ADC，帮我用电阻分压弄到 1.5V，再滤一下。", "target": {"template": "resistor_divider_rc", "params": {}}}
+{"id": "V041", "instruction": "24V 要分到 3V 做电压检测，两颗电阻分压再并个电容滤一下。", "target": {"template": "resistor_divider_rc", "params": {"vin_net": "VIN24", "vout_net": "TAP3V"}}}
+{"id": "V042", "instruction": "电池电压采样电路，高压串两颗电阻降到低压给单片机读，分压比按 8 比 1 设计。", "target": {"template": "resistor_divider_rc", "params": {}}}
 {"id": "V026", "instruction": "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。", "target": {"template": "single_ldo_with_indicator", "params": {"vout_net": "V1V8"}}}
 {"id": "V027", "instruction": "把 12V 稳成 5V，加滤波和指示灯，输入网络叫 VIN12。", "target": {"template": "single_ldo_with_indicator", "params": {"vin_net": "VIN12", "vout_net": "V5V0"}}}
 {"id": "V028", "instruction": "5V 降到 3.3V 再降到 1.2V 的级联稳压，末端加灯。", "target": {"template": "cascade_ldo_5v_33_25", "params": {"vout_net": "V1V2"}}}

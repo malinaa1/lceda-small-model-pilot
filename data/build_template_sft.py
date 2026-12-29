@@ -95,6 +95,15 @@ ROWS = [
     ("V025", "帮我把 3.3V 电源、ADC 分压前端、电源灯和钳位二极管整合成一个模块。",
      T("module_full_33_adc_led")),
 
+    # ---------- resistor_divider_rc（H02 族：单级分压 + 抽头滤波）----------
+    # 措辞刻意与 holdout H02 拉开距离，避免"背原句"而不是"认拓扑"。
+    ("V040", "我要测一个 12V 的电压，不能直接进 ADC，帮我用电阻分压弄到 1.5V，再滤一下。",
+     T("resistor_divider_rc")),
+    ("V041", "24V 要分到 3V 做电压检测，两颗电阻分压再并个电容滤一下。",
+     T("resistor_divider_rc", vin_net="VIN24", vout_net="TAP3V")),
+    ("V042", "电池电压采样电路，高压串两颗电阻降到低压给单片机读，分压比按 8 比 1 设计。",
+     T("resistor_divider_rc")),
+
     # ---------- 参数变体（考验"只改值不改结构"）----------
     ("V026", "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。",
      T("single_ldo_with_indicator", vout_net="V1V8")),
@@ -160,8 +169,13 @@ def main() -> int:
     lib_gap = {  # 库里没有、只能 refuse 的模板族
         "breath555_typec_liion", "dual_led_555_pot", "liion_charger_3v3_guard",
         "f405_min_system", "mcu_dual_relay_isolation", "sensor_acquire_board",
-        "resistor_divider_rc", "dual_channel_adc_front", "ldo_with_enable_softstart",
+        "dual_channel_adc_front", "ldo_with_enable_softstart",
     }
+    # 防漂移：这份清单靠手工维护，每补一个模板入库就必须同步减一项。
+    # 一旦某个 id 其实已在库里，说明清单过期 —— 直接报错逼着改，而不是让新模板白丢样本。
+    stale = sorted(lib_gap & lib_ids)
+    if stale:
+        raise SystemExit(f"lib_gap 已过期，这些模板其实已在库中，请从 lib_gap 移除：{stale}")
 
     seen_inst = set()
     out, bad = [], []
