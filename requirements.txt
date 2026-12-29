@@ -1,0 +1,19 @@
+# LCEDA Small Model Pilot 实测依赖
+# 环境：Windows 11 + RTX 4060 Laptop 8G（4bit nf4 量化，allocated 2.92G / reserved 4.23G）
+#
+# 说明：
+#   - 下列版本为实测通过版本，非最低要求
+#   - 如无 NVIDIA GPU，删掉 --extra-index-url 与两个 +cu128 后缀即可装 CPU 版
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+transformers==4.57.6
+peft==0.18.0
+accelerate==1.10.1
+bitsandbytes==0.51.0
+datasets==4.7.0
+tokenizers==0.22.2
+safetensors==0.8.0
+numpy==2.2.6
+pillow==11.3.0

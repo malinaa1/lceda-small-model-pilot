@@ -28,9 +28,18 @@
 ```bash
 git clone https://github.com/malinaa1/lceda-small-model-pilot.git
 cd lceda-small-model-pilot
-python -m venv .venv && .venv/Scripts/activate    # Windows
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+# source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
+
+> `requirements.txt` 里 pin 的是实测通过的版本（RTX 4060 Laptop 8G）。
+> 无 NVIDIA GPU 时删掉 `--extra-index-url` 与两个 `+cu128` 后缀即可装 CPU 版。
 
 ### 配置工程
 
