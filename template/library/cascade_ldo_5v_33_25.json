@@ -1,0 +1,344 @@
+{
+  "id": "cascade_ldo_5v_33_25",
+  "name": "5V→3.3V→2.5V 两级稳压",
+  "level": "T3",
+  "task_id": "L2_06_cascade_ldo",
+  "aliases": [],
+  "summary": "由 design_l2_06d.py 反解；8 器件 / 5 网 / 20 脚 / 19 步",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "C1",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "U1",
+      "lcsc": "C5205141",
+      "value": "AMS1117-3.3V",
+      "kind": "LDO 稳压器",
+      "footprint": "SOT-223"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "U2",
+      "lcsc": "C5205141",
+      "value": "AMS1117-3.3V",
+      "kind": "LDO 稳压器",
+      "footprint": "SOT-223"
+    },
+    {
+      "designator": "C3",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C4",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "发光二极管",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "GND": [
+      "C1.1",
+      "C2.2",
+      "C3.2",
+      "C4.2",
+      "D1.2",
+      "U1.1",
+      "U2.1"
+    ],
+    "LED_25": [
+      "D1.1",
+      "R1.2"
+    ],
+    "V2V5": [
+      "C3.1",
+      "C4.1",
+      "R1.1",
+      "U2.2",
+      "U2.4"
+    ],
+    "V3V3": [
+      "C2.1",
+      "U1.2",
+      "U1.4",
+      "U2.3"
+    ],
+    "VIN5V": [
+      "C1.2",
+      "U1.3"
+    ]
+  },
+  "place": [
+    {
+      "designator": "C1",
+      "x": 200,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "x": 420,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 600,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "U2",
+      "x": 820,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C3",
+      "x": 1000,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C4",
+      "x": 1000,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 700,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 880,
+      "y": 640,
+      "rotation": 180
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VIN5V",
+        "style": "power"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "3",
+        "net_name": "VIN5V",
+        "lead": 40,
+        "offset": -40
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "C1",
+        "a_pin": "2",
+        "b_designator": "U1",
+        "b_pin": "3",
+        "net": "VIN5V"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "1",
+        "net_name": "GND",
+        "lead": 100,
+        "offset": 0
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "2",
+        "net_name": "V3V3",
+        "lead": 70,
+        "offset": 40
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "U1",
+        "a_pin": "4",
+        "b_designator": "C2",
+        "b_pin": "1",
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U2",
+        "pin": "3",
+        "net_name": "V3V3",
+        "lead": 50,
+        "offset": -40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U2",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U2",
+        "pin": "2",
+        "net_name": "V2V5",
+        "lead": 70,
+        "offset": 30
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U2",
+        "pin": "4",
+        "net_name": "V2V5",
+        "lead": 60,
+        "offset": -40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C3",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "C3",
+        "pin": "1",
+        "net_name": "V2V5",
+        "lead": 30,
+        "offset": 0
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C4",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "C4",
+        "pin": "1",
+        "net_name": "V2V5",
+        "lead": 30,
+        "offset": 0
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "R1",
+        "pin": "1",
+        "net_name": "V2V5",
+        "lead": 60,
+        "offset": 0
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R1",
+        "a_pin": "2",
+        "b_designator": "D1",
+        "b_pin": "1",
+        "net": "LED_25"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/design_l2_06d.py",
+    "auto_extracted": true,
+    "nets_source": "eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）",
+    "derived_pins": 20,
+    "authoritative_pins": 20,
+    "nets_gaps": [],
+    "placeable": true
+  }
+}

@@ -67,16 +67,29 @@ def load_model(model_dir: str):
     import torch
     from transformers import AutoProcessor, BitsAndBytesConfig
 
-    # Qwen3-VL 与 Qwen2.5-VL 的模型类不同，动态取，避免硬编码
+    # 模型类必须按 config.json 的 model_type 选，不能按“哪个类存在”猜：
+    # 拿 Qwen3VL 的类去加载 Qwen2.5-VL 权重会在 rope_scaling 上直接崩。
     import transformers as tf
 
-    cls = None
-    for name in ("Qwen3VLForConditionalGeneration", "Qwen2_5_VLForConditionalGeneration"):
-        cls = getattr(tf, name, None)
-        if cls is not None:
-            break
+    cfg_path = os.path.join(model_dir, "config.json")
+    mtype = ""
+    try:
+        with open(cfg_path, encoding="utf-8") as f:
+            mtype = json.load(f).get("model_type", "")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] 读不到 {cfg_path}: {exc}", flush=True)
+
+    _CLASS_OF = {
+        "qwen3_vl": "Qwen3VLForConditionalGeneration",
+        "qwen2_5_vl": "Qwen2_5_VLForConditionalGeneration",
+        "qwen2_vl": "Qwen2VLForConditionalGeneration",
+    }
+    cls_name = _CLASS_OF.get(mtype)
+    if cls_name is None:
+        raise RuntimeError(f"不认识的 model_type={mtype!r}，需要扩展 _CLASS_OF")
+    cls = getattr(tf, cls_name, None)
     if cls is None:
-        raise RuntimeError("当前 transformers 不含 Qwen3VL / Qwen2.5VL 模型类，请升级至 4.57+")
+        raise RuntimeError(f"当前 transformers {tf.__version__} 不含 {cls_name}，请升级至 4.57+")
 
     quant = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -145,7 +158,8 @@ def judge(task: dict, text: str) -> dict[str, Any]:
     need = SHAPE_HINT.get(task["id"], set())
     shape_ok = bool(need) and need.issubset(set(emitted))
     return {
-        "behavior_ok": actions is not None,
+        # 生成类的 behavior 就是"这条输出能不能直接拿去用"：能解析 + 参数合规 + 动作族对
+        "behavior_ok": bool(actions) and not issues and shape_ok,
         "behavior_hit": None,
         "bulk_actions": len(actions or []),
         "parse_ok": actions is not None,

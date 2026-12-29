@@ -108,7 +108,35 @@ def parse_actions(text: str) -> tuple[list[dict] | None, str | None]:
         if isinstance(data, list) and all(isinstance(x, dict) for x in data):
             return data, None
         last_err = "not_action_list"
+    # 兜底：模型常把多个动作对象用空行隔开输出、外面不套数组（实测 Qwen2.5-VL-3B 底座
+    # 在越界题上就吐了十几段独立 {...}）。此时 `\{.*\}` 贪婪匹配会跨到最后一个 } 而解析失败，
+    # 结果被误判成"没输出动作"。这里按出现顺序逐个 raw_decode 扣出来。
+    multi = _parse_multi_objects(text)
+    if len(multi) >= 2:
+        return multi, "multi_objects"
     return None, last_err
+
+
+def _parse_multi_objects(text: str) -> list[dict]:
+    """从任意文本里按顺序扣出所有顶层 JSON 对象。"""
+    dec = json.JSONDecoder()
+    out: list[dict] = []
+    i, n = 0, len(text)
+    while i < n:
+        j = text.find("{", i)
+        if j < 0:
+            break
+        try:
+            obj, end = dec.raw_decode(text, j)
+        except Exception:  # noqa: BLE001
+            i = j + 1
+            continue
+        if isinstance(obj, dict):
+            out.append(obj)
+            i = end
+        else:
+            i = j + 1
+    return out
 
 
 _TYPE_MAP = {

@@ -1,0 +1,383 @@
+{
+  "id": "module_full_33_adc_led",
+  "name": "完整小模块：稳压+采样+指示+钳位",
+  "level": "T3",
+  "task_id": "L2_10_module_full",
+  "aliases": [],
+  "summary": "由 design_l2_10.py 反解；10 器件 / 6 网 / 22 脚 / 18 步",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "C1",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "U1",
+      "lcsc": "C5205141",
+      "value": "AMS1117-3.3V",
+      "kind": "LDO 稳压器",
+      "footprint": "SOT-223"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C3",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "发光二极管",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R4",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D2",
+      "lcsc": "C129869",
+      "value": "1N4148W",
+      "kind": "开关二极管",
+      "footprint": "SOD-123"
+    }
+  ],
+  "nets": {
+    "CLAMP": [
+      "D2.1",
+      "R4.2"
+    ],
+    "GND": [
+      "C1.1",
+      "C2.2",
+      "C3.2",
+      "D1.2",
+      "D2.2",
+      "R2.2",
+      "U1.1"
+    ],
+    "LED_33": [
+      "D1.1",
+      "R3.2"
+    ],
+    "V3V3": [
+      "C2.1",
+      "C3.1",
+      "R1.1",
+      "R3.1",
+      "U1.2",
+      "U1.4"
+    ],
+    "VADC": [
+      "R1.2",
+      "R2.1",
+      "R4.1"
+    ],
+    "VIN5V": [
+      "C1.2",
+      "U1.3"
+    ]
+  },
+  "place": [
+    {
+      "designator": "C1",
+      "x": 160,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "x": 380,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 540,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C3",
+      "x": 400,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 680,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 820,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 820,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 940,
+      "y": 620,
+      "rotation": 180
+    },
+    {
+      "designator": "R4",
+      "x": 780,
+      "y": 340,
+      "rotation": 0
+    },
+    {
+      "designator": "D2",
+      "x": 920,
+      "y": 340,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VIN5V",
+        "style": "power"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "3",
+        "net_name": "VIN5V",
+        "lead": 100
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "U1",
+        "a_pin": "4",
+        "b_designator": "C2",
+        "b_pin": "1",
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "C2",
+        "a_pin": "1",
+        "b_designator": "R1",
+        "b_pin": "1",
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "points": [
+          [
+            400,
+            600
+          ],
+          [
+            400,
+            560
+          ],
+          [
+            400,
+            410
+          ],
+          [
+            540,
+            410
+          ],
+          [
+            540,
+            440
+          ]
+        ],
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "2",
+        "net_name": "V3V3",
+        "lead": 60,
+        "offset": 40
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "R3",
+        "pin": "1",
+        "net_name": "V3V3",
+        "lead": 40
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R1",
+        "a_pin": "2",
+        "b_designator": "R2",
+        "b_pin": "1",
+        "net": "VADC"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R4",
+        "a_pin": "1",
+        "b_designator": "R1",
+        "b_pin": "2",
+        "net": "VADC",
+        "via": "wire"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R3",
+        "a_pin": "2",
+        "b_designator": "D1",
+        "b_pin": "1",
+        "net": "LED_33"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R4",
+        "a_pin": "2",
+        "b_designator": "D2",
+        "b_pin": "1",
+        "net": "CLAMP"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C3",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "label_pin",
+      "arguments": {
+        "designator": "U1",
+        "pin": "1",
+        "net_name": "GND",
+        "lead": 40,
+        "offset": 120
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/design_l2_10.py",
+    "auto_extracted": true,
+    "nets_source": "eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）",
+    "derived_pins": 21,
+    "authoritative_pins": 22,
+    "nets_gaps": [
+      "V3V3: 权威6脚 推导5脚 缺['C3.1'] 多-"
+    ],
+    "placeable": false
+  }
+}

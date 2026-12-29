@@ -1,0 +1,213 @@
+{
+  "id": "two_stage_rc_lowpass",
+  "name": "两级 RC 低通滤波",
+  "level": "T2",
+  "task_id": "L2_04_two_stage_rc",
+  "aliases": [],
+  "summary": "由 design_l2_04.py 反解；6 器件 / 5 网 / 12 脚 / 9 步",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "R1",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C1",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "发光二极管",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "GND": [
+      "C1.2",
+      "C2.2",
+      "D1.2"
+    ],
+    "N1": [
+      "R1.2",
+      "R2.1"
+    ],
+    "N2": [
+      "C1.1",
+      "R2.2",
+      "R3.1"
+    ],
+    "N3": [
+      "C2.1",
+      "D1.1",
+      "R3.2"
+    ],
+    "VIN5V": [
+      "R1.1"
+    ]
+  },
+  "place": [
+    {
+      "designator": "R1",
+      "x": 280,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 420,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "x": 560,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 700,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 840,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 1000,
+      "y": 460,
+      "rotation": 180
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "1",
+        "net_name": "VIN5V",
+        "style": "power"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R1",
+        "a_pin": "2",
+        "b_designator": "R2",
+        "b_pin": "1",
+        "net": "N1"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R2",
+        "a_pin": "2",
+        "b_designator": "C1",
+        "b_pin": "1",
+        "net": "N2"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R3",
+        "a_pin": "1",
+        "b_designator": "C1",
+        "b_pin": "1",
+        "net": "N2"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R3",
+        "a_pin": "2",
+        "b_designator": "C2",
+        "b_pin": "1",
+        "net": "N3"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "D1",
+        "a_pin": "1",
+        "b_designator": "C2",
+        "b_pin": "1",
+        "net": "N3"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/design_l2_04.py",
+    "auto_extracted": true,
+    "nets_source": "eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）",
+    "derived_pins": 12,
+    "authoritative_pins": 12,
+    "nets_gaps": [],
+    "placeable": true
+  }
+}

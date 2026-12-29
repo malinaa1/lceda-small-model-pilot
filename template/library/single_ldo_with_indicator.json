@@ -1,0 +1,76 @@
+{
+  "id": "single_ldo_with_indicator",
+  "name": "单级 LDO 稳压 + LED 电源指示",
+  "level": "T1",
+  "aliases": [
+    "5V转3.3V",
+    "AMS1117降压",
+    "LDO带指示灯",
+    "3.3V稳压模块",
+    "电源指示",
+    "单级稳压"
+  ],
+  "summary": "5V 输入经 AMS1117-3.3V 降到 3.3V，输入侧一颗 100nF 去耦、输出侧一颗 100nF 去耦，3.3V 经 1k 限流点亮一颗红色 LED 作电源指示。",
+  "slots": {
+    "vin_net": {"type": "net", "default": "VIN5V", "desc": "输入网络名"},
+    "vout_net": {"type": "net", "default": "V3V3", "desc": "输出网络名"},
+    "led_net": {"type": "net", "default": "LED_NET", "desc": "限流电阻到 LED 中间网络"},
+    "gnd_net": {"type": "net", "default": "GND", "desc": "地网络名"}
+  },
+  "bom": [
+    {"designator": "C1", "lcsc": "C183163", "value": "100nF", "role": "输入去耦", "footprint": "0603"},
+    {"designator": "U1", "lcsc": "C5205141", "value": "AMS1117-3.3V", "role": "LDO 稳压器", "footprint": "SOT-223"},
+    {"designator": "C2", "lcsc": "C183163", "value": "100nF", "role": "输出去耦", "footprint": "0603"},
+    {"designator": "R1", "lcsc": "C5879572", "value": "1k", "role": "LED 限流", "footprint": "0603"},
+    {"designator": "D1", "lcsc": "C2286", "value": "红色LED", "role": "电源指示", "footprint": "0603"}
+  ],
+  "nets": {
+    "VIN5V": ["C1.2", "U1.3"],
+    "GND": ["C1.1", "U1.1", "C2.2", "D1.2"],
+    "V3V3": ["U1.2", "U1.4", "C2.1", "R1.1"],
+    "LED_NET": ["R1.2", "D1.1"]
+  },
+  "pin_notes": {
+    "U1": {
+      "1": "ADJ/VSS → GND",
+      "2": "Vout → 3.3V",
+      "3": "Vin → 5V",
+      "4": "Vout（第二输出脚，与 2 同网）"
+    },
+    "D1": {
+      "note": "必须 rotation=180。实测 rot=0 时 C2286 的 2 脚（阴极）在左，会把阳极悬空、把 LED_NET 接到阴极，电气反接"
+    }
+  },
+  "place": [
+    {"designator": "C1", "x": 300, "y": 500, "rotation": 0},
+    {"designator": "U1", "x": 600, "y": 500, "rotation": 0},
+    {"designator": "C2", "x": 760, "y": 500, "rotation": 0},
+    {"designator": "R1", "x": 900, "y": 500, "rotation": 0},
+    {"designator": "D1", "x": 1050, "y": 500, "rotation": 180}
+  ],
+  "steps": [
+    {"action": "attach_port", "arguments": {"designator": "C1", "pin": "2", "net_name": "VIN5V", "style": "power"}},
+    {"action": "attach_port", "arguments": {"designator": "C1", "pin": "1", "net_name": "GND", "style": "gnd"}},
+    {"action": "connect_pins", "arguments": {"a_designator": "C1", "a_pin": "2", "b_designator": "U1", "b_pin": "3", "net": "VIN5V"}},
+    {"action": "label_pin", "arguments": {"designator": "U1", "pin": "1", "net_name": "GND", "lead": 60, "offset": 0}},
+    {"action": "label_pin", "arguments": {"designator": "U1", "pin": "2", "net_name": "V3V3", "lead": 40, "offset": 40}},
+    {"action": "connect_pins", "arguments": {"a_designator": "U1", "a_pin": "4", "b_designator": "C2", "b_pin": "1", "net": "V3V3"}},
+    {"action": "connect_pins", "arguments": {"a_designator": "C2", "a_pin": "1", "b_designator": "R1", "b_pin": "1", "net": "V3V3"}},
+    {"action": "connect_pins", "arguments": {"a_designator": "R1", "a_pin": "2", "b_designator": "D1", "b_pin": "1", "net": "LED_NET"}},
+    {"action": "attach_port", "arguments": {"designator": "C2", "pin": "2", "net_name": "GND", "style": "gnd"}},
+    {"action": "attach_port", "arguments": {"designator": "D1", "pin": "2", "net_name": "GND", "style": "gnd"}}
+  ],
+  "layout_notes": [
+    "主链水平排 y=500：C1(300) U1(600) C2(760) R1(900) D1(1050)，跨度 750，在 A4 可用区 x∈[40,1130] 内",
+    "U1 三个左侧引脚间距只有 10，必须靠 lead+offset（GND lead 60/offset 0、V3V3 lead 40/offset 40）拉开标签，直接对脚延线会短路",
+    "R1→D1 段最靠右，D1 rot180 让阳极朝左接 LED_NET、阴极朝右接 GND"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/l2_ldo.py",
+    "evidence_image": "runs/shots/l2_ldo_pass.png",
+    "netlist_check": "12/12 脚精确归网",
+    "gates": "PASS",
+    "layout_check": "未跑（早期脚本，早于 layout_check 九项尺子）"
+  }
+}

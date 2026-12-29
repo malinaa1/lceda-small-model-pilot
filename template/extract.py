@@ -1,0 +1,245 @@
+"""从已验证的设计脚本自动反解出模板库条目。
+
+为什么能自动反解：
+    design_*.py 的两个常量 PARTS/PLACE（器件+坐标）和 STEPS（语义动作）已经把
+    一个电路说全了。而 STEPS 里 attach_port / connect_pins / label_pin 三类的
+    (net_name, designator, pin) 三元组**完整覆盖所有连接**，所以网表可以推导出来。
+    实测核对 design_l2_03.py 推导结果与其 WANT 一致（12/12 脚）。
+
+安全：全程 ast 静态求值，**不 exec 任何脚本**（脚本顶层有 `sid = sys.argv[1]`，
+直接 import 会 IndexError，更别说跑起来会动真实画布）。
+
+用法：
+    python template/extract.py            # 扫全部 design 脚本，写入 library/
+    python template/extract.py --dry-run  # 只打印不写盘
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+LCSC_INFO = {
+    "C5879572": ("0603电阻", "电阻", "0603"),
+    "C365230": ("0805电阻", "电阻", "0805"),
+    "C183163": ("100nF", "电容", "0603"),
+    "C2286": ("红色LED", "发光二极管", "0603"),
+    "C5205141": ("AMS1117-3.3V", "LDO 稳压器", "SOT-223"),
+    "C129869": ("1N4148W", "开关二极管", "SOD-123"),
+}
+
+# 脚本文件名 → (模板 id, 级别, 中文名, 对应的 l2_tasks.json 题目 id)
+# 网表不靠 steps 推导（add_wire 一笔画里没有引脚信息，会漏脚），
+# 一律取 l2_tasks.json 里人工核对过的 sch_net_pins 断言作权威数据。
+SCRIPT_META = {
+    "design_l2_03.py": ("diode_or_gate", "T2", "二极管或门 + LED 指示", "L2_03_diode_or_gate"),
+    "design_l2_04.py": ("two_stage_rc_lowpass", "T2", "两级 RC 低通滤波", "L2_04_two_stage_rc"),
+    "design_l2_05b.py": ("dual_led_state_delay", "T2", "双路 LED 状态指示 + RC 延时", "L2_05_dual_led_state"),
+    "design_l2_06d.py": ("cascade_ldo_5v_33_25", "T3", "5V→3.3V→2.5V 两级稳压", "L2_06_cascade_ldo"),
+    "design_l2_07d.py": ("protect_chain_clamp", "T2", "反接保护 + 钳位 + 滤波", "L2_07_protect_chain"),
+    "design_l2_08f.py": ("three_tap_divider", "T3", "五电阻三级分压抽头", "L2_08_three_tap_divider"),
+    # l2_09 用的是 PLACE + WIRES + PORTS（add_wire 一笔画范式），与语义动作 steps 不兼容，暂不反解
+    "design_l2_10.py": ("module_full_33_adc_led", "T3", "完整小模块：稳压+采样+指示+钳位", "L2_10_module_full"),
+}
+
+L2_TASKS = json.loads((ROOT / "eval" / "l2_tasks.json").read_text(encoding="utf-8"))
+
+
+def authoritative_nets(task_id: str) -> dict[str, list[str]]:
+    """从 l2_tasks.json 的 sch_net_pins 断言取权威网表。"""
+    task = next((t for t in L2_TASKS if t["id"] == task_id), None)
+    if task is None:
+        return {}
+    out: dict[str, list[str]] = {}
+    for a in task.get("assertions", []):
+        if a.get("type") == "sch_net_pins":
+            out[a["net"]] = sorted(a["pins"])
+    return dict(sorted(out.items()))
+
+# 数据来源不明的（无 PARTS/PLACE 或 steps 不全）跳过，不硬凑
+_LCSC_RE = re.compile(r"^C\d{3,}$")
+
+
+def _ev(node: ast.AST, env: dict):
+    """只对字面量/Name/List/Tuple/Dict/负数求值，绝不调用任何函数。"""
+    if isinstance(node, ast.Name):
+        if node.id not in env:
+            raise ValueError(f"未定义常量 {node.id}")
+        return env[node.id]
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, ast.List):
+        return [_ev(e, env) for e in node.elts]
+    if isinstance(node, ast.Tuple):
+        return tuple(_ev(e, env) for e in node.elts)
+    if isinstance(node, ast.Dict):
+        return {_ev(k, env): _ev(v, env) for k, v in zip(node.keys, node.values)}
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        return -_ev(node.operand, env)
+    raise ValueError(f"不支持的 AST 节点 {type(node).__name__}")
+
+
+def parse_script(path: Path) -> dict | None:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    env: dict = {}
+    targets: dict[str, ast.AST] = {}
+
+    # 第一趟：建常量表。注意这些脚本普遍写的是元组解包
+    #     AMS, C100N, R10K, LED = "C5205141", "C183163", "C5879572", "C2286"
+    # 只认单 Name 目标会把料号全漏掉（首版就是这么跳过全部 8 个脚本的）。
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        tgt = node.targets[0]
+        if isinstance(tgt, ast.Name):
+            if tgt.id in {"PLACE", "STEPS", "PARTS"}:
+                targets[tgt.id] = node.value
+                continue
+            try:
+                env[tgt.id] = _ev(node.value, env)
+            except Exception:  # noqa: BLE001
+                continue
+        elif isinstance(tgt, ast.Tuple):
+            try:
+                vals = _ev(node.value, env)
+            except Exception:  # noqa: BLE001
+                continue
+            if not isinstance(vals, (tuple, list)):
+                continue
+            for t, v in zip(tgt.elts, vals):
+                if isinstance(t, ast.Name):
+                    env[t.id] = v
+
+    if "PLACE" not in targets and "PARTS" in targets:
+        targets["PLACE"] = targets["PARTS"]
+    if "PLACE" not in targets or "STEPS" not in targets:
+        return None
+
+    parts = _ev(targets["PLACE"], env)
+    steps = _ev(targets["STEPS"], env)
+
+    place = []
+    bom = []
+    for row in parts:
+        a, b, x, y, rot = row
+        # 两种写法都存在：(lcsc, des, x, y, rot) 与 (des, lcsc, x, y, rot)
+        if _LCSC_RE.match(str(a)):
+            lcsc, des = str(a), str(b)
+        else:
+            des, lcsc = str(a), str(b)
+        place.append({"designator": des, "x": int(x), "y": int(y), "rotation": int(rot)})
+        val, kind, fp = LCSC_INFO.get(lcsc, ("?", "?", "?"))
+        bom.append({"designator": des, "lcsc": lcsc, "value": val, "kind": kind, "footprint": fp})
+
+    nets: dict[str, list[str]] = {}
+    step_objs = []
+    for name, args in steps:
+        step_objs.append({"action": name, "arguments": dict(args)})
+        if name == "attach_port":
+            pin = f"{args['designator']}.{args['pin']}"
+            nets.setdefault(args["net_name"], []).append(pin)
+        elif name == "label_pin":
+            pin = f"{args['designator']}.{args['pin']}"
+            nets.setdefault(args["net_name"], []).append(pin)
+        elif name == "connect_pins":
+            nets.setdefault(args["net"], []).append(f"{args['a_designator']}.{args['a_pin']}")
+            nets.setdefault(args["net"], []).append(f"{args['b_designator']}.{args['b_pin']}")
+
+    # 去重 + 排序，保持稳定
+    nets = {k: sorted(set(v)) for k, v in sorted(nets.items())}
+
+    return {"place": place, "bom": bom, "nets": nets, "steps": step_objs}
+
+
+def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    lib = ROOT / "template" / "library"
+    lib.mkdir(parents=True, exist_ok=True)
+    ok, skipped = 0, []
+    for fname, (tid, level, human, task_id) in SCRIPT_META.items():
+        path = ROOT / "scratch" / fname
+        if not path.exists():
+            skipped.append((fname, "文件不存在"))
+            continue
+        try:
+            data = parse_script(path)
+        except Exception as exc:  # noqa: BLE001
+            skipped.append((fname, f"{type(exc).__name__}: {exc}"))
+            continue
+        if data is None:
+            skipped.append((fname, "缺 PLACE/PARTS 或 STEPS"))
+            continue
+
+        derived = data["nets"]
+        auth = authoritative_nets(task_id)
+        depins = sum(len(v) for v in derived.values())
+        apins = sum(len(v) for v in auth.values())
+
+        # 权威网表优先；脚本推导只作交叉校验，差异必须显式打出来，不静默吞掉
+        nets = auth if auth else derived
+        diff = []
+        for net in sorted(set(auth) | set(derived)):
+            a, d = set(auth.get(net, [])), set(derived.get(net, []))
+            if a != d:
+                diff.append(f"{net}: 权威{len(a)}脚 推导{len(d)}脚 缺{sorted(a-d) or '-'} 多{sorted(d-a) or '-'}")
+
+        template = {
+            "id": tid,
+            "name": human,
+            "level": level,
+            "task_id": task_id,
+            "aliases": [],
+            "summary": f"由 {fname} 反解；{len(data['bom'])} 器件 / {len(nets)} 网 / "
+                       f"{sum(len(v) for v in nets.values())} 脚 / {len(data['steps'])} 步",
+            "slots": {},
+            "bom": data["bom"],
+            "nets": nets,
+            "place": data["place"],
+            "steps": data["steps"],
+            "verified": {
+                "date": "2026-12-28",
+                "source_script": f"scratch/{fname}",
+                "auto_extracted": True,
+                "nets_source": "eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）",
+                "derived_pins": depins,
+                "authoritative_pins": apins,
+                # 空数组 = steps 完整覆盖了权威网表，可以照 steps 直接落图。
+                # 非空 = 有连接走的是 add_wire 一笔画（脚本里在 WIRES 变量，不在 steps 里），
+                # 照 steps 落图会漏连，必须先补全。
+                "nets_gaps": diff,
+                "placeable": not diff,
+            },
+        }
+        out = lib / f"{tid}.json"
+        print(
+            f"{'[dry] ' if args.dry_run else '[write] '}{tid:<28} {len(data['bom'])}器件 "
+            f"{len(nets)}网 {sum(len(v) for v in nets.values())}脚 {len(data['steps'])}步",
+            flush=True,
+        )
+        for d in diff:
+            print(f"        差异 {d}", flush=True)
+        if not args.dry_run:
+            out.write_text(json.dumps(template, ensure_ascii=False, indent=2), encoding="utf-8")
+        ok += 1
+
+    print(f"\n成功 {ok} 个，跳过 {len(skipped)} 个", flush=True)
+    for f, why in skipped:
+        print(f"  跳过 {f}: {why}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
