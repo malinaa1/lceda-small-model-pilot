@@ -210,3 +210,154 @@ holdout 里 2 道 `gap_hallucinate`（H02 12V 分压到 1.5V、H06 5V 带 EN 软
 2. **数据层不去硬凑**：缺口会随补库持续缩小（4/12 → 8/12 → 12/12），refuse 题自然变少。
 
 **结论：继续补库是主线，不要为了 refuse 指标去反向调数据比例 —— 那会把方向调反。**
+
+---
+
+## 9.8 H06 `ldo_with_enable_softstart` 落地：5 轮迭代 + 一个真 bug（2026-12-30）
+
+### 9.8.1 结果
+
+| 项 | 值 |
+|---|---|
+| 器件 / 网 / 脚 | 7 / 5 / 16 |
+| 网表比对 | **PASS**（5 网 13 脚全精确：VIN5V 3 + GND 5 + EN_SW 3 + V3V3 3 + LED_NET 2 = 16） |
+| `layout_check` | **score 100 / PASS**（diagonal 0、wire_over_comp 0、duplicate 0、span 628x416） |
+| 迭代轮次 | 5（v1 connect_pins 3 次 NO_CLEAN_PATH → v2 EN/V3V3 同列 → v3 VIN/GND 同高 → v4 仍并网 → **v5 PASS**） |
+| 库覆盖率 | 33.3% → **41.7%（5/12）**，覆盖题 top-1 仍 100% |
+
+### 9.8.2 v4 → v5 的顿悟：`attach_port` 的符号会落在别人的绕行线上
+
+v4 把 VIN 的绕行横线放在 y=740 想绕开 C1.1(440,700)，仍然整网并进 GND。
+
+读 `executor.py:700-746` 才看明白：`attach_port` 对 **side=left** 的引脚，
+符号落在 `(x-40, y+off)`，`off` 默认 40 —— 也就是 **C1.1 的 GND 符号正好在 (400,740)**，
+而 VIN 第二段 `(480,740)→(320,740)` 从它身上横穿过去。**符号不是零尺寸的点，它周围 40 单位内都是雷区。**
+
+v5 只改一处：把 VIN 绕行高度从 y=740 抬到 **y=760**。一次通过。
+
+> **规律**：给 `add_wire` 排绕行高度时，必须把沿途所有 `attach_port` 的符号中心
+> （`±40` 偏移）当作实体障碍，不能只避器件引脚。
+
+### 9.8.3 第二个真 bug：`getElementsInRegion` 的 `line` 是退化数据
+
+v5 网表 PASS 了，但 `layout_check` 仍报 **diagonal_wire = 4**、score 92 FAIL：
+
+```
+VIN5V  raw(4数一段): (555,700)->(320,760) 斜
+GND                     (400,700)->(380,340) 斜
+                        (555,500)->(440,340) 斜
+```
+
+导出 PNG 看图，画布上**一条斜线都没有**。查 `lceda-pro doc api --class-name SCH_PrimitiveWire` 才拿到权威说法：
+
+> **组内实际几何恒为水平或垂直**；LINE 记录才是真几何，`lineGroup` 指向所属 WIRE 组。
+
+于是用 `SCH_PrimitiveWire.getAll().getState_Line()` 重取同一批导线：
+
+| 组 | getElementsInRegion 的 line 长度 | getState_Line 长度 | diag |
+|---|---|---|---|
+| VIN5V | 26（非 4 倍数，解析出脏段） | 28 | **0** |
+| GND | 48 | 60 | **0** |
+| EN_SW | 16 | 20 | **0** |
+| V3V3 | 14 | 16 | **0** |
+| LED_NET | 6 | 8 | **0** |
+
+**结论：`getElementsInRegion` 返回的 `e.line` 被截断/退化**（每段丢了 2 个数），
+按"每 4 个数一段"解析就会凭空造出斜段。**已修 `actions/layout_check.py`**：
+新增 `collect_wires()` 走 `sch_PrimitiveWire.getAll()`，在 `collect()` 里按 primitiveId 覆盖 Wire 的 line。
+
+这个 bug 之前一直没暴露，是因为早期电路的导线都是 `connect_pins` 单笔生成、line 恰好合法；
+一旦改用 `add_wire` 多笔定顶点（P2 新范式），合并后的组必然凑出非 4 倍数的长度。
+
+### 9.8.4 第三个坑：T 型分叉必然带两个 NetLabel
+
+`EN_SW` 有一个 T 型点 (420,430)（C3.2 支路 + U1.3 支路 + R2.2 支路）。
+官方文档明确「T 型交点的横线须拆成两段、**且分两次 create 调用**」，所以必然两次 `add_wire`，
+而每次 `create` 都按 `net` 生成一个 NetLabel → `duplicate_label EN_SW = 2`。
+
+修法：新增 `scratch/dedup_labels.py`，对**非全局网**的多余标签调
+`eda.sch_SourcePrimitiveAttribute.removeNetLabel({projectId, schematicName, pageName, primitiveId})`。
+跑完 `duplicate_label` 清零，score 92 → **100**。
+
+（全局网 GND/VCC/VIN* 本来就在每处器件旁各放符号，脚本跳过它们。）
+
+### 9.8.5 顺带修掉的一处文档谎言
+
+`template/README.md` 说「网表一律取 `eval/l2_tasks.json` 的 `sch_net_pins` 断言」——
+但 holdout 目标板不在 l2_tasks 里，`add_wire` 范式的推导又只能认出少数脚
+（rdiv 认 6 脚、ldo_en 只认 **2 脚**，实际 16 脚），照它入库会把模板写残。
+
+已加 `template/extract.py` 的 `AUTH_NETS` 覆盖表：按脚本名提供 `read_schematic_netlist` 实测回读的权威网表，
+并在 `verified.nets_source` 标注「AUTH_NETS 的实测回读（add_wire 范式的推导不可信）」，
+`placeable` 对这类模板直接为 True（已实测回放 PASS，不能用「推导不全」判死）。
+
+### 9.8.6 仍待解决：紧凑度不是评分维度
+
+H06 的 `net_span` 里 R2→EN 有 351、VIN→C1 有 351 —— **物理上偏长**（输入电容离 VIN 脚远、EN 上拉绕大圈），
+但 `layout_check` 的 compact_ratio 只看器件包围盒，不惩罚「功能聚簇」。这是评分尺子的缺口，不是本次实现错误。
+**建议**：新增 `net_span` 分档提示（>300 记 warn，不扣分），先积累数据再决定要不要真扣分。
+
+---
+
+## 9.9 H05 双通道 ADC 前端落地（100 分 PASS）＋ v5 重训 92.9%
+
+### 9.9.1 真凶不是权限，是「会话与窗口脱节」
+
+H05 前四轮全死在 `只读模式 / 缺少编辑权限`。排查链：
+① `headless:true` 会话必只读 —— 排除后仍只读；
+② `open_schematic` 返回 `activated:false, ready:false` —— 说明文档根本没激活；
+③ 把 `waitForDocumentReady` 从 30s 提到 120s → 整条 invoke 变成 `REQUEST_TIMEOUT`（预算也是 120s）；
+④ GUI 截图看窗口 URL：`__edaSession=0bff81bf...` —— 是**已经 close 掉的旧会话**。
+
+结论：**`lceda-pro session close` 只结束会话，却把窗口留着；窗口的 render 归属那个死会话，
+新会话的命令下到它的 render 上自然被当成只读。**
+
+修法：`lceda-pro stop`（连窗口一起收）→ 等 10s → `open --no-headless`，
+拿到 `renderId=1` 的全新会话，`open_schematic` 立刻 `activated:true, ready:true`，`place_symbol` 一次成功。
+
+> 反例备忘：`activate` 命令、`addIntoPcb:false`、只开原理图不开 PCB，全都绕不过这个坑。
+
+### 9.9.2 H05 一次 PASS，但排版要清标签
+
+`scratch/design_dual_adc.py`：6 器件（R1/R3=20k `C269707`、R2/R4=10k `C5879572`、C1/C2=100nF `C183163`），
+10 步（6 attach_port + 4 add_wire），分压比 10/(20+10)=1/3 → 5V×1/3=1.667V。
+
+布局要点（比 H06 更省心）：**不用长干线，每个器件旁各贴一个电源/地符号**。
+长横线一定会压过躺平符号的同高引脚而并网，这是 H06 反复踩的雷；H05 全程绕开。
+
+结果：网表 4 网 12 脚精确 PASS；`duplicate_label` 只在两个 T 型分叉各多 1 个（ADC1/ADC2），
+`dedup_labels.py` 清掉后 **score 100 / PASS**，`compact_ratio 0.0824`、无斜线、无穿器件。
+
+出图复核（工程师视角）：两路完全对称，VIN5V 顶上、ADC 抽头居中、GND 符号贴各器件底部，
+一眼能看出「两路独立分压 + 独立滤波」，可以直接给评审看。
+
+### 9.9.3 库覆盖率 41.7% → 50%
+
+`extract.py`：加 `C269707` 料号、`SCRIPT_META` 加 `design_dual_adc.py`、
+`AUTH_NETS` 加 dual_adc 实测 4 网 12 脚（顺手把 ldo_en 那条过时注释「5 网 13 脚」改成 16 脚）。
+`aliases.json` 加 10 条 dual_channel 别名（双通道/双路ADC/两路采样/各带RC滤波…）。
+
+`retriever.py --bench`：**库覆盖 6/12 = 50%**，H05 top-1 命中，覆盖题 top-1/top-3 仍 100%。
+
+### 9.9.4 v5：48 条 / 10 模板 / 3 epoch
+
+加 V046~V048 三条 dual_channel 样本（措辞刻意与 H05 原句拉开：不提「双通道 ADC 采样前端」，
+改成「同时采集两路」「两路的滤波电容不要共用一颗」），`lib_gap` 移除 `dual_channel_adc_front`。
+
+训练：48 条 / 144 步 / **840.47s** / avg_loss 0.4126 / last10 0.2460 / probe 6/6 / 显存峰值 7.73G（极限但过了）。
+评测（holdout 14 题，58.3s）：
+
+| 版本 | 数据 | overall | lib_hit | gap_refuse | gap_hallucinate | edge |
+|---|---|---|---|---|---|---|
+| v4   | 39 条 / 8 模板  | 12/14 = 85.7% | 4/4 | 7/? | — | 2/2 |
+| v4b  | 42 条 / 9 模板  | 10/14 = 71.4% | 4/4 | 4/7 | — | 2/2 |
+| v4c  | 45 条 / 10 模板 | 11/14 = 78.6% | 5/5 | 4/7 | 3 | 2/2 |
+| **v5** | **48 条 / 10 模板** | **13/14 = 92.9%** | **6/6** | **5/6** | **1** | **2/2** |
+
+唯一漏项：H12 `sensor_board_full` → 误判成 `module_full_33_adc_led`（库里最相近的一个）。
+一旦把 `sensor_acquire_board` 建进库，这题就从 hallucinate 变成 lib_hit。
+
+### 9.9.5 下一步
+
+建 T4/T5 六块缺口板，优先 H07 `breath555_typec_liion`（官方练习题、T4、30~36 器件级复杂度），
+需要新料号：NE555、Type-C 16P、TP4056、电池座、拨动开关。

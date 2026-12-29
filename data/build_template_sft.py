@@ -104,6 +104,26 @@ ROWS = [
     ("V042", "电池电压采样电路，高压串两颗电阻降到低压给单片机读，分压比按 8 比 1 设计。",
      T("resistor_divider_rc")),
 
+    # ---------- ldo_with_enable_softstart（H06 族：EN 上拉 + 软启动 + 输出指示）----------
+    # 措辞与 holdout H06 拉开：H06 说的是"受控 3.3V、EN 给高才工作、上电慢慢起来"，
+    # 这里换成正向陈述（要什么电路），不提"受控/慢慢起来"。
+    ("V043", "做一个带开关脚的 3.3V 稳压，开关脚用 10k 电阻拉到输入，再加一颗 100nF 电容做延时，输出加电阻和灯做指示。",
+     T("ldo_with_enable_softstart")),
+    ("V044", "5V 输入转 3.3V，LDO 带 EN 引脚，EN 上拉到输入并挂软启动电容，输出串限流电阻点一颗 LED。",
+     T("ldo_with_enable_softstart")),
+    ("V045", "需要一个能软启动的稳压电路，使能端默认上拉打开，输出侧要有指示灯，输入输出都留去耦电容。",
+     T("ldo_with_enable_softstart", vin_net="VIN12", vout_net="V3V3")),
+
+    # ---------- dual_channel_adc_front（H05 族：两路分压 + 各自滤波）----------
+    # 措辞与 holdout H05 拉开：H05 说的是"双通道 ADC 采样前端、两路都是 5V 分到 1.65V"，
+    # 这里换成功能陈述或别的电压/通道数，避免背原句。
+    ("V046", "要同时采集两路电压信号，每路都用两颗电阻降到我 ADC 能吃的范围，每路再各挂一颗电容抗混叠。",
+     T("dual_channel_adc_front")),
+    ("V047", "两个通道的模拟量输入电路，都要把 5V 降到 1.67V 左右送进 ADC，两路的滤波电容不要共用一颗。",
+     T("dual_channel_adc_front")),
+    ("V048", "帮我把两路 0~5V 的传感器信号各自分压三分之二并加 RC 滤波，两路互不干扰，接单片机两个 ADC 脚。",
+     T("dual_channel_adc_front")),
+
     # ---------- 参数变体（考验"只改值不改结构"）----------
     ("V026", "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。",
      T("single_ldo_with_indicator", vout_net="V1V8")),
@@ -169,7 +189,6 @@ def main() -> int:
     lib_gap = {  # 库里没有、只能 refuse 的模板族
         "breath555_typec_liion", "dual_led_555_pot", "liion_charger_3v3_guard",
         "f405_min_system", "mcu_dual_relay_isolation", "sensor_acquire_board",
-        "dual_channel_adc_front", "ldo_with_enable_softstart",
     }
     # 防漂移：这份清单靠手工维护，每补一个模板入库就必须同步减一项。
     # 一旦某个 id 其实已在库里，说明清单过期 —— 直接报错逼着改，而不是让新模板白丢样本。

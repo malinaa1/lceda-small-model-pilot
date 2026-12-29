@@ -26,6 +26,34 @@ SHEET = (40.0, 40.0, 1130.0, 785.0)  # 可用区 x1,y1,x2,y2
 MARGIN = 4.0
 
 
+def collect_wires(session_id: str) -> dict[str, dict[str, Any]]:
+    """权威导线几何：必须走 SCH_PrimitiveWire.getAll().getState_Line()。
+
+    实测（H06 v5，2026-12-30）：`getElementsInRegion` 返回的 `e.line`
+    会被截断/退化 —— 同一根 VIN 组在 getElementsInRegion 里是 26 个数，
+    在 getState_Line 里是 28 个数。按"每 4 个数一段"解析退化数据，
+    会解出 (555,700)->(320,760) 这种并不存在的斜段，让 diagonal_wire 假阳性。
+    官方文档明确"组内线段恒为水平或垂直"，因此斜段必然是解析错位，不是真实图元。
+    """
+    code = """
+const all = await eda.sch_PrimitiveWire.getAll();
+const out = [];
+for (const w of all) {
+  const line = w.getState_Line() || [];
+  const flat = [];
+  for (const s of line) {
+    if (Array.isArray(s)) { for (const v of s) flat.push(Number(v)); }
+    else flat.push(Number(s));
+  }
+  out.push({ id: w.getState_PrimitiveId(), net: w.getState_Net(), line: flat });
+}
+return out;
+"""
+    res = executor.invoke(session_id, code, timeout_ms=60000)
+    rows = (res.get("value") or []) if res.get("ok") else []
+    return {str(r.get("id")): r for r in rows}
+
+
 def collect(session_id: str) -> list[dict[str, Any]]:
     ws = json.loads((ROOT / "actions" / "workspace.json").read_text(encoding="utf-8"))
     ident = json.dumps(
@@ -48,7 +76,16 @@ return arr.map((e) => ({
 }));
 """ % ident
     res = executor.invoke(session_id, code, timeout_ms=60000)
-    return (res.get("value") or []) if res.get("ok") else []
+    els = (res.get("value") or []) if res.get("ok") else []
+    # 用权威导线几何覆盖 getElementsInRegion 的退化 line（见 collect_wires 文档字符串）
+    auth = collect_wires(session_id)
+    for e in els:
+        if e.get("type") == "Wire":
+            hit = auth.get(str(e.get("id")))
+            if hit:
+                e["line"] = hit["line"]
+                e["net"] = e.get("net") or hit.get("net")
+    return els
 
 
 def _segments(wire: dict[str, Any]) -> list[tuple[tuple[float, float], tuple[float, float]]]:

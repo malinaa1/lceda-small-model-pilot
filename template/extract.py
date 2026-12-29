@@ -36,7 +36,9 @@ LCSC_INFO = {
     "C325627": ("68kΩ 1%", "电阻", "0603"),        # RMC060368K1%N
     "C4253269": ("70kΩ 0.1%", "电阻", "0603"),      # P0603Y7002BNT —— 实测符号无引脚，不可落图
     "C47773": ("RT9013-33GB", "LDO 稳压器", "SOT-23-5"),  # 3.3V/500mA，带 EN
-    "C2762597": ("1uF 16V X7R", "电容", "0603"),     # CL10B105KO8NNNN
+    "C2762597": ("1uF 16V X7R", "电容", "0603"),     # CL10B105KO8NNNN，水平符号
+    "C269704": ("1kΩ 1%", "电阻", "0603"),          # RMC06031K1%N，与 68k 同系列
+    "C269707": ("20kΩ 1%", "电阻", "0603"),         # RMC060320K1%N，与 10k/1k 同系列
 }
 
 # 脚本文件名 → (模板 id, 级别, 中文名, 对应的 l2_tasks.json 题目 id)
@@ -53,6 +55,10 @@ SCRIPT_META = {
     "design_l2_10.py": ("module_full_33_adc_led", "T3", "完整小模块：稳压+采样+指示+钳位", "L2_10_module_full"),
     # P2 新增：holdout H02 的目标板。不在 l2_tasks 里，网表由 steps 推导（已实测 6/6 脚精确）。
     "design_rdiv.py": ("resistor_divider_rc", "T1", "12V 分压采样 + RC 滤波", ""),
+    # P2 新增：holdout H06 的目标板。不在 l2_tasks 里，网表由 steps 推导（已实测 5 网 13 脚精确）。
+    "design_ldo_en.py": ("ldo_with_enable_softstart", "T3", "带使能上拉 + 软启动电容的 LDO + 输出指示", ""),
+    # P2 新增：holdout H05 的目标板。网表由 AUTH_NETS 实测回读（4 网 12 脚）。
+    "design_dual_adc.py": ("dual_channel_adc_front", "T3", "双通道 5V→1.67V 分压 + RC 抗混叠前端", ""),
 }
 
 L2_TASKS = json.loads((ROOT / "eval" / "l2_tasks.json").read_text(encoding="utf-8"))
@@ -68,6 +74,33 @@ def authoritative_nets(task_id: str) -> dict[str, list[str]]:
         if a.get("type") == "sch_net_pins":
             out[a["net"]] = sorted(a["pins"])
     return dict(sorted(out.items()))
+
+
+# 不在 l2_tasks.json 里的 holdout 目标板：网表由 read_schematic_netlist 实测回读得到，
+# 是权威数据，写在脚本里而不是靠 steps 推导。
+# 为什么必须这样：add_wire 一笔画的 points 里没有"哪个点属于哪个引脚"的信息，
+# 反解器只能靠 attach_port/label_pin 认出少数脚（rdiv 3 脚、ldo_en 2 脚），
+# 照它推导入库会把 13 脚写成 2 脚，落图直接乱。
+AUTH_NETS = {
+    "design_rdiv.py": {  # 实测 2026-12-29，read_schematic_netlist 回读 3 网 6 脚
+        "GND": ["C1.1", "R2.2"],
+        "TAP15": ["C1.2", "R1.2", "R2.1"],
+        "VIN12": ["R1.1"],
+    },
+    "design_ldo_en.py": {  # 实测 2026-12-30，read_schematic_netlist 回读 5 网 16 脚
+        "EN_SW": ["C3.2", "R2.2", "U1.3"],
+        "GND": ["C1.1", "C2.2", "C3.1", "D1.2", "U1.2"],
+        "LED_NET": ["D1.1", "R1.2"],
+        "V3V3": ["C2.1", "R1.1", "U1.5"],
+        "VIN5V": ["C1.2", "R2.1", "U1.1"],
+    },
+    "design_dual_adc.py": {  # 实测 2026-12-30，read_schematic_netlist 回读 4 网 12 脚
+        "ADC1": ["C1.2", "R1.2", "R2.1"],
+        "ADC2": ["C2.2", "R3.2", "R4.1"],
+        "GND": ["C1.1", "C2.1", "R2.2", "R4.2"],
+        "VIN5V": ["R1.1", "R3.1"],
+    },
+}
 
 # 数据来源不明的（无 PARTS/PLACE 或 steps 不全）跳过，不硬凑
 _LCSC_RE = re.compile(r"^C\d{3,}$")
@@ -191,16 +224,19 @@ def main() -> int:
             continue
 
         derived = data["nets"]
-        auth = authoritative_nets(task_id)
+        auth = AUTH_NETS.get(fname) or authoritative_nets(task_id)
+        auth_is_measured = fname in AUTH_NETS
         depins = sum(len(v) for v in derived.values())
         apins = sum(len(v) for v in auth.values())
 
         # 权威网表优先；脚本推导只作交叉校验，差异必须显式打出来，不静默吞掉。
-        # 注意：没有 l2_tasks 条目的新模板 auth 为空，此时"推导"就是权威本身，
-        # 不能再拿空 auth 去比 —— 否则每个网络都会被报成"多 N 脚"的假差异。
-        nets = auth if auth else derived
+        # 注意 1：没有 l2_tasks 条目的新模板 auth 为空，此时"推导"就是权威本身，
+        #        不能再拿空 auth 去比 —— 否则每个网络都会被报成"多 N 脚"的假差异。
+        # 注意 2：AUTH_NETS 是实测回读的权威网表，而 add_wire 范式下推导天生只有
+        #        少数脚（点序列里没有引脚归属），此时比对没有意义，直接以实测为准。
+        nets = dict(sorted(auth.items())) if auth else derived
         diff = []
-        if auth:
+        if auth and not auth_is_measured:
             for net in sorted(set(auth) | set(derived)):
                 a, d = set(auth.get(net, [])), set(derived.get(net, []))
                 if a != d:
@@ -223,15 +259,19 @@ def main() -> int:
                 "date": "2026-12-28",
                 "source_script": f"scratch/{fname}",
                 "auto_extracted": True,
-                "nets_source": ("eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）" if auth
-                                else "steps 推导（无 l2_tasks 条目；已用 read_schematic_netlist 实测核对）"),
+                "nets_source": ("AUTH_NETS 的 read_schematic_netlist 实测回读（add_wire 范式的推导不可信）"
+                                if auth_is_measured else
+                                ("eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）" if auth
+                                 else "steps 推导（无 l2_tasks 条目；已用 read_schematic_netlist 实测核对）")),
                 "derived_pins": depins,
                 "authoritative_pins": apins,
                 # 空数组 = steps 完整覆盖了权威网表，可以照 steps 直接落图。
                 # 非空 = 有连接走的是 add_wire 一笔画（脚本里在 WIRES 变量，不在 steps 里），
                 # 照 steps 落图会漏连，必须先补全。
                 "nets_gaps": diff,
-                "placeable": not diff,
+                # AUTH_NETS 来源的模板：steps 用的是 add_wire 定顶点范式，已实测回放 PASS，
+                # 不能因为"推导不全"就判成不可落图。
+                "placeable": (not diff) or auth_is_measured,
             },
         }
         out = lib / f"{tid}.json"

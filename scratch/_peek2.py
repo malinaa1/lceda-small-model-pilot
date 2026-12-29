@@ -1,0 +1,7 @@
+s=open("data/build_template_sft.py",encoding="utf-8").read()
+i=s.find("lib_gap")
+print("=== lib_gap ===")
+print(s[i:i+600])
+j=s.find("V045")
+print("=== V045 附近 ===")
+print(s[max(0,j-900):j+300])

@@ -1,0 +1,386 @@
+{
+  "id": "ldo_with_enable_softstart",
+  "name": "带使能上拉 + 软启动电容的 LDO + 输出指示",
+  "level": "T3",
+  "task_id": "",
+  "aliases": [],
+  "summary": "由 design_ldo_en.py 反解；7 器件 / 5 网 / 16 脚 / 12 步",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "U1",
+      "lcsc": "C47773",
+      "value": "RT9013-33GB",
+      "kind": "LDO 稳压器",
+      "footprint": "SOT-23-5"
+    },
+    {
+      "designator": "C1",
+      "lcsc": "C2762597",
+      "value": "1uF 16V X7R",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C2762597",
+      "value": "1uF 16V X7R",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C3",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C269704",
+      "value": "1kΩ 1%",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "发光二极管",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "EN_SW": [
+      "C3.2",
+      "R2.2",
+      "U1.3"
+    ],
+    "GND": [
+      "C1.1",
+      "C2.2",
+      "C3.1",
+      "D1.2",
+      "U1.2"
+    ],
+    "LED_NET": [
+      "D1.1",
+      "R1.2"
+    ],
+    "V3V3": [
+      "C2.1",
+      "R1.1",
+      "U1.5"
+    ],
+    "VIN5V": [
+      "C1.2",
+      "R2.1",
+      "U1.1"
+    ]
+  },
+  "place": [
+    {
+      "designator": "U1",
+      "x": 600,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "x": 460,
+      "y": 700,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 800,
+      "y": 530,
+      "rotation": 0
+    },
+    {
+      "designator": "C3",
+      "x": 420,
+      "y": 400,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 900,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 340,
+      "y": 600,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 940,
+      "y": 300,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VIN5V",
+        "style": "power"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VIN5V",
+        "points": [
+          [
+            555,
+            520
+          ],
+          [
+            555,
+            700
+          ],
+          [
+            480,
+            700
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VIN5V",
+        "points": [
+          [
+            555,
+            700
+          ],
+          [
+            555,
+            760
+          ],
+          [
+            320,
+            760
+          ],
+          [
+            320,
+            600
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            440,
+            700
+          ],
+          [
+            380,
+            700
+          ],
+          [
+            380,
+            340
+          ],
+          [
+            920,
+            340
+          ],
+          [
+            920,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            555,
+            500
+          ],
+          [
+            545,
+            500
+          ],
+          [
+            545,
+            440
+          ],
+          [
+            440,
+            440
+          ],
+          [
+            440,
+            340
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            380
+          ],
+          [
+            420,
+            340
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            820,
+            530
+          ],
+          [
+            820,
+            340
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "EN_SW",
+        "points": [
+          [
+            555,
+            480
+          ],
+          [
+            555,
+            430
+          ],
+          [
+            420,
+            430
+          ],
+          [
+            420,
+            420
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "EN_SW",
+        "points": [
+          [
+            420,
+            430
+          ],
+          [
+            420,
+            600
+          ],
+          [
+            360,
+            600
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "V3V3",
+        "points": [
+          [
+            645,
+            510
+          ],
+          [
+            780,
+            510
+          ],
+          [
+            780,
+            530
+          ],
+          [
+            780,
+            560
+          ],
+          [
+            880,
+            560
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "LED_NET",
+        "points": [
+          [
+            920,
+            560
+          ],
+          [
+            960,
+            560
+          ],
+          [
+            960,
+            300
+          ]
+        ]
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/design_ldo_en.py",
+    "auto_extracted": true,
+    "nets_source": "AUTH_NETS 的 read_schematic_netlist 实测回读（add_wire 范式的推导不可信）",
+    "derived_pins": 2,
+    "authoritative_pins": 16,
+    "nets_gaps": [],
+    "placeable": true
+  }
+}

@@ -119,9 +119,9 @@
     "date": "2026-12-28",
     "source_script": "scratch/design_rdiv.py",
     "auto_extracted": true,
-    "nets_source": "steps 推导（无 l2_tasks 条目；已用 read_schematic_netlist 实测核对）",
+    "nets_source": "AUTH_NETS 的 read_schematic_netlist 实测回读（add_wire 范式的推导不可信）",
     "derived_pins": 6,
-    "authoritative_pins": 0,
+    "authoritative_pins": 6,
     "nets_gaps": [],
     "placeable": true
   }
