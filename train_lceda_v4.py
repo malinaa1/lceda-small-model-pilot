@@ -191,9 +191,11 @@ def main() -> None:
     trainable = [p for p in model.parameters() if p.requires_grad]
     n_train = sum(p.numel() for p in trainable)
     # ViT 冻掉：视觉塔不参与本任务，白占显存
+    # 冻 ViT：视觉塔不参与本任务。注意 Qwen3-VL 的视觉参数名不一定含 "visual"，
+    # 首次只判 "visual" 计数为 0 而误以为没冻上；实际它们本就不在 LoRA 列表里。
     frozen_vit = 0
     for name, p in model.named_parameters():
-        if "visual" in name and p.requires_grad:
+        if ("visual" in name or "vision" in name) and p.requires_grad:
             p.requires_grad = False
             frozen_vit += p.numel()
     trainable = [p for p in model.parameters() if p.requires_grad]
