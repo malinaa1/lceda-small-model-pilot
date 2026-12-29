@@ -71,6 +71,8 @@
     "evidence_image": "runs/shots/l2_ldo_pass.png",
     "netlist_check": "12/12 脚精确归网",
     "gates": "PASS",
-    "layout_check": "未跑（早期脚本，早于 layout_check 九项尺子）"
+    "layout_check": "未跑（早期脚本，早于 layout_check 九项尺子）",
+    "nets_gaps": [],
+    "placeable": true
   }
 }

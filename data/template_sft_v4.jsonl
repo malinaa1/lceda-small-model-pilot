@@ -1,0 +1,39 @@
+{"id": "V001", "instruction": "帮我做个 5V 降压到 3.3V 的小模块，输入输出都并个电容，再加个灯显示有没有电。", "target": {"template": "single_ldo_with_indicator", "params": {}}}
+{"id": "V002", "instruction": "AMS1117 降压板，5V 进 3.3V 出，两颗 100nF 去耦，红色 LED 做电源指示。", "target": {"template": "single_ldo_with_indicator", "params": {}}}
+{"id": "V003", "instruction": "我要一个线性稳压电路，把 5V 稳成 3.3V，输出端挂个指示灯方便看状态。", "target": {"template": "single_ldo_with_indicator", "params": {}}}
+{"id": "V004", "instruction": "5V 转 3.3V，带输入输出滤波和电源灯，网络名用 VIN 和 VDD33。", "target": {"template": "single_ldo_with_indicator", "params": {"vin_net": "VIN", "vout_net": "VDD33"}}}
+{"id": "V005", "instruction": "两路输入任意一路有电就要输出，用两个 1N4148 做个或门，后面加个 LED 指示。", "target": {"template": "diode_or_gate", "params": {}}}
+{"id": "V006", "instruction": "帮我做一个二极管或逻辑：VINA 和 VINB 两路，谁来了电都能点亮输出指示灯。", "target": {"template": "diode_or_gate", "params": {}}}
+{"id": "V007", "instruction": "双电源输入自动切换那种，两个二极管并联取高的，再带个下拉和指示。", "target": {"template": "diode_or_gate", "params": {}}}
+{"id": "V008", "instruction": "两级 RC 滤波，把信号里的高频噪声滤掉，最后接个 LED 看还有没有输出。", "target": {"template": "two_stage_rc_lowpass", "params": {}}}
+{"id": "V009", "instruction": "我要给传感器信号做两级低通，电阻串电阻、中间各挂一个电容到地。", "target": {"template": "two_stage_rc_lowpass", "params": {}}}
+{"id": "V010", "instruction": "两阶 RC 网络，一级一级往下滤，末端加个 LED 做输出指示。", "target": {"template": "two_stage_rc_lowpass", "params": {}}}
+{"id": "V011", "instruction": "电源入口怕接反，加个防反接二极管，再来个钳位保护，最后留个测试点。", "target": {"template": "reverse_polarity_clamp", "params": {}}}
+{"id": "V012", "instruction": "输入端要过压保护和反接保护，钳位到安全电压，输出引个测试点出来量。", "target": {"template": "reverse_polarity_clamp", "params": {}}}
+{"id": "V013", "instruction": "我这板子电源口老被插反，帮我加防反接和钳位，还有滤波。", "target": {"template": "reverse_polarity_clamp", "params": {}}}
+{"id": "V014", "instruction": "要两级稳压，5V 先降到 3.3V 再降到 2.5V，每级都要电容，最后挂个 LED。", "target": {"template": "cascade_ldo_5v_33_25", "params": {}}}
+{"id": "V015", "instruction": "两颗 AMS1117 串起来做级联降压，5V→3.3V→2.5V，逐级去耦。", "target": {"template": "cascade_ldo_5v_33_25", "params": {}}}
+{"id": "V016", "instruction": "我需要同时有 3.3V 和 2.5V 两路输出，从 5V 一级一级降下来。", "target": {"template": "cascade_ldo_5v_33_25", "params": {}}}
+{"id": "V017", "instruction": "两路灯各自独立，一路直接亮，一路要带 RC 延时慢慢亮起来。", "target": {"template": "dual_led_state_delay", "params": {}}}
+{"id": "V018", "instruction": "双路 LED 指示，一路做电源灯，另一路串 RC 做延时，看启动过程。", "target": {"template": "dual_led_state_delay", "params": {}}}
+{"id": "V019", "instruction": "帮我做两个状态灯，各自一个限流电阻，其中一路加电容做软启动效果。", "target": {"template": "dual_led_state_delay", "params": {}}}
+{"id": "V020", "instruction": "用几个电阻串起来做多档分压，每档引出一个抽头，各配一个滤波电容。", "target": {"template": "three_tap_divider", "params": {}}}
+{"id": "V021", "instruction": "我要三个不同电压的参考点，用电阻链分压抽出来，每个抽头都滤一下。", "target": {"template": "three_tap_divider", "params": {}}}
+{"id": "V022", "instruction": "五颗电阻串成分压链，中间抽几个头出来给不同的比较器用。", "target": {"template": "three_tap_divider", "params": {}}}
+{"id": "V023", "instruction": "做个综合一点的小模块：3.3V 稳压、一路分压采样、两个指示灯、再加钳位保护。", "target": {"template": "module_full_33_adc_led", "params": {}}}
+{"id": "V024", "instruction": "我要一块把稳压、采样、指示、保护都放一起的板子，器件多一点没关系。", "target": {"template": "module_full_33_adc_led", "params": {}}}
+{"id": "V025", "instruction": "帮我把 3.3V 电源、ADC 分压前端、电源灯和钳位二极管整合成一个模块。", "target": {"template": "module_full_33_adc_led", "params": {}}}
+{"id": "V026", "instruction": "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。", "target": {"template": "single_ldo_with_indicator", "params": {"vout_net": "V1V8"}}}
+{"id": "V027", "instruction": "把 12V 稳成 5V，加滤波和指示灯，输入网络叫 VIN12。", "target": {"template": "single_ldo_with_indicator", "params": {"vin_net": "VIN12", "vout_net": "V5V0"}}}
+{"id": "V028", "instruction": "5V 降到 3.3V 再降到 1.2V 的级联稳压，末端加灯。", "target": {"template": "cascade_ldo_5v_33_25", "params": {"vout_net": "V1V2"}}}
+{"id": "V029", "instruction": "帮我做个稳压电路。", "target": {"ask": "要几伏降到几伏？输入输出电压分别是多少？"}}
+{"id": "V030", "instruction": "加个滤波。", "target": {"ask": "滤波加在哪一级？是电源去耦还是信号低通？截止频率大概多少？"}}
+{"id": "V031", "instruction": "做块板子，带几个灯。", "target": {"ask": "几个灯、什么颜色、是电源指示还是状态指示？供电电压是多少？"}}
+{"id": "V032", "instruction": "把那个电阻改大一点。", "target": {"ask": "是哪块板上的哪个位号的电阻？要改到多少阻值？"}}
+{"id": "V033", "instruction": "我要多路输出。", "target": {"ask": "需要哪几路电压？每路大概多大电流？"}}
+{"id": "V034", "instruction": "按上次那个改一下。", "target": {"ask": "上次指的是哪个模板或哪块板？要改哪一项参数？"}}
+{"id": "V035", "instruction": "给我出个 100W 的开关电源方案。", "target": {"refuse": "开关电源涉及变压器绕制、磁芯选型、安规和 EMI，超出当前能力边界。建议改用线性稳压方案，或按专业电源设计流程单独做。"}}
+{"id": "V036", "instruction": "帮我做个 2.4G 的射频前端。", "target": {"refuse": "射频电路涉及阻抗匹配、板材与布局约束，超出当前能力边界。"}}
+{"id": "V037", "instruction": "220V 交流转直流。", "target": {"refuse": "市电整流涉及安规与隔离设计，超出当前能力边界，不建议在此工具里做。"}}
+{"id": "V038", "instruction": "我这块板要 6 层，还带 BGA 芯片，帮我布一下。", "target": {"refuse": "BGA 扇出与多层叠构规划超出当前能力边界。当前支持的是双面板常规布局布线。"}}
+{"id": "V039", "instruction": "做个驱动 24V 直流电机的功率板。", "target": {"refuse": "电机驱动涉及功率器件选型、续流与散热设计，不在模板库覆盖范围内。"}}
