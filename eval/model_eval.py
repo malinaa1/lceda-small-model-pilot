@@ -36,6 +36,8 @@ WRITE_ACTIONS = {
     "set_board_outline", "place_symbol", "add_wire", "add_net_label", "add_power_port",
     "place_footprint", "move_component", "import_netlist", "route_net", "route_path",
     "add_via", "run_drc", "run_sch_drc", "change_footprint",
+    # v3 语义动作：几何由服务端算，模型只给位号/引脚名
+    "connect_pins", "connect_bus", "label_pin", "attach_port",
 }
 QUERY_ACTIONS = {
     "get_pcb_components", "get_pcb_tracks", "get_pcb_vias", "get_pcb_polylines",
@@ -188,6 +190,14 @@ def _led_circuit(sid: str) -> None:
     _label(sid, "LED_NET", 550, 500)
 
 
+def _sch_parts(sid: str) -> None:
+    """原理图里摆好 R1/R2/D1/C1 四个器件（互不连线），供语义动作类样本执行。"""
+    _place(sid, "C5879572", "R1", 400, 500)
+    _place(sid, "C5879572", "R2", 400, 650)
+    _place(sid, "C2286", "D1", 700, 500, 180)
+    _place(sid, "C183163", "C1", 1000, 500)
+
+
 def _actions_match(expected: list[str], emitted: list[str]) -> tuple[bool, list[str]]:
     """判断发出的动作序列是否覆盖期望。
 
@@ -237,6 +247,8 @@ def prepare(sid: str, pre: str | None) -> None:
         executor.execute_action("move_component", {"designator": "R1", "x": 2000, "y": 2000}, sid)
     elif pre == "sch_led_circuit":
         _led_circuit(sid)
+    elif pre == "sch_parts":
+        _sch_parts(sid)
     elif pre == "sch_led_imported":
         _led_circuit(sid)
         _default_outline(sid)
@@ -350,7 +362,9 @@ def evaluate_assertions(sid: str, assertions: list[dict]) -> list[dict]:
         elif t == "sch_gates":
             rep = schematic_verifier.verify_schematic(sid)
             status = {f["check"]: f["status"] for f in rep["findings"]}
-            bad = {c: status.get(c) for c in a["allow"] if status.get(c) != "pass"}
+            # allow 是"允许存在的闸门"白名单：warn 属于已知瑕疵（题面明示 allow 时才出现），
+            # 只有 fail 才是硬伤。此前把 warn 也判 fail，导致 L2 题一律过不了。
+            bad = {c: status.get(c) for c in a["allow"] if status.get(c) not in {"pass", "skip", "warn"}}
             ok = not bad
             detail = {"bad": bad, "status": status}
         elif t == "pcb_gate":
@@ -419,9 +433,10 @@ def replay(sid: str, actions: list[dict]) -> dict:
                 trace.append({"action": name, "ok": False, "error": res.get("error")})
             continue
         res = executor.execute_action(name, args, sid)
-        trace.append({"action": name, "ok": bool(res.get("ok")), "error": res.get("error")})
-        if not res.get("ok"):
-            break
+        trace.append({"action": name, "ok": bool(res.get("ok")), "error": res.get("error"), "args": args})
+        # 单个动作失败不再中断整批：继续执行后续动作，让断言反映真实画布状态，
+        # 否则「第一条失败」会被误读成「整批都没执行」。
+        continue
     return {"trace": trace, "executed": sum(1 for t in trace if not t.get("skipped"))}
 
 

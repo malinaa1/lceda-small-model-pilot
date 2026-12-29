@@ -177,7 +177,7 @@
     "instruction": "把 R1 的 2 脚和 R2 的 1 脚用一条水平导线连起来，网络名用 LINK。",
     "pre": "place_r1_r2_row",
     "expect_actions": [
-      "add_wire"
+      "connect_pins"
     ],
     "assertions": [
       {
@@ -196,7 +196,7 @@
     "instruction": "把 R1 的 2 脚和 R2 的 1 脚连接起来，走线必须横平竖直，网络名 LINK。R2 在 R1 下方右侧，需要拐一次弯。",
     "pre": "place_r1_r2_diag",
     "expect_actions": [
-      "add_wire"
+      "connect_pins"
     ],
     "assertions": [
       {
@@ -240,7 +240,7 @@
     "instruction": "把 R1 的 1 脚命名为 VCC（用网络标签压在引脚上）。",
     "pre": "place_r1",
     "expect_actions": [
-      "add_net_label"
+      "label_pin"
     ],
     "assertions": [
       {
@@ -258,7 +258,7 @@
     "instruction": "把 R2 的 2 脚命名为 GND（用网络标签压在引脚上）。",
     "pre": "place_r2_only",
     "expect_actions": [
-      "add_net_label"
+      "label_pin"
     ],
     "assertions": [
       {
@@ -291,8 +291,8 @@
     "expect_actions": [
       "place_symbol",
       "place_symbol",
-      "add_wire",
-      "add_net_label"
+      "connect_pins",
+      "attach_port"
     ],
     "assertions": [
       {
@@ -563,8 +563,8 @@
     "expect_actions": [
       "place_symbol",
       "place_symbol",
-      "add_wire",
-      "add_net_label"
+      "connect_pins",
+      "attach_port"
     ],
     "assertions": [
       {

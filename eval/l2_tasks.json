@@ -1,0 +1,191 @@
+[
+  {
+    "id": "L2_01_ldo_dual_load",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做一个 5V 转 3.3V 稳压模块，料号：U1=AMS1117-3.3V(C5205141)、C1/C2=100nF(C183163)、R1=0603电阻(C5879572)、D1=红色LED(C2286)、D2=1N4148W(C129869)。坐标：C1(280,460)、U1(600,460)、C2(760,460)、R1(880,460)、D1(1030,460)旋转180度、D2(1030,620)旋转180度。连接：C1的2脚接电源符号 VIN5V、C1的1脚接 GND；C1的2脚与 U1的3脚(Vin) 连成 VIN5V；U1的1脚(ADJ/VSS) 打标签 GND（lead 60）、U1的2脚(Vout) 打标签 V3V3（lead 40、offset 40）；U1的4脚(Vout) 与 C2的1脚连成 V3V3；C2的1脚与 R1的1脚连成 V3V3；R1的2脚与 D1的1脚连成 LED_NET；C2的2脚接 GND；D1的2脚接 GND；D2的1脚与 C2的1脚连成 V3V3；D2的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "attach_port", "connect_pins", "label_pin", "label_pin",
+      "connect_pins", "connect_pins", "connect_pins", "attach_port", "attach_port",
+      "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["C1.2", "U1.3"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["C1.1", "U1.1", "C2.2", "D1.2", "D2.2"] },
+      { "type": "sch_net_pins", "net": "V3V3", "pins": ["U1.2", "U1.4", "C2.1", "R1.1", "D2.1"] },
+      { "type": "sch_net_pins", "net": "LED_NET", "pins": ["R1.2", "D1.1"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_02_divider_adc",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做一路 5V 分压采样加滤波电路，料号：R1/R2/R3=0603电阻(C5879572)、C1/C2=100nF(C183163)、D1=红色LED(C2286)。坐标：R1(300,460)、R2(420,620)、R3(560,460)、C1(700,620)、C2(840,460)、D1(1000,460)旋转180度。连接：R1的1脚接电源符号 VIN5V；R1的2脚与 R2的1脚连成 VADC；R2的2脚接 GND；R3的1脚与 R2的1脚连成 VADC；R3的2脚与 C1的1脚连成 VADC_F；C1的2脚接 GND；C2的1脚与 R1的1脚连成 VIN5V；C2的2脚接 GND；D1的1脚与 R1的1脚连成 VIN5V；D1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "connect_pins",
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["R1.1", "C2.1", "D1.1"] },
+      { "type": "sch_net_pins", "net": "VADC", "pins": ["R1.2", "R2.1", "R3.1"] },
+      { "type": "sch_net_pins", "net": "VADC_F", "pins": ["R3.2", "C1.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["R2.2", "C1.2", "C2.2", "D1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_03_diode_or_gate",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做二极管或门加 LED 指示，料号：D1/D2=1N4148W(C129869)、R1/R2=0603电阻(C5879572)、D3=红色LED(C2286)、C1=100nF(C183163)。坐标：D1(300,460)、D2(300,620)、R1(460,620)、R2(620,460)、D3(780,460)旋转180度、C1(920,620)。连接：D1的1脚接电源符号 VINA；D2的1脚接电源符号 VINB；D1的2脚与 D2的2脚连成 OR_OUT；R1的1脚与 D1的2脚连成 OR_OUT；R1的2脚接 GND；R2的1脚与 D1的2脚连成 OR_OUT；R2的2脚与 D3的1脚连成 LED_NET；D3的2脚接 GND；C1的1脚与 R2的1脚连成 OR_OUT；C1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "attach_port", "connect_pins", "connect_pins", "attach_port",
+      "connect_pins", "connect_pins", "attach_port", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VINA", "pins": ["D1.1"] },
+      { "type": "sch_net_pins", "net": "VINB", "pins": ["D2.1"] },
+      { "type": "sch_net_pins", "net": "OR_OUT", "pins": ["D1.2", "D2.2", "R1.1", "R2.1", "C1.1"] },
+      { "type": "sch_net_pins", "net": "LED_NET", "pins": ["R2.2", "D3.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["R1.2", "D3.2", "C1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_04_two_stage_rc",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做两级 RC 低通滤波，料号：R1/R2/R3=0603电阻(C5879572)、C1/C2=100nF(C183163)、D1=红色LED(C2286)。坐标：R1(280,460)、R2(420,460)、C1(560,620)、R3(700,460)、C2(840,620)、D1(1000,460)旋转180度。连接：R1的1脚接电源符号 VIN5V；R1的2脚与 R2的1脚连成 N1；R2的2脚与 C1的1脚连成 N2；C1的2脚接 GND；R3的1脚与 C1的1脚连成 N2；R3的2脚与 C2的1脚连成 N3；C2的2脚接 GND；D1的1脚与 C2的1脚连成 N3；D1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "attach_port", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["R1.1"] },
+      { "type": "sch_net_pins", "net": "N1", "pins": ["R1.2", "R2.1"] },
+      { "type": "sch_net_pins", "net": "N2", "pins": ["R2.2", "C1.1", "R3.1"] },
+      { "type": "sch_net_pins", "net": "N3", "pins": ["R3.2", "C2.1", "D1.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["C1.2", "C2.2", "D1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_05_dual_led_state",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做双路 LED 状态指示加 RC 延时，料号：R1/R2/R3=0603电阻(C5879572)、D1/D2=红色LED(C2286)、C1/C2=100nF(C183163)。坐标：R1(260,460)、D1(400,460)旋转180度、R2(540,620)、D2(680,620)旋转180度、R3(820,460)、C1(950,460)、C2(1060,620)。连接：R1的1脚接电源符号 VIN5V；R1的2脚与 D1的1脚连成 LED_A；D1的2脚接 GND；R2的1脚与 R1的1脚连成 VIN5V；R2的2脚与 D2的1脚连成 LED_B；D2的2脚接 GND；R3的1脚与 R1的1脚连成 VIN5V；R3的2脚与 C1的1脚连成 DELAY；C1的2脚接 GND；C2的1脚与 R1的1脚连成 VIN5V；C2的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "connect_pins",
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "attach_port",
+      "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["R1.1", "R2.1", "R3.1", "C2.1"] },
+      { "type": "sch_net_pins", "net": "LED_A", "pins": ["R1.2", "D1.1"] },
+      { "type": "sch_net_pins", "net": "LED_B", "pins": ["R2.2", "D2.1"] },
+      { "type": "sch_net_pins", "net": "DELAY", "pins": ["R3.2", "C1.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["D1.2", "D2.2", "C1.2", "C2.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_06_cascade_ldo",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做 5V→3.3V→2.5V 两级稳压，料号：U1/U2=AMS1117-3.3V(C5205141)、C1/C2/C3/C4=100nF(C183163)、R1=0603电阻(C5879572)、D1=红色LED(C2286)。坐标：C1(180,460)、U1(400,460)、C2(560,460)、U2(760,460)、C3(920,460)、C4(180,620)、R1(560,620)、D1(920,620)旋转180度。连接：C1的2脚接电源符号 VIN5V；C1的1脚接 GND；C1的2脚与 U1的3脚(Vin) 连成 VIN5V；U1的1脚打标签 GND（lead 60）；U1的2脚打标签 V3V3（lead 40、offset 40）；U1的4脚与 C2的1脚连成 V3V3；C2的2脚接 GND；C2的1脚与 U2的3脚(Vin) 连成 V3V3；U2的1脚接 GND；U2的2脚与 U2的4脚连成 V2V5；U2的4脚与 C3的1脚连成 V2V5；C3的2脚接 GND；C4的1脚与 C3的1脚连成 V2V5；C4的2脚接 GND；R1的1脚与 C3的1脚连成 V2V5；R1的2脚与 D1的1脚连成 LED_25；D1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "attach_port", "connect_pins", "label_pin", "label_pin",
+      "connect_pins", "attach_port", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "attach_port", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["C1.2", "U1.3"] },
+      { "type": "sch_net_pins", "net": "V3V3", "pins": ["U1.2", "U1.4", "C2.1", "U2.3"] },
+      { "type": "sch_net_pins", "net": "V2V5", "pins": ["U2.2", "U2.4", "C3.1", "C4.1", "R1.1"] },
+      { "type": "sch_net_pins", "net": "LED_25", "pins": ["R1.2", "D1.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["C1.1", "U1.1", "C2.2", "U2.1", "C3.2", "C4.2", "D1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_07_protect_chain",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做输入端反接保护加钳位加滤波，料号：D1/D2/D3=1N4148W(C129869)、R1/R2/R3=0603电阻(C5879572)、C1/C2=100nF(C183163)。坐标：D1(220,460)、D2(360,460)、D3(500,460)、R1(640,460)、R2(780,460)、R3(920,460)、C1(1050,460)、C2(1050,620)。连接：D1的1脚接电源符号 VIN5V；D1的2脚与 D2的2脚连成 VCLAMP；D2的1脚接 GND；D3的1脚与 D1的2脚连成 VCLAMP；D3的2脚与 R1的1脚连成 VPROT；R1的2脚与 R2的1脚连成 NODE_A；R2的2脚接 GND；R3的1脚与 R1的2脚连成 NODE_A；R3的2脚与 C1的1脚连成 FILT；C1的2脚接 GND；C2的1脚与 R1的1脚连成 VPROT；C2的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "connect_pins",
+      "connect_pins", "attach_port", "connect_pins", "connect_pins", "attach_port",
+      "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["D1.1"] },
+      { "type": "sch_net_pins", "net": "VCLAMP", "pins": ["D1.2", "D2.2", "D3.1"] },
+      { "type": "sch_net_pins", "net": "VPROT", "pins": ["D3.2", "R1.1", "C2.1"] },
+      { "type": "sch_net_pins", "net": "NODE_A", "pins": ["R1.2", "R2.1", "R3.1"] },
+      { "type": "sch_net_pins", "net": "FILT", "pins": ["R3.2", "C1.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["D2.1", "R2.2", "C1.2", "C2.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_08_three_tap_divider",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做五电阻三级分压抽头，料号：R1/R2/R3/R4/R5=0603电阻(C5879572)、C1/C2=100nF(C183163)、D1=红色LED(C2286)。坐标：R1(180,460)、R2(300,460)、R3(420,460)、R4(540,460)、R5(660,460)、C1(780,620)、C2(900,620)、D1(1020,460)旋转180度。连接：R1的1脚接电源符号 VIN5V；R1的2脚与 R2的1脚连TAP1；R2的2脚与 R3的1脚连 TAP2；R3的2脚接 GND；R4的1脚与 R2的1脚连 TAP1；R4的2脚与 C1的1脚连 TAP1F；C1的2脚接 GND；R5的1脚与 R3的1脚连 TAP2；R5的2脚与 C2的1脚连 TAP2F；C2的2脚接 GND；D1的1脚与 C1的1脚连 TAP1F；D1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "connect_pins", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "attach_port", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["R1.1"] },
+      { "type": "sch_net_pins", "net": "TAP1", "pins": ["R1.2", "R2.1", "R4.1"] },
+      { "type": "sch_net_pins", "net": "TAP2", "pins": ["R2.2", "R3.1", "R5.1"] },
+      { "type": "sch_net_pins", "net": "TAP1F", "pins": ["R4.2", "C1.1", "D1.1"] },
+      { "type": "sch_net_pins", "net": "TAP2F", "pins": ["R5.2", "C2.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["R3.2", "C1.2", "C2.2", "D1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_09_adc_dual_channel",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做双通道 ADC 采样前端，料号：R1/R2/R3/R4=0603电阻(C5879572)、C1/C2/C3=100nF(C183163)、D1=红色LED(C2286)。坐标：R1(180,460)、R2(300,460)、R3(420,460)、R4(540,460)、C1(660,620)、C2(780,620)、C3(900,620)、D1(1020,460)旋转180度。连接：R1的1脚接电源符号 VIN5V；R1的2脚与 R2的1脚连 CH1；R2的2脚接 GND；R3的1脚与 R1的1脚连 VIN5V；R3的2脚与 R4的1脚连 CH2；R4的2脚接 GND；C1的1脚与 R1的2脚连 CH1；C1的2脚接 GND；C2的1脚与 R3的2脚连 CH2；C2的2脚接 GND；C3的1脚与 R1的1脚连 VIN5V；C3的2脚接 GND；D1的1脚与 R1的2脚连 CH1；D1的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "connect_pins",
+      "attach_port", "connect_pins", "attach_port", "connect_pins", "attach_port",
+      "connect_pins", "attach_port", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["R1.1", "R3.1", "C3.1"] },
+      { "type": "sch_net_pins", "net": "CH1", "pins": ["R1.2", "R2.1", "C1.1", "D1.1"] },
+      { "type": "sch_net_pins", "net": "CH2", "pins": ["R3.2", "R4.1", "C2.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["R2.2", "R4.2", "C1.2", "C2.2", "C3.2", "D1.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  },
+  {
+    "id": "L2_10_module_full",
+    "category": "sch_complex",
+    "complexity": "L2",
+    "instruction": "在原理图做一个完整小模块：3.3V 稳压 + 分压采样 + 双指示 + 钳位保护，料号：U1=AMS1117-3.3V(C5205141)、C1/C2/C3=100nF(C183163)、R1/R2/R3/R4=0603电阻(C5879572)、D1=红色LED(C2286)、D2=1N4148W(C129869)。坐标：C1(180,460)、U1(400,460)、C2(560,460)、C3(180,620)、R1(700,460)、R2(820,460)、R3(940,460)、R4(1060,460)、D1(820,620)旋转180度、D2(1060,620)旋转180度。连接：C1的2脚接电源符号 VIN5V；C1的1脚接 GND；C1的2脚与 U1的3脚(Vin) 连成 VIN5V；U1的1脚打标签 GND（lead 60）；U1的2脚打标签 V3V3（lead 40、offset 40）；U1的4脚与 C2的1脚连成 V3V3；C2的2脚接 GND；C3的1脚与 C2的1脚连成 V3V3；C3的2脚接 GND；R1的1脚与 C2的1脚连成 V3V3；R1的2脚与 R2的1脚连 VADC；R2的2脚接 GND；R3的1脚与 C2的1脚连成 V3V3；R3的2脚与 D1的1脚连成 LED_33；D1的2脚接 GND；R4的1脚与 R1的2脚连 VADC；R4的2脚与 D2的1脚连 CLAMP；D2的2脚接 GND。",
+    "expect_actions": [
+      "attach_port", "attach_port", "connect_pins", "label_pin", "label_pin",
+      "connect_pins", "attach_port", "connect_pins", "attach_port", "connect_pins",
+      "connect_pins", "attach_port", "connect_pins", "connect_pins", "attach_port",
+      "connect_pins", "connect_pins", "attach_port"
+    ],
+    "assertions": [
+      { "type": "sch_net_pins", "net": "VIN5V", "pins": ["C1.2", "U1.3"] },
+      { "type": "sch_net_pins", "net": "V3V3", "pins": ["U1.2", "U1.4", "C2.1", "C3.1", "R1.1", "R3.1"] },
+      { "type": "sch_net_pins", "net": "VADC", "pins": ["R1.2", "R2.1", "R4.1"] },
+      { "type": "sch_net_pins", "net": "LED_33", "pins": ["R3.2", "D1.1"] },
+      { "type": "sch_net_pins", "net": "CLAMP", "pins": ["R4.2", "D2.1"] },
+      { "type": "sch_net_pins", "net": "GND", "pins": ["C1.1", "U1.1", "C2.2", "C3.2", "R2.2", "D1.2", "D2.2"] },
+      { "type": "sch_gates", "allow": ["sch_frame", "sch_inside_frame", "sch_component_overlap", "sch_dangling_pins", "sch_drawing_style", "sch_drc_errors", "sch_drc_duplicate_label", "sch_drc_dangling_known_issue"] }
+    ]
+  }
+]
