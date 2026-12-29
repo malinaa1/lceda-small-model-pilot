@@ -32,6 +32,11 @@ LCSC_INFO = {
     "C2286": ("红色LED", "发光二极管", "0603"),
     "C5205141": ("AMS1117-3.3V", "LDO 稳压器", "SOT-223"),
     "C129869": ("1N4148W", "开关二极管", "SOD-123"),
+    # 以下为 P2 库扩容新增，均从 EDA 库里实搜得到（非 C99 伪编号）
+    "C325627": ("68kΩ 1%", "电阻", "0603"),        # RMC060368K1%N
+    "C4253269": ("70kΩ 0.1%", "电阻", "0603"),      # P0603Y7002BNT —— 实测符号无引脚，不可落图
+    "C47773": ("RT9013-33GB", "LDO 稳压器", "SOT-23-5"),  # 3.3V/500mA，带 EN
+    "C2762597": ("1uF 16V X7R", "电容", "0603"),     # CL10B105KO8NNNN
 }
 
 # 脚本文件名 → (模板 id, 级别, 中文名, 对应的 l2_tasks.json 题目 id)
@@ -46,6 +51,8 @@ SCRIPT_META = {
     "design_l2_08f.py": ("three_tap_divider", "T3", "五电阻三级分压抽头", "L2_08_three_tap_divider"),
     # l2_09 用的是 PLACE + WIRES + PORTS（add_wire 一笔画范式），与语义动作 steps 不兼容，暂不反解
     "design_l2_10.py": ("module_full_33_adc_led", "T3", "完整小模块：稳压+采样+指示+钳位", "L2_10_module_full"),
+    # P2 新增：holdout H02 的目标板。不在 l2_tasks 里，网表由 steps 推导（已实测 6/6 脚精确）。
+    "design_rdiv.py": ("resistor_divider_rc", "T1", "12V 分压采样 + RC 滤波", ""),
 }
 
 L2_TASKS = json.loads((ROOT / "eval" / "l2_tasks.json").read_text(encoding="utf-8"))
@@ -188,13 +195,16 @@ def main() -> int:
         depins = sum(len(v) for v in derived.values())
         apins = sum(len(v) for v in auth.values())
 
-        # 权威网表优先；脚本推导只作交叉校验，差异必须显式打出来，不静默吞掉
+        # 权威网表优先；脚本推导只作交叉校验，差异必须显式打出来，不静默吞掉。
+        # 注意：没有 l2_tasks 条目的新模板 auth 为空，此时"推导"就是权威本身，
+        # 不能再拿空 auth 去比 —— 否则每个网络都会被报成"多 N 脚"的假差异。
         nets = auth if auth else derived
         diff = []
-        for net in sorted(set(auth) | set(derived)):
-            a, d = set(auth.get(net, [])), set(derived.get(net, []))
-            if a != d:
-                diff.append(f"{net}: 权威{len(a)}脚 推导{len(d)}脚 缺{sorted(a-d) or '-'} 多{sorted(d-a) or '-'}")
+        if auth:
+            for net in sorted(set(auth) | set(derived)):
+                a, d = set(auth.get(net, [])), set(derived.get(net, []))
+                if a != d:
+                    diff.append(f"{net}: 权威{len(a)}脚 推导{len(d)}脚 缺{sorted(a-d) or '-'} 多{sorted(d-a) or '-'}")
 
         template = {
             "id": tid,
@@ -213,7 +223,8 @@ def main() -> int:
                 "date": "2026-12-28",
                 "source_script": f"scratch/{fname}",
                 "auto_extracted": True,
-                "nets_source": "eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）",
+                "nets_source": ("eval/l2_tasks.json 的 sch_net_pins 断言（人工核对过）" if auth
+                                else "steps 推导（无 l2_tasks 条目；已用 read_schematic_netlist 实测核对）"),
                 "derived_pins": depins,
                 "authoritative_pins": apins,
                 # 空数组 = steps 完整覆盖了权威网表，可以照 steps 直接落图。
