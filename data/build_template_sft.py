@@ -124,6 +124,16 @@ ROWS = [
     ("V048", "帮我把两路 0~5V 的传感器信号各自分压三分之二并加 RC 滤波，两路互不干扰，接单片机两个 ADC 脚。",
      T("dual_channel_adc_front")),
 
+    # ---------- breath555_typec_liion（H07 族：Type-C 充电 + 锂电 + 555 慢闪）----------
+    # 措辞与 holdout H07 拉开：H07 说"锂电池供电的 555 呼吸灯板，要能 Type-C 充电"，
+    # 这里改成从功能点切入（充电口/电池/定时器/灯），不提"呼吸灯板"这个词。
+    ("V049", "用 NE555 做个慢速闪烁的灯，电源走 18650 电池，再给我加个 Type-C 充电口和充电管理。",
+     T("breath555_typec_liion")),
+    ("V050", "电池供电的小灯板：一节锂电、USB-C 口充电、555 定时器驱动 LED 慢慢亮灭。",
+     T("breath555_typec_liion")),
+    ("V051", "做个能充电的锂电池灯，5V 从 Type-C 进来给充电 IC，电池经开关供 555，输出点灯。",
+     T("breath555_typec_liion")),
+
     # ---------- 参数变体（考验"只改值不改结构"）----------
     ("V026", "5V 稳到 1.8V 的 LDO 模块，带电源指示，输出网络叫 V1V8。",
      T("single_ldo_with_indicator", vout_net="V1V8")),
@@ -186,8 +196,8 @@ def main() -> int:
     hold_sents = {t["instruction"].strip() for t in holdout["tasks"]}
 
     lib_ids = {p.stem for p in (ROOT / "template" / "library").glob("*.json")}
-    lib_gap = {  # 库里没有、只能 refuse 的模板族
-        "breath555_typec_liion", "dual_led_555_pot", "liion_charger_3v3_guard",
+    lib_gap = {  # 库里没有、只能 refuse 的模板族（每入库一个就删一项）
+        "dual_led_555_pot", "liion_charger_3v3_guard",
         "f405_min_system", "mcu_dual_relay_isolation", "sensor_acquire_board",
     }
     # 防漂移：这份清单靠手工维护，每补一个模板入库就必须同步减一项。

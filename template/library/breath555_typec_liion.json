@@ -1,0 +1,763 @@
+{
+  "id": "breath555_typec_liion",
+  "name": "Type-C 5V 输入 + TP4056 锂电充电 + 18650 + 555 定时闪灯",
+  "level": "T4",
+  "task_id": "",
+  "aliases": [],
+  "summary": "由 design_h07.py 反解；13 器件 / 9 网 / 39 脚 / 35 步",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "J1",
+      "lcsc": "C2997434",
+      "value": "Type-C 16P 母座",
+      "kind": "连接器",
+      "footprint": "USB-C-SMD"
+    },
+    {
+      "designator": "U1",
+      "lcsc": "C17702041",
+      "value": "TP4056",
+      "kind": "锂电充电 IC",
+      "footprint": "ESOP-8"
+    },
+    {
+      "designator": "U2",
+      "lcsc": "C504549",
+      "value": "NE555",
+      "kind": "定时器",
+      "footprint": "SOP-8"
+    },
+    {
+      "designator": "BT1",
+      "lcsc": "C6515397",
+      "value": "18650 电池座",
+      "kind": "电池座",
+      "footprint": "BAT-TH"
+    },
+    {
+      "designator": "S1",
+      "lcsc": "C22355741",
+      "value": "SS-12D00-G3",
+      "kind": "拨动开关",
+      "footprint": "SW-TH-3P"
+    },
+    {
+      "designator": "C1",
+      "lcsc": "C2762597",
+      "value": "1uF 16V X7R",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C325627",
+      "value": "68kΩ 1%",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C3",
+      "lcsc": "C2762597",
+      "value": "1uF 16V X7R",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R4",
+      "lcsc": "C5879572",
+      "value": "0603电阻",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C269704",
+      "value": "1kΩ 1%",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "发光二极管",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "DISCH": [
+      "R1.1",
+      "R2.1",
+      "U2.7"
+    ],
+    "GND": [
+      "BT1.2",
+      "BT1.4",
+      "C1.1",
+      "C2.1",
+      "C3.2",
+      "D1.2",
+      "J1.A1B12",
+      "J1.B1A12",
+      "R4.1",
+      "U1.3",
+      "U1.9",
+      "U2.1"
+    ],
+    "LED_A": [
+      "D1.1",
+      "R3.2"
+    ],
+    "PROG": [
+      "R4.2",
+      "U1.2"
+    ],
+    "PWM": [
+      "R3.1",
+      "U2.3"
+    ],
+    "TIMING": [
+      "C3.1",
+      "R2.2",
+      "U2.2",
+      "U2.6"
+    ],
+    "VBAT": [
+      "BT1.1",
+      "BT1.3",
+      "S1.1",
+      "U1.5"
+    ],
+    "VBUS": [
+      "C1.2",
+      "J1.A4B9",
+      "J1.B4A9",
+      "U1.4",
+      "U1.8"
+    ],
+    "VCC": [
+      "C2.2",
+      "R1.2",
+      "S1.2",
+      "U2.4",
+      "U2.8"
+    ]
+  },
+  "place": [
+    {
+      "designator": "J1",
+      "x": 200,
+      "y": 650,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "x": 520,
+      "y": 700,
+      "rotation": 0
+    },
+    {
+      "designator": "U2",
+      "x": 900,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "BT1",
+      "x": 250,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "S1",
+      "x": 400,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "x": 330,
+      "y": 700,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 900,
+      "y": 700,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 1050,
+      "y": 700,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 1050,
+      "y": 600,
+      "rotation": 0
+    },
+    {
+      "designator": "C3",
+      "x": 1050,
+      "y": 480,
+      "rotation": 0
+    },
+    {
+      "designator": "R4",
+      "x": 380,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 750,
+      "y": 560,
+      "rotation": 180
+    },
+    {
+      "designator": "D1",
+      "x": 640,
+      "y": 460,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "J1",
+        "pin": "A1B12",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "J1",
+        "pin": "B4A9",
+        "net_name": "VBUS",
+        "style": "power"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VBUS",
+        "points": [
+          [
+            150,
+            700
+          ],
+          [
+            130,
+            700
+          ],
+          [
+            130,
+            610
+          ],
+          [
+            150,
+            610
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            150,
+            710
+          ],
+          [
+            100,
+            710
+          ],
+          [
+            100,
+            600
+          ],
+          [
+            150,
+            600
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "4",
+        "net_name": "VBUS",
+        "style": "power",
+        "offset": 60
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "8",
+        "net_name": "VBUS",
+        "style": "power",
+        "offset": 60
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "3",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 20
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "9",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "5",
+        "net_name": "VBAT",
+        "style": "power",
+        "offset": 20
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VBUS",
+        "style": "power"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "PROG",
+        "points": [
+          [
+            475,
+            695
+          ],
+          [
+            455,
+            695
+          ],
+          [
+            455,
+            560
+          ],
+          [
+            400,
+            560
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R4",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "BT1",
+        "pin": "1",
+        "net_name": "VBAT",
+        "style": "power"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VBAT",
+        "points": [
+          [
+            230,
+            440
+          ],
+          [
+            210,
+            440
+          ],
+          [
+            210,
+            460
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "BT1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            270,
+            440
+          ],
+          [
+            290,
+            440
+          ],
+          [
+            290,
+            460
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "S1",
+        "pin": "2",
+        "net_name": "VCC",
+        "style": "power"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VBAT",
+        "points": [
+          [
+            380,
+            420
+          ],
+          [
+            360,
+            420
+          ],
+          [
+            360,
+            430
+          ],
+          [
+            210,
+            430
+          ],
+          [
+            210,
+            460
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U2",
+        "pin": "8",
+        "net_name": "VCC",
+        "style": "power",
+        "offset": 40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U2",
+        "pin": "4",
+        "net_name": "VCC",
+        "style": "power",
+        "offset": 80
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            840,
+            580
+          ],
+          [
+            820,
+            580
+          ],
+          [
+            820,
+            680
+          ],
+          [
+            900,
+            680
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "VCC",
+        "style": "power"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "2",
+        "net_name": "VCC",
+        "style": "power"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "DISCH",
+        "points": [
+          [
+            950,
+            570
+          ],
+          [
+            1000,
+            570
+          ],
+          [
+            1000,
+            700
+          ],
+          [
+            1030,
+            700
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "DISCH",
+        "points": [
+          [
+            1000,
+            600
+          ],
+          [
+            1030,
+            600
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "TIMING",
+        "points": [
+          [
+            840,
+            570
+          ],
+          [
+            700,
+            570
+          ],
+          [
+            700,
+            520
+          ],
+          [
+            1090,
+            520
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "TIMING",
+        "points": [
+          [
+            950,
+            560
+          ],
+          [
+            980,
+            560
+          ],
+          [
+            980,
+            520
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "TIMING",
+        "points": [
+          [
+            1030,
+            480
+          ],
+          [
+            1000,
+            480
+          ],
+          [
+            1000,
+            520
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "TIMING",
+        "points": [
+          [
+            1070,
+            600
+          ],
+          [
+            1090,
+            600
+          ],
+          [
+            1090,
+            520
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C3",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "PWM",
+        "points": [
+          [
+            840,
+            560
+          ],
+          [
+            770,
+            560
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "LED_A",
+        "points": [
+          [
+            730,
+            560
+          ],
+          [
+            730,
+            460
+          ],
+          [
+            660,
+            460
+          ]
+        ]
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "source_script": "scratch/design_h07.py",
+    "auto_extracted": true,
+    "nets_source": "AUTH_NETS 的 read_schematic_netlist 实测回读（add_wire 范式的推导不可信）",
+    "derived_pins": 20,
+    "authoritative_pins": 39,
+    "nets_gaps": [],
+    "placeable": true
+  }
+}

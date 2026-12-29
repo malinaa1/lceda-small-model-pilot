@@ -156,7 +156,7 @@ def report(session_id: str) -> dict[str, Any]:
     # 实测符号几何：R 水平摆放本体在两引脚之间内侧约 6 单位、上下各 8；
     # C 竖直摆放本体在两引脚之间内侧、左右各 8。
     comps = (executor.execute_action("get_schematic_components", {}, session_id).get("value") or {}).get("items") or []
-    boxes: list[tuple[str, tuple[float, float, float, float]]] = []
+    boxes: list[tuple[str, tuple[float, float, float, float], list[tuple[float, float]]]] = []
     for c in comps:
         if c.get("componentType") == "sheet":
             continue
@@ -172,15 +172,22 @@ def report(session_id: str) -> dict[str, Any]:
         ys = [p[1] for p in pts]
         span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
         if span_x >= span_y:  # 水平器件
-            boxes.append((des, (min(xs) + 6, min(ys) - 8, max(xs) - 6, max(ys) + 8)))
+            boxes.append((des, (min(xs) + 6, min(ys) - 8, max(xs) - 6, max(ys) + 8), pts))
         else:  # 竖直器件
-            boxes.append((des, (min(xs) - 8, min(ys) + 6, max(xs) + 8, max(ys) - 6)))
+            boxes.append((des, (min(xs) - 8, min(ys) + 6, max(xs) + 8, max(ys) - 6), pts))
 
     over = []
     for w in wires:
         for (x1, y1), (x2, y2) in _segments(w):
-            for des, (bx1, by1, bx2, by2) in boxes:
+            for des, (bx1, by1, bx2, by2), pins in boxes:
                 if bx1 >= bx2 or by1 >= by2:
+                    continue
+                # 端点落在该器件引脚上的线段是"接线"，不是"压过本体"：
+                # Type-C 16P 这类针脚全在同一列的连接器，引脚包围盒只有 16 单位宽的窄带，
+                # 任何接到针上的线都会落进这条带里 —— 不排除就会 100% 假阳性。
+                if any(abs(px - x1) <= 0.5 and abs(py - y1) <= 0.5 for px, py in pins):
+                    continue
+                if any(abs(px - x2) <= 0.5 and abs(py - y2) <= 0.5 for px, py in pins):
                     continue
                 if abs(x1 - x2) <= 0.5:  # 竖直线
                     if not (bx1 < x1 < bx2):
@@ -197,7 +204,7 @@ def report(session_id: str) -> dict[str, Any]:
 
     # 6. 紧凑度
     all_pts: list[tuple[float, float]] = []
-    for _, b in boxes:
+    for _, b, _pins in boxes:
         all_pts.extend([(b[0], b[1]), (b[2], b[3])])
     if all_pts:
         xs = [p[0] for p in all_pts]
