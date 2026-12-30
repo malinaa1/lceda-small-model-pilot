@@ -31,11 +31,11 @@ TRACK_W = float(os.getenv("LCEDA_TRACK_W", "10"))   # 走线宽 mil（普通信�
 PAD_HALF = 15.0
 VIA_DIA = 24.0       # 过孔外径（0.6mm 常用值）
 CLEAR = float(os.getenv("LCEDA_CLEAR", "24"))   # 铜与铜最小边距（mil）
-EDGE_MARGIN = 25.0   # 板边留空
+EDGE_MARGIN = float(os.getenv("LCEDA_EDGE_MARGIN", "55"))   # 板边留空（DRC 要求 46mil，抬到 55 才不报板边间距）
 VIA_COST = 8.0       # 一次换层 ≈ 80mil 走线的代价：真实双面板就是要靠过孔换层，不能贵到不用
 SAME_NET_COST = 0.35  # 复用同网已布通道的额外代价
 DIAG_PEN = 1.0
-TURN_COST = 1.8      # 拐一次弯 ≈ 多走 18mil：能直着走就直着走，治锯齿       # 斜走 = 7 倍代价：只在绕不开时斜切，常态走正交通道（工程师布线观感）
+TURN_COST = float(os.getenv("LCEDA_TURN_COST", "1.8"))      # 拐一次弯 ≈ 多走 18mil：能直着走就直着走，治锯齿
 POWER_NETS = {"VBUS", "VBAT", "VBATS", "V3V3", "GND"}
 PAD_CLEAR = float(os.getenv("LCEDA_PAD_CLEAR", "29"))  # 焊盘禁区边距（mil）
                   # 19.7mil 间距的 USB-C 脚位在这个口径下会连成一片：这是对的，
@@ -600,9 +600,10 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
     }
 
     def prio(n):
-        if order_override and n in order_override:
-            return order_override[n]
-        return (TIER.get(n, 2), fine_pitch(n), -len(pads_by_net[n]), n)
+        # 必须统一返回 tuple：早先 order_override 里直接返回 int，和下面的 tuple 混着排序
+        # 会报 "'<' not supported between 'int' and 'tuple'"（扫参时当场崩过）。
+        return (order_override.get(n, TIER.get(n, 2)) if order_override else TIER.get(n, 2),
+                fine_pitch(n), -len(pads_by_net[n]), n)
 
 
     global CUR_NET

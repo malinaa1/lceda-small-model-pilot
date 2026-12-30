@@ -18,3 +18,10 @@ runs/*
 # OS noise
 Thumbs.db
 Desktop.ini
+
+# 数据集：只提交代码与指纹，不提交工程压缩包
+data/oshwhub/*.epro2
+data/oshwhub/*_x/
+data/oshwhub/_*
+scratch/_bk_test/
+scratch/dissect_log*.txt
