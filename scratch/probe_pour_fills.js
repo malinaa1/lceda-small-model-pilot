@@ -1,25 +1,16 @@
-// 核查两块铺铜的实际填充区域数量与面积（面积单位 mil^2）
-const all = await eda.pcb_PrimitivePour.getAll();
-const out = [];
-for (const p of all) {
-  const row = { id: p.getState_PrimitiveId(), layer: p.getState_Layer(), name: p.getState_PourName() };
-  try {
-    const cr = p.getCopperRegion();
-    const fills = cr && cr.getState_PourFills ? cr.getState_PourFills() : null;
-    row.fillCount = fills ? fills.length : null;
-    if (fills && fills.length) {
-      let area = 0;
-      for (const f of fills) {
-        try {
-          const pg = f.getState_ComplexPolygon ? f.getState_ComplexPolygon() : null;
-          if (pg && pg.getArea) area += Math.abs(pg.getArea());
-        } catch (e) { /* ignore */ }
-      }
-      row.areaSum = Math.round(area);
-    }
-  } catch (e) {
-    row.err = String(e).slice(0, 120);
-  }
-  out.push(row);
+var pours = await eda.pcb_PrimitivePour.getAll();
+var out = [];
+for (var i = 0; i < pours.length; i++) {
+  var p = pours[i];
+  var r = null, err = null;
+  try { r = await p.getCopperRegion(); } catch (e) { err = String(e && e.message || e); }
+  out.push({
+    id: p.getState_PrimitiveId(), net: p.getState_Net(), layer: p.getState_Layer(),
+    fillMethod: p.getState_PourFillMethod(), preserveSilos: p.getState_PreserveSilos(),
+    priority: p.getState_PourPriority(), lineWidth: p.getState_LineWidth(),
+    regionType: Object.prototype.toString.call(r), regionErr: err,
+    regionKeys: r ? Object.keys(r).slice(0, 20).join(" | ") : null,
+    regionProto: r ? Object.getOwnPropertyNames(Object.getPrototypeOf(r)).slice(0, 30).join(" | ") : null
+  });
 }
-return out;
+return JSON.stringify(out, null, 1);
