@@ -1,0 +1,11 @@
+const comps = await eda.pcb_PrimitiveComponent.getAll();
+const c = comps.find((x) => x.getState_Designator() === "BT1");
+const r = { before: c.getState_Layer() };
+c.setState_Layer(2);
+await c.done();
+r.afterDone = c.getState_Layer();
+r.hasLayerId = typeof c.setState_LayerId;
+r.hasSide = typeof c.setState_Side;
+r.hasFootprint = typeof c.getState_Footprint;
+r.footprint = c.getState_Footprint ? c.getState_Footprint() : null;
+return r;

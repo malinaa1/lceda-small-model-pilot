@@ -34,6 +34,8 @@ CLEAR = 24.0        # 铜与铜最小边距（mil）。本工程 DRC 实测：Tr
 EDGE_MARGIN = 25.0   # 板边留空
 VIA_COST = 8.0       # 一次换层 ≈ 80mil 走线的代价：真实双面板就是要靠过孔换层，不能贵到不用
 SAME_NET_COST = 0.35  # 复用同网已布通道的额外代价
+DIAG_PEN = 1.0
+TURN_COST = 1.8      # 拐一次弯 ≈ 多走 18mil：能直着走就直着走，治锯齿       # 斜走 = 7 倍代价：只在绕不开时斜切，常态走正交通道（工程师布线观感）
 POWER_NETS = {"VBUS", "VBAT", "VBATS", "V3V3", "GND"}
 PAD_CLEAR = 29.0  # 焊盘禁区的边距（mil）= 23.6 间距 + 5 半线宽，向上取整到栅格。
                   # 19.7mil 间距的 USB-C 脚位在这个口径下会连成一片：这是对的，
@@ -46,6 +48,10 @@ SIG_W = 8.0     # 信号线宽（mil）
 # 早先把 GND 交给铺铜、布线器跳过，结果灌铜没生效时整张板 GND 断成 7 个岛（实测）。
 SKIP_TRACK = set()
 LAYER_PREF = {1: 0.0, 2: 0.6}  # 轻微偏好顶层（元件面），让底铜留给跳线
+
+CUR_NET = ""                     # 当前正在布的网络名（run_route 每换一个网就更新）
+GND_LAYER = {1: 0.8, 2: 0.0}     # GND 反过来偏好底层：底层是地平面，顶层让给信号
+
 
 DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
 
@@ -267,9 +273,15 @@ def _path_ok(grid, path, net: str, segs_all: list[tuple], all_pads: list[tuple])
     return True
 
 
-def astar(grid: Grid, net_id: int, starts, goals, max_expand: int = 400000,
+def astar(grid: Grid, net_id: int, starts, goals, max_expand: int = 800000,
           allow_escape: bool = False):
-    """多源多汇 A*。返回 (path, cost)；path 是 [(layer,i,j), ...]。"""
+    """多源多汇 A*，状态里带"当前走线方向"，拐一次弯付 TURN_COST。
+
+    为什么必须带方向：不带方向的 A* 在代价平坦的空白区会随便挑格子，
+    走出来就是"一上一下一抖一抖"的锯齿（用户原话：像贪吃蛇）。把方向并进
+    状态 + 拐弯罚分，等价于"能直着走就直着走、少拐弯、拐了就对齐"，
+    这才是工程师手工布线的形状。代价是状态空间 ×8，所以 max_expand 提到 80 万。
+    """
     goal_set = {(L, i, j) for L, i, j in goals}
     if not starts or not goal_set:
         return None, None
@@ -282,11 +294,12 @@ def astar(grid: Grid, net_id: int, starts, goals, max_expand: int = 400000,
         dx, dy = abs(x - gcx), abs(y - gcy)
         return (max(dx, dy) + (math.sqrt(2) - 1) * min(dx, dy)) / GRID
 
+    NODIR = len(DIRS)  # 起点没有方向
     pq = []
     dist = {}
     prev = {}
     for L, i, j in starts:
-        s = (L, i, j)
+        s = (L, i, j, NODIR)
         d0 = 0.0 if not grid.blocked[L - 1][i][j] else 2.0
         dist[s] = d0
         prev[s] = None
@@ -296,41 +309,42 @@ def astar(grid: Grid, net_id: int, starts, goals, max_expand: int = 400000,
         f, d, cur = heapq.heappop(pq)
         if d > dist.get(cur, 1e18) + 1e-9:
             continue
-        if cur in goal_set:
+        L, i, j, cdir = cur
+        if (L, i, j) in goal_set:
             path = []
             node = cur
             while node is not None:
-                path.append(node)
+                path.append((node[0], node[1], node[2]))
                 node = prev[node]
             return path[::-1], d
         expanded += 1
         if expanded > max_expand:
             return None, None
-        L, i, j = cur
-        for dx, dy in DIRS:
+        for k, (dx, dy) in enumerate(DIRS):
             ni, nj = i + dx, j + dy
             if not (0 <= ni < grid.nx and 0 <= nj < grid.ny):
                 continue
             if grid.blocked[L - 1][ni][nj] and grid.owner[L - 1][ni][nj] != net_id:
                 continue
-            if dx and dy and grid.escape[L - 1][ni][nj] and not allow_escape:
-                continue  # 焊盘逃逸区禁止斜切（放宽模式下允许，但事后必须复核间距）
-            step = (1.0 if dx == 0 or dy == 0 else math.sqrt(2))
-            pen = step * GRID / GRID
+            diag = bool(dx and dy)
+            if diag and grid.escape[L - 1][ni][nj] and not allow_escape:
+                continue  # 焊盘逃逸区禁止斜切
+            pen = math.sqrt(2) if diag else 1.0
+            if cdir != NODIR and cdir != k:
+                pen += TURN_COST  # 少拐弯
             if grid.owner[L - 1][ni][nj] == net_id:
                 pen += SAME_NET_COST
-            nd = d + pen + LAYER_PREF[L] * 0.05
-            nxt = (L, ni, nj)
+            nd = d + pen + (GND_LAYER[L] if CUR_NET == "GND" else LAYER_PREF[L]) * 0.05
+            nxt = (L, ni, nj, k)
             if nd < dist.get(nxt, 1e18) - 1e-9:
                 dist[nxt] = nd
                 prev[nxt] = cur
                 heapq.heappush(pq, (nd + h(L, ni, nj), nd, nxt))
-        # 换层（打过孔）。过孔外径 24mil，落点必须离所有异网铜 ≥ 22mil，
-        # 这个条件预计算成 via_ok 掩码，A* 里只查表，不逐层扫。
+        # 换层（打过孔）
         OL = 2 if L == 1 else 1
         if grid.via_ok[i][j] and (not grid.blocked[OL - 1][i][j] or grid.owner[OL - 1][i][j] == net_id):
             nd = d + VIA_COST
-            nxt = (OL, i, j)
+            nxt = (OL, i, j, cdir)
             if nd < dist.get(nxt, 1e18) - 1e-9 and not grid.blocked[OL - 1][i][j]:
                 dist[nxt] = nd
                 prev[nxt] = cur
@@ -587,7 +601,9 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
         return (TIER.get(n, 2), fine_pitch(n), -len(pads_by_net[n]), n)
 
 
+    global CUR_NET
     for net in sorted(pads_by_net, key=prio):
+        CUR_NET = net
         pads = pads_by_net[net]
         net_id = nets_map[net]
         if len(pads) < 2:
@@ -683,4 +699,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
 

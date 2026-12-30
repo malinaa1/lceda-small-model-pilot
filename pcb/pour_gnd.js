@@ -1,4 +1,4 @@
-const box = [0, -2400, 3300, 0];
+const box = [0, 0, 3450, 1350];
 const inset = 10;
 const [x0, y0, x1, y1] = box;
 const w = x1 - x0 - 2 * inset;
@@ -16,3 +16,5 @@ let rebuilt;
 try { rebuilt = await eda.pcb_PrimitivePour.rebuildAllCopperRegions(); } catch (e) { errors.push({ layer: "rebuild", msg: String(e).slice(0,160) }); }
 const all = await eda.pcb_PrimitivePour.getAll();
 return { pours: made, total: all.length, rebuilt: rebuilt === undefined ? "void" : rebuilt, errors };
+
+

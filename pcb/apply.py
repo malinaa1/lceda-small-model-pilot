@@ -22,7 +22,9 @@ def apply(session_id: str, place_file: str | Path, timeout_ms: int = 240000) -> 
     data = json.loads(Path(place_file).read_text(encoding="utf-8"))
     args = {
         "box": data["box"],
-        "place": [[k, v[0], v[1], v[2]] for k, v in data["place"].items()],
+        # 每行原样传过去：[designator, x, y, rot] 或 [designator, x, y, rot, layer]
+        # 早先在这里截成 4 个元素，导致"器件翻面"永远不生效（BT1 放背面形同虚设）。
+        "place": [[k, *v] for k, v in data["place"].items()],
     }
     r = executor.invoke(session_id, JS, args, timeout_ms)
     if not r.get("ok"):

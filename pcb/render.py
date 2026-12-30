@@ -73,10 +73,12 @@ def main() -> None:
     fs = font(11)
 
     def px(x: float, y: float):
-        return ((x - x0 + PAD) * SCALE, (y1 - y + PAD) * SCALE)
+        # EDA 的 PCB 坐标 y 向下增大（板框 y0 在上、y1 在下），
+        # 之前写成 (y1 - y) 等于把整块板上下翻转，看图会得出相反结论。
+        return ((x - x0 + PAD) * SCALE, (y - y0 + PAD) * SCALE)
 
     # 板框
-    d.rectangle([px(x0, y1), px(x1, y0)], outline=(240, 80, 200), width=3)
+    d.rectangle([px(x0, y0), px(x1, y1)], outline=(240, 80, 200), width=3)
     # 网格 500mil
     gx = math.floor(x0 / 500) * 500
     while gx <= x1:
@@ -105,25 +107,46 @@ def main() -> None:
         r = max(3, int(6 * SCALE * 0.5))
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 220, 90), width=2)
 
-    # 器件
+    # 器件（正面实线、背面虚线＋暗色，并标 (B)——以前不分正反，背面电池座看着像压在正面）
     for c in st["components"]:
         des = c["designator"]
         pads = c.get("pads") or []
         if not pads:
             continue
+        back = (c.get("layer") or 1) == 2
         xs = [p["x"] for p in pads]
         ys = [p["y"] for p in pads]
         bx0, bx1, by0, by1 = min(xs), max(xs), min(ys), max(ys)
         # 元件外形（按焊盘外扩一个丝印余量）
         m = 28
-        d.rectangle([px(bx0 - m, by1 + m), px(bx1 + m, by0 - m)], outline=(120, 130, 150), width=2)
+        edge = (70, 90, 130) if back else (120, 130, 150)
+        box = [px(bx0 - m, by0 - m), px(bx1 + m, by1 + m)]
+        if back:
+            # 虚线框：背面器件与正面投影重叠是允许的，画虚以示区别
+            step = 9
+            for xx in range(int(box[0][0]), int(box[1][0]), step * 2):
+                d.line([(xx, box[0][1]), (min(xx + step, box[1][0]), box[0][1])], fill=edge, width=2)
+                d.line([(xx, box[1][1]), (min(xx + step, box[1][0]), box[1][1])], fill=edge, width=2)
+            for yy in range(int(box[0][1]), int(box[1][1]), step * 2):
+                d.line([(box[0][0], yy), (box[0][0], min(yy + step, box[1][1]))], fill=edge, width=2)
+                d.line([(box[1][0], yy), (box[1][0], min(yy + step, box[1][1]))], fill=edge, width=2)
+        else:
+            d.rectangle(box, outline=edge, width=2)
         for p in pads:
             w, h = p.get("w") or 20, p.get("h") or 20
             pts = rot_rect(p["x"], p["y"], w, h, p.get("rot") or 0)
             fill = (200, 170, 60) if p.get("layer") == 1 else (70, 110, 200)
+            if back:
+                fill = tuple(int(v * 0.72) for v in fill)
             d.polygon([px(*q) for q in pts], fill=fill)
         tx, ty = px((bx0 + bx1) / 2, by0)
-        d.text((tx - 10, ty + 6), des, font=f, fill=(230, 235, 245))
+        d.text((tx - 10, ty + 6), des + ("(B)" if back else ""), font=f, fill=(230, 235, 245))
+
+    # 板框最后画：任何器件都不可能把它盖住（以前先画框，看起来"板框在元件下面"）
+    d.rectangle([px(x0, y0), px(x1, y1)], outline=(255, 90, 210), width=4)
+    for lab, txt in (((x0 + 30, y0 + 40), "板框"),
+                     ((x1 - 210, y0 + 40), f"{(x1 - x0) * 0.0254:.1f}×{(y1 - y0) * 0.0254:.1f}mm")):
+        d.text(px(*lab), txt, font=fs, fill=(255, 150, 220))
 
     d.text((14, 10), f"{state_path.name}  board {x1 - x0:.0f}x{y1 - y0:.0f} mil  "
                      f"parts {len(st['components'])}  tracks {len(st.get('tracks') or [])}  "
