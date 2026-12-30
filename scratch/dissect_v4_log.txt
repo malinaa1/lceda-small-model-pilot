@@ -98,3 +98,30 @@
 97/532 [17.8s] 260W多口快充桌面电源 ok=True T=450 V=105 L=4 SCH=82
 98/532 [17.0s] PowerPico：便携uA级电流功耗计 ok=True T=799 V=305 L=4 SCH=129
 99/532 [12.6s] USB3.0 PDHUB，Type-C  ok=True T=1360 V=422 L=4 SCH=89
+100/532 [17.3s] Type-C SSD硬盘盒 ok=True T=556 V=129 L=4 SCH=59
+101/532 [11.8s] SW3538彩屏桌面充电站 ok=True T=394 V=79 L=4 SCH=30
+102/532 [14.6s] [低功耗 | 可充电] ESP8266无 ok=True T=300 V=33 L=2 SCH=58
+103/532 [20.9s] 多协议桌面充电站3.0 ok=True T=796 V=386 L=2 SCH=80
+104/532 [11.0s] 超迷你版！！USB HUB！ ok=True T=179 V=9 L=2 SCH=18
+105/532 [20.3s] 神之眼S3“Pro”版 ok=True T=320 V=112 L=2 SCH=41
+106/532 [16.7s] Type-c超声波切割刀 ok=True T=282 V=89 L=2 SCH=42
+107/532 [23.7s] 磁带随身听（带杜比降噪、自动倒带、调试教 ok=True T=358 V=245 L=4 SCH=89
+108/532 [20.8s] TYPE-C转HDMI+USB3.1+P ok=True T=997 V=386 L=4 SCH=109
+109/532 [2.0s] TinySerial，可装入Type-C ok=False T=None V=None L=None SCH=None
+110/532 [18.5s] TypeC转DP1.4+USB3.2 G ok=True T=875 V=116 L=4 SCH=58
+111/532 [2.2s] 六路249W桌面充电器 ok=False T=None V=None L=None SCH=None
+112/532 [18.8s] SATA 6Gb/s 转 USB3.1  ok=True T=892 V=352 L=4 SCH=94
+113/532 [2.2s] TYPE-C无极调光夜灯V1.1 外形改 ok=False T=None V=None L=None SCH=None
+114/532 [14.8s] TypeC转HDMI视频输出模块 ok=True T=767 V=135 L=4 SCH=65
+115/532 [2.1s] 【霜秋凛然】储能站二代 3S 21700 ok=False T=None V=None L=None SCH=None
+116/532 [16.2s] 基于ASM1153E的TYPEC接口的M ok=True T=741 V=231 L=4 SCH=58
+117/532 [19.1s] 立创DAPLINK调试工具 ok=True T=1151 V=323 L=4 SCH=127
+118/532 [21.3s] 高速USB3.0共享器 四进四出选择 H ok=True T=2227 V=691 L=2 SCH=183
+119/532 [2.2s] 屏显100W快充充电宝 ok=False T=None V=None L=None SCH=None
+120/532 [1.6s] T12-PD-ESP32S2 ok=False T=None V=None L=None SCH=None
+121/532 [17.2s] 【开源】立创器件收纳盒,纯PCB版本 ok=True T=136 V=134 L=2 SCH=66
+122/532 [21.7s] 带MUX可正反插的TYPE-C转HDMI ok=True T=1402 V=532 L=4 SCH=179
+123/532 [18.1s] 柔性灯丝氛围灯 ok=True T=338 V=220 L=2 SCH=50
+124/532 [16.4s] 便携内阻仪 ok=True T=725 V=253 L=4 SCH=185
+125/532 [21.7s] 多快充协议多发热芯兼容的诱骗器/焊笔一体 ok=True T=402 V=85 L=4 SCH=37
+126/532 [14.5s] IoT桌面环境监测仪 ok=True T=719 V=190 L=2 SCH=75

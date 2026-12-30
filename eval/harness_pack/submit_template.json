@@ -1,0 +1,23 @@
+{
+  "id": "H01_ldo_3v3_indicator",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "AMS1117-3.3"
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "C1.2",
+      "U1.3"
+    ],
+    "GND": [
+      "C1.1",
+      "U1.1"
+    ]
+  }
+}
