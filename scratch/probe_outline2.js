@@ -1,32 +1,20 @@
-const out = [];
-const variants = [
-  ["R", 0, -1800, 3900, 1800, 0, 0],
-  ["R", 0, -1800, 3900, 1800, 0],
-];
-for (const v of variants) {
-  try {
-    const p = eda.pcb_MathPolygon.createPolygon(v);
-    out.push({
-      input: v,
-      src: p.getSource(),
-      w: eda.pcb_MathPolygon.calculateWidth(p),
-      h: eda.pcb_MathPolygon.calculateHeight(p),
-      bw: eda.pcb_MathPolygon.calculateBBoxWidth(p),
-      bh: eda.pcb_MathPolygon.calculateBBoxHeight(p),
-      center: p.getCenter(),
-    });
-  } catch (e) {
-    out.push({ input: v, err: String(e).slice(0, 100) });
+const out = {polygons: [], boardKeys: []};
+try {
+  const pgs = await eda.pcb_PrimitivePolygon.getAll();
+  out.pgTotal = pgs.length;
+  for (const p of pgs) {
+    const layer = p.getState_Layer();
+    if (layer !== 11) continue;
+    let src = null;
+    try { src = p.getState_Polygon().getSource(); } catch (e) { src = 'ERR:' + e.message; }
+    out.polygons.push({id: p.getState_PrimitiveId(), layer, src});
   }
-}
-const cur = [];
-for (const pl of (await eda.pcb_PrimitivePolyline.getAll()).filter((x) => x.getState_Layer() === 11)) {
-  const p = pl.getState_Polygon();
-  cur.push({
-    src: p.getSource(),
-    w: eda.pcb_MathPolygon.calculateWidth(p),
-    h: eda.pcb_MathPolygon.calculateHeight(p),
-    center: p.getCenter(),
-  });
-}
-return { out, cur };
+} catch (e) { out.errPg = String(e && e.message); }
+try {
+  const doc = await eda.dmt_EditorControl.getCurrentDocument();
+  const probe = {};
+  for (const n of ['getState_BoardSize','getState_BoardOutline','getState_PcbSize','getState_Board']) probe[n] = typeof doc[n];
+  out.boardKeys = probe;
+  if (typeof doc.getState_BoardSize === 'function') out.boardSize = doc.getState_BoardSize();
+} catch (e) { out.errDoc = String(e && e.message); }
+return out;
