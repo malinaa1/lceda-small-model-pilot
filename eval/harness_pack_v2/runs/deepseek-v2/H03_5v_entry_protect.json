@@ -1,0 +1,14 @@
+{
+  "id": "H03_5v_entry_protect",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN5V": ["D1.1"],
+    "VPROT": ["D1.2", "D2.1", "R1.1"],
+    "FILT1": ["R1.2", "C1.1", "D3.1", "R2.1"],
+    "TP_5V": ["R2.2", "C2.1", "R3.1"],
+    "GND": ["D2.2", "C1.2", "D3.2", "C2.2", "R3.2"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "H12_sensor_board_full",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN_IN": ["J1.1", "D1.1"],
+    "VIN_PROT": ["D1.2", "C1.1", "U1.3", "R1.1", "R3.1"],
+    "VOUT3V3": ["U1.2", "U1.4", "C2.1", "MCU.1", "R5.1", "R6.1", "R7.1"],
+    "GND": ["J1.2", "C1.2", "U1.1", "C2.2", "MCU.6", "R2.2", "R4.2", "C3.2", "C4.2", "D2.2"],
+    "ADC1": ["R1.2", "R2.1", "C3.1", "MCU.2"],
+    "ADC2": ["R3.2", "R4.1", "C4.1", "MCU.3"],
+    "SCL": ["MCU.4", "R5.2"],
+    "SDA": ["MCU.5", "R6.2"],
+    "LED_A": ["R7.2", "D2.1"]
+  }
+}

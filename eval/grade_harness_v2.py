@@ -16,21 +16,18 @@ from grade_harness_semantic import split_pin, cls_of, parse_nets, ref_groups, bu
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "eval/holdout_tasks_v2.json"
-POLAR = {"D", "LED"}
+# 题面里标明「1、2（无极性）」的二端件：R / C；二极管/指示灯：D / LED
+# 这些器件的 1↔2 互换是合法的，判卷时必须允许（否则会把正确解判错）
+FLIPPABLE = {"R", "C", "D", "LED"}
 
 
-def pin_lookup(pin2net, ref_pins, r, pin):
-    """查 (r,pin) 所在网络；二极管/LED 允许 1↔2 互换。"""
-    got = pin2net.get((r, pin))
-    if got is not None:
-        return got
-    if cls_of(r) in POLAR and pin in ("1", "2"):
-        return pin2net.get((r, "2" if pin == "1" else "1"))
-    return None
+def _flipped(pin):
+    return {"1": "2", "2": "1"}.get(pin, pin)
 
 
 def try_align(pred, ref, strict_names=False):
-    pin2net, pred_refs = build_pred_index(pred)
+    pin2net, pred_pins = build_pred_index(pred)
+    pred_refs = sorted(pred_pins)
     rrefs = sorted({r for pins in ref.values() for r, _ in pins})
     cands = {}
     for r in rrefs:
@@ -46,13 +43,21 @@ def try_align(pred, ref, strict_names=False):
         for r, pin in pins:
             net_of.setdefault(r, set()).add((name, pin))
 
-    assign, used = {}, set()
+    assign = {}   # r -> (pr, flip)
+    used = set()
+
+    def can_flip(r, pr):
+        """二端件（断言里只用到 1/2 两脚、预测里也只有 1/2 两脚）允许 1↔2 换向。"""
+        gp = {p for _, p in net_of.get(r, ())}
+        pp = pred_pins.get(pr, set())
+        return gp <= {"1", "2"} and pp == {"1", "2"}
 
     def consistent():
         bucket = {}
-        for r, pr in assign.items():
+        for r, (pr, flip) in assign.items():
             for name, pin in net_of.get(r, ()):
-                got = pin_lookup(pin2net, None, pr, pin)
+                pp = _flipped(pin) if flip else pin
+                got = pin2net.get((pr, pp))
                 if got is None:
                     return False
                 bucket.setdefault(name, set()).add(got)
@@ -65,18 +70,21 @@ def try_align(pred, ref, strict_names=False):
         for pr in cands[r]:
             if pr in used:
                 continue
-            assign[r] = pr
-            used.add(pr)
-            if consistent() and dfs(i + 1):
-                return True
-            used.discard(pr)
-            del assign[r]
+            flips = (False, True) if can_flip(r, pr) else (False,)
+            for flip in flips:
+                assign[r] = (pr, flip)
+                used.add(pr)
+                if consistent() and dfs(i + 1):
+                    return True
+                used.discard(pr)
+                del assign[r]
         return False
 
     if not all(cands[r] for r in rrefs):
         return False, "缺器件：" + ",".join(r for r in rrefs if not cands[r])
     if dfs(0):
-        return True, "一致"
+        fl = [r for r, (pr, f) in assign.items() if f]
+        return True, "一致" + ("（允许换向：%s）" % ",".join(fl) if fl else "")
     return False, "连接关系不符"
 
 
@@ -117,4 +125,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

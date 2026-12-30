@@ -1,0 +1,14 @@
+{
+  "id": "H06_ldo_with_enable",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN5V": ["C1.1", "U1.1", "R2.1"],
+    "VOUT3V3": ["U1.5", "C2.1", "R1.1"],
+    "EN": ["U1.3", "R2.2", "C3.1"],
+    "LED_A": ["R1.2", "D1.1"],
+    "GND": ["C1.2", "U1.2", "C2.2", "C3.2", "D1.2"]
+  }
+}
