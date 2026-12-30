@@ -25,3 +25,5 @@ data/oshwhub/*_x/
 data/oshwhub/_*
 scratch/_bk_test/
 scratch/dissect_log*.txt
+
+data/external/
