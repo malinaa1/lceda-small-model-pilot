@@ -1,0 +1,16 @@
+开始 v3：总 532，已入库 0，本批 532
+1/532 [15.2s] （高颜值）220V供电300W四路彩屏桌 ok=False T=None V=None L=None SCH=None
+2/532 [26.2s] Exlink最好用的嵌入式多功能调试器 ok=False T=None V=None L=None SCH=None
+3/532 [84.9s] 【星火计划】USB可编程电源/功率监测 ok=False T=None V=None L=None SCH=None
+4/532 [2.1s] RT300-MKV 250W 数控升降压 ok=False T=None V=None L=None SCH=None
+5/532 [67.4s] USB可调电源V3,硬件V4.7全面升级 ok=True T=1190 V=771 L={} SCH=None
+6/532 [36.2s] 3.5KW大功率逆变器 【星火计划】 ok=True T=1096 V=1870 L={} SCH=None
+7/532 [98.4s] 迷你数控电源-FL Power V3 ok=True T=833 V=271 L=4 SCH=None
+8/532 [135.8s] 迷你数字可调电源/数控电源--Xueme ok=True T=1445 V=601 L=4 SCH=None
+9/532 [23.2s] UIPE 1.47寸全面屏 C2C 伏安 ok=True T=1120 V=426 L=4 SCH=None
+10/532 [18.0s] 易扩展的迷你数控可调电源 FLPower ok=True T=423 V=102 L=4 SCH=None
+11/532 [2.0s] 大功率感应加热2500W 增强型ZVS ok=False T=None V=None L=None SCH=None
+12/532 [16.8s] 碳化硅3KW图腾柱PFC ok=True T=None V=None L=ERR:Error: Error: 指定的主题消息在对应的画布内没有相关订阅 SCH=None
+13/532 [2.0s] ESP32升降压光伏MPPT+数字可调电 ok=False T=None V=None L=None SCH=None
+14/532 [21.6s] 1000W大功率220V输入可调电源（0 ok=True T=895 V=125 L=2 SCH=None
+15/532 [41.0s] 具有独立稳压电源的USB3.2拓展盒 ok=True T=1673 V=894 L=4 SCH=None

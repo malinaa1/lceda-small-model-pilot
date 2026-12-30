@@ -1,0 +1,10 @@
+const E=eda;
+const A=async(f)=>{try{return await f()}catch(e){return "ERR:"+String(e).slice(0,60)}};
+const out={};
+out.layers=await A(async()=>{const r=await E.pcb_Layer.getAll();return r?r.length:"null"});
+out.pcbLine=await A(async()=>{const r=await E.pcb_PrimitiveLine.getAll();return {n:r?r.length:String(r)}});
+out.pad=await A(async()=>{const r=await E.pcb_PrimitivePad.getAll();return {n:r?r.length:String(r)}});
+out.net=await A(async()=>{const r=await E.sch_Net.getAll();return {n:r?r.length:String(r),sample:JSON.stringify(r&&r[0]).slice(0,140)}});
+out.netlist=await A(async()=>{const m=E.sch_Netlist;const r=await (m.getNetlist?m.getNetlist():(m.getAll?m.getAll():m.get?m.get():null));return r?JSON.stringify(r).slice(0,200):"null"});
+out.drc=await A(async()=>{const d=E.sch_Drc;const r=await (d.getReport?d.getReport():(d.getAll?d.getAll():null));return r?JSON.stringify(r).slice(0,160):"null"});
+return out;

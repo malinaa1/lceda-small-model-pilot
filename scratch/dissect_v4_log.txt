@@ -1,0 +1,24 @@
+开始 v3：总 532，已入库 0，本批 532
+1/532 [34.4s] （高颜值）220V供电300W四路彩屏桌 ok=True T=367 V=275 L=4 SCH=66
+2/532 [23.2s] Exlink最好用的嵌入式多功能调试器 ok=True T=1106 V=337 L=4 SCH=158
+3/532 [18.6s] 【星火计划】USB可编程电源/功率监测 ok=True T=997 V=591 L=2 SCH=131
+4/532 [4.5s] RT300-MKV 250W 数控升降压 ok=False T=None V=None L=None SCH=None
+5/532 [28.6s] USB可调电源V3,硬件V4.7全面升级 ok=True T=1190 V=771 L=4 SCH=189
+6/532 [43.0s] 3.5KW大功率逆变器 【星火计划】 ok=True T=1096 V=1870 L=2 SCH=240
+7/532 [29.4s] 迷你数控电源-FL Power V3 ok=True T=833 V=271 L=4 SCH=103
+8/532 [38.4s] 迷你数字可调电源/数控电源--Xueme ok=True T=1445 V=601 L=4 SCH=192
+9/532 [25.8s] UIPE 1.47寸全面屏 C2C 伏安 ok=True T=1120 V=426 L=4 SCH=101
+10/532 [17.1s] 易扩展的迷你数控可调电源 FLPower ok=True T=423 V=102 L=4 SCH=40
+11/532 [2.1s] 大功率感应加热2500W 增强型ZVS ok=False T=None V=None L=None SCH=None
+12/532 [30.3s] 碳化硅3KW图腾柱PFC ok=True T=1455 V=468 L=2 SCH=293
+13/532 [2.2s] ESP32升降压光伏MPPT+数字可调电 ok=False T=None V=None L=None SCH=None
+14/532 [21.4s] 1000W大功率220V输入可调电源（0 ok=True T=895 V=125 L=2 SCH=187
+15/532 [22.0s] 具有独立稳压电源的USB3.2拓展盒 ok=True T=1673 V=894 L=4 SCH=203
+16/532 [35.9s] 100MHz高压差分探头 ok=True T=939 V=139 L=4 SCH=173
+17/532 [16.4s] 350W 功率闭环焊台 T12-C115 ok=True T=1469 V=361 L=4 SCH=183
+18/532 [2.0s] AT32_POWER_同步整流降压BUC ok=False T=None V=None L=None SCH=None
+19/532 [19.3s] 超薄逆变器Pocket mini X1. ok=True T=0 V=40 L=2 SCH=1
+20/532 [14.6s] Link Hub 让连接更简单、更高效！ ok=True T=699 V=265 L=4 SCH=64
+21/532 [16.9s] 220V/380V双电压输入可调电源输出 ok=True T=576 V=293 L=2 SCH=159
+22/532 [23.5s] 物联型多协议电源 ok=True T=156 V=64 L=2 SCH=50
+23/532 [19.3s] 手撕buck-boost电源 ok=True T=338 V=203 L=2 SCH=53

@@ -1,0 +1,224 @@
+{
+  "round": 3,
+  "n": 31,
+  "banned_holdout": 12,
+  "items": [
+    {
+      "uuid": "dc91a91e669349898d709a5ba02f5b5f",
+      "name": "（高颜值）220V供电300W四路彩屏桌面电源",
+      "cat": "电源",
+      "tracks": 367,
+      "layers": 4
+    },
+    {
+      "uuid": "c8142997cb5c4e43acc5be42f54be6d2",
+      "name": "Exlink最好用的嵌入式多功能调试器",
+      "cat": "电源",
+      "tracks": 1106,
+      "layers": 4
+    },
+    {
+      "uuid": "03b939e5e6e544408e0879202ebc20ce",
+      "name": "USB可调电源V3,硬件V4.7全面升级",
+      "cat": "电源",
+      "tracks": 1190,
+      "layers": 4
+    },
+    {
+      "uuid": "d46ef2f68e334a72961d48ba0cfbcae2",
+      "name": "3.5KW大功率逆变器 【星火计划】",
+      "cat": "电源",
+      "tracks": 1096,
+      "layers": 2
+    },
+    {
+      "uuid": "35f1ad8dcc4e48d586e91f7e900ebd59",
+      "name": "迷你数控电源-FL Power V3",
+      "cat": "电源",
+      "tracks": 833,
+      "layers": 4
+    },
+    {
+      "uuid": "401aa32ddfe64a9080826e7a7fc48397",
+      "name": "迷你数字可调电源/数控电源--Xuemeng V6",
+      "cat": "电源",
+      "tracks": 1445,
+      "layers": 4
+    },
+    {
+      "uuid": "1eca5385dc5245708e40ac692f80aac3",
+      "name": "UIPE 1.47寸全面屏 C2C 伏安表",
+      "cat": "电源",
+      "tracks": 1120,
+      "layers": 4
+    },
+    {
+      "uuid": "0ad800ee27d7439bbcad954bc5f3a506",
+      "name": "易扩展的迷你数控可调电源 FLPowerPro",
+      "cat": "电源",
+      "tracks": 423,
+      "layers": 4
+    },
+    {
+      "uuid": "15ea4e7bdef94ddd9da3039b7f346008",
+      "name": "碳化硅3KW图腾柱PFC",
+      "cat": "电源",
+      "tracks": 1455,
+      "layers": 2
+    },
+    {
+      "uuid": "c6853699d41840979efccd40a02870de",
+      "name": "1000W大功率220V输入可调电源（0-100V输出）",
+      "cat": "电源",
+      "tracks": 895,
+      "layers": 2
+    },
+    {
+      "uuid": "992e9dd31f9347c1b82fe7d10dd66105",
+      "name": "100MHz高压差分探头",
+      "cat": "电源",
+      "tracks": 939,
+      "layers": 4
+    },
+    {
+      "uuid": "ec06b5c36f294fea96fa16c19ae0060a",
+      "name": "350W 功率闭环焊台 T12-C115-210-245-470",
+      "cat": "电源",
+      "tracks": 1469,
+      "layers": 4
+    },
+    {
+      "uuid": "9efe320809f3446cb8d09dd1d088caee",
+      "name": "超薄逆变器Pocket mini X1.1",
+      "cat": "电源",
+      "tracks": 0,
+      "layers": 2
+    },
+    {
+      "uuid": "23ebff7f21274cd3bb6030fa1b98e6ce",
+      "name": "Link Hub 让连接更简单、更高效！",
+      "cat": "电源",
+      "tracks": 699,
+      "layers": 4
+    },
+    {
+      "uuid": "994e9e28d51b44cb999647d8c651a90a",
+      "name": "220V/380V双电压输入可调电源输出DC 5-24V",
+      "cat": "电源",
+      "tracks": 576,
+      "layers": 2
+    },
+    {
+      "uuid": "d90422435e7d4423a771e1e23428f0a8",
+      "name": "物联型多协议电源",
+      "cat": "电源",
+      "tracks": 156,
+      "layers": 2
+    },
+    {
+      "uuid": "e2253d60220e4c65a474f61908099e0e",
+      "name": "手撕buck-boost电源",
+      "cat": "电源",
+      "tracks": 338,
+      "layers": 2
+    },
+    {
+      "uuid": "1634281d284548cd9a6d2445d96a4d49",
+      "name": "DELL服务器电源智能取电盒",
+      "cat": "电源",
+      "tracks": 229,
+      "layers": 4
+    },
+    {
+      "uuid": "cd5a30acea1c4e708609ebd8d22d872b",
+      "name": "大功率微型桌面充电坞",
+      "cat": "电源",
+      "tracks": 202,
+      "layers": 2
+    },
+    {
+      "uuid": "21045070ed944c8bb29e40cb8083f65b",
+      "name": "USB3.0高速集线器，1转4",
+      "cat": "电源",
+      "tracks": 1247,
+      "layers": 4
+    },
+    {
+      "uuid": "5d423eb319f04f439b0f810bb90f0490",
+      "name": "无叶风扇台灯",
+      "cat": "电源",
+      "tracks": 55,
+      "layers": 2
+    },
+    {
+      "uuid": "550e6370f2f74583a54c3ab281207af6",
+      "name": "LED拟辉光管",
+      "cat": "电源",
+      "tracks": 12,
+      "layers": 2
+    },
+    {
+      "uuid": "25b28cedd60f43e6abfbea348fb79496",
+      "name": "四开关BUCK-BOOST开发板",
+      "cat": "电源",
+      "tracks": 1625,
+      "layers": 4
+    },
+    {
+      "uuid": "bc8c491a57c24db0a2e61f5916c6ba29",
+      "name": "魔刻版胡桃摇",
+      "cat": "电源",
+      "tracks": 1056,
+      "layers": 2
+    },
+    {
+      "uuid": "8d98e62edc544715914e46cc7c700e37",
+      "name": "无线开关功率计Pro",
+      "cat": "电源",
+      "tracks": 384,
+      "layers": 2
+    },
+    {
+      "uuid": "5f1048cef79148a0974377158b8d204a",
+      "name": "MP4560-DCDC模块",
+      "cat": "电源",
+      "tracks": 39,
+      "layers": 2
+    },
+    {
+      "uuid": "4146311a2b6a47e198b1949fc47b64bc",
+      "name": "#第七届立创电赛#小型功率分析仪",
+      "cat": "电源",
+      "tracks": 814,
+      "layers": 2
+    },
+    {
+      "uuid": "6aaae495f27e4afd8bd932881214b8fd",
+      "name": "光锤500 45000流明 2500米射程 160万光强 手电筒",
+      "cat": "电源",
+      "tracks": 103,
+      "layers": 2
+    },
+    {
+      "uuid": "12fbc065d97c4780b3b5270e6750750d",
+      "name": "大功率多色温手电筒",
+      "cat": "电源",
+      "tracks": 130,
+      "layers": 2
+    },
+    {
+      "uuid": "37bafa882aa04dc398de5e79bef64c21",
+      "name": "MoH618 我把 AI Agent 装进了一个 3 英寸盒子",
+      "cat": "电源",
+      "tracks": 30,
+      "layers": 2
+    },
+    {
+      "uuid": "bb7e60184df7473b8565808df0b7fea6",
+      "name": "GEM多功能测量工具-功率计-PPS可调-TOF-高温计-转速计",
+      "cat": "电源",
+      "tracks": 568,
+      "layers": 4
+    }
+  ]
+}

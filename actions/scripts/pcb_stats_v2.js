@@ -28,7 +28,7 @@ const stats = async function() {
     w_p10: qq(widths,.1), w_p50: qq(widths,.5), w_p90: qq(widths,.9), len_by_layer: lenBy.slice(0,8), bbox: bbox };
 };
 const info = await eda.dmt_Project.getCurrentProjectInfo();
-const cands = [];
+let cands = [];
 JSON.stringify(info, function(k, v) {
   if (v && typeof v === 'object' && typeof v.uuid === 'string') {
     const t = JSON.stringify([v.name, v.title, v.type, v.docType, v.documentType]);
@@ -39,15 +39,17 @@ JSON.stringify(info, function(k, v) {
 });
 cands = cands.filter(function(x, i){ return cands.indexOf(x) === i; });
 let tried = [], best = null;
-for (let i = 0; i < Math.min(cands.length, 8); i++) {
+for (let i = 0; i < Math.min(cands.length, 5); i++) {
   try {
     const tid = await eda.dmt_EditorControl.openDocument(cands[i]);
     if (!tid) { tried.push([cands[i], 'no-tab']); continue; }
     await eda.dmt_EditorControl.activateDocument(tid);
-    await eda.dmt_EditorControl.waitForDocumentReady(tid, 20000);
+    await eda.dmt_EditorControl.waitForDocumentReady(tid, 6000);
     const s = await stats();
     tried.push([cands[i], s.tracks]);
     if (s.tracks > 0) { best = s; best.pcb_uuid = cands[i]; break; }
   } catch (e) { tried.push([cands[i], 'err:' + ('' + e).slice(0,40)]); }
 }
 return { picked: best ? best.pcb_uuid : null, cands: cands.length, tried: tried, stats: best };
+
+

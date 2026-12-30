@@ -1,0 +1,11 @@
+const j=(o)=>JSON.parse(JSON.stringify(o||"{}"));
+const info=j(await eda.dmt_Project.getCurrentProjectInfo());
+const b=(info.data||[]).find(x=>x.schematic)||{};
+const sch=b.schematic||{}; const pageU=(sch.page&&sch.page[0]&&sch.page[0].uuid)||null;
+const out={schU:sch.uuid||null, pageU:pageU, tries:[]};
+const tryOpen=async(label,u)=>{ try{ const t=await eda.dmt_EditorControl.openDocument(u); out.tries.push([label, !!t, t?String(t).slice(0,12):null]); if(t){ await eda.dmt_EditorControl.activateDocument(t); await eda.dmt_EditorControl.waitForDocumentReady(t,6000);
+   try{ const nl=await eda.sch_Netlist.getNetlist(); out.tries.push([label+"-net", nl? Object.keys(JSON.parse(JSON.stringify(nl)).components||{}).length : null]); }catch(e){ out.tries.push([label+"-netErr", String(e).slice(0,60)]); } } }catch(e){ out.tries.push([label+"-err", String(e).slice(0,60)]); } };
+if(sch.uuid) await tryOpen("docUuid", sch.uuid);
+if(pageU) await tryOpen("pageUuid", pageU);
+out.activeTab=await (async()=>{try{const d=await eda.dmt_EditorControl.getActiveDocument?eda.dmt_EditorControl.getActiveDocument():null; return d?String(d).slice(0,40):null}catch(e){return "err"}})();
+return out;

@@ -1,0 +1,116 @@
+{
+  "created": "2026-12-30 21:28:11",
+  "n": 12,
+  "rule": "分层(层数x品类) + uuid sha256 排序取样；永不进训练",
+  "lock": "f4c107ca467971b7afc8bc3d6105b1f67b2b29a9b3c70647091fcb9963d63476",
+  "items": [
+    {
+      "uuid": "4b2cc890ef8547748782ff9ecc7cc328",
+      "name": "多功能电流电压检测usb_hub",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 455,
+      "sch_components": 37,
+      "sha": "026dc3c7187faa2c"
+    },
+    {
+      "uuid": "c05c3fa0025f4e1eb10ac7c0ca0bfb82",
+      "name": "数控电源_V3",
+      "cat": "电源",
+      "layers": 4,
+      "tracks": 2315,
+      "sch_components": 287,
+      "sha": "0a4069a78e4003d7"
+    },
+    {
+      "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
+      "name": "12V桌面电源",
+      "cat": "电源",
+      "layers": 6,
+      "tracks": 555,
+      "sch_components": 144,
+      "sha": "821cccaf59625332"
+    },
+    {
+      "uuid": "ddcc963f6e234ee5b25bdf62d13c4a6b",
+      "name": "【星火计划】USB可编程电源/功率监测",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 997,
+      "sch_components": 131,
+      "sha": "04bf79ead8a85935"
+    },
+    {
+      "uuid": "8fce9ebd515d487e8062a3baef0a6452",
+      "name": "具有独立稳压电源的USB3.2拓展盒",
+      "cat": "电源",
+      "layers": 4,
+      "tracks": 1673,
+      "sch_components": 203,
+      "sha": "0b4efb4046edb9e9"
+    },
+    {
+      "uuid": "1701a457b91847b9bfa47f12b67f9062",
+      "name": "【全开源】晓醒·智能唤醒灯",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 1143,
+      "sch_components": 145,
+      "sha": "11c4aa953d2e71e0"
+    },
+    {
+      "uuid": "4c110a28d29240089353e9d17c28cfe5",
+      "name": "200W超低纹波可调数字电源-LRP3212",
+      "cat": "电源",
+      "layers": 4,
+      "tracks": 468,
+      "sch_components": 120,
+      "sha": "0dc429a1c5f91a08"
+    },
+    {
+      "uuid": "169923c803744757ab2eb8a398609466",
+      "name": "2、电动车100V",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 303,
+      "sch_components": 66,
+      "sha": "1b8d7340dd0aef55"
+    },
+    {
+      "uuid": "8b6143a417274f8998ad01e666d49cac",
+      "name": "大功率可调数字电源",
+      "cat": "电源",
+      "layers": 4,
+      "tracks": 487,
+      "sch_components": 123,
+      "sha": "220aa3c6641172d7"
+    },
+    {
+      "uuid": "03be80023e84401085de81dabfe0e2f5",
+      "name": "3D打印笔",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 1175,
+      "sch_components": 88,
+      "sha": "1e4ee08eb7c38cd8"
+    },
+    {
+      "uuid": "bddd92ab85fc43428a17f5359463a383",
+      "name": "200W数字升降压电源",
+      "cat": "电源",
+      "layers": 4,
+      "tracks": 508,
+      "sch_components": 93,
+      "sha": "310aa04b2e0c96b7"
+    },
+    {
+      "uuid": "2685b31277e94ef9b2fced6df44d9cf4",
+      "name": "TG28-ESP-MOD【专业电源管理】",
+      "cat": "电源",
+      "layers": 2,
+      "tracks": 167,
+      "sch_components": 49,
+      "sha": "2afd9516c9380bc0"
+    }
+  ]
+}

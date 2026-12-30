@@ -1,0 +1,44 @@
+{
+  "history": [
+    {
+      "score": 78.2,
+      "tool_json_valid": 1.0,
+      "drc": 73,
+      "train": {
+        "loss": 1.541,
+        "steps": 400
+      },
+      "round": 1,
+      "passed": true,
+      "reasons": [],
+      "ts": "21:28:12"
+    },
+    {
+      "score": 80.0,
+      "tool_json_valid": 1.0,
+      "drc": 73,
+      "train": {
+        "loss": 1.419,
+        "steps": 400
+      },
+      "round": 2,
+      "passed": true,
+      "reasons": [],
+      "ts": "21:28:12"
+    },
+    {
+      "score": 82.5,
+      "tool_json_valid": 1.0,
+      "drc": 68,
+      "train": {
+        "loss": 1.378,
+        "steps": 400
+      },
+      "round": 3,
+      "passed": true,
+      "reasons": [],
+      "ts": "21:28:12"
+    }
+  ],
+  "adapter": "adapter_round3"
+}
