@@ -1,6 +1,9 @@
 const a = __CLI__.args || {};
 const place = a.place || [];
-const box = a.box || null;
+// box_poly 优先：板框多边形的 R 参数是 [x, 顶边y, 宽, 高]（高度朝 -Y 长），
+// 而 route.py/render.py 读的 box 是 [x0,y0,x1,y1] 常规两角点。两者必须分开给，否则
+// 用同一个 box 会让布线器的板高变成 0（grid ny 变负数，整板布不通）。
+const box = a.box_poly || a.box || null;
 const res = { moved: [], missing: [] };
 
 if (box && box.length === 4) {

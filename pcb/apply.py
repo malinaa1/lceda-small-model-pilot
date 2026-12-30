@@ -22,6 +22,9 @@ def apply(session_id: str, place_file: str | Path, timeout_ms: int = 240000) -> 
     data = json.loads(Path(place_file).read_text(encoding="utf-8"))
     args = {
         "box": data["box"],
+        # 板框多边形专用参数 [x, 顶边y, 宽, 高]；box 是给布线器/渲染器的两角点，
+        # 两者不能混用（混用会让布线器的板高变 0）。
+        "box_poly": data.get("box_poly") or data["box"],
         # 每行原样传过去：[designator, x, y, rot] 或 [designator, x, y, rot, layer]
         # 早先在这里截成 4 个元素，导致"器件翻面"永远不生效（BT1 放背面形同虚设）。
         "place": [[k, *v] for k, v in data["place"].items()],
