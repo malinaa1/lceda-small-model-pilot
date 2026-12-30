@@ -1,0 +1,255 @@
+{
+  "id": "H08_dual_led_555_pot",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "NE555",
+        "role": "555无稳态振荡",
+        "lcsc": "C504549",
+        "footprint": "SOP-8"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "定时电阻R1",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "RV1",
+        "value": "100k 电位器",
+        "role": "调速电位器",
+        "lcsc": "C5205024",
+        "footprint": "RES-ADJ-SMD"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "CT1",
+        "value": "10uF",
+        "role": "定时电容",
+        "lcsc": "C377778",
+        "footprint": "0805"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "100nF",
+        "role": "CONT控制端滤波",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "1uF",
+        "role": "VIN输入去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "100nF",
+        "role": "VIN高频去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "1k",
+        "role": "呼吸LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "红色LED",
+        "role": "呼吸灯",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R4",
+        "value": "1k",
+        "role": "常亮LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D2",
+        "value": "红色LED",
+        "role": "常亮灯",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "C1.2",
+          "C2.2",
+          "R1.1",
+          "R4.2",
+          "U1.4",
+          "U1.8"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "C1.1",
+          "C2.1",
+          "C3.1",
+          "CT1.1",
+          "D1.2",
+          "D2.2",
+          "U1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "DISCH",
+        "pins": [
+          "R1.2",
+          "RV1.1",
+          "U1.7"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "TIMING",
+        "pins": [
+          "CT1.2",
+          "RV1.2",
+          "RV1.3",
+          "U1.2",
+          "U1.6"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "CONT",
+        "pins": [
+          "C3.2",
+          "U1.5"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "PWM",
+        "pins": [
+          "R3.2",
+          "U1.3"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LED1_A",
+        "pins": [
+          "R3.1",
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LED2_A",
+        "pins": [
+          "R4.1",
+          "D2.1"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "C1.2",
+      "C2.2",
+      "R1.1",
+      "R4.2",
+      "U1.4",
+      "U1.8"
+    ],
+    "GND": [
+      "C1.1",
+      "C2.1",
+      "C3.1",
+      "CT1.1",
+      "D1.2",
+      "D2.2",
+      "U1.1"
+    ],
+    "DISCH": [
+      "R1.2",
+      "RV1.1",
+      "U1.7"
+    ],
+    "TIMING": [
+      "CT1.2",
+      "RV1.2",
+      "RV1.3",
+      "U1.2",
+      "U1.6"
+    ],
+    "CONT": [
+      "C3.2",
+      "U1.5"
+    ],
+    "PWM": [
+      "R3.2",
+      "U1.3"
+    ],
+    "LED1_A": [
+      "R3.1",
+      "D1.1"
+    ],
+    "LED2_A": [
+      "R4.1",
+      "D2.1"
+    ]
+  }
+}

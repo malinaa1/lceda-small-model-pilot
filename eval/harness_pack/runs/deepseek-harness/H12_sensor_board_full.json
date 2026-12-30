@@ -1,0 +1,319 @@
+{
+  "id": "H12_sensor_board_full",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J1",
+        "value": "2P 5V输入端子",
+        "role": "5V电源入口",
+        "footprint": "CON-2P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "SS34",
+        "role": "入口反接保护肖特基",
+        "footprint": "SMA"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "10uF",
+        "role": "5V输入储能去耦",
+        "footprint": "0805"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "AMS1117-3.3V",
+        "role": "5V转3.3V LDO",
+        "lcsc": "C5205141",
+        "footprint": "SOT-223"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "10uF",
+        "role": "3.3V输出储能去耦",
+        "footprint": "0805"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10kΩ 1%",
+        "role": "ADC1上分压",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "10kΩ 1%",
+        "role": "ADC1下分压",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "10kΩ 1%",
+        "role": "ADC2上分压",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R4",
+        "value": "10kΩ 1%",
+        "role": "ADC2下分压",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "100nF",
+        "role": "ADC1 RC滤波",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C4",
+        "value": "100nF",
+        "role": "ADC2 RC滤波",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J2",
+        "value": "4P I2C接口",
+        "role": "VCC/GND/SCL/SDA",
+        "footprint": "CON-4P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R5",
+        "value": "4.7k",
+        "role": "I2C SCL上拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R6",
+        "value": "4.7k",
+        "role": "I2C SDA上拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R7",
+        "value": "1k",
+        "role": "电源LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D2",
+        "value": "红色LED",
+        "role": "电源指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN_RAW",
+        "pins": [
+          "J1.1",
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "D1.2",
+          "C1.2",
+          "U1.3"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "V3V3",
+        "pins": [
+          "U1.2",
+          "U1.4",
+          "C2.1",
+          "R1.1",
+          "R3.1",
+          "J2.1",
+          "R5.1",
+          "R6.1",
+          "R7.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "J1.2",
+          "C1.1",
+          "U1.1",
+          "C2.2",
+          "R2.2",
+          "R4.2",
+          "C3.1",
+          "C4.1",
+          "J2.2",
+          "D2.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "ADC1",
+        "pins": [
+          "R1.2",
+          "R2.1",
+          "C3.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "ADC2",
+        "pins": [
+          "R3.2",
+          "R4.1",
+          "C4.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "I2C_SCL",
+        "pins": [
+          "J2.3",
+          "R5.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "I2C_SDA",
+        "pins": [
+          "J2.4",
+          "R6.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "PWR_LED",
+        "pins": [
+          "R7.2",
+          "D2.1"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN_RAW": [
+      "J1.1",
+      "D1.1"
+    ],
+    "VIN5V": [
+      "D1.2",
+      "C1.2",
+      "U1.3"
+    ],
+    "V3V3": [
+      "U1.2",
+      "U1.4",
+      "C2.1",
+      "R1.1",
+      "R3.1",
+      "J2.1",
+      "R5.1",
+      "R6.1",
+      "R7.1"
+    ],
+    "GND": [
+      "J1.2",
+      "C1.1",
+      "U1.1",
+      "C2.2",
+      "R2.2",
+      "R4.2",
+      "C3.1",
+      "C4.1",
+      "J2.2",
+      "D2.2"
+    ],
+    "ADC1": [
+      "R1.2",
+      "R2.1",
+      "C3.2"
+    ],
+    "ADC2": [
+      "R3.2",
+      "R4.1",
+      "C4.2"
+    ],
+    "I2C_SCL": [
+      "J2.3",
+      "R5.2"
+    ],
+    "I2C_SDA": [
+      "J2.4",
+      "R6.2"
+    ],
+    "PWR_LED": [
+      "R7.2",
+      "D2.1"
+    ]
+  }
+}

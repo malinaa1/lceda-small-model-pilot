@@ -1,0 +1,303 @@
+{
+  "id": "H07_breath555_typec",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J1",
+        "value": "Type-C 16P 母座",
+        "role": "Type-C 5V输入",
+        "lcsc": "C2997434",
+        "footprint": "USB-C-SMD"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "TP4056",
+        "role": "锂电充电管理",
+        "lcsc": "C17702041",
+        "footprint": "ESOP-8"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U2",
+        "value": "NE555",
+        "role": "555无稳态定时",
+        "lcsc": "C504549",
+        "footprint": "SOP-8"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "BT1",
+        "value": "18650 电池座",
+        "role": "锂电池",
+        "lcsc": "C6515397",
+        "footprint": "BAT-TH"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "S1",
+        "value": "SS-12D00-G3",
+        "role": "电源拨动开关",
+        "lcsc": "C22355741",
+        "footprint": "SW-TH-3P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "1uF",
+        "role": "VBUS输入去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "100nF",
+        "role": "NE555 VCC去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "1uF",
+        "role": "555定时电容",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "555定时电阻R1",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "68k",
+        "role": "555定时电阻R2",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "1k",
+        "role": "LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R4",
+        "value": "1.2k",
+        "role": "TP4056充电电流设定",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "红色LED",
+        "role": "555输出指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VBUS",
+        "pins": [
+          "J1.A4B9",
+          "J1.B4A9",
+          "C1.2",
+          "U1.4",
+          "U1.8"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VBAT",
+        "pins": [
+          "BT1.1",
+          "BT1.3",
+          "S1.1",
+          "U1.5"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VCC",
+        "pins": [
+          "S1.2",
+          "C2.2",
+          "R1.2",
+          "U2.4",
+          "U2.8"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "J1.A1B12",
+          "J1.B1A12",
+          "C1.1",
+          "C2.1",
+          "C3.2",
+          "BT1.2",
+          "BT1.4",
+          "U1.3",
+          "U1.9",
+          "U2.1",
+          "R4.1",
+          "D1.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "PROG",
+        "pins": [
+          "U1.2",
+          "R4.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "DISCH",
+        "pins": [
+          "R1.1",
+          "R2.1",
+          "U2.7"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "TIMING",
+        "pins": [
+          "R2.2",
+          "C3.1",
+          "U2.2",
+          "U2.6"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "PWM",
+        "pins": [
+          "U2.3",
+          "R3.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LED_A",
+        "pins": [
+          "R3.2",
+          "D1.1"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VBUS": [
+      "J1.A4B9",
+      "J1.B4A9",
+      "C1.2",
+      "U1.4",
+      "U1.8"
+    ],
+    "VBAT": [
+      "BT1.1",
+      "BT1.3",
+      "S1.1",
+      "U1.5"
+    ],
+    "VCC": [
+      "S1.2",
+      "C2.2",
+      "R1.2",
+      "U2.4",
+      "U2.8"
+    ],
+    "GND": [
+      "J1.A1B12",
+      "J1.B1A12",
+      "C1.1",
+      "C2.1",
+      "C3.2",
+      "BT1.2",
+      "BT1.4",
+      "U1.3",
+      "U1.9",
+      "U2.1",
+      "R4.1",
+      "D1.2"
+    ],
+    "PROG": [
+      "U1.2",
+      "R4.2"
+    ],
+    "DISCH": [
+      "R1.1",
+      "R2.1",
+      "U2.7"
+    ],
+    "TIMING": [
+      "R2.2",
+      "C3.1",
+      "U2.2",
+      "U2.6"
+    ],
+    "PWM": [
+      "U2.3",
+      "R3.1"
+    ],
+    "LED_A": [
+      "R3.2",
+      "D1.1"
+    ]
+  }
+}

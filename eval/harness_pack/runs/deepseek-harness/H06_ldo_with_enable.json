@@ -1,0 +1,158 @@
+{
+  "id": "H06_ldo_with_enable",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "LDO-3.3V(5pin,EN)",
+        "role": "带使能3.3V LDO",
+        "footprint": "SOT-23-5"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "1uF",
+        "role": "输入去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "1uF",
+        "role": "输出去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "100nF",
+        "role": "EN软启动电容",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "EN上拉电阻",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "1k",
+        "role": "输出LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "红色LED",
+        "role": "输出指示灯",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "C1.2",
+          "U1.3",
+          "R1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "EN_SW",
+        "pins": [
+          "U1.1",
+          "R1.2",
+          "C3.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "V3V3",
+        "pins": [
+          "U1.5",
+          "C2.1",
+          "R2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LED_NET",
+        "pins": [
+          "R2.2",
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "C1.1",
+          "C2.2",
+          "C3.1",
+          "D1.2",
+          "U1.2"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "C1.2",
+      "U1.3",
+      "R1.1"
+    ],
+    "EN_SW": [
+      "U1.1",
+      "R1.2",
+      "C3.2"
+    ],
+    "V3V3": [
+      "U1.5",
+      "C2.1",
+      "R2.1"
+    ],
+    "LED_NET": [
+      "R2.2",
+      "D1.1"
+    ],
+    "GND": [
+      "C1.1",
+      "C2.2",
+      "C3.1",
+      "D1.2",
+      "U1.2"
+    ]
+  }
+}

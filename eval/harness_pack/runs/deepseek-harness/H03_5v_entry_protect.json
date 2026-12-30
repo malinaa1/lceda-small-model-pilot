@@ -1,0 +1,188 @@
+{
+  "id": "H03_5v_entry_protect",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "1N4148W",
+        "role": "入口串联/钳位支路",
+        "lcsc": "C129869",
+        "footprint": "SOD-123"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D2",
+        "value": "1N4148W",
+        "role": "入口钳位",
+        "lcsc": "C129869",
+        "footprint": "SOD-123"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D3",
+        "value": "1N4148W",
+        "role": "反接保护串联二极管",
+        "lcsc": "C129869",
+        "footprint": "SOD-123"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "保护后分压/偏置",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "10k",
+        "role": "保护后对地偏置",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "1k",
+        "role": "滤波/限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "100nF",
+        "role": "输出滤波",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "100nF",
+        "role": "保护节点去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "TP1",
+        "value": "TestPoint",
+        "role": "保护后测试点",
+        "footprint": "TP-1P"
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VCLAMP",
+        "pins": [
+          "D1.2",
+          "D2.2",
+          "D3.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "D2.1",
+          "C2.2",
+          "C1.2",
+          "R2.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VPROT",
+        "pins": [
+          "D3.2",
+          "C2.1",
+          "R1.1",
+          "TP1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "NODE_A",
+        "pins": [
+          "R1.2",
+          "R2.1",
+          "R3.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "FILT",
+        "pins": [
+          "R3.2",
+          "C1.1"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "D1.1"
+    ],
+    "VCLAMP": [
+      "D1.2",
+      "D2.2",
+      "D3.1"
+    ],
+    "GND": [
+      "D2.1",
+      "C2.2",
+      "C1.2",
+      "R2.2"
+    ],
+    "VPROT": [
+      "D3.2",
+      "C2.1",
+      "R1.1",
+      "TP1.1"
+    ],
+    "NODE_A": [
+      "R1.2",
+      "R2.1",
+      "R3.1"
+    ],
+    "FILT": [
+      "R3.2",
+      "C1.1"
+    ]
+  }
+}

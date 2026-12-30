@@ -1,0 +1,140 @@
+{
+  "id": "H04_two_stage_rc_led",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "1k",
+        "role": "第一级RC串联电阻A",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "590Ω",
+        "role": "第一级RC串联电阻B",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "100nF",
+        "role": "第一级滤波电容(约1kHz)",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "15.8k",
+        "role": "第二级RC电阻(约100Hz)",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "100nF",
+        "role": "第二级滤波电容",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "红色LED",
+        "role": "末级信号指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "R1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "N1",
+        "pins": [
+          "R1.2",
+          "R2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "N2",
+        "pins": [
+          "R2.2",
+          "C1.1",
+          "R3.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "N3",
+        "pins": [
+          "R3.2",
+          "C2.1",
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "C1.2",
+          "C2.2",
+          "D1.2"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "R1.1"
+    ],
+    "N1": [
+      "R1.2",
+      "R2.1"
+    ],
+    "N2": [
+      "R2.2",
+      "C1.1",
+      "R3.1"
+    ],
+    "N3": [
+      "R3.2",
+      "C2.1",
+      "D1.1"
+    ],
+    "GND": [
+      "C1.2",
+      "C2.2",
+      "D1.2"
+    ]
+  }
+}

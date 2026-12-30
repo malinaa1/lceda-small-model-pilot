@@ -1,0 +1,538 @@
+{
+  "id": "H10_f405_min_system",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J1",
+        "value": "2P 5V输入端子",
+        "role": "5V电源入口",
+        "footprint": "CON-2P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "10uF",
+        "role": "5V输入储能去耦",
+        "footprint": "0805"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "AMS1117-3.3V",
+        "role": "5V转3.3V LDO",
+        "lcsc": "C5205141",
+        "footprint": "SOT-223"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "10uF",
+        "role": "3.3V输出储能去耦",
+        "footprint": "0805"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "100nF",
+        "role": "MCU 3.3V高频去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U2",
+        "value": "STM32F405RGT6",
+        "role": "主控 MCU",
+        "footprint": "LQFP-64"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C4",
+        "value": "100nF",
+        "role": "NRST复位电容",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "NRST上拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "SW1",
+        "value": "复位按键",
+        "role": "复位",
+        "footprint": "SW-4P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "10k",
+        "role": "BOOT0下拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "Y1",
+        "value": "8MHz",
+        "role": "HSE晶振",
+        "footprint": "HC-49S"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C5",
+        "value": "20pF",
+        "role": "HSE负载电容",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C6",
+        "value": "20pF",
+        "role": "HSE负载电容",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "4.7k",
+        "role": "I2C SCL上拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R4",
+        "value": "4.7k",
+        "role": "I2C SDA上拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U3",
+        "value": "TMP102",
+        "role": "I2C温度传感器",
+        "footprint": "SOT-563"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C7",
+        "value": "100nF",
+        "role": "TMP102去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "Q1",
+        "value": "S8050",
+        "role": "继电器驱动NPN",
+        "footprint": "SOT-23"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R5",
+        "value": "1k",
+        "role": "Q1基极限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R6",
+        "value": "10k",
+        "role": "Q1基极下拉",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "K1",
+        "value": "SRD-05VDC-SL-C",
+        "role": "5V继电器",
+        "footprint": "RELAY-TH"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "1N4148W",
+        "role": "继电器线圈续流",
+        "lcsc": "C129869",
+        "footprint": "SOD-123"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R7",
+        "value": "1k",
+        "role": "继电器状态LED限流",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D2",
+        "value": "红色LED",
+        "role": "继电器状态指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J2",
+        "value": "2P继电器输出端子",
+        "role": "继电器COM/NO输出",
+        "footprint": "CON-2P"
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN5V",
+        "pins": [
+          "J1.1",
+          "C1.2",
+          "U1.3",
+          "K1.1",
+          "D1.2",
+          "R7.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "J1.2",
+          "C1.1",
+          "U1.1",
+          "C2.2",
+          "C3.2",
+          "U2.12",
+          "U2.18",
+          "U2.31",
+          "U2.47",
+          "U2.63",
+          "C4.2",
+          "SW1.2",
+          "R2.2",
+          "C5.2",
+          "C6.2",
+          "U3.2",
+          "U3.4",
+          "C7.2",
+          "Q1.2",
+          "R6.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "V3V3",
+        "pins": [
+          "U1.2",
+          "U1.4",
+          "C2.1",
+          "C3.1",
+          "U2.1",
+          "U2.13",
+          "U2.19",
+          "U2.32",
+          "U2.48",
+          "U2.64",
+          "R1.1",
+          "R3.1",
+          "R4.1",
+          "U3.5",
+          "C7.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "NRST",
+        "pins": [
+          "U2.7",
+          "R1.2",
+          "C4.1",
+          "SW1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "BOOT0",
+        "pins": [
+          "U2.60",
+          "R2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "OSC_IN",
+        "pins": [
+          "U2.5",
+          "Y1.1",
+          "C5.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "OSC_OUT",
+        "pins": [
+          "U2.6",
+          "Y1.2",
+          "C6.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "I2C_SCL",
+        "pins": [
+          "U2.58",
+          "U3.1",
+          "R3.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "I2C_SDA",
+        "pins": [
+          "U2.59",
+          "U3.6",
+          "R4.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "RELAY_CTRL",
+        "pins": [
+          "U2.2",
+          "R5.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "RELAY_BASE",
+        "pins": [
+          "R5.2",
+          "Q1.1",
+          "R6.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "RELAY_DRV",
+        "pins": [
+          "Q1.3",
+          "K1.2",
+          "D1.1",
+          "D2.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LED_NET",
+        "pins": [
+          "R7.2",
+          "D2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "RELAY_COM",
+        "pins": [
+          "K1.3",
+          "J2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "RELAY_NO",
+        "pins": [
+          "K1.4",
+          "J2.2"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN5V": [
+      "J1.1",
+      "C1.2",
+      "U1.3",
+      "K1.1",
+      "D1.2",
+      "R7.1"
+    ],
+    "GND": [
+      "J1.2",
+      "C1.1",
+      "U1.1",
+      "C2.2",
+      "C3.2",
+      "U2.12",
+      "U2.18",
+      "U2.31",
+      "U2.47",
+      "U2.63",
+      "C4.2",
+      "SW1.2",
+      "R2.2",
+      "C5.2",
+      "C6.2",
+      "U3.2",
+      "U3.4",
+      "C7.2",
+      "Q1.2",
+      "R6.2"
+    ],
+    "V3V3": [
+      "U1.2",
+      "U1.4",
+      "C2.1",
+      "C3.1",
+      "U2.1",
+      "U2.13",
+      "U2.19",
+      "U2.32",
+      "U2.48",
+      "U2.64",
+      "R1.1",
+      "R3.1",
+      "R4.1",
+      "U3.5",
+      "C7.1"
+    ],
+    "NRST": [
+      "U2.7",
+      "R1.2",
+      "C4.1",
+      "SW1.1"
+    ],
+    "BOOT0": [
+      "U2.60",
+      "R2.1"
+    ],
+    "OSC_IN": [
+      "U2.5",
+      "Y1.1",
+      "C5.1"
+    ],
+    "OSC_OUT": [
+      "U2.6",
+      "Y1.2",
+      "C6.1"
+    ],
+    "I2C_SCL": [
+      "U2.58",
+      "U3.1",
+      "R3.2"
+    ],
+    "I2C_SDA": [
+      "U2.59",
+      "U3.6",
+      "R4.2"
+    ],
+    "RELAY_CTRL": [
+      "U2.2",
+      "R5.1"
+    ],
+    "RELAY_BASE": [
+      "R5.2",
+      "Q1.1",
+      "R6.1"
+    ],
+    "RELAY_DRV": [
+      "Q1.3",
+      "K1.2",
+      "D1.1",
+      "D2.2"
+    ],
+    "LED_NET": [
+      "R7.2",
+      "D2.1"
+    ],
+    "RELAY_COM": [
+      "K1.3",
+      "J2.1"
+    ],
+    "RELAY_NO": [
+      "K1.4",
+      "J2.2"
+    ]
+  }
+}

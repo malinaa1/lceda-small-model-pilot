@@ -1,0 +1,78 @@
+{
+  "id": "H02_divider_12v_to_15v",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "68kΩ 1%",
+        "role": "上分压电阻",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "9.76kΩ 1%",
+        "role": "下分压电阻",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "100nF",
+        "role": "ADC抽头RC滤波",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VIN12",
+        "pins": [
+          "R1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "TAP15",
+        "pins": [
+          "R1.2",
+          "R2.1",
+          "C1.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "R2.2",
+          "C1.1"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VIN12": [
+      "R1.1"
+    ],
+    "TAP15": [
+      "R1.2",
+      "R2.1",
+      "C1.2"
+    ],
+    "GND": [
+      "R2.2",
+      "C1.1"
+    ]
+  }
+}

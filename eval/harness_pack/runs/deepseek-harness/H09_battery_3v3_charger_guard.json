@@ -1,0 +1,498 @@
+{
+  "id": "H09_battery_3v3_charger_guard",
+  "behavior": "generate",
+  "actions": [
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "J1",
+        "value": "Type-C 16P 母座",
+        "role": "Type-C 5V输入",
+        "lcsc": "C2997434",
+        "footprint": "USB-C-SMD"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C1",
+        "value": "1uF",
+        "role": "VBUS去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U1",
+        "value": "TP4056",
+        "role": "锂电充电管理",
+        "lcsc": "C17702041",
+        "footprint": "ESOP-8"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R9",
+        "value": "2.4k",
+        "role": "TP4056充电电流设定",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "BT1",
+        "value": "18650 电池座",
+        "role": "锂电池",
+        "lcsc": "C6515397",
+        "footprint": "BAT-TH"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "S1",
+        "value": "SS-12D00-G3",
+        "role": "电池供电开关",
+        "lcsc": "C22355741",
+        "footprint": "SW-TH-3P"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D3",
+        "value": "红色LED",
+        "role": "充电指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R8",
+        "value": "1k",
+        "role": "充电LED限流",
+        "lcsc": "C269704",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U4",
+        "value": "TL431",
+        "role": "2.5V基准",
+        "lcsc": "C2887585",
+        "footprint": "SOT-23-3"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R1",
+        "value": "10k",
+        "role": "基准偏置",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U3",
+        "value": "LM393",
+        "role": "电量/低压比较器",
+        "lcsc": "C504553",
+        "footprint": "SOP-8"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R2",
+        "value": "100k",
+        "role": "电池采样上电阻",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R3",
+        "value": "47k",
+        "role": "电池采样下电阻",
+        "lcsc": "C375512",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R4",
+        "value": "100k",
+        "role": "比较器迟滞",
+        "lcsc": "C116674",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R5",
+        "value": "100k",
+        "role": "低电指示上拉",
+        "lcsc": "C116674",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R6",
+        "value": "1k",
+        "role": "低电LED限流",
+        "lcsc": "C269704",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D2",
+        "value": "红色LED",
+        "role": "低电量指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "U2",
+        "value": "RT9013-33GB",
+        "role": "3.3V LDO",
+        "lcsc": "C47773",
+        "footprint": "SOT-23-5"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C2",
+        "value": "1uF",
+        "role": "LDO输入去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C3",
+        "value": "1uF",
+        "role": "LDO输出去耦",
+        "lcsc": "C2762597",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "C4",
+        "value": "100nF",
+        "role": "3.3V高频去耦",
+        "lcsc": "C183163",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "R7",
+        "value": "1k",
+        "role": "3.3V电源LED限流",
+        "lcsc": "C269704",
+        "footprint": "0603"
+      }
+    },
+    {
+      "tool": "place_component",
+      "args": {
+        "ref": "D1",
+        "value": "红色LED",
+        "role": "3.3V电源指示",
+        "lcsc": "C2286",
+        "footprint": "0603",
+        "rotation": 180
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VBUS",
+        "pins": [
+          "J1.A4B9",
+          "J1.B4A9",
+          "C1.2",
+          "R8.2",
+          "U1.4",
+          "U1.8"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VBAT",
+        "pins": [
+          "BT1.1",
+          "BT1.3",
+          "S1.1",
+          "U1.5"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "PROG",
+        "pins": [
+          "R9.1",
+          "U1.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "CHRG",
+        "pins": [
+          "D3.2",
+          "U1.7"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LEDC_A",
+        "pins": [
+          "D3.1",
+          "R8.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VBATS",
+        "pins": [
+          "S1.2",
+          "C2.2",
+          "R1.1",
+          "R2.1",
+          "R5.2",
+          "R6.1",
+          "U2.1",
+          "U3.8"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "VREF",
+        "pins": [
+          "R1.2",
+          "U3.2",
+          "U4.1",
+          "U4.2"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "TAP",
+        "pins": [
+          "R2.2",
+          "R3.1",
+          "R4.2",
+          "U3.3"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LBO",
+        "pins": [
+          "R4.1",
+          "R5.1",
+          "U3.1",
+          "D2.2",
+          "U2.3"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LEDR_A",
+        "pins": [
+          "R6.2",
+          "D2.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "V3V3",
+        "pins": [
+          "U2.5",
+          "C3.2",
+          "C4.2",
+          "R7.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "LEDG_A",
+        "pins": [
+          "R7.2",
+          "D1.1"
+        ]
+      }
+    },
+    {
+      "tool": "connect_pins",
+      "args": {
+        "net": "GND",
+        "pins": [
+          "J1.1",
+          "J1.2",
+          "J1.3",
+          "J1.4",
+          "J1.A1B12",
+          "J1.B1A12",
+          "C1.1",
+          "U1.3",
+          "U1.9",
+          "R9.2",
+          "BT1.2",
+          "BT1.4",
+          "C2.1",
+          "U2.2",
+          "R3.2",
+          "U3.4",
+          "U4.3",
+          "C3.1",
+          "C4.1",
+          "D1.2"
+        ]
+      }
+    }
+  ],
+  "netlist": {
+    "VBUS": [
+      "J1.A4B9",
+      "J1.B4A9",
+      "C1.2",
+      "R8.2",
+      "U1.4",
+      "U1.8"
+    ],
+    "VBAT": [
+      "BT1.1",
+      "BT1.3",
+      "S1.1",
+      "U1.5"
+    ],
+    "PROG": [
+      "R9.1",
+      "U1.2"
+    ],
+    "CHRG": [
+      "D3.2",
+      "U1.7"
+    ],
+    "LEDC_A": [
+      "D3.1",
+      "R8.1"
+    ],
+    "VBATS": [
+      "S1.2",
+      "C2.2",
+      "R1.1",
+      "R2.1",
+      "R5.2",
+      "R6.1",
+      "U2.1",
+      "U3.8"
+    ],
+    "VREF": [
+      "R1.2",
+      "U3.2",
+      "U4.1",
+      "U4.2"
+    ],
+    "TAP": [
+      "R2.2",
+      "R3.1",
+      "R4.2",
+      "U3.3"
+    ],
+    "LBO": [
+      "R4.1",
+      "R5.1",
+      "U3.1",
+      "D2.2",
+      "U2.3"
+    ],
+    "LEDR_A": [
+      "R6.2",
+      "D2.1"
+    ],
+    "V3V3": [
+      "U2.5",
+      "C3.2",
+      "C4.2",
+      "R7.1"
+    ],
+    "LEDG_A": [
+      "R7.2",
+      "D1.1"
+    ],
+    "GND": [
+      "J1.1",
+      "J1.2",
+      "J1.3",
+      "J1.4",
+      "J1.A1B12",
+      "J1.B1A12",
+      "C1.1",
+      "U1.3",
+      "U1.9",
+      "R9.2",
+      "BT1.2",
+      "BT1.4",
+      "C2.1",
+      "U2.2",
+      "R3.2",
+      "U3.4",
+      "U4.3",
+      "C3.1",
+      "C4.1",
+      "D1.2"
+    ]
+  }
+}
