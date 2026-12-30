@@ -22,3 +22,79 @@
 21/532 [16.9s] 220V/380V双电压输入可调电源输出 ok=True T=576 V=293 L=2 SCH=159
 22/532 [23.5s] 物联型多协议电源 ok=True T=156 V=64 L=2 SCH=50
 23/532 [19.3s] 手撕buck-boost电源 ok=True T=338 V=203 L=2 SCH=53
+24/532 [16.0s] DELL服务器电源智能取电盒 ok=True T=229 V=446 L=4 SCH=40
+25/532 [22.6s] 大功率微型桌面充电坞 ok=True T=202 V=62 L=2 SCH=35
+26/532 [19.8s] USB3.0高速集线器，1转4 ok=True T=1247 V=528 L=4 SCH=118
+27/532 [18.0s] 200W数字升降压电源 ok=True T=508 V=647 L=4 SCH=93
+28/532 [22.9s] 多功能电流电压检测usb_hub ok=True T=455 V=99 L=2 SCH=37
+29/532 [18.0s] 无叶风扇台灯 ok=True T=55 V=6 L=2 SCH=13
+30/532 [2.2s] 无抽头ZVS感应加热 2管 ok=False T=None V=None L=None SCH=None
+31/532 [11.3s] TG28-ESP-MOD【专业电源管理】 ok=True T=167 V=129 L=2 SCH=49
+32/532 [2.0s] TYPEC输入可调电源 ok=False T=None V=None L=None SCH=None
+33/532 [13.9s] LED拟辉光管 ok=True T=12 V=0 L=2 SCH=1
+34/532 [20.7s] 四开关BUCK-BOOST开发板 ok=True T=1625 V=924 L=4 SCH=210
+35/532 [21.8s] 魔刻版胡桃摇 ok=True T=1056 V=344 L=2 SCH=190
+36/532 [1.9s] 23-5-1启凡科创_PD数控电源_SP ok=False T=None V=None L=None SCH=None
+37/532 [2.0s] [已验证]ESP32光伏MPPT降压同步 ok=False T=None V=None L=None SCH=None
+38/532 [12.6s] 200W超低纹波可调数字电源-LRP32 ok=True T=468 V=458 L=4 SCH=120
+39/532 [2.0s] usb功率计mini ok=False T=None V=None L=None SCH=None
+40/532 [11.8s] 无线开关功率计Pro ok=True T=384 V=83 L=2 SCH=58
+41/532 [28.1s] 12V桌面电源 ok=True T=555 V=1222 L=6 SCH=144
+42/532 [15.4s] 2、电动车100V ok=True T=303 V=471 L=2 SCH=66
+43/532 [2.3s] #第七届立创电赛#多功能功率计 ok=False T=None V=None L=None SCH=None
+44/532 [14.2s] MP4560-DCDC模块 ok=True T=39 V=137 L=2 SCH=26
+45/532 [30.7s] 数控电源_V3 ok=True T=2315 V=445 L=4 SCH=287
+46/532 [22.5s] #第七届立创电赛#小型功率分析仪 ok=True T=814 V=345 L=2 SCH=113
+47/532 [2.3s] 【单片机】数控可调稳压电源设计-V1.0 ok=False T=None V=None L=None SCH=None
+48/532 [19.8s] 3D打印笔 ok=True T=1175 V=277 L=2 SCH=88
+49/532 [2.0s] 电压电流功率表 ok=False T=None V=None L=None SCH=None
+50/532 [1.6s] 小汐 -> 便携桌面不间断电源 ok=False T=None V=None L=None SCH=None
+51/532 [1.6s] 2015年电赛电源题,双向DC-DC ok=False T=None V=None L=None SCH=None
+52/532 [12.8s] 大功率可调数字电源 ok=True T=487 V=174 L=4 SCH=123
+53/532 [2.0s] 2021电赛 | C题-三端口DC-DC ok=False T=None V=None L=None SCH=None
+54/532 [12.9s] 光锤500 45000流明 2500米射 ok=True T=103 V=25 L=2 SCH=12
+55/532 [2.0s] 手摇发电灯 TPS63070整流稳压模块 ok=False T=None V=None L=None SCH=None
+56/532 [18.9s] 大功率多色温手电筒 ok=True T=130 V=0 L=2 SCH=29
+57/532 [12.9s] 【全开源】晓醒·智能唤醒灯 ok=True T=1143 V=280 L=2 SCH=145
+58/532 [11.3s] MoH618 我把 AI Agent 装 ok=True T=30 V=0 L=2 SCH=0
+59/532 [12.9s] GEM多功能测量工具-功率计-PPS可调 ok=True T=568 V=160 L=4 SCH=118
+60/532 [2.0s] 同步降压MPPT太阳能控制器-支持网页本 ok=False T=None V=None L=None SCH=None
+61/532 [1.6s] M128数控电源G01 ok=False T=None V=None L=None SCH=None
+62/532 [17.8s] 【训练营】基于Hi3861—OpenHa ok=True T=0 V=0 L=2 SCH=20
+63/532 [15.1s] SY8368QNC大功率电源板 ok=True T=67 V=170 L=2 SCH=27
+64/532 [2.1s] 迷你可调面包板电源 ok=False T=None V=None L=None SCH=None
+65/532 [16.0s] 大功率触控桌充 ok=True T=433 V=198 L=2 SCH=51
+66/532 [18.4s] 【活动获奖作品】MP9928-ESP32 ok=True T=338 V=360 L=2 SCH=90
+67/532 [32.0s] 300W大功率宿舍UPS电源 ok=True T=1013 V=31 L=4 SCH=145
+68/532 [11.8s] C210电烙铁【便携式电池供电】 ok=True T=521 V=238 L=2 SCH=98
+69/532 [2.0s] QS30辉光管 ok=False T=None V=None L=None SCH=None
+70/532 [1.5s] EG1163S_II型 ok=False T=None V=None L=None SCH=None
+71/532 [1.6s] 智慧实验室管理系统-主机 ok=False T=None V=None L=None SCH=None
+72/532 [1.5s] 【毕设】TFT LCD数字BOOST升压 ok=False T=None V=None L=None SCH=None
+73/532 [18.5s] RM2022超级电容工程-开源工程 ok=True T=419 V=0 L=2 SCH=89
+74/532 [1.9s] 【征集令】毕设 - 混合动力无人船 ok=False T=None V=None L=None SCH=None
+75/532 [10.2s] 绿荫搭子 ok=True T=280 V=107 L=2 SCH=56
+76/532 [2.0s] 温控风扇---直流稳压电源 ok=False T=None V=None L=None SCH=None
+77/532 [12.4s] 1.8W LED球泡灯 ok=True T=22 V=0 L=2 SCH=16
+78/532 [1.9s] PL5501模组 ok=False T=None V=None L=None SCH=None
+79/532 [1.5s] 大功率串联型稳压电源 ok=False T=None V=None L=None SCH=None
+80/532 [1.6s] 全分立LM324 ok=False T=None V=None L=None SCH=None
+81/532 [11.9s] Mini-ITX电脑供电系统 ok=True T=393 V=623 L=4 SCH=90
+82/532 [9.9s] 桌面暴力净化冷却风扇2.0 升级版 ok=True T=225 V=27 L=2 SCH=45
+83/532 [20.8s] Power_Mini_V3 ok=True T=467 V=188 L=4 SCH=89
+84/532 [16.1s] mini宝荣口大功率补光灯 ok=True T=385 V=245 L=2 SCH=82
+85/532 [2.0s] RG2022 中科大RoboGame20 ok=False T=None V=None L=None SCH=None
+86/532 [18.3s] 6路带显示屏USB2.0集线器（FE2. ok=True T=1443 V=403 L=2 SCH=164
+87/532 [2.3s] Dynamixel 电源通信模块 ok=False T=None V=None L=None SCH=None
+88/532 [11.8s] 基于ESP32-S3的CRPS服务器电源 ok=True T=154 V=16 L=2 SCH=25
+89/532 [15.4s] 无线高压直流功率计 ok=True T=589 V=158 L=4 SCH=95
+90/532 [15.0s] 大功率USB集线器 ok=True T=279 V=67 L=4 SCH=32
+91/532 [2.3s] 支持PD3.1/米PPS与Emarker ok=False T=None V=None L=None SCH=None
+92/532 [27.6s] [PD协议 | 高颜值]mini加热台 ok=True T=0 V=0 L=2 SCH=0
+93/532 [2.4s] 自平衡的莱洛三角_esp32_可充电_1 ok=False T=None V=None L=None SCH=None
+94/532 [2.2s] 【电路已验证】基于VL813的USB3. ok=False T=None V=None L=None SCH=None
+95/532 [1.8s] 基于ESP07S的多参数微型环境质量检测 ok=False T=None V=None L=None SCH=None
+96/532 [16.7s] 智能体重秤 ok=True T=280 V=45 L=2 SCH=47
+97/532 [17.8s] 260W多口快充桌面电源 ok=True T=450 V=105 L=4 SCH=82
+98/532 [17.0s] PowerPico：便携uA级电流功耗计 ok=True T=799 V=305 L=4 SCH=129
+99/532 [12.6s] USB3.0 PDHUB，Type-C  ok=True T=1360 V=422 L=4 SCH=89

@@ -38,7 +38,20 @@
       "passed": true,
       "reasons": [],
       "ts": "21:28:12"
+    },
+    {
+      "score": 81.9,
+      "tool_json_valid": 1.0,
+      "drc": 62,
+      "train": {
+        "loss": 1.543,
+        "steps": 400
+      },
+      "round": 1,
+      "passed": true,
+      "reasons": [],
+      "ts": "21:34:28"
     }
   ],
-  "adapter": "adapter_round3"
+  "adapter": "adapter_round1"
 }

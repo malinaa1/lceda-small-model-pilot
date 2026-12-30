@@ -1,6 +1,6 @@
 {
   "round": 1,
-  "n": 31,
+  "n": 52,
   "banned_holdout": 12,
   "items": [
     {
@@ -218,6 +218,153 @@
       "name": "GEM多功能测量工具-功率计-PPS可调-TOF-高温计-转速计",
       "cat": "电源",
       "tracks": 568,
+      "layers": 4
+    },
+    {
+      "uuid": "0a81fb0d2f5b46efbe736eb87490deb0",
+      "name": "【训练营】基于Hi3861—OpenHarmony Puppy",
+      "cat": "电源",
+      "tracks": 0,
+      "layers": 2
+    },
+    {
+      "uuid": "31a9a46976d849b7819c4b90df950c49",
+      "name": "SY8368QNC大功率电源板",
+      "cat": "电源",
+      "tracks": 67,
+      "layers": 2
+    },
+    {
+      "uuid": "00340c84e7004f99af92d8973199aacd",
+      "name": "大功率触控桌充",
+      "cat": "电源",
+      "tracks": 433,
+      "layers": 2
+    },
+    {
+      "uuid": "2df7434b993d4fb984ec1b3a3d7c64dc",
+      "name": "【活动获奖作品】MP9928-ESP32C3 降压型便携数控电源",
+      "cat": "电源",
+      "tracks": 338,
+      "layers": 2
+    },
+    {
+      "uuid": "dac491ad80324bc1a5416e0211d3af89",
+      "name": "300W大功率宿舍UPS电源",
+      "cat": "电源",
+      "tracks": 1013,
+      "layers": 4
+    },
+    {
+      "uuid": "ec6c0b4a2be14477bb78948ccaeaca8b",
+      "name": "C210电烙铁【便携式电池供电】",
+      "cat": "电源",
+      "tracks": 521,
+      "layers": 2
+    },
+    {
+      "uuid": "426211b4fc0042bd874eb1eb2424bc0a",
+      "name": "RM2022超级电容工程-开源工程",
+      "cat": "电源",
+      "tracks": 419,
+      "layers": 2
+    },
+    {
+      "uuid": "4ba6499a87a24ce9989d8310eee2ac58",
+      "name": "绿荫搭子",
+      "cat": "电源",
+      "tracks": 280,
+      "layers": 2
+    },
+    {
+      "uuid": "ac62a834964144f9b63aa0e00b03d21d",
+      "name": "1.8W LED球泡灯",
+      "cat": "电源",
+      "tracks": 22,
+      "layers": 2
+    },
+    {
+      "uuid": "ac6e80971e074395b8a80bd35a0d9c5e",
+      "name": "Mini-ITX电脑供电系统",
+      "cat": "电源",
+      "tracks": 393,
+      "layers": 4
+    },
+    {
+      "uuid": "140728d55f924d98859e1b24a5dea1b4",
+      "name": "桌面暴力净化冷却风扇2.0 升级版",
+      "cat": "电源",
+      "tracks": 225,
+      "layers": 2
+    },
+    {
+      "uuid": "e9a7173ec55e4824a6751b910fa800ef",
+      "name": "Power_Mini_V3",
+      "cat": "电源",
+      "tracks": 467,
+      "layers": 4
+    },
+    {
+      "uuid": "f68833d0a63d485cb5cd8af4d365c36b",
+      "name": "mini宝荣口大功率补光灯",
+      "cat": "电源",
+      "tracks": 385,
+      "layers": 2
+    },
+    {
+      "uuid": "6c553ae5067e44bfa0cc08eac832fafb",
+      "name": "6路带显示屏USB2.0集线器（FE2.1）",
+      "cat": "电源",
+      "tracks": 1443,
+      "layers": 2
+    },
+    {
+      "uuid": "4b78317be581405e84c44c0e327ae7bc",
+      "name": "基于ESP32-S3的CRPS服务器电源智能取电板",
+      "cat": "电源",
+      "tracks": 154,
+      "layers": 2
+    },
+    {
+      "uuid": "d1b3a600f609415a9ebcaf6adadd1088",
+      "name": "无线高压直流功率计",
+      "cat": "电源",
+      "tracks": 589,
+      "layers": 4
+    },
+    {
+      "uuid": "430e572ad2c34030a11bbb37c303243f",
+      "name": "大功率USB集线器",
+      "cat": "电源",
+      "tracks": 279,
+      "layers": 4
+    },
+    {
+      "uuid": "977b637a85fa44fbb5d4214373576a04",
+      "name": "[PD协议 | 高颜值]mini加热台",
+      "cat": "充电",
+      "tracks": 0,
+      "layers": 2
+    },
+    {
+      "uuid": "10f36e0612d04a29854a7b9fc7f4aac8",
+      "name": "智能体重秤",
+      "cat": "充电",
+      "tracks": 280,
+      "layers": 2
+    },
+    {
+      "uuid": "52030ce925bb4be7b0448d989e0998d8",
+      "name": "260W多口快充桌面电源",
+      "cat": "充电",
+      "tracks": 450,
+      "layers": 4
+    },
+    {
+      "uuid": "b9216d98d74a46ef923cd00401434af5",
+      "name": "PowerPico：便携uA级电流功耗计，可调PD诱骗电源！",
+      "cat": "充电",
+      "tracks": 799,
       "layers": 4
     }
   ]
