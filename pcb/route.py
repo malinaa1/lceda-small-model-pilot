@@ -19,6 +19,7 @@ from __future__ import annotations
 import heapq
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -26,18 +27,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 GRID = 10.0          # mil / 格
-TRACK_W = 10.0       # 走线宽 mil（普通信号，1A 以内够用）
+TRACK_W = float(os.getenv("LCEDA_TRACK_W", "10"))   # 走线宽 mil（普通信号，1A 以内够用）
 PAD_HALF = 15.0
 VIA_DIA = 24.0       # 过孔外径（0.6mm 常用值）
-CLEAR = 24.0        # 铜与铜最小边距（mil）。本工程 DRC 实测：Track–SMD Pad 0.5993mm=23.6mil，
-                    # Track–Track 0.102mm=4mil。EDA 是按"焊盘类别"给间距的，取严的 24 才不漏
+CLEAR = float(os.getenv("LCEDA_CLEAR", "24"))   # 铜与铜最小边距（mil）
 EDGE_MARGIN = 25.0   # 板边留空
 VIA_COST = 8.0       # 一次换层 ≈ 80mil 走线的代价：真实双面板就是要靠过孔换层，不能贵到不用
 SAME_NET_COST = 0.35  # 复用同网已布通道的额外代价
 DIAG_PEN = 1.0
 TURN_COST = 1.8      # 拐一次弯 ≈ 多走 18mil：能直着走就直着走，治锯齿       # 斜走 = 7 倍代价：只在绕不开时斜切，常态走正交通道（工程师布线观感）
 POWER_NETS = {"VBUS", "VBAT", "VBATS", "V3V3", "GND"}
-PAD_CLEAR = 29.0  # 焊盘禁区的边距（mil）= 23.6 间距 + 5 半线宽，向上取整到栅格。
+PAD_CLEAR = float(os.getenv("LCEDA_PAD_CLEAR", "29"))  # 焊盘禁区边距（mil）
                   # 19.7mil 间距的 USB-C 脚位在这个口径下会连成一片：这是对的，
                   # 真实 0.6mm 规则下也不可能从两脚之间穿线，只能向外逃逸
 POWER_W = 16.0   # 电源线宽（mil）：嘉立创教学工程口径是电源 25/信号 15，20mil 兼顾 8mil 间距
@@ -46,7 +46,9 @@ SIG_W = 8.0     # 信号线宽（mil）
 # 同时也是把"GND 有 20 个焊盘"这种巨网从布线器里摘出去的关键。
 # GND 既铺铜也走线：铺铜负责低阻与屏蔽，走线保证"不依赖铺铜是否灌好"也能连通。
 # 早先把 GND 交给铺铜、布线器跳过，结果灌铜没生效时整张板 GND 断成 7 个岛（实测）。
-SKIP_TRACK = set()
+# 用环境变量把某些网络整体交给铺铜（例如 GND）：GND 的 20 个焊盘由实心铜皮直接包裹，
+# 不再让布线器去抢走廊——这是本轮用户明确要求的"直接包裹、不要桥式连接"。
+SKIP_TRACK = {n.strip() for n in os.getenv("LCEDA_SKIP_NETS", "").split(",") if n.strip()}
 LAYER_PREF = {1: 0.0, 2: 0.6}  # 轻微偏好顶层（元件面），让底铜留给跳线
 
 CUR_NET = ""                     # 当前正在布的网络名（run_route 每换一个网就更新）
@@ -135,7 +137,9 @@ def build_obstacles(grid: Grid, comps: list[dict], nets_map: dict[str, int]) -> 
         xs = [p["x"] for p in pads]
         ys = [p["y"] for p in pads]
         area = (max(xs) - min(xs)) * (max(ys) - min(ys))
-        if area < 200000:
+        # 背面的大件（电池座）不整块封：它的 4 个通孔焊盘/槽孔已经单独按 HOLE_CLEAR 做成了
+        # 禁区，再按器件占位整块封等于把整板封死（实测：电池座一居中，全板只剩 19~23 段走线）。
+        if area < 200000 or c.get("layer") == 2:
             continue
         bx1, by1, bx2, by2 = min(xs) - PAD_HALF, min(ys) - PAD_HALF, max(xs) + PAD_HALF, max(ys) + PAD_HALF
         i0, j0 = grid.cell(bx1, by1)

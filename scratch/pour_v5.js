@@ -1,0 +1,16 @@
+var pours = await eda.pcb_PrimitivePour.getAll();
+if (pours.length) await eda.pcb_PrimitivePour.delete(pours.map(function(p){return p.getState_PrimitiveId();}));
+var pours2 = await eda.pcb_PrimitivePour.getAll();
+if (pours2.length) await eda.pcb_PrimitivePour.delete(pours2.map(function(p){return p.getState_PrimitiveId();}));
+await eda.pcb_Document.save();
+var poly = eda.pcb_MathPolygon.createPolygon(['R', 265, 1080, 2920, 810, 0, 0]);
+var p = await eda.pcb_PrimitivePour.create('GND', 1, poly, 'solid', false, 'GND_TOP', 0, 0.2);
+var id = p.getState_PrimitiveId();
+var reg1 = await p.getCopperRegion();
+var step1 = reg1 ? "has-region" : "no-region";
+await p.rebuildCopperRegion();
+await eda.pcb_Document.save();
+var all = await eda.pcb_PrimitivePour.getAll();
+var reg2 = all && all.length ? await all[0].getCopperRegion() : null;
+var f = reg2 ? await reg2.getState_PourFills() : null;
+return JSON.stringify({id: id, afterCreate: step1, count: all ? all.length : -1, hasRegion: !!reg2, fills: Array.isArray(f) ? f.length : String(f)});
