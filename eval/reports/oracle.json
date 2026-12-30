@@ -1,84 +1,46 @@
 {
   "system": "oracle(参考板自评)",
   "mode": "oracle",
-  "ts": "2026-12-30 21:34:28",
+  "ts": "2026-12-30 22:25:49",
   "n_tasks": 12,
   "n_done": 12,
   "pass_rate": null,
-  "score": 91.8,
-  "score_min": 61.3,
+  "score": 88.2,
+  "score_min": 67.3,
   "drc": null,
   "tool_json_valid": 1.0,
   "per_task": [
     {
-      "uuid": "4b2cc890ef8547748782ff9ecc7cc328",
-      "name": "多功能电流电压检测usb_hub",
+      "uuid": "bbae0fb1e7764f7d909984ef46854d84",
+      "name": "Excam基于openmv的多功能机器视觉小相机",
       "status": "ok",
-      "score": 98.2,
+      "score": 99.2,
       "layers": 2,
-      "tracks": 455,
+      "tracks": 82,
       "drc": null,
       "weak": [
         [
-          "comp_per_1000mil",
-          0.844
+          "w_p90",
+          0.943
         ],
         [
-          "via_per_1000mil",
-          0.957
+          "comp_per_1000mil",
+          0.954
         ]
       ]
     },
     {
-      "uuid": "c05c3fa0025f4e1eb10ac7c0ca0bfb82",
-      "name": "数控电源_V3",
+      "uuid": "284af153477e46888bb935d52c33a804",
+      "name": "【RA】农田环境数据无线采集灌溉自律系统（基于瑞萨MCU）",
       "status": "ok",
-      "score": 98.6,
-      "layers": 4,
-      "tracks": 2315,
+      "score": 99.8,
+      "layers": 2,
+      "tracks": 111,
       "drc": null,
       "weak": [
         [
           "seg_p50",
-          0.904
-        ],
-        [
-          "w_p50",
-          0.983
-        ]
-      ]
-    },
-    {
-      "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
-      "name": "12V桌面电源",
-      "status": "ok",
-      "score": 92.4,
-      "layers": 6,
-      "tracks": 555,
-      "drc": null,
-      "weak": [
-        [
-          "via_per_1000mil",
-          0.415
-        ],
-        [
-          "layer_inner_share",
-          0.932
-        ]
-      ]
-    },
-    {
-      "uuid": "ddcc963f6e234ee5b25bdf62d13c4a6b",
-      "name": "【星火计划】USB可编程电源/功率监测",
-      "status": "ok",
-      "score": 99.7,
-      "layers": 2,
-      "tracks": 997,
-      "drc": null,
-      "weak": [
-        [
-          "w_p50",
-          0.978
+          0.987
         ],
         [
           "angle_ok_ratio",
@@ -87,145 +49,50 @@
       ]
     },
     {
-      "uuid": "8fce9ebd515d487e8062a3baef0a6452",
-      "name": "具有独立稳压电源的USB3.2拓展盒",
+      "uuid": "f7f0db26695c43bbbd71908ca7689ac8",
+      "name": "旺财-仿生四足机器狗",
       "status": "ok",
-      "score": 91.2,
-      "layers": 4,
-      "tracks": 1673,
-      "drc": null,
-      "weak": [
-        [
-          "w_p50",
-          0.65
-        ],
-        [
-          "via_per_1000mil",
-          0.825
-        ]
-      ]
-    },
-    {
-      "uuid": "1701a457b91847b9bfa47f12b67f9062",
-      "name": "【全开源】晓醒·智能唤醒灯",
-      "status": "ok",
-      "score": 99.7,
+      "score": 100.0,
       "layers": 2,
-      "tracks": 1143,
+      "tracks": 664,
       "drc": null,
       "weak": [
-        [
-          "w_p90",
-          0.973
-        ],
-        [
-          "comp_per_1000mil",
-          0.99
-        ]
-      ]
-    },
-    {
-      "uuid": "4c110a28d29240089353e9d17c28cfe5",
-      "name": "200W超低纹波可调数字电源-LRP3212",
-      "status": "ok",
-      "score": 95.3,
-      "layers": 4,
-      "tracks": 468,
-      "drc": null,
-      "weak": [
-        [
-          "via_per_1000mil",
-          0.773
-        ],
-        [
-          "layer_inner_share",
-          0.871
-        ]
-      ]
-    },
-    {
-      "uuid": "169923c803744757ab2eb8a398609466",
-      "name": "2、电动车100V",
-      "status": "ok",
-      "score": 95.1,
-      "layers": 2,
-      "tracks": 303,
-      "drc": null,
-      "weak": [
-        [
-          "via_per_1000mil",
-          0.663
-        ],
-        [
-          "seg_p50",
-          0.932
-        ]
-      ]
-    },
-    {
-      "uuid": "8b6143a417274f8998ad01e666d49cac",
-      "name": "大功率可调数字电源",
-      "status": "ok",
-      "score": 84.3,
-      "layers": 4,
-      "tracks": 487,
-      "drc": null,
-      "weak": [
-        [
-          "w_p50",
-          0.167
-        ],
-        [
-          "w_p90",
-          0.426
-        ]
-      ]
-    },
-    {
-      "uuid": "03be80023e84401085de81dabfe0e2f5",
-      "name": "3D打印笔",
-      "status": "ok",
-      "score": 96.6,
-      "layers": 2,
-      "tracks": 1175,
-      "drc": null,
-      "weak": [
-        [
-          "comp_per_1000mil",
-          0.838
-        ],
         [
           "angle_ok_ratio",
-          0.932
+          1.0
+        ],
+        [
+          "pour_fill_rate",
+          1.0
         ]
       ]
     },
     {
-      "uuid": "bddd92ab85fc43428a17f5359463a383",
-      "name": "200W数字升降压电源",
+      "uuid": "4b2cc890ef8547748782ff9ecc7cc328",
+      "name": "多功能电流电压检测usb_hub",
       "status": "ok",
-      "score": 89.4,
-      "layers": 4,
-      "tracks": 508,
+      "score": 97.6,
+      "layers": 2,
+      "tracks": 455,
       "drc": null,
       "weak": [
         [
-          "layer_inner_share",
-          0.199
+          "comp_per_1000mil",
+          0.806
         ],
         [
           "via_per_1000mil",
-          0.647
+          0.931
         ]
       ]
     },
     {
-      "uuid": "2685b31277e94ef9b2fced6df44d9cf4",
-      "name": "TG28-ESP-MOD【专业电源管理】",
+      "uuid": "4de9b6adaefe476694e972dda4c87420",
+      "name": "超级桌面充电站",
       "status": "ok",
-      "score": 61.3,
-      "layers": 2,
-      "tracks": 167,
+      "score": 67.3,
+      "layers": 4,
+      "tracks": 401,
       "drc": null,
       "weak": [
         [
@@ -233,8 +100,141 @@
           0.0
         ],
         [
-          "w_p90",
+          "via_per_1000mil",
+          0.229
+        ]
+      ]
+    },
+    {
+      "uuid": "c7a9927dceba4ab09de0ec629ee3b037",
+      "name": "收音机和对讲机-立创小白缝合怪。",
+      "status": "ok",
+      "score": 81.2,
+      "layers": 4,
+      "tracks": 1239,
+      "drc": null,
+      "weak": [
+        [
+          "pour_fill_rate",
           0.0
+        ],
+        [
+          "w_p50",
+          0.714
+        ]
+      ]
+    },
+    {
+      "uuid": "b6b8d4020c49444a992d85ecc674de4f",
+      "name": "Mini FOC无刷平衡车 V2.0版本",
+      "status": "ok",
+      "score": 78.0,
+      "layers": 4,
+      "tracks": 1589,
+      "drc": null,
+      "weak": [
+        [
+          "pour_fill_rate",
+          0.0
+        ],
+        [
+          "layer_inner_share",
+          0.309
+        ]
+      ]
+    },
+    {
+      "uuid": "430e572ad2c34030a11bbb37c303243f",
+      "name": "大功率USB集线器",
+      "status": "ok",
+      "score": 100.0,
+      "layers": 4,
+      "tracks": 279,
+      "drc": null,
+      "weak": [
+        [
+          "angle_ok_ratio",
+          1.0
+        ],
+        [
+          "via_per_1000mil",
+          1.0
+        ]
+      ]
+    },
+    {
+      "uuid": "86231b3494334f7a9e72423da3c2b284",
+      "name": "AirLink｜无线 USB 共享终端",
+      "status": "ok",
+      "score": 90.1,
+      "layers": 6,
+      "tracks": 4639,
+      "drc": null,
+      "weak": [
+        [
+          "layer_inner_share",
+          0.363
+        ],
+        [
+          "w_p50",
+          0.698
+        ]
+      ]
+    },
+    {
+      "uuid": "f1dd5ccbb8644b32931c332bad85d992",
+      "name": "32位四合一电调MK1.1",
+      "status": "ok",
+      "score": 74.0,
+      "layers": 6,
+      "tracks": 317,
+      "drc": null,
+      "weak": [
+        [
+          "via_per_1000mil",
+          0.0
+        ],
+        [
+          "comp_per_1000mil",
+          0.0
+        ]
+      ]
+    },
+    {
+      "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
+      "name": "12V桌面电源",
+      "status": "ok",
+      "score": 87.0,
+      "layers": 6,
+      "tracks": 555,
+      "drc": null,
+      "weak": [
+        [
+          "via_per_1000mil",
+          0.0
+        ],
+        [
+          "layer_inner_share",
+          0.877
+        ]
+      ]
+    },
+    {
+      "uuid": "3cc9490340b049ed82e5d3d139b1ecc2",
+      "name": "[低功耗 | 可充电] ESP8266无线开关",
+      "status": "ok",
+      "score": 84.8,
+      "layers": 2,
+      "tracks": 300,
+      "drc": null,
+      "weak": [
+        [
+          "w_p50",
+          0.0
+        ],
+        [
+          "via_per_1000mil",
+          0.847
         ]
       ]
     }

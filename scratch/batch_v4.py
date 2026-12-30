@@ -1,11 +1,35 @@
 # -*- coding: utf-8 -*-
 """v3 无人值守批量剖解：PCB图元 + 焊盘 + 层叠 + 原理图网表，实时写网页进度页。"""
-import csv, json, statistics as st, subprocess, sys, time
+import csv, json, os, statistics as st, subprocess, sys, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
 EXE = r"D:\Downlode\嘉立创EDA\lceda-pro\lceda-pro.exe"
-SID = "74f458f8-6251-4b14-9dc8-f8d44c2035ac"
+SID = os.environ.get("LCEDA_SID", "77e2feb9-d79b-42a3-8753-ce586bddabc5")
+PROTECT_SID = "f2f7bb87-2ec1-4ee1-9847-8690c5204b84"  # 用户手动登录的可见窗口，永不 close
+
+
+def new_session():
+    """render 进程 OOM 后旧 session 会 SESSION_DEAD，此函数开一个全新的 headless 会话。"""
+    global SID
+    old = SID
+    try:
+        if old != PROTECT_SID:
+            subprocess.run([EXE, "session", "close", "--session", old], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=20000)
+    except Exception:
+        pass
+    p = subprocess.run([EXE, "open", "--headless", "true"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    for line in (p.stdout or "").splitlines():
+        line = line.strip()
+        if line.startswith("{") and "sessionId" in line:
+            try:
+                SID = json.loads(line)["value"]["sessionId"]
+                return SID
+            except Exception:
+                pass
+    return None
 ROOT = Path(r"D:\MOD\LCEDA-PILOT")
 OPEN = ROOT / "actions/scripts/open_project.js"
 STATS = ROOT / "actions/scripts/pcb_stats_v4.js"
@@ -194,17 +218,26 @@ if __name__ == "__main__":
     print("开始 v3：总 %d，已入库 %d，本批 %d" % (len(rows), len(done), len(todo)), flush=True)
     render(len(todo), recs, t_start)
     okn = 0
+    n_since = 0
+    RESTART_EVERY = 10      # 每 10 块换一个全新 session，避免 render 进程 OOM
+    RESTART_AFTER_SEC = 600  # 或同一会话跑超 10 分钟也换
+    t_sess = time.time()
     with open(OUT, "a", encoding="utf-8") as fp:
         for i, r in enumerate(todo, 1):
             if r["uuid"] in done:
                 continue
             rec = dissect(r["uuid"], r["name"])
+            if (not rec.get("ok")) and "SESSION_DEAD" in str(rec.get("err")):
+                print("[%s] SESSION_DEAD，重开会话后重试本块" % time.strftime("%H:%M:%S"), flush=True)
+                new_session(); time.sleep(2)
+                rec = dissect(r["uuid"], r["name"])
             rec["cat"] = r.get("cat", "")
             fp.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fp.flush()
             recs.append(rec)
             if rec.get("ok"):
                 okn += 1
+            n_since += 1
             print("%d/%d [%ss] %s ok=%s T=%s V=%s L=%s SCH=%s" % (
                 i, len(todo), rec.get("sec"), r["name"][:20], rec.get("ok"),
                 rec.get("tracks"), rec.get("vias"), rec.get("copper_layers"),
@@ -212,6 +245,8 @@ if __name__ == "__main__":
             render(len(todo), recs, t_start)
             if i % 100 == 0:
                 md_report("第 %d 块" % i, recs)
+            if n_since >= RESTART_EVERY or (time.time() - t_sess) > RESTART_AFTER_SEC:
+                new_session(); n_since = 0; t_sess = time.time()
     md_report("完成", recs)
     print("完成：成功 %d" % okn, flush=True)
 

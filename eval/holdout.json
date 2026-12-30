@@ -1,9 +1,36 @@
 {
-  "created": "2026-12-30 21:28:11",
+  "created": "2026-12-30 22:25:44",
   "n": 12,
   "rule": "分层(层数x品类) + uuid sha256 排序取样；永不进训练",
-  "lock": "f4c107ca467971b7afc8bc3d6105b1f67b2b29a9b3c70647091fcb9963d63476",
+  "lock": "2b1bce41d9eb4cf647fe2928cbbb235c3ffd60f78b0fe9bc70f42c6e38e51c23",
   "items": [
+    {
+      "uuid": "bbae0fb1e7764f7d909984ef46854d84",
+      "name": "Excam基于openmv的多功能机器视觉小相机",
+      "cat": "充电",
+      "layers": 2,
+      "tracks": 82,
+      "sch_components": 8,
+      "sha": "0491e4692e8740b7"
+    },
+    {
+      "uuid": "284af153477e46888bb935d52c33a804",
+      "name": "【RA】农田环境数据无线采集灌溉自律系统（基于瑞萨MCU）",
+      "cat": "射频",
+      "layers": 2,
+      "tracks": 111,
+      "sch_components": 13,
+      "sha": "05bdd2792e8fe2cf"
+    },
+    {
+      "uuid": "f7f0db26695c43bbbd71908ca7689ac8",
+      "name": "旺财-仿生四足机器狗",
+      "cat": "电机",
+      "layers": 2,
+      "tracks": 664,
+      "sch_components": 136,
+      "sha": "25e27a46a1495e0f"
+    },
     {
       "uuid": "4b2cc890ef8547748782ff9ecc7cc328",
       "name": "多功能电流电压检测usb_hub",
@@ -14,13 +41,58 @@
       "sha": "026dc3c7187faa2c"
     },
     {
-      "uuid": "c05c3fa0025f4e1eb10ac7c0ca0bfb82",
-      "name": "数控电源_V3",
+      "uuid": "4de9b6adaefe476694e972dda4c87420",
+      "name": "超级桌面充电站",
+      "cat": "充电",
+      "layers": 4,
+      "tracks": 401,
+      "sch_components": 145,
+      "sha": "040a91a65ad4333b"
+    },
+    {
+      "uuid": "c7a9927dceba4ab09de0ec629ee3b037",
+      "name": "收音机和对讲机-立创小白缝合怪。",
+      "cat": "射频",
+      "layers": 4,
+      "tracks": 1239,
+      "sch_components": 126,
+      "sha": "8d4b68645587def7"
+    },
+    {
+      "uuid": "b6b8d4020c49444a992d85ecc674de4f",
+      "name": "Mini FOC无刷平衡车 V2.0版本",
+      "cat": "电机",
+      "layers": 4,
+      "tracks": 1589,
+      "sch_components": 132,
+      "sha": "0caa27203de4abbf"
+    },
+    {
+      "uuid": "430e572ad2c34030a11bbb37c303243f",
+      "name": "大功率USB集线器",
       "cat": "电源",
       "layers": 4,
-      "tracks": 2315,
-      "sch_components": 287,
-      "sha": "0a4069a78e4003d7"
+      "tracks": 279,
+      "sch_components": 32,
+      "sha": "025aa914c63ba973"
+    },
+    {
+      "uuid": "86231b3494334f7a9e72423da3c2b284",
+      "name": "AirLink｜无线 USB 共享终端",
+      "cat": "射频",
+      "layers": 6,
+      "tracks": 4639,
+      "sch_components": 405,
+      "sha": "2050ac592ff62a5f"
+    },
+    {
+      "uuid": "f1dd5ccbb8644b32931c332bad85d992",
+      "name": "32位四合一电调MK1.1",
+      "cat": "电机",
+      "layers": 6,
+      "tracks": 317,
+      "sch_components": 87,
+      "sha": "611be60a01cba418"
     },
     {
       "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
@@ -32,85 +104,13 @@
       "sha": "821cccaf59625332"
     },
     {
-      "uuid": "ddcc963f6e234ee5b25bdf62d13c4a6b",
-      "name": "【星火计划】USB可编程电源/功率监测",
-      "cat": "电源",
+      "uuid": "3cc9490340b049ed82e5d3d139b1ecc2",
+      "name": "[低功耗 | 可充电] ESP8266无线开关",
+      "cat": "充电",
       "layers": 2,
-      "tracks": 997,
-      "sch_components": 131,
-      "sha": "04bf79ead8a85935"
-    },
-    {
-      "uuid": "8fce9ebd515d487e8062a3baef0a6452",
-      "name": "具有独立稳压电源的USB3.2拓展盒",
-      "cat": "电源",
-      "layers": 4,
-      "tracks": 1673,
-      "sch_components": 203,
-      "sha": "0b4efb4046edb9e9"
-    },
-    {
-      "uuid": "1701a457b91847b9bfa47f12b67f9062",
-      "name": "【全开源】晓醒·智能唤醒灯",
-      "cat": "电源",
-      "layers": 2,
-      "tracks": 1143,
-      "sch_components": 145,
-      "sha": "11c4aa953d2e71e0"
-    },
-    {
-      "uuid": "4c110a28d29240089353e9d17c28cfe5",
-      "name": "200W超低纹波可调数字电源-LRP3212",
-      "cat": "电源",
-      "layers": 4,
-      "tracks": 468,
-      "sch_components": 120,
-      "sha": "0dc429a1c5f91a08"
-    },
-    {
-      "uuid": "169923c803744757ab2eb8a398609466",
-      "name": "2、电动车100V",
-      "cat": "电源",
-      "layers": 2,
-      "tracks": 303,
-      "sch_components": 66,
-      "sha": "1b8d7340dd0aef55"
-    },
-    {
-      "uuid": "8b6143a417274f8998ad01e666d49cac",
-      "name": "大功率可调数字电源",
-      "cat": "电源",
-      "layers": 4,
-      "tracks": 487,
-      "sch_components": 123,
-      "sha": "220aa3c6641172d7"
-    },
-    {
-      "uuid": "03be80023e84401085de81dabfe0e2f5",
-      "name": "3D打印笔",
-      "cat": "电源",
-      "layers": 2,
-      "tracks": 1175,
-      "sch_components": 88,
-      "sha": "1e4ee08eb7c38cd8"
-    },
-    {
-      "uuid": "bddd92ab85fc43428a17f5359463a383",
-      "name": "200W数字升降压电源",
-      "cat": "电源",
-      "layers": 4,
-      "tracks": 508,
-      "sch_components": 93,
-      "sha": "310aa04b2e0c96b7"
-    },
-    {
-      "uuid": "2685b31277e94ef9b2fced6df44d9cf4",
-      "name": "TG28-ESP-MOD【专业电源管理】",
-      "cat": "电源",
-      "layers": 2,
-      "tracks": 167,
-      "sch_components": 49,
-      "sha": "2afd9516c9380bc0"
+      "tracks": 300,
+      "sch_components": 58,
+      "sha": "04f5f2fb603978c3"
     }
   ]
 }
