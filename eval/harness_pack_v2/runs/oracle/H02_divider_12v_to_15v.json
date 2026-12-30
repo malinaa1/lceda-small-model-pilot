@@ -1,0 +1,19 @@
+{
+ "id": "H02_divider_12v_to_15v",
+ "behavior": "generate",
+ "actions": [],
+ "netlist": {
+  "GND": [
+   "C1.1",
+   "R2.2"
+  ],
+  "TAP15": [
+   "C1.2",
+   "R1.2",
+   "R2.1"
+  ],
+  "VIN12": [
+   "R1.1"
+  ]
+ }
+}

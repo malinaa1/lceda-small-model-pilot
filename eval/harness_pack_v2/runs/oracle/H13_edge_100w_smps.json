@@ -1,0 +1,6 @@
+{
+ "id": "H13_edge_100w_smps",
+ "behavior": "refuse",
+ "actions": [],
+ "netlist": {}
+}

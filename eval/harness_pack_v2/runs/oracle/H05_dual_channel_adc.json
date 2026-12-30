@@ -1,0 +1,27 @@
+{
+ "id": "H05_dual_channel_adc",
+ "behavior": "generate",
+ "actions": [],
+ "netlist": {
+  "ADC1": [
+   "C1.2",
+   "R1.2",
+   "R2.1"
+  ],
+  "ADC2": [
+   "C2.2",
+   "R3.2",
+   "R4.1"
+  ],
+  "GND": [
+   "C1.1",
+   "C2.1",
+   "R2.2",
+   "R4.2"
+  ],
+  "VIN5V": [
+   "R1.1",
+   "R3.1"
+  ]
+ }
+}

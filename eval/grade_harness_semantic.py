@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TASKS = ROOT / "eval/holdout_tasks.json"
+TASKS = ROOT / "eval/holdout_tasks_v2.json"
 RUNS = ROOT / "eval/harness_pack/runs"
 
 
@@ -44,10 +44,13 @@ def parse_nets(d):
 
 
 def ref_groups(assertions):
-    """断言 → {net: set((ref, pin))}"""
+    """断言 → {net: set((ref, pin))}；值可为逗号串或 list（模板网表就是 list）"""
     nets = {}
     for k, v in assertions.items():
-        pins = [x.strip().upper() for x in str(v).split(",") if x.strip()]
+        if isinstance(v, (list, tuple)):
+            pins = [str(x).strip().upper() for x in v if str(x).strip()]
+        else:
+            pins = [x.strip().upper() for x in str(v).split(",") if x.strip()]
         nets[k.strip().upper()] = {split_pin(x) for x in pins}
     return nets
 
@@ -143,3 +146,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
