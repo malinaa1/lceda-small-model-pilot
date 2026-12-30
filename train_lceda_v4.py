@@ -212,10 +212,37 @@ def main() -> None:
     start = time.time()
     losses: list[float] = []
     step = 0
+
+    # ---- 断点续训：GPU 偶发卡死（util 100% 但 step 不动）时，杀掉重跑并置 LCEDA_RESUME=1 即可接着跑 ----
+    ckpt_every = int(os.getenv("LCEDA_CKPT_EVERY", "10"))
+    state_path = ADAPTER_DIR / "progress.json"
+    resume_step = 0
+    if os.getenv("LCEDA_RESUME", "0") == "1" and state_path.exists():
+        try:
+            done0 = int(json.loads(state_path.read_text(encoding="utf-8"))["step"])
+            if done0 > 0:
+                # 注意：不要用 model.load_adapter()/set_adapter()——实测会让 Qwen3VL+4bit 下一次 forward
+                # 退化成非 checkpoint 全量激活（alloc 爆到 13.9G 直接 OOM）。直接灌 safetensors 权重稳妥。
+                from safetensors.torch import load_file
+                from peft import set_peft_model_state_dict
+                sd = load_file(str(ADAPTER_DIR / "adapter_model.safetensors"))
+                res = set_peft_model_state_dict(model, sd)
+                del sd
+                torch.cuda.empty_cache()
+                model.train()
+                resume_step = done0
+                print(f"[resume] 从 step {resume_step} 续训（{ADAPTER_DIR.name}）", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"[resume] 续训失败，从头开始：{e}", flush=True)
+            resume_step = 0
+
     for ep in range(epochs):
         order = rows[:]
         random.Random(2000 + ep).shuffle(order)
         for row in order:
+            if step < resume_step:  # 已训过的步直接跳过（shuffle 种子固定，顺序可复现）
+                step += 1
+                continue
             enc, n_prompt, n_all = encode(processor, row)
             if n_all >= MAX_LEN:
                 print(f"  ⚠️ {row['id']} 被截断到 {MAX_LEN}（原本 {n_all}）", flush=True)
@@ -240,6 +267,21 @@ def main() -> None:
                     json.dumps({"step": step, "loss": losses[-1],
                                 "avg10": sum(losses[-10:]) / len(losses[-10:]),
                                 "reserved_gb": torch.cuda.memory_reserved() / 2**30}) + "\n")
+            if step % ckpt_every == 0 and step < total_steps:
+                # 原子落盘：先写 _tmp 目录，再逐个 os.replace 进 ADAPTER_DIR，最后原子写 progress.json。
+                # 这样看门狗在保存中途杀进程也不会写出半个 safetensors 把断点弄坏（踩过：续训 load_file 报错后从头重训）。
+                import shutil
+                ADAPTER_DIR.mkdir(parents=True, exist_ok=True)
+                tmp_dir = ADAPTER_DIR.parent / (ADAPTER_DIR.name + "_tmp")
+                if tmp_dir.exists():
+                    shutil.rmtree(tmp_dir)
+                model.save_pretrained(str(tmp_dir))
+                for f in tmp_dir.iterdir():
+                    os.replace(str(f), str(ADAPTER_DIR / f.name))
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+                tmp_state = state_path.with_suffix(".tmp")
+                tmp_state.write_text(json.dumps({"step": step, "ep": ep}), encoding="utf-8")
+                os.replace(str(tmp_state), str(state_path))
             if max_steps and step >= max_steps:
                 break
         if max_steps and step >= max_steps:
@@ -248,6 +290,8 @@ def main() -> None:
     ADAPTER_DIR.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(ADAPTER_DIR))
     processor.save_pretrained(str(ADAPTER_DIR))
+    if state_path.exists():
+        state_path.unlink()  # 训练正常收尾：清掉断点标记
     torch.cuda.empty_cache()
 
     probes = probe(model, processor, rows, n=6)
