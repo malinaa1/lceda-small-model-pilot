@@ -1,0 +1,14 @@
+{
+  "id": "H04_two_stage_rc_led",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "IN": ["R1.1"],
+    "N1": ["R1.2", "C1.1", "R2.1"],
+    "N2": ["R2.2", "C2.1", "R3.1"],
+    "LED_A": ["R3.2", "D1.1"],
+    "GND": ["C1.2", "C2.2", "D1.2"]
+  }
+}

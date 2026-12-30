@@ -53,3 +53,28 @@
 - H07 是否按「同值电阻可交换角色」放行 → 需要定规则（当前判卷器不放行）
 - H11 金标断言（U2/U3 只写了 pin1）应补全或删掉这两只的约束
 - **安全**：DSH 侧在执行时回显过本机 `DEEPSEEK_API_KEY`（只在本机命令行回显，未写入交付文件）→ 建议轮换该 key
+
+---
+
+## 复核修订（22:40 定稿）：8 / 13 = 62%，oracle 13/13 = 100%
+
+上面 8/14 是收紧前的一版口径；之后对判卷器和断言做了两处修订，下面这版是**最终口径**：
+
+1. **同 LCSC 同型号器件可互换角色**：`grade_harness_v2.py` 允许两颗 LCSC 相同、值无区分的电阻/电容整体对调位号映射
+   （`ref_lcsc_map.json` 提供每题的位号→LCSC）。H07 借此松开电阻角色争议，但**仍然 FAIL**，
+   真因是 C2 接在 `CTRL`(U2.5)–GND，金标要求 C2 跨 `VCC`(U2.4/U2.8)–GND → 属真实设计差异，判定维持。
+2. **H11 双路继电器隔离板剔除对照**：该题无模板、手写断言不完整（U2/U3 只约束了 pin1，R3.1/R4.1 悬空），
+   在 `holdout_tasks_v2.json` 标 `excluded=true` + `exclude_reason`，本轮不计入。
+
+| 项 | 结果 |
+|---|---|
+| DeepSeek v2 干净轮（有效 13 题） | **PASS 8，FAIL 5（H03/H04/H07/H09/H12），SKIP 1（H11）= 62%** |
+| oracle（金标自测） | **13 / 13 = 100%** |
+| 4B 模板选择（v8 adapter，v8_confirm 复跑） | **13 / 14 = 92.9%**，唯一失手 H12：缺"传感器采集板"模板却硬套 `module_full_33_adc_led`（gap_hallucinate） |
+
+复现命令：
+```
+python eval\grade_harness_v2.py --dir eval\harness_pack_v2\runs\deepseek-v2
+python eval\grade_harness_v2.py --dir eval\harness_pack_v2\runs\oracle
+python eval\holdout_eval_v4.py --model D:\MOD\text\artifacts\base_model_v4 --adapter artifacts\lceda_adapter_v8 --tag v8_confirm
+```

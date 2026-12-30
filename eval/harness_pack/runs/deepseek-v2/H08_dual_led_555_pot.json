@@ -1,0 +1,17 @@
+{
+  "id": "H08_dual_led_555_pot",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN5V": ["C1.1", "C2.1", "U1.8", "U1.4", "R1.1", "R4.1"],
+    "GND": ["C1.2", "C2.2", "C3.2", "U1.1", "CT1.2", "D1.2", "D2.2"],
+    "CTRL": ["U1.5", "C3.1"],
+    "DIS": ["U1.7", "R1.2", "RV1.1"],
+    "TIMING": ["U1.2", "U1.6", "CT1.1", "RV1.2", "RV1.3"],
+    "OUT": ["U1.3", "R3.1"],
+    "LED1_A": ["R3.2", "D1.1"],
+    "LED2_A": ["R4.2", "D2.1"]
+  }
+}

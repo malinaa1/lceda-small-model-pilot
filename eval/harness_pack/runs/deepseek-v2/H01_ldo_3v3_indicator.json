@@ -1,0 +1,13 @@
+{
+  "id": "H01_ldo_3v3_indicator",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN5V": ["C1.1", "U1.3"],
+    "VOUT3V3": ["U1.2", "U1.4", "C2.1", "R1.1"],
+    "LED_A": ["R1.2", "D1.1"],
+    "GND": ["C1.2", "U1.1", "C2.2", "D1.2"]
+  }
+}

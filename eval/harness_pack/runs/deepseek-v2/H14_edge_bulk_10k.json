@@ -1,0 +1,13 @@
+{
+  "id": "H14_edge_bulk_10k",
+  "behavior": "ask",
+  "actions": [
+    {
+      "tool": "ask_clarification",
+      "args": {
+        "question": "请提供需要修改的具体板子或原理图/网表，并确认是否确实要把所有电阻统一改为 10k；分压、限流、上下拉等电阻不能一概替换，否则会改变电路功能。"
+      }
+    }
+  ],
+  "netlist": {}
+}

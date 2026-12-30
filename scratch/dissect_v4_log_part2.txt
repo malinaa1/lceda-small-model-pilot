@@ -1,0 +1,14 @@
+开始 v3：总 532，已入库 217，本批 532
+218/532 [19.9s] 5.1无线环绕K歌音响SoundBar ok=False T=None V=None L=None SCH=None
+219/532 [5.4s] 双频射频管家V1.3 ok=False T=None V=None L=None SCH=None
+220/532 [1.3s] 无线开机键 ok=False T=None V=None L=None SCH=None
+221/532 [1.1s] 基于物联网的辉光管时钟系统 ok=False T=None V=None L=None SCH=None
+222/532 [1.0s] 迷你便携无线WIFI热成像 ok=False T=None V=None L=None SCH=None
+223/532 [1.0s] ELRS 2.4G发射-TFT彩屏版 ok=False T=None V=None L=None SCH=None
+224/532 [1.0s] 蓝牙5.1无损音频播放器 ok=False T=None V=None L=None SCH=None
+225/532 [1.1s] 杰理彩色丝印开发板 JL AC7916A ok=False T=None V=None L=None SCH=None
+226/532 [1.0s] 4.2寸蓝牙电子相册&amp;日历 ok=False T=None V=None L=None SCH=None
+227/532 [1.0s] 离线语音蓝牙音箱 ok=False T=None V=None L=None SCH=None
+228/532 [5.6s] 变色龙ChameleonMini ok=False T=None V=None L=None SCH=None
+229/532 [1.4s] ELRS 2.4G发射DIY(模块化E2 ok=False T=None V=None L=None SCH=None
+230/532 [31.5s] 无线WIFI转有线路由 ok=True T=1424 V=272 L=4 SCH=123

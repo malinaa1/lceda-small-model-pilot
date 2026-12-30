@@ -1,0 +1,21 @@
+{
+  "id": "H11_relay_board_mcu",
+  "behavior": "generate",
+  "actions": [
+    {"tool": "generate_schematic", "args": {"format": "json"}}
+  ],
+  "netlist": {
+    "VIN5V": ["J1.1", "C1.1", "U1.3"],
+    "GND": ["J1.2", "C1.2", "U1.1", "C2.2", "C3.2", "MCU.2", "U4.2", "U5.2", "LED1.2", "LED2.2"],
+    "VOUT5V": ["U1.2", "C2.1", "R3.1", "R4.1"],
+    "VOUT3V3": ["U1.4", "C3.1", "MCU.1", "R1.1", "R2.1", "R5.1", "R6.1"],
+    "OPTO1_IN_A": ["R1.2", "U4.1"],
+    "OPTO2_IN_A": ["R2.2", "U5.1"],
+    "IND1_A": ["R3.2", "U2.1"],
+    "IND1_K": ["U2.2", "U4.3"],
+    "IND2_A": ["R4.2", "U3.1"],
+    "IND2_K": ["U3.2", "U5.3"],
+    "STAT1_A": ["R5.2", "LED1.1"],
+    "STAT2_A": ["R6.2", "LED2.1"]
+  }
+}

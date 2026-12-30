@@ -1,0 +1,310 @@
+开始 v3：总 532，已入库 0，本批 532
+1/532 [34.4s] （高颜值）220V供电300W四路彩屏桌 ok=True T=367 V=275 L=4 SCH=66
+2/532 [23.2s] Exlink最好用的嵌入式多功能调试器 ok=True T=1106 V=337 L=4 SCH=158
+3/532 [18.6s] 【星火计划】USB可编程电源/功率监测 ok=True T=997 V=591 L=2 SCH=131
+4/532 [4.5s] RT300-MKV 250W 数控升降压 ok=False T=None V=None L=None SCH=None
+5/532 [28.6s] USB可调电源V3,硬件V4.7全面升级 ok=True T=1190 V=771 L=4 SCH=189
+6/532 [43.0s] 3.5KW大功率逆变器 【星火计划】 ok=True T=1096 V=1870 L=2 SCH=240
+7/532 [29.4s] 迷你数控电源-FL Power V3 ok=True T=833 V=271 L=4 SCH=103
+8/532 [38.4s] 迷你数字可调电源/数控电源--Xueme ok=True T=1445 V=601 L=4 SCH=192
+9/532 [25.8s] UIPE 1.47寸全面屏 C2C 伏安 ok=True T=1120 V=426 L=4 SCH=101
+10/532 [17.1s] 易扩展的迷你数控可调电源 FLPower ok=True T=423 V=102 L=4 SCH=40
+11/532 [2.1s] 大功率感应加热2500W 增强型ZVS ok=False T=None V=None L=None SCH=None
+12/532 [30.3s] 碳化硅3KW图腾柱PFC ok=True T=1455 V=468 L=2 SCH=293
+13/532 [2.2s] ESP32升降压光伏MPPT+数字可调电 ok=False T=None V=None L=None SCH=None
+14/532 [21.4s] 1000W大功率220V输入可调电源（0 ok=True T=895 V=125 L=2 SCH=187
+15/532 [22.0s] 具有独立稳压电源的USB3.2拓展盒 ok=True T=1673 V=894 L=4 SCH=203
+16/532 [35.9s] 100MHz高压差分探头 ok=True T=939 V=139 L=4 SCH=173
+17/532 [16.4s] 350W 功率闭环焊台 T12-C115 ok=True T=1469 V=361 L=4 SCH=183
+18/532 [2.0s] AT32_POWER_同步整流降压BUC ok=False T=None V=None L=None SCH=None
+19/532 [19.3s] 超薄逆变器Pocket mini X1. ok=True T=0 V=40 L=2 SCH=1
+20/532 [14.6s] Link Hub 让连接更简单、更高效！ ok=True T=699 V=265 L=4 SCH=64
+21/532 [16.9s] 220V/380V双电压输入可调电源输出 ok=True T=576 V=293 L=2 SCH=159
+22/532 [23.5s] 物联型多协议电源 ok=True T=156 V=64 L=2 SCH=50
+23/532 [19.3s] 手撕buck-boost电源 ok=True T=338 V=203 L=2 SCH=53
+24/532 [16.0s] DELL服务器电源智能取电盒 ok=True T=229 V=446 L=4 SCH=40
+25/532 [22.6s] 大功率微型桌面充电坞 ok=True T=202 V=62 L=2 SCH=35
+26/532 [19.8s] USB3.0高速集线器，1转4 ok=True T=1247 V=528 L=4 SCH=118
+27/532 [18.0s] 200W数字升降压电源 ok=True T=508 V=647 L=4 SCH=93
+28/532 [22.9s] 多功能电流电压检测usb_hub ok=True T=455 V=99 L=2 SCH=37
+29/532 [18.0s] 无叶风扇台灯 ok=True T=55 V=6 L=2 SCH=13
+30/532 [2.2s] 无抽头ZVS感应加热 2管 ok=False T=None V=None L=None SCH=None
+31/532 [11.3s] TG28-ESP-MOD【专业电源管理】 ok=True T=167 V=129 L=2 SCH=49
+32/532 [2.0s] TYPEC输入可调电源 ok=False T=None V=None L=None SCH=None
+33/532 [13.9s] LED拟辉光管 ok=True T=12 V=0 L=2 SCH=1
+34/532 [20.7s] 四开关BUCK-BOOST开发板 ok=True T=1625 V=924 L=4 SCH=210
+35/532 [21.8s] 魔刻版胡桃摇 ok=True T=1056 V=344 L=2 SCH=190
+36/532 [1.9s] 23-5-1启凡科创_PD数控电源_SP ok=False T=None V=None L=None SCH=None
+37/532 [2.0s] [已验证]ESP32光伏MPPT降压同步 ok=False T=None V=None L=None SCH=None
+38/532 [12.6s] 200W超低纹波可调数字电源-LRP32 ok=True T=468 V=458 L=4 SCH=120
+39/532 [2.0s] usb功率计mini ok=False T=None V=None L=None SCH=None
+40/532 [11.8s] 无线开关功率计Pro ok=True T=384 V=83 L=2 SCH=58
+41/532 [28.1s] 12V桌面电源 ok=True T=555 V=1222 L=6 SCH=144
+42/532 [15.4s] 2、电动车100V ok=True T=303 V=471 L=2 SCH=66
+43/532 [2.3s] #第七届立创电赛#多功能功率计 ok=False T=None V=None L=None SCH=None
+44/532 [14.2s] MP4560-DCDC模块 ok=True T=39 V=137 L=2 SCH=26
+45/532 [30.7s] 数控电源_V3 ok=True T=2315 V=445 L=4 SCH=287
+46/532 [22.5s] #第七届立创电赛#小型功率分析仪 ok=True T=814 V=345 L=2 SCH=113
+47/532 [2.3s] 【单片机】数控可调稳压电源设计-V1.0 ok=False T=None V=None L=None SCH=None
+48/532 [19.8s] 3D打印笔 ok=True T=1175 V=277 L=2 SCH=88
+49/532 [2.0s] 电压电流功率表 ok=False T=None V=None L=None SCH=None
+50/532 [1.6s] 小汐 -> 便携桌面不间断电源 ok=False T=None V=None L=None SCH=None
+51/532 [1.6s] 2015年电赛电源题,双向DC-DC ok=False T=None V=None L=None SCH=None
+52/532 [12.8s] 大功率可调数字电源 ok=True T=487 V=174 L=4 SCH=123
+53/532 [2.0s] 2021电赛 | C题-三端口DC-DC ok=False T=None V=None L=None SCH=None
+54/532 [12.9s] 光锤500 45000流明 2500米射 ok=True T=103 V=25 L=2 SCH=12
+55/532 [2.0s] 手摇发电灯 TPS63070整流稳压模块 ok=False T=None V=None L=None SCH=None
+56/532 [18.9s] 大功率多色温手电筒 ok=True T=130 V=0 L=2 SCH=29
+57/532 [12.9s] 【全开源】晓醒·智能唤醒灯 ok=True T=1143 V=280 L=2 SCH=145
+58/532 [11.3s] MoH618 我把 AI Agent 装 ok=True T=30 V=0 L=2 SCH=0
+59/532 [12.9s] GEM多功能测量工具-功率计-PPS可调 ok=True T=568 V=160 L=4 SCH=118
+60/532 [2.0s] 同步降压MPPT太阳能控制器-支持网页本 ok=False T=None V=None L=None SCH=None
+61/532 [1.6s] M128数控电源G01 ok=False T=None V=None L=None SCH=None
+62/532 [17.8s] 【训练营】基于Hi3861—OpenHa ok=True T=0 V=0 L=2 SCH=20
+63/532 [15.1s] SY8368QNC大功率电源板 ok=True T=67 V=170 L=2 SCH=27
+64/532 [2.1s] 迷你可调面包板电源 ok=False T=None V=None L=None SCH=None
+65/532 [16.0s] 大功率触控桌充 ok=True T=433 V=198 L=2 SCH=51
+66/532 [18.4s] 【活动获奖作品】MP9928-ESP32 ok=True T=338 V=360 L=2 SCH=90
+67/532 [32.0s] 300W大功率宿舍UPS电源 ok=True T=1013 V=31 L=4 SCH=145
+68/532 [11.8s] C210电烙铁【便携式电池供电】 ok=True T=521 V=238 L=2 SCH=98
+69/532 [2.0s] QS30辉光管 ok=False T=None V=None L=None SCH=None
+70/532 [1.5s] EG1163S_II型 ok=False T=None V=None L=None SCH=None
+71/532 [1.6s] 智慧实验室管理系统-主机 ok=False T=None V=None L=None SCH=None
+72/532 [1.5s] 【毕设】TFT LCD数字BOOST升压 ok=False T=None V=None L=None SCH=None
+73/532 [18.5s] RM2022超级电容工程-开源工程 ok=True T=419 V=0 L=2 SCH=89
+74/532 [1.9s] 【征集令】毕设 - 混合动力无人船 ok=False T=None V=None L=None SCH=None
+75/532 [10.2s] 绿荫搭子 ok=True T=280 V=107 L=2 SCH=56
+76/532 [2.0s] 温控风扇---直流稳压电源 ok=False T=None V=None L=None SCH=None
+77/532 [12.4s] 1.8W LED球泡灯 ok=True T=22 V=0 L=2 SCH=16
+78/532 [1.9s] PL5501模组 ok=False T=None V=None L=None SCH=None
+79/532 [1.5s] 大功率串联型稳压电源 ok=False T=None V=None L=None SCH=None
+80/532 [1.6s] 全分立LM324 ok=False T=None V=None L=None SCH=None
+81/532 [11.9s] Mini-ITX电脑供电系统 ok=True T=393 V=623 L=4 SCH=90
+82/532 [9.9s] 桌面暴力净化冷却风扇2.0 升级版 ok=True T=225 V=27 L=2 SCH=45
+83/532 [20.8s] Power_Mini_V3 ok=True T=467 V=188 L=4 SCH=89
+84/532 [16.1s] mini宝荣口大功率补光灯 ok=True T=385 V=245 L=2 SCH=82
+85/532 [2.0s] RG2022 中科大RoboGame20 ok=False T=None V=None L=None SCH=None
+86/532 [18.3s] 6路带显示屏USB2.0集线器（FE2. ok=True T=1443 V=403 L=2 SCH=164
+87/532 [2.3s] Dynamixel 电源通信模块 ok=False T=None V=None L=None SCH=None
+88/532 [11.8s] 基于ESP32-S3的CRPS服务器电源 ok=True T=154 V=16 L=2 SCH=25
+89/532 [15.4s] 无线高压直流功率计 ok=True T=589 V=158 L=4 SCH=95
+90/532 [15.0s] 大功率USB集线器 ok=True T=279 V=67 L=4 SCH=32
+91/532 [2.3s] 支持PD3.1/米PPS与Emarker ok=False T=None V=None L=None SCH=None
+92/532 [27.6s] [PD协议 | 高颜值]mini加热台 ok=True T=0 V=0 L=2 SCH=0
+93/532 [2.4s] 自平衡的莱洛三角_esp32_可充电_1 ok=False T=None V=None L=None SCH=None
+94/532 [2.2s] 【电路已验证】基于VL813的USB3. ok=False T=None V=None L=None SCH=None
+95/532 [1.8s] 基于ESP07S的多参数微型环境质量检测 ok=False T=None V=None L=None SCH=None
+96/532 [16.7s] 智能体重秤 ok=True T=280 V=45 L=2 SCH=47
+97/532 [17.8s] 260W多口快充桌面电源 ok=True T=450 V=105 L=4 SCH=82
+98/532 [17.0s] PowerPico：便携uA级电流功耗计 ok=True T=799 V=305 L=4 SCH=129
+99/532 [12.6s] USB3.0 PDHUB，Type-C  ok=True T=1360 V=422 L=4 SCH=89
+100/532 [17.3s] Type-C SSD硬盘盒 ok=True T=556 V=129 L=4 SCH=59
+101/532 [11.8s] SW3538彩屏桌面充电站 ok=True T=394 V=79 L=4 SCH=30
+102/532 [14.6s] [低功耗 | 可充电] ESP8266无 ok=True T=300 V=33 L=2 SCH=58
+103/532 [20.9s] 多协议桌面充电站3.0 ok=True T=796 V=386 L=2 SCH=80
+104/532 [11.0s] 超迷你版！！USB HUB！ ok=True T=179 V=9 L=2 SCH=18
+105/532 [20.3s] 神之眼S3“Pro”版 ok=True T=320 V=112 L=2 SCH=41
+106/532 [16.7s] Type-c超声波切割刀 ok=True T=282 V=89 L=2 SCH=42
+107/532 [23.7s] 磁带随身听（带杜比降噪、自动倒带、调试教 ok=True T=358 V=245 L=4 SCH=89
+108/532 [20.8s] TYPE-C转HDMI+USB3.1+P ok=True T=997 V=386 L=4 SCH=109
+109/532 [2.0s] TinySerial，可装入Type-C ok=False T=None V=None L=None SCH=None
+110/532 [18.5s] TypeC转DP1.4+USB3.2 G ok=True T=875 V=116 L=4 SCH=58
+111/532 [2.2s] 六路249W桌面充电器 ok=False T=None V=None L=None SCH=None
+112/532 [18.8s] SATA 6Gb/s 转 USB3.1  ok=True T=892 V=352 L=4 SCH=94
+113/532 [2.2s] TYPE-C无极调光夜灯V1.1 外形改 ok=False T=None V=None L=None SCH=None
+114/532 [14.8s] TypeC转HDMI视频输出模块 ok=True T=767 V=135 L=4 SCH=65
+115/532 [2.1s] 【霜秋凛然】储能站二代 3S 21700 ok=False T=None V=None L=None SCH=None
+116/532 [16.2s] 基于ASM1153E的TYPEC接口的M ok=True T=741 V=231 L=4 SCH=58
+117/532 [19.1s] 立创DAPLINK调试工具 ok=True T=1151 V=323 L=4 SCH=127
+118/532 [21.3s] 高速USB3.0共享器 四进四出选择 H ok=True T=2227 V=691 L=2 SCH=183
+119/532 [2.2s] 屏显100W快充充电宝 ok=False T=None V=None L=None SCH=None
+120/532 [1.6s] T12-PD-ESP32S2 ok=False T=None V=None L=None SCH=None
+121/532 [17.2s] 【开源】立创器件收纳盒,纯PCB版本 ok=True T=136 V=134 L=2 SCH=66
+122/532 [21.7s] 带MUX可正反插的TYPE-C转HDMI ok=True T=1402 V=532 L=4 SCH=179
+123/532 [18.1s] 柔性灯丝氛围灯 ok=True T=338 V=220 L=2 SCH=50
+124/532 [16.4s] 便携内阻仪 ok=True T=725 V=253 L=4 SCH=185
+125/532 [21.7s] 多快充协议多发热芯兼容的诱骗器/焊笔一体 ok=True T=402 V=85 L=4 SCH=37
+126/532 [14.5s] IoT桌面环境监测仪 ok=True T=719 V=190 L=2 SCH=75
+127/532 [43.2s] 做一个很骚的工作台充电站,满足你一切插入 ok=True T=687 V=1844 L=2 SCH=194
+128/532 [21.1s] Excam基于openmv的多功能机器视 ok=True T=82 V=24 L=2 SCH=8
+129/532 [18.2s] TypeC转DP视频输出模块 ok=True T=627 V=78 L=4 SCH=44
+130/532 [24.7s] 可乐充电宝4.0(带无线充) ok=True T=818 V=749 L=2 SCH=109
+131/532 [19.5s] 【软翼灵蝶】FPC软板蝴蝶 ok=True T=386 V=30 L=2 SCH=36
+132/532 [17.2s] 【开源】DIY内置300W全协议手机电脑 ok=True T=1284 V=1753 L=4 SCH=194
+133/532 [3.2s] RTL9210 NVME 2230 转接 ok=False T=None V=None L=None SCH=None
+134/532 [26.8s] 【基于Air001的智能彩灯钥匙扣】 ok=True T=612 V=67 L=4 SCH=84
+135/532 [12.5s] [初中毕设]电磁炮 ok=True T=24 V=1 L=2 SCH=22
+136/532 [21.6s] 泰拉瑞亚瓶装水-电子音乐磁流体-模拟火焰 ok=True T=3022 V=825 L=4 SCH=310
+137/532 [18.3s] lyfPrinter热敏打印机 ok=True T=739 V=199 L=2 SCH=94
+138/532 [21.4s] IPD100-手持数字电桥（LCR） ok=True T=754 V=171 L=4 SCH=73
+139/532 [21.9s] 低成本迷你放电负载 ok=True T=193 V=81 L=2 SCH=55
+140/532 [46.3s] Q302桌面多媒体HiFi主机+充电站 ok=True T=2789 V=883 L=2 SCH=431
+141/532 [2.5s] IP5389快充充电宝V1.2 ok=False T=None V=None L=None SCH=None
+142/532 [28.5s] 【很新但很旧】如何用最古老的技术造一台现 ok=True T=869 V=61 L=2 SCH=103
+143/532 [33.0s] 超级桌面充电站 ok=True T=401 V=1384 L=4 SCH=145
+144/532 [29.4s] #第七届立创电赛#N32G430电流表及 ok=True T=504 V=117 L=2 SCH=55
+145/532 [32.5s] 车载无线充气泵移动电源 ok=True T=1026 V=287 L=2 SCH=137
+146/532 [3.1s] 基于LDR6023B手机OTG扩展坞 ok=False T=None V=None L=None SCH=None
+147/532 [2.0s] QCC303X蓝牙接收器 ok=False T=None V=None L=None SCH=None
+148/532 [14.8s] 大功率超级快速桌面充电站 ok=True T=588 V=298 L=2 SCH=57
+149/532 [14.9s] 手持式激光测量仪项目 ok=True T=521 V=103 L=2 SCH=61
+150/532 [2.3s] 胡桃摇充电底板 ok=False T=None V=None L=None SCH=None
+151/532 [1.8s] 分立元件QC可调诱骗器，已验证 ok=False T=None V=None L=None SCH=None
+152/532 [16.5s] 感应&触摸开关小夜灯 ok=True T=121 V=176 L=2 SCH=37
+153/532 [26.6s] ESP32-Typec电流表（PPS诱骗 ok=True T=386 V=144 L=2 SCH=47
+154/532 [15.3s] 空气质量检测器与空气净化扩展部分 ok=True T=445 V=254 L=2 SCH=60
+155/532 [2.7s] 【充电宝小电流防断电插件】 ok=False T=None V=None L=None SCH=None
+156/532 [13.6s] #第七届立创电赛#充电桩（8512） ok=False T=None V=None L=None SCH=None
+157/532 [1.9s] 富斯6X航模遥控 电池仓改ELRS高频头 ok=False T=None V=None L=None SCH=None
+158/532 [1.9s] 基于无线电感式充电的抽水系统 ok=False T=None V=None L=None SCH=None
+159/532 [22.3s] 无线充电反重力悬浮台灯 ok=True T=199 V=98 L=2 SCH=45
+160/532 [26.5s] AM29便携编程器 ok=True T=1867 V=258 L=2 SCH=94
+161/532 [27.8s] FOC触感反馈智能旋钮 ok=True T=1274 V=263 L=4 SCH=112
+162/532 [21.8s] 【星火计划】MOONPILOT H743 ok=True T=912 V=406 L=6 SCH=141
+163/532 [25.0s] Super Dial 电机旋钮屏—esp ok=True T=667 V=133 L=2 SCH=79
+164/532 [25.8s] Mini FOC无刷平衡车 V2.0版本 ok=True T=1589 V=316 L=4 SCH=132
+165/532 [34.3s] 32位四合一电调MK1.1 ok=True T=317 V=1096 L=6 SCH=87
+166/532 [3.2s] SIMPLEFOC_无刷电机大功率双通道 ok=False T=None V=None L=None SCH=None
+167/532 [2.1s] 【FOC】无刷电机驱动器ODrive A ok=False T=None V=None L=None SCH=None
+168/532 [2.0s] STM32无刷电机驱动 ok=False T=None V=None L=None SCH=None
+169/532 [1.7s] 【新春快乐】柠檬FOC开源板 ok=False T=None V=None L=None SCH=None
+170/532 [20.7s] 旺财-仿生四足机器狗 ok=True T=664 V=237 L=2 SCH=136
+171/532 [27.8s] 一个可 AI 控制的桌面机器人，智能旋钮 ok=True T=548 V=144 L=2 SCH=62
+172/532 [21.3s] [米家 | ESP8266]窗帘电机 ok=True T=263 V=51 L=2 SCH=43
+173/532 [2.1s] Mini_SimpleFOC无刷电机驱控 ok=False T=None V=None L=None SCH=None
+174/532 [20.7s] 基于FOC控制的双电机力矩反馈控制系统 ok=True T=1102 V=305 L=4 SCH=137
+175/532 [19.9s] 【开源】Reborn Wing机械蝴蝶 ok=True T=139 V=27 L=2 SCH=49
+176/532 [26.8s] 单体翻页时钟 ok=True T=388 V=325 L=2 SCH=42
+177/532 [29.3s] gsm-fm桌面收音机 ok=True T=1184 V=207 L=2 SCH=105
+178/532 [2.3s] 无刷电调PN双层 v2 ok=False T=None V=None L=None SCH=None
+179/532 [21.0s] 【CW32】KODO-ESC无刷电机控制 ok=True T=493 V=190 L=4 SCH=83
+180/532 [27.9s] 2025年TI杯作品E题-简易自行瞄准装 ok=True T=97 V=11 L=2 SCH=9
+181/532 [29.3s] RP2040六轴3D打印机控制板 ok=True T=919 V=291 L=2 SCH=175
+182/532 [3.0s] 3旋钮13键自定义小键盘 ok=False T=None V=None L=None SCH=None
+183/532 [26.6s] 史无前例的 FOC 自动回卷 焊锡架 ok=True T=427 V=210 L=4 SCH=107
+184/532 [16.9s] ESP-VoCat 喵伴旋转底座 ok=True T=467 V=122 L=2 SCH=50
+185/532 [22.6s] 集成Windows Hello指纹、DI ok=True T=364 V=45 L=2 SCH=39
+186/532 [2.4s] 【CW32】32x32mm极限尺寸一体式 ok=False T=None V=None L=None SCH=None
+187/532 [1.8s] 红外+MQTT,ESP32C3+PWM无 ok=False T=None V=None L=None SCH=None
+188/532 [17.4s] FOC力反馈方向盘手柄，带挡杆 ok=True T=759 V=292 L=2 SCH=88
+189/532 [2.3s] Mechanical flower（机械 ok=False T=None V=None L=None SCH=None
+190/532 [20.5s] 太阳能追光系统 ok=True T=339 V=41 L=2 SCH=51
+191/532 [26.3s] 流浪地球 球形方向盘 ok=True T=255 V=95 L=4 SCH=51
+192/532 [2.5s] 直流无刷电机驱动板QC-DRV-NN_V ok=False T=None V=None L=None SCH=None
+193/532 [13.8s] EDA-SuperBear机器熊 ok=True T=155 V=144 L=2 SCH=39
+194/532 [2.8s] FOC shield ok=False T=None V=None L=None SCH=None
+195/532 [26.3s] 微型滚轮电子尺 ok=True T=372 V=96 L=2 SCH=41
+196/532 [2.4s] 基于51单片机的智能栏杆 ok=False T=None V=None L=None SCH=None
+197/532 [1.8s] as5600磁编码器 ok=False T=None V=None L=None SCH=None
+198/532 [1.9s] 基于CH32的检测有无佩戴安全帽装置 ok=False T=None V=None L=None SCH=None
+199/532 [1.9s] 自平衡莱洛三角形V2电机无货的解决方案 ok=False T=None V=None L=None SCH=None
+200/532 [2.5s] 基于CW32的多模式电机驱动模块——以洗 ok=False T=None V=None L=None SCH=None
+201/532 [13.7s] 基于SC1088的迷你卡片式电调谐调频收 ok=True T=343 V=43 L=2 SCH=32
+202/532 [18.3s] 电子摩天轮 ok=True T=533 V=81 L=2 SCH=67
+203/532 [2.6s] as5600-16mm ok=False T=None V=None L=None SCH=None
+204/532 [19.9s] 【CW32】无刷电机在广告显示中的应用 ok=True T=433 V=237 L=2 SCH=39
+205/532 [2.3s] 基于ESP32的双路FOC控制器 ok=False T=None V=None L=None SCH=None
+206/532 [24.2s] 智能手表OV-Watch ok=True T=309 V=78 L=2 SCH=50
+207/532 [2.4s] PN532读写卡器（支持NFC、RFID ok=False T=None V=None L=None SCH=None
+208/532 [39.5s] 基于BK4802的迷你对讲机：灵犀LXB ok=True T=384 V=95 L=2 SCH=74
+209/532 [24.7s] 立创蓝牙模组的插件版小智AI机器人 ok=True T=277 V=94 L=2 SCH=30
+210/532 [3.4s] 4轴CNC/3D打印主板，支持蓝牙和Wi ok=False T=None V=None L=None SCH=None
+211/532 [34.6s] 【RA】农田环境数据无线采集灌溉自律系统 ok=True T=111 V=50 L=2 SCH=13
+212/532 [38.1s] AirLink｜无线 USB 共享终端 ok=True T=4639 V=706 L=6 SCH=405
+213/532 [15.5s] 小米米家8键蓝牙无线开关-V2 ok=True T=98 V=36 L=2 SCH=18
+214/532 [22.1s] ESP32 WiFi/蓝牙网关 ESP3 ok=True T=682 V=191 L=2 SCH=86
+215/532 [2.6s] WiFi天线 蹭网神器 PCB版本 哔哩 ok=False T=None V=None L=None SCH=None
+216/532 [2.1s] YuzukiRuler 随身Linux小 ok=False T=None V=None L=None SCH=None
+217/532 [29.8s] 收音机和对讲机-立创小白缝合怪。 ok=True T=1239 V=549 L=4 SCH=126
+218/532 [34.2s] 5.1无线环绕K歌音响SoundBar ok=False T=None V=None L=None SCH=None
+219/532 [1.5s] 双频射频管家V1.3 ok=False T=None V=None L=None SCH=None
+220/532 [1.2s] 无线开机键 ok=False T=None V=None L=None SCH=None
+221/532 [1.2s] 基于物联网的辉光管时钟系统 ok=False T=None V=None L=None SCH=None
+222/532 [1.2s] 迷你便携无线WIFI热成像 ok=False T=None V=None L=None SCH=None
+223/532 [1.3s] ELRS 2.4G发射-TFT彩屏版 ok=False T=None V=None L=None SCH=None
+224/532 [1.3s] 蓝牙5.1无损音频播放器 ok=False T=None V=None L=None SCH=None
+225/532 [1.3s] 杰理彩色丝印开发板 JL AC7916A ok=False T=None V=None L=None SCH=None
+226/532 [1.3s] 4.2寸蓝牙电子相册&amp;日历 ok=False T=None V=None L=None SCH=None
+227/532 [1.3s] 离线语音蓝牙音箱 ok=False T=None V=None L=None SCH=None
+228/532 [1.3s] 变色龙ChameleonMini ok=False T=None V=None L=None SCH=None
+229/532 [1.4s] ELRS 2.4G发射DIY(模块化E2 ok=False T=None V=None L=None SCH=None
+230/532 [1.4s] 无线WIFI转有线路由 ok=False T=None V=None L=None SCH=None
+231/532 [1.3s] MINI边界路由器 ok=False T=None V=None L=None SCH=None
+232/532 [1.2s] 无线激光雕刻机—无界PLUS ok=False T=None V=None L=None SCH=None
+233/532 [1.3s] 迷你无线测距tof 基于EPS32-PI ok=False T=None V=None L=None SCH=None
+234/532 [1.3s] 8266通过NFC控制继电器 ok=False T=None V=None L=None SCH=None
+235/532 [1.2s] 大学生方程式赛车方向盘。可用于实车和模拟 ok=False T=None V=None L=None SCH=None
+236/532 [1.2s] ESP-Dongle ok=False T=None V=None L=None SCH=None
+237/532 [1.3s] ESP-VoCat-S31 喵伴：视觉与 ok=False T=None V=None L=None SCH=None
+238/532 [1.2s] 蓝牙空鼠 ok=False T=None V=None L=None SCH=None
+239/532 [1.2s] 51单片机无线下载器 ok=False T=None V=None L=None SCH=None
+240/532 [1.2s] YuzukiRuler Pro 随身Li ok=False T=None V=None L=None SCH=None
+241/532 [1.3s] 百变小樱 NFC 鸟头杖 ok=False T=None V=None L=None SCH=None
+242/532 [1.3s] 我 DIY 了一款不太一样的迷你对讲机！ ok=False T=None V=None L=None SCH=None
+243/532 [1.3s] 立创面板打印|RF 433 315射频网 ok=False T=None V=None L=None SCH=None
+244/532 [1.3s] WIFIkill缩小版板厚1.2mm ok=False T=None V=None L=None SCH=None
+245/532 [1.2s] WiFi-USB-DAPLink ok=False T=None V=None L=None SCH=None
+246/532 [1.3s] 蓝牙指纹识别TouchID ok=False T=None V=None L=None SCH=None
+247/532 [1.2s] 迷你蓝牙功放M01-桌面听响系列 ok=False T=None V=None L=None SCH=None
+248/532 [1.2s] 无线激光雕刻机 ok=False T=None V=None L=None SCH=None
+249/532 [1.1s] 【FreeSound】年轻人的第一台蓝牙 ok=False T=None V=None L=None SCH=None
+250/532 [0.9s] 【MT7621】WIFI6_AX1800 ok=False T=None V=None L=None SCH=None
+251/532 [1.0s] 基于【立创梁山派】的避障循迹蓝牙小车 ok=False T=None V=None L=None SCH=None
+252/532 [1.0s] Le远控2.0|RC遥控改4G遥控 ok=False T=None V=None L=None SCH=None
+253/532 [0.9s] 【物联网】鸿蒙智控节点 ok=False T=None V=None L=None SCH=None
+254/532 [0.9s] TagCube，支持NFC无线供电的5x ok=False T=None V=None L=None SCH=None
+255/532 [1.0s] RTL8188_USB WIFI网卡 ok=False T=None V=None L=None SCH=None
+256/532 [0.9s] 5.8G双双菱天线 ok=False T=None V=None L=None SCH=None
+257/532 [0.9s] 初音未来 ok=False T=None V=None L=None SCH=None
+258/532 [1.0s] 墨水屏时钟温湿度计(可蓝牙读取小米温湿度 ok=False T=None V=None L=None SCH=None
+259/532 [0.9s] 基于CH582F的索尼MultiPort ok=False T=None V=None L=None SCH=None
+260/532 [0.9s] [DIY]基于RT-Thread的辉光管 ok=False T=None V=None L=None SCH=None
+261/532 [0.9s] 智能Lora网关-OpenAI家庭中枢 ok=False T=None V=None L=None SCH=None
+262/532 [0.9s] 北极熊NFC唱片机 ok=False T=None V=None L=None SCH=None
+263/532 [0.9s] 带菜单显示屏的高颜值桌面蓝牙HI-FI耳 ok=False T=None V=None L=None SCH=None
+264/532 [0.9s] 时间管理大师の魔方(Ⅰ) ok=False T=None V=None L=None SCH=None
+265/532 [0.9s] 立创·梁山派-环境检测扩展板 ok=False T=None V=None L=None SCH=None
+266/532 [1.0s] WiFi-Switch-iot ok=False T=None V=None L=None SCH=None
+267/532 [1.0s] BD-2 RealyPass ok=False T=None V=None L=None SCH=None
+268/532 [1.0s] 智能无线交互辅助开门装置 ok=False T=None V=None L=None SCH=None
+269/532 [1.1s] POV-LED-V2 分体式自定义图文应 ok=False T=None V=None L=None SCH=None
+270/532 [1.4s] BL618智能牙刷 ok=False T=None V=None L=None SCH=None
+271/532 [1.4s] 433/315M遥控器（外接天线） ok=False T=None V=None L=None SCH=None
+272/532 [1.3s] 【立创开源六周年】知音·纪 ok=False T=None V=None L=None SCH=None
+273/532 [1.2s] f1c模块化终端-sdr-电子通行证-电 ok=False T=None V=None L=None SCH=None
+274/532 [1.4s] 双模式 BLE 无线串口调试助手 ok=False T=None V=None L=None SCH=None
+275/532 [1.2s] （D 题）无线话筒扩音系统（本科） ok=False T=None V=None L=None SCH=None
+276/532 [1.0s] BW16双频WiFi测试器第四版 ok=False T=None V=None L=None SCH=None
+277/532 [0.9s] AiPi-SCP-2.4 ok=False T=None V=None L=None SCH=None
+278/532 [1.0s] HubDial ok=False T=None V=None L=None SCH=None
+279/532 [0.9s] 弹幕蜡烛《语烛》 ok=False T=None V=None L=None SCH=None
+280/532 [0.9s] 迷你掌上平衡车miniBot ok=False T=None V=None L=None SCH=None
+281/532 [0.9s] LeTian-robot2（轮腿机器人） ok=False T=None V=None L=None SCH=None
+282/532 [0.9s] SuperUAV ok=False T=None V=None L=None SCH=None
+283/532 [1.0s] 【自动驾驶】迷你智能车Liguanxi- ok=False T=None V=None L=None SCH=None
+284/532 [1.0s] Moji 2.0 小智AI桌面机器人 5 ok=False T=None V=None L=None SCH=None
+285/532 [1.0s] 【毕设】一只瓦力机器人 ok=False T=None V=None L=None SCH=None
+286/532 [1.0s] 【毕业设计】履带四足复合机器人 ok=False T=None V=None L=None SCH=None
+287/532 [1.0s] STM F405飞控 bf inav   ok=False T=None V=None L=None SCH=None
+288/532 [1.0s] STM32空心杯四轴飞行器/无人机 ok=False T=None V=None L=None SCH=None
+289/532 [1.0s] 4G遥控车，无限距离控制 ok=False T=None V=None L=None SCH=None
+290/532 [1.0s] YMFC开源小四轴 ok=False T=None V=None L=None SCH=None
+291/532 [1.0s] STM32动量轮平衡自行车 ok=False T=None V=None L=None SCH=None
+292/532 [1.0s] 【全开源】ATom-Bot 桌面机器人 ok=False T=None V=None L=None SCH=None
+293/532 [1.2s] NAZE32飞控 ok=False T=None V=None L=None SCH=None
+294/532 [1.2s] P1自动驾驶仪(飞控) ok=False T=None V=None L=None SCH=None
+295/532 [1.1s] 3D打印机械臂 ok=False T=None V=None L=None SCH=None
+296/532 [1.1s] 小智Moon带氛围灯的圆屏Ai聊天机器人 ok=False T=None V=None L=None SCH=None
+297/532 [1.2s] 小智AI聊天机器人 ok=False T=None V=None L=None SCH=None
+298/532 [1.2s] 自平衡的莱洛三角形 ok=False T=None V=None L=None SCH=None
+299/532 [1.4s] ESP32微型麦轮车底盘V3_驭风 ok=False T=None V=None L=None SCH=None
+300/532 [1.2s] NN机器人--微型视觉控制振动机器人 ok=False T=None V=None L=None SCH=None
+301/532 [1.4s] Roboto全开源人形机器人 ok=False T=None V=None L=None SCH=None
+302/532 [1.2s] 四舵轮小车Mini UGV ok=False T=None V=None L=None SCH=None
+303/532 [1.2s] 平衡自行车+独轮车 ok=False T=None V=None L=None SCH=None
+304/532 [1.2s] 小白机器人Newbot开源ROS机器人 ok=False T=None V=None L=None SCH=None
+305/532 [1.2s] 基于stm32全向轮步兵机器人 ok=False T=None V=None L=None SCH=None
+306/532 [1.2s] GLDrone_PX4 ok=False T=None V=None L=None SCH=None
+307/532 [1.2s] 适用于比赛的一种通用小车控制器 ok=False T=None V=None L=None SCH=None
+308/532 [1.1s] 【电子竞赛】21年电赛F题-智能送药小车 ok=False T=None V=None L=None SCH=None
+309/532 [1.1s] STM32无人机飞控·立创地阔星支持BF ok=False T=None V=None L=None SCH=None

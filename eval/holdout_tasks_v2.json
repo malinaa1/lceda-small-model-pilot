@@ -480,7 +480,9 @@
     "OPTO2": "R4.2,U5.2",
     "STATUS": "R5.2,LED1.1,R6.2,LED2.1",
     "GND": "J1.2,U1.1,C1.1,C2.2,C3.2,MCU.2,U4.3,U5.3,LED1.2,LED2.2"
-   }
+   },
+   "excluded": true,
+   "exclude_reason": "无模板、手写断言不完整（U2/U3 只写 pin1，R3.1/R4.1 悬空），本轮不计入对照表"
   },
   {
    "id": "H12_sensor_board_full",

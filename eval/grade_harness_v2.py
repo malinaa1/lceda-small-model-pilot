@@ -25,18 +25,25 @@ def _flipped(pin):
     return {"1": "2", "2": "1"}.get(pin, pin)
 
 
-def try_align(pred, ref, strict_names=False):
+def try_align(pred, ref, strict_names=False, lcsc_map=None):
     pin2net, pred_pins = build_pred_index(pred)
     pred_refs = sorted(pred_pins)
     rrefs = sorted({r for pins in ref.values() for r, _ in pins})
+    lcsc_map = lcsc_map or {}
     cands = {}
     for r in rrefs:
         if strict_names:
             cands[r] = [r] if r in pred_refs else []
         else:
             c = cls_of(r)
-            same = sorted([p for p in pred_refs if cls_of(p) == c])
-            cands[r] = same if same else sorted(pred_refs)
+            # 同 LCSC（同型号同值）器件之间允许互换角色，例如两颗 0603 电阻
+            same_lcsc = [p for p in pred_refs
+                         if lcsc_map.get(p) and lcsc_map.get(p) == lcsc_map.get(r)]
+            if same_lcsc:
+                cands[r] = sorted(same_lcsc)
+            else:
+                same = sorted([p for p in pred_refs if cls_of(p) == c])
+                cands[r] = same if same else sorted(pred_refs)
 
     net_of = {}
     for name, pins in ref.items():
@@ -96,9 +103,14 @@ def main():
         if not d.is_absolute():
             d = ROOT / d
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]
+    lmap_path = ROOT / "eval/ref_lcsc_map.json"
+    lmap = json.loads(lmap_path.read_text(encoding="utf-8")) if lmap_path.exists() else {}
     tot = ok_n = 0
     rows = []
     for t in tasks:
+        if t.get("excluded"):
+            rows.append((t["id"], "SKIP", t.get("exclude_reason", "断言不可靠")))
+            continue
         p = d / ("%s.json" % t["id"])
         if not p.exists():
             rows.append((t["id"], "缺提交", ""))
@@ -114,7 +126,7 @@ def main():
             continue
         pred = parse_nets(ans.get("netlist"))
         ref = ref_groups(t.get("assertions") or {})
-        ok, why = try_align(pred, ref)
+        ok, why = try_align(pred, ref, lcsc_map=lmap.get(t["id"]))
         ok_n += ok
         rows.append((t["id"], "PASS" if ok else "FAIL", why))
     print("== 按题面 v2（位号/引脚表已给）判卷 ==")
