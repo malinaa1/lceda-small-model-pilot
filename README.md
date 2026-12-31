@@ -12,7 +12,7 @@
 | 维度 | 现状 |
 |---|---|
 | 底座模型 | `Qwen3-VL-4B-Instruct`（4bit nf4 + LoRA，冻结 ViT，`max_len 1280`，r=8） |
-| 训练数据基座 | 开源广场成品板数据集 v4：**373 块有效板**（全部经真实客户端剖解，见下） |
+| 训练数据基座 | 开源广场成品板数据集 v4：**505 块有效板**（专业版直开/直采 373 + 标准版克隆迁移 132，全部经真实客户端剖解，见下） |
 | 电路模板库 | `template/library/` **15 个已验证模板**（网表 + 版图骨架 + 参数槽位） |
 | 评测题包 | `eval/harness_pack_v2`：**H01–H14 共 14 题**（12 道 `generate` / 1 道 `refuse` / 1 道 `ask`） |
 | 基线对照 | DeepSeek V4.1 Flash（DSH harness 干净轮）：**8/13 = 62%**；oracle 自检 **13/13** |
@@ -69,12 +69,12 @@ Qwen3-VL-4B (本地 / 4bit)  ──►  工具动作 JSON 序列   （place_comp
 
 | 项 | 数量 |
 |---|---|
-| 主数据集（`data/oshwhub/fingerprints_v4.jsonl`） | **373 条**（全部 ok、无重复 uuid） |
-| 层数分布 | 2 层 253 · 4 层 106 · 6 层 10 · 8 层 1 · 10 层 1 · 仅原理图 2 |
-| 训练分档 | **A 复杂多层 117**（≥4 层·≥200 走线·带网表）· **B 标准双层 217** · C 其他 39 |
-| 走线 / 过孔中位 | 约 504 条 / 158 个 |
-| 铺铜全填 | 约 328 块 |
-| 隔离样本（复验仍异常/仍失败） | 7 条（`quarantine_v4.jsonl` 4 + `quarantine_fail_v4.jsonl` 3），已从主表移除 |
+| 主数据集（`data/oshwhub/fingerprints_v4.jsonl`） | **505 条**（全部 ok、无重复 uuid：专业版直开 373 + 标准版迁移 132） |
+| 层数分布（有走线 PCB 489） | 2 层 351 · 4 层 126 · 6 层 10 · 8 层 1 · 10 层 1；另有仅原理图 6、空 PCB 10 |
+| 训练分档 | **A 复杂多层 136**（≥4 层·≥200 走线·带网表）· **B 标准双层 297** · C 其他 56 |
+| 走线数中位（有走线板） | 474 条（p10 88 · p90 1455） |
+| 铺铜全填 | 413 / 489 |
+| 隔离样本 | 专业版 7 条（`quarantine_v4.jsonl` 4 + `quarantine_fail_v4.jsonl` 3）+ 标准版迁移 8 条（`quarantine_std_v4.jsonl`，`no_pcb_no_net`：迁移后工程解析为空），均已从主表移除 |
 
 **剖解字段**（`actions/scripts/pcb_stats_v4.js` / `scratch/pcb_stats_v4b.js`）：
 走线数 · 过孔数 · 器件数 · 焊盘数 · 铺铜/已填充数 · 铜层数 · 层叠 · 总走线长 · 45° 合规率 · 段长/线宽分位 · 按层走线长 · 包围盒 · 原理图网表元件数。
@@ -85,7 +85,7 @@ Qwen3-VL-4B (本地 / 4bit)  ──►  工具动作 JSON 序列   （place_comp
 2. **标准版迁移**（已批量跑通）：开源广场 `POST /api/project/<uuid>/fork` 批量克隆（150 条中 141 条克隆成功，5 条返回 `104019 工程克隆失败`）+ 专业版网页「迁移标准版」对话框自动化（工程标签→搜索→勾选→确认→导入；140/141 成功迁移，1 条「确认」无响应记 `std_blocked`）→ 拿新 pro uuid → `scratch/batch_std_pro_dissect.py` headless 剖解 → `data/oshwhub/fingerprints_std_v4.jsonl`。状态表 `data/oshwhub/std_pipeline.json`（`src uuid → clone_uuid → pro_uuid`）。详见 `reports/std_migration_v4.md`。
 3. **本地 `.epro2` 离线解析**：`data/oshwhub/epro.py` / `epcb.py` / `fingerprint.py`，毫秒级读本地备份工程。
 
-**补资产**（`scratch/export_assets.js` + `scratch/batch_assets_v4.py`，后台进行中 125/372）：
+**补资产**（`scratch/export_assets.js` + `scratch/batch_assets_v4.py`，后台进行中 ~190/372；仅覆盖原 373 主表，新并入的 132 块标准版迁移工程待第二轮补做）：
 - 铜层截图：`zoomToBoardOutline()` → 逐层 `setLayerVisible(id, true)` 只显该层 → `getCurrentRenderedAreaImage` 抓 PNG → 落盘 `data/oshwhub/assets/<uuid>/L<层号>_<层名>.png`。
 - 网表实体：`getNetlist()`（JLCEDA JSON）+ `getNetlist("Protel2")`（带网络分组文本），
   落盘 `netlist_jlceda.json` / `netlist_protel2.txt`。

@@ -9,7 +9,7 @@
 | 0 跳过 | 上午已人工跑过的 4 个测试工程（RT300、大功率 ZVS、ESP32-MPPT、AT32_POWER） | —（已入库/已隔离） |
 | 1 克隆 | 开源广场同源页 `POST /api/project/<uuid>/fork`，body `{}` | **141 / 146 成功**，5 条返回 `code:104019 工程克隆失败`（M128数控电源G01、六路249W桌面充电器、屏显100W快充充电宝、ODrive AP1.0-DRV8303版、t12-858d烙铁热风枪通用焊台二合一） |
 | 2 迁移 | 专业版网页 `pro.lceda.cn/editor` 开始页「迁移标准版」→ 勾选工程 → 确认 → 「导入文档」归属个人 → 导入 | **140 / 141 成功**；1 条 `2022电子设计竞赛省赛F题跟随小车设计 copy` 点确认无任何网络请求/无反应，标 `std_blocked` 待重试 |
-| 3 剖解 | `scratch/batch_std_pro_dissect.py` headless `openProject(pro_uuid)` + `pcb_stats_v4b.js` | 后台进行中 → `data/oshwhub/fingerprints_std_v4.jsonl`，进度页 `reports/progress_std_pro.html` |
+| 3 剖解 | `scratch/batch_std_pro_dissect.py` headless `openProject(pro_uuid)` + `pcb_stats_v4b.js` | **132 / 140 成功**（含 4 条仅原理图：2 层 108、4 层 20）；**8 条失败**（全部 `no_pcb_no_net`，错误 `SyntaxError: Unexpected end of JSON input`，复跑一次仍失败）→ `quarantine_std_v4.jsonl`；已并入主表 `fingerprints_v4.jsonl`（373 → **505**）并重算 `reports/v4_dataset_report.md` |
 
 状态总表：`data/oshwhub/std_pipeline.json`，每条记录 `name / clone_uuid / clone_title / pro_uuid / pro_name / migrated_at`（或 `fork_err` / `std_blocked`）。
 迁移产物的工程名规律：`<克隆标题>_<YYYY-MM-DD_HH-MM-SS>`，如 `TYPEC输入可调电源 copy_2026-12-31_12-25-56`。
@@ -37,8 +37,16 @@
 - 与 `batch_assets_v4.py` 并发跑时内存约剩 3–4.4G（16G 机），实测稳定；不要同时开第三个 EDA 会话。
 - 已知现象：`无抽头ZVS感应加热 2管` 连续 2 次剖解返回 `no_pcb_no_net`（迁移后的工程可能只有原理图/PCB 未迁过来），先记为失败，待全量跑完统一复核是否是个例。
 
+## 4b. 剖解最终结果（140 块）
+
+- 成功 **132**（94.3%），失败 **8**（全为 `no_pcb_no_net`，`err: SyntaxError: Unexpected end of JSON input`，复跑一次仍同样失败；名单：无抽头ZVS感应加热 2管、支持PD3.1/米PPS与Emarker读取的USB电压电流表、RTL9210 NVME 2230 转接板、富斯6X航模遥控 电池仓改ELRS高频头、3旋钮13键自定义小键盘、5.8G双双菱天线、box-keychain、直流低压加热台 DC/Mini）→ `data/oshwhub/quarantine_std_v4.jsonl`。
+- 成功里层数：2 层 108、4 层 20、仅原理图 4。
+- 质量待复核（走线=0，属铺铜/简单板或迁移内容缺失，暂保留）：`WiFi天线 蹭网神器 PCB版本`（焊盘1/铺铜1）、`升级版M328电子负载G01`（焊盘8/铺铜2）、`加热台量产计划`（焊盘25/过孔66/铺铜4填2）。
+- 合并：`fingerprints_v4.jsonl` 373 → **505**（备份 `fingerprints_v4.jsonl.bak_before_std_merge`）；重跑 `scratch/analyze_v4.py` 更新 `reports/v4_dataset_report.md`（A 136 / B 297 / C 56；有走线 489、仅原理图 6、空 PCB 10）。
+
 ## 5. 待办
 
-- [ ] 140 块剖解跑完后：统计成功率/层数分布，异常（no_pcb_no_net 等）复验；与主数据集 `fingerprints_v4.jsonl`（373 条）合并去重后重算数据集规模。
-- [ ] `std_blocked` 的 1 条：重开无痕会话/清开始页状态后重试迁移。
-- [ ] 5 条 fork `104019`：隔一段时间重试或换号；仍失败则记 `fork_err` 不再重试。
+- [x] 140 块剖解跑完（132 成功 / 8 隔离），并入主数据集。
+- [ ] 新并入的 132 块需要补资产（铜层截图+网表实体）：当前 `batch_assets_v4.py` 只覆盖原 372 块，待其跑完后对新增 uuid 再跑一轮。
+- [ ] `std_blocked` 的 1 条（2022电赛F题跟随小车）：重开会话后重试迁移。
+- [ ] 5 条 fork `104019`：隔时间重试或放弃。

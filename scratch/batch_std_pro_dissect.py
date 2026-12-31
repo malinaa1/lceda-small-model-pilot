@@ -3,7 +3,7 @@
 读 data/oshwhub/std_pipeline.json 中有 pro_uuid 的条目 → data/oshwhub/fingerprints_std_v4.jsonl
 用法: python scratch/batch_std_pro_dissect.py [limit]
 """
-import json, sys, time
+import html, json, sys, time
 from collections import Counter
 from pathlib import Path
 
