@@ -68,3 +68,31 @@
   - 截图 `reports/screenshots/after_local_route_check.png` 已 Read 亲眼确认：画布上蓝色飞线全部消失，底部 DRC 面板「总计 2 条」且无连接性错误。文档已 save。
   - 几何存档：`runs/trackB_hybrid_all_connected_clean.json`。
 - **经验沉淀**：自写 A* 在密脚 Type-C 局部走廊容易把长跨度电源/充电网络留成死结；在双轨对比中应把「纯自写 Track B 布通率（非 GND 未连 5）」与「自写为主 + 原生局部消尾差后的全连通成品」如实分开记录，不混淆口径。
+
+---
+
+## 第 7 步：通宵无人值守优先级方案与总控流水线启动（2027-01-01 00:08）
+
+### 7.1 方案与架构落地
+- 方案文档：`docs/OVERNIGHT_PLAN_20261231.md`。按项目优先度划分 P0-A（自写 Track B 全布通攻关 + Track A 同尺铺铜公平基准）、P0-B（1000+ 工程数据基底持续扩容与全要素剖解）、P1（GPU 训练冻结、内存看门狗、画布安全恢复、网页实时进度看板）。
+- 后台独立总控：`scratch/overnight_master.py`（PID 8532，DETACHED_PROCESS 运行，目标运行至 2027-01-01 08:30，或检测 `scratch/STOP_OVERNIGHT.flag` 优雅停止）。
+  - 主线程独占桌面画布 `PROTECT_SID`，每次实验通过 `scratch/night_trial_runner.py` 独立子进程运行（带墙钟超时），`finally` 块强制调用 `night_board_ops.restore_best_board` 恢复 `runs/trackB_hybrid_all_connected_clean.json` 最优全连通板 + GND 实心直连铺铜 + checkDetailed 复核 + 截图 + save。
+  - 采集子进程 `scratch/night_dataset_worker.py`（PID 32496）走 `lceda-pro.exe` CLI + 独立 headless 会话（绝不 close `PROTECT_SID`），与桌面 HTTP invoke 通道物理隔离。
+- 进度网页：`reports/overnight_dashboard.html`（15 秒自动刷新），桌面快捷方式 `LCEDA-PILOT通宵进度看板.url`。
+- 数据抓取来源突破：发现公开 API `POST /api/search/data`（`type='project'`，返回含 `origin='pro'/'std'` 字段，可精确筛选专业版）与 `GET /api/collections/random/projects`，替代了 explore 页假分页参数，6 页搜索即拉到 185 个全新专业版 uuid。
+
+### 7.2 首轮实测与截图复盘（亲眼核对截图）
+1. **Track A 官方原生 + GND 铺铜直连同尺基准**（`night_trackA_pour_baseline_r1`）：
+   - 实测：195 段 / 18 过孔 / 总长 27066mil / 45° 比 **1.0**，非 GND 未连 **0**、GND 未连 **0**、间距违规 **2**（仅 J1 固有槽孔项）、盘中孔 **0**；原生自动布线耗时 42.6s。截图 `night_trackA_pour_baseline_r1.png`。
+   - 如实记录：官方原生在这块小板上 45° 纯度、过孔数与线长表现很好，作为对标基准。
+2. **自写 v3（局部拆线重布 rip-up & retry，`pcb/route_v3_ripup.py`）首版真机验证**（`self_v3_first_offline1`）：
+   - 离线曾达 `failed=1`（CHRG 1），但真机实测 `noConnNonGnd=6`（VBUS 2 / CHRG 2 / TAP 2）、`spacingCount=6`、`inPadCount=0`（0 盘中孔）。
+   - 截图与 DRC 明细复盘出三条根因（未掩盖、未吹全通）：
+     - 原版 `_attach_pad_endpoint` 直接替换端点不查异网焊盘，线端回拉斜穿 `J1_B5`（实测间距 8.2mil，要求 23.56mil）；
+     - 原版 `build_obstacles` 判槽孔长轴未考虑 `rot=-90°`（把横向槽画成竖向禁区），导致 `Track(VBAT)` 压 `Slot Region`（minDistance=0）；
+     - 离线用 MST 边失败计数，未按真实导线-焊盘连通分量算未连。
+   - 三项修复已热更新进 v3（`build_obstacles_v3` 按 `(-sinθ,cosθ)` 精确打槽孔禁区、`safe_segments_from_path` 真实铜面几何校验回拉、`predict_unconn_non_gnd` 离线并查集连通预测），后续轮次子进程自动加载迭代验证。
+3. **自动恢复画布闭环验证**：实验完成后恢复最优板，截图 `night_trackA_pour_baseline_r1_restored_1.png` / `night_self_v3_first_offline1_restored_1.png` 均确认无飞线、无盘中孔、非 GND 0 断连、GND 0 断连，画布安全承诺有效。
+
+### 7.3 采集扩容初始进展
+- 新文件 `data/oshwhub/fingerprints_overnight.jsonl` 独立落盘（覆盖 PCB 图元、焊盘、层叠、原理图网表），前 31 块成功率 100%，以 2 层板为主兼顾多层板；每满 100 块自动写统计快照 `reports/dissect_100_snapshots.md`，权限失败单独入 `overnight_failed_queue.json` 待补。
