@@ -82,10 +82,10 @@ Qwen3-VL-4B (本地 / 4bit)  ──►  工具动作 JSON 序列   （place_comp
 **数据流水线（三条路）**
 
 1. **专业版直开**：`openProject(uuid)` → `pcb_stats_v4b.js`；`scratch/batch_v4_pro.py` 批量跑完 235 条专业版待跑（226 成功 / 5 失败 → 失败 3 条复验后隔离、2 条修复入库）。
-2. **标准版**：需先在开源广场 `POST /api/project/<uuid>/fork` 克隆 → 专业版网页开始页「迁移标准版」→ 得到专业版 uuid → 再走第 1 条（已实测打通 3 块，150 条批量迁移待做）。
+2. **标准版迁移**（已批量跑通）：开源广场 `POST /api/project/<uuid>/fork` 批量克隆（150 条中 141 条克隆成功，5 条返回 `104019 工程克隆失败`）+ 专业版网页「迁移标准版」对话框自动化（工程标签→搜索→勾选→确认→导入；140/141 成功迁移，1 条「确认」无响应记 `std_blocked`）→ 拿新 pro uuid → `scratch/batch_std_pro_dissect.py` headless 剖解 → `data/oshwhub/fingerprints_std_v4.jsonl`。状态表 `data/oshwhub/std_pipeline.json`（`src uuid → clone_uuid → pro_uuid`）。详见 `reports/std_migration_v4.md`。
 3. **本地 `.epro2` 离线解析**：`data/oshwhub/epro.py` / `epcb.py` / `fingerprint.py`，毫秒级读本地备份工程。
 
-**补资产**（`scratch/export_assets.js` + `scratch/batch_assets_v4.py`，进行中 40/373）：
+**补资产**（`scratch/export_assets.js` + `scratch/batch_assets_v4.py`，后台进行中 125/372）：
 - 铜层截图：`zoomToBoardOutline()` → 逐层 `setLayerVisible(id, true)` 只显该层 → `getCurrentRenderedAreaImage` 抓 PNG → 落盘 `data/oshwhub/assets/<uuid>/L<层号>_<层名>.png`。
 - 网表实体：`getNetlist()`（JLCEDA JSON）+ `getNetlist("Protel2")`（带网络分组文本），
   落盘 `netlist_jlceda.json` / `netlist_protel2.txt`。
