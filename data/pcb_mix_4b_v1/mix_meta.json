@@ -1,0 +1,14 @@
+{
+  "trainCount": 1609,
+  "valCount": 16,
+  "skippedLongOrUnsup": 69,
+  "sources": {
+    "osh_board_qa": 693,
+    "p0_action": 398,
+    "p0_know": 297,
+    "v5_know": 149,
+    "v5_edge_tpl": 69,
+    "overnight_pcb_route": 3
+  },
+  "tokenLenMedian": 146
+}

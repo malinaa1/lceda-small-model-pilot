@@ -40,7 +40,7 @@ SNAP_JSON = ROOT / "reports" / "dissect_100_snapshots.json"
 STOP_FLAG = ROOT / "scratch" / "STOP_OVERNIGHT.flag"
 STATUS_JSON = ROOT / "reports" / "night_dataset_status.json"
 
-PROTECT_SID = "e5d77ea3-5b96-47a3-99b1-09d025a2ea26"
+PROTECT_SID = "ddadad08-66b8-4fd4-baeb-df779ab0c84a"
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"}
 SLUG_RE = re.compile(r'href="https://oshwhub\.com/([^"?#]+/[^"?#]+)"')
 BAD_PREFIX = {"explore", "user", "login", "signup", "article", "blog", "competition", "activity",

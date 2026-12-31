@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from actions import executor  # noqa: E402
 from pcb.drc_check import check_detailed, summary_line  # noqa: E402
 
-SID = "e5d77ea3-5b96-47a3-99b1-09d025a2ea26"
+SID = "ddadad08-66b8-4fd4-baeb-df779ab0c84a"
 PCB_UUID = "5be1cfaad4a014bb"
 BEST_ARCHIVE = ROOT / "runs" / "trackB_hybrid_all_connected_clean.json"
 SHOT_DIR = ROOT / "reports" / "screenshots"

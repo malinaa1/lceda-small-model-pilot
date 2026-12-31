@@ -111,3 +111,6 @@
    - DRC 仅剩 J1 封装固有 2 条（面板原文：“同封装内间距错误：贴片焊盘到挖槽区域，距离 0.151/0.15mm 应 >=0.152mm”），0 外部新增违规，0 飞线。
    - 已保存文档，后续夜间所有 trial 子进程（实验铺铜与最优基线恢复铺铜）均自动执行带闭环自净的缝合孔流程。
    - 截图工具改进：改用 EDA 进程 PID 精确锁定 lceda-pro 窗口并配合 PrintWindow 抓句柄（避免误抓 Edge 浏览器标题含“嘉立创EDA”的页面或被豆包窗口遮挡），截图文件 reports/screenshots/stitching_verified_full_clean.png。
+
+- 第 9 步（01:32 完成）：Qwen3-VL-4B 首轮多任务 QLoRA（严格 r=8 / max_len 1280 / 4bit NF4 / 冻结 ViT）完成 160 steps（778 micro 样本，15.9 分钟纯训练）。未训验证集 16 题同题 greedy 对照：JSON 可解析 2/12→8/12，期望字段结构命中率 0/16→8/16。修复 sft_v5 纯文本脱节（滤 1850 图片样本+支持多轮 tool mask）与 WDDM 换页卡死（token 预算 1800 + 超 8.5GB 自动清缓存）。训后守护自动重启 EDA、恢复带 18 缝合孔最优板（0/0/固有2/0盘中孔）并重启唯一通宵总控继续跑至 08:30。详见 docs/QLORA_4B_MIX_V1_REPORT.md。
+
