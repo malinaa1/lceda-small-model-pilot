@@ -1,0 +1,1146 @@
+{
+ "b7443b19f4f0441da76def948c7d31c9": {
+  "name": "无抽头ZVS感应加热 2管",
+  "clone_uuid": "e0387afa0ee2449dbe3265acacc1bcf0",
+  "clone_title": "无抽头ZVS感应加热 2管 copy",
+  "pro_uuid": "365828a1eb7c452fae11106a179616a0",
+  "pro_name": "无抽头ZVS感应加热 2管 copy_2026-12-31_12-26-41",
+  "migrated_at": "2026-12-31T04:26:45.559Z"
+ },
+ "5c8a4a9be8aa48e0a5779e0b01a339fd": {
+  "name": "TYPEC输入可调电源",
+  "clone_uuid": "8fb266ee5ea84449a98032d917034ffe",
+  "clone_title": "TYPEC输入可调电源 copy",
+  "pro_uuid": "88d4dd260b14400bb116d9ffc6ee81fd",
+  "pro_name": "TYPEC输入可调电源 copy_2026-12-31_12-25-56",
+  "migrated_at": "2026-12-31T04:26:00.790Z"
+ },
+ "9ea8b98b414745dc8e471b138ee249a3": {
+  "name": "23-5-1启凡科创_PD数控电源_SPPOWER",
+  "clone_uuid": "ac66e7253c5d48cb85ee43b47bab3dfd",
+  "clone_title": "23-5-1启凡科创_PD数控电源_SPPOWER copy",
+  "pro_uuid": "3e7a42bdbd304206aee4b4b102bea44c",
+  "pro_name": "23-5-1启凡科创_PD数控电源_SPPOWER copy_2026-12-31_12-26-51",
+  "migrated_at": "2026-12-31T04:29:03.822Z"
+ },
+ "f23d39396cf3427a9cad0477d4d0aa48": {
+  "name": "[已验证]ESP32光伏MPPT降压同步整流[INA226]",
+  "clone_uuid": "ab28c940802649f48c1fa16ecfcb7e7a",
+  "clone_title": "[已验证]ESP32光伏MPPT降压同步整流[INA226] copy",
+  "pro_uuid": "48891fde944a420089530c3cc63162f4",
+  "pro_name": "[已验证]ESP32光伏MPPT降压同步整流[INA226] copy_2026-12-31_12-29-51",
+  "migrated_at": "2026-12-31T04:31:01.443Z"
+ },
+ "2012b2064a6b402bad1fd76094ac9ee1": {
+  "name": "usb功率计mini",
+  "clone_uuid": "1cb446acf5404c4f9d669a786f1e7887",
+  "clone_title": "usb功率计mini copy",
+  "pro_uuid": "e357fcb15bdc43b590dfd217f40175ad",
+  "pro_name": "usb功率计mini copy_2026-12-31_12-32-06"
+ },
+ "0d07a9dde5ba4b2a93527a9b613854b3": {
+  "name": "#第七届立创电赛#多功能功率计",
+  "clone_uuid": "527c94efcf224267a22e80df209dc8da",
+  "clone_title": "#第七届立创电赛#多功能功率计 copy",
+  "pro_uuid": "070e3f6e5bc54568a796d7cccc8c83be",
+  "pro_name": "#第七届立创电赛#多功能功率计 copy_2026-12-31_12-33-23"
+ },
+ "90eecda4f987437bbe483d6bd48398aa": {
+  "name": "【单片机】数控可调稳压电源设计-V1.0",
+  "clone_uuid": "efca1c5531ad45d1826e4bd8f49a0530",
+  "clone_title": "【单片机】数控可调稳压电源设计-V1.0 copy",
+  "pro_uuid": "0d71245c6339477f8a987fd1467387a1",
+  "pro_name": "【单片机】数控可调稳压电源设计-V1.0 copy_2026-12-31_12-34-33",
+  "migrated_at": "2026-12-31T04:34:36.504Z"
+ },
+ "a906d9134c114d169da56fc5b64caacf": {
+  "name": "电压电流功率表",
+  "clone_uuid": "7aba54926f7e406483e44426ad72572f",
+  "clone_title": "电压电流功率表 copy",
+  "pro_uuid": "782d3167428e42c5b5f737034a55316e",
+  "pro_name": "电压电流功率表 copy_2026-12-31_12-34-41",
+  "migrated_at": "2026-12-31T04:34:43.782Z"
+ },
+ "7a1e5e90816b4a3ba45544addfa26d6f": {
+  "name": "小汐 -> 便携桌面不间断电源",
+  "clone_uuid": "f374c9da630046f5a0ee495f5b88045b",
+  "clone_title": "小汐 -> 便携桌面不间断电源 copy",
+  "pro_uuid": "eaec3c1f60e04648900173083706659d",
+  "pro_name": "小汐 -> 便携桌面不间断电源 copy_2026-12-31_12-34-48",
+  "migrated_at": "2026-12-31T04:34:50.670Z"
+ },
+ "3e1c1fc530dd4800bef66a97172f9f19": {
+  "name": "2015年电赛电源题,双向DC-DC",
+  "clone_uuid": "84afa2c7dd164127bdff303d9ad9eed8",
+  "clone_title": "2015年电赛电源题,双向DC-DC copy",
+  "pro_uuid": "672cf842267e403d805dda53e1f6fc79",
+  "pro_name": "2015年电赛电源题,双向DC-DC copy_2026-12-31_12-34-56",
+  "migrated_at": "2026-12-31T04:34:58.776Z"
+ },
+ "69766e397abe4f9d9bb5b028ef1c24f1": {
+  "name": "2021电赛 | C题-三端口DC-DC变换器",
+  "clone_uuid": "cef375adbca04d25b31f5aa45ac4d773",
+  "clone_title": "2021电赛 | C题-三端口DC-DC变换器 copy",
+  "pro_uuid": "5e59619898924b60839a610fc761b807",
+  "pro_name": "2021电赛 | C题-三端口DC-DC变换器 copy_2026-12-31_12-35-04",
+  "migrated_at": "2026-12-31T04:35:06.402Z"
+ },
+ "1d5e8dcd9c774220a8441bb3bebf4959": {
+  "name": "手摇发电灯 TPS63070整流稳压模块",
+  "clone_uuid": "29fa828171fe4813972277edb90e1986",
+  "clone_title": "手摇发电灯 TPS63070整流稳压模块 copy",
+  "pro_uuid": "37813f95c5cd4969a746c24c70ece2dd",
+  "pro_name": "手摇发电灯 TPS63070整流稳压模块 copy_2026-12-31_12-35-17",
+  "migrated_at": "2026-12-31T04:35:20.306Z"
+ },
+ "bda174e3a3b74ae6b348eda5583d9641": {
+  "name": "同步降压MPPT太阳能控制器-支持网页本地远程查看数据",
+  "clone_uuid": "b6a991ca2adb45dab83e6badf21b044e",
+  "clone_title": "同步降压MPPT太阳能控制器-支持网页本地远程查看数据 copy",
+  "pro_uuid": "07bf50a38d484081a655571a04dd3c31",
+  "pro_name": "同步降压MPPT太阳能控制器-支持网页本地远程查看数据 copy_2026-12-31_12-35-24",
+  "migrated_at": "2026-12-31T04:35:28.143Z"
+ },
+ "58d20cc63d48442d960e0360c3791984": {
+  "name": "M128数控电源G01",
+  "fork_err": "200 {\"code\":104019,\"success\":false,\"msg\":\"\"}"
+ },
+ "09caaee7ecc845b193e601645ff5a271": {
+  "name": "迷你可调面包板电源",
+  "clone_uuid": "16f6931da453484c8954009216768dfc",
+  "clone_title": "迷你可调面包板电源 copy",
+  "pro_uuid": "6c310ad2c4cb4031af5995e875448fee",
+  "pro_name": "迷你可调面包板电源 copy_2026-12-31_12-35-32",
+  "migrated_at": "2026-12-31T04:35:35.744Z"
+ },
+ "5aa5229d8253405e9e07f32622834998": {
+  "name": "QS30辉光管",
+  "clone_uuid": "f30541c2b79f49449701871d947beb63",
+  "clone_title": "QS30辉光管 copy",
+  "pro_uuid": "37b8144b46af441096424c87312470f9",
+  "pro_name": "QS30辉光管 copy_2026-12-31_12-35-40",
+  "migrated_at": "2026-12-31T04:35:43.833Z"
+ },
+ "30b04bd2311e46c692c1f19303b5bbca": {
+  "name": "EG1163S_II型",
+  "clone_uuid": "63e825a3d4f14c0caea6f2b62ce14598",
+  "clone_title": "EG1163S_II型 copy",
+  "pro_uuid": "f4a8bfb961f6436a99e3a570ef3e79ed",
+  "pro_name": "EG1163S_II型 copy_2026-12-31_12-35-48",
+  "migrated_at": "2026-12-31T04:35:52.160Z"
+ },
+ "2f81c2afaed14bcba25a108dc044a445": {
+  "name": "智慧实验室管理系统-主机",
+  "clone_uuid": "002c4b61732945a3a6ccef5847113dab",
+  "clone_title": "智慧实验室管理系统-主机 copy",
+  "pro_uuid": "bbd84181ad204071a2f437440f7342e7",
+  "pro_name": "智慧实验室管理系统-主机 copy_2026-12-31_12-35-59",
+  "migrated_at": "2026-12-31T04:36:03.041Z"
+ },
+ "bbb9f0894b1e44f791f53aa7a02f4a15": {
+  "name": "【毕设】TFT LCD数字BOOST升压电路",
+  "clone_uuid": "033b6813844844e4a54ce415ae4c0569",
+  "clone_title": "【毕设】TFT LCD数字BOOST升压电路 copy",
+  "pro_uuid": "35324c68ea51474d8f40e062be523391",
+  "pro_name": "【毕设】TFT LCD数字BOOST升压电路 copy_2026-12-31_12-36-08",
+  "migrated_at": "2026-12-31T04:36:10.862Z"
+ },
+ "5d7e40a75d0b4c529debd1eaa2b13908": {
+  "name": "【征集令】毕设 - 混合动力无人船",
+  "clone_uuid": "df5bb1eeee4c4f158f96b2cfcf8eabec",
+  "clone_title": "【征集令】毕设 - 混合动力无人船 copy",
+  "pro_uuid": "5f09eb66b8044604801d0a91873b73a8",
+  "pro_name": "【征集令】毕设 - 混合动力无人船 copy_2026-12-31_12-36-15",
+  "migrated_at": "2026-12-31T04:36:19.444Z"
+ },
+ "0bb3acb55b7c4847a4a5fb56da5544e6": {
+  "name": "温控风扇---直流稳压电源",
+  "clone_uuid": "ff3f0f47af1647949563684a3b535ca3",
+  "clone_title": "温控风扇---直流稳压电源 copy",
+  "pro_uuid": "318b28b0aaa74f57a3f9b094b7148962",
+  "pro_name": "温控风扇---直流稳压电源 copy_2026-12-31_12-36-23",
+  "migrated_at": "2026-12-31T04:36:26.928Z"
+ },
+ "43e2c15df05848b7a1e65d0ab728e038": {
+  "name": "PL5501模组",
+  "clone_uuid": "e58ad467214c4aaebce0021ad616574f",
+  "clone_title": "PL5501模组 copy",
+  "pro_uuid": "0b8ff7b16bec4c0fbdaebbac78a44f1e",
+  "pro_name": "PL5501模组 copy_2026-12-31_12-36-31",
+  "migrated_at": "2026-12-31T04:36:34.510Z"
+ },
+ "e8e1664fdb2b470cb599251832908887": {
+  "name": "大功率串联型稳压电源",
+  "clone_uuid": "577020942730409b8fb8e271a06cdce8",
+  "clone_title": "大功率串联型稳压电源 copy",
+  "pro_uuid": "8e22ab4e95a54940b611000413d4cafb",
+  "pro_name": "大功率串联型稳压电源 copy_2026-12-31_12-36-42",
+  "migrated_at": "2026-12-31T04:36:46.643Z"
+ },
+ "f3583e3022ee4c7c8d244522eaa19a7e": {
+  "name": "全分立LM324",
+  "clone_uuid": "4a633648b9424ffabdd831b6e3eee997",
+  "clone_title": "全分立LM324 copy",
+  "pro_uuid": "71e53a5fef6d4060bc11220943bdc542",
+  "pro_name": "全分立LM324 copy_2026-12-31_12-36-51",
+  "migrated_at": "2026-12-31T04:36:54.218Z"
+ },
+ "57a31997c8bd4ab88ebffed513df2dc2": {
+  "name": "RG2022 中科大RoboGame2022官方分电板（公共电源板）",
+  "clone_uuid": "ce667ef4eba641679eb4a530f1aeb69a",
+  "clone_title": "RG2022 中科大RoboGame2022官方分电板（公共电源板） copy",
+  "pro_uuid": "c9694bb1b5ab47d5a045513f7a21f43c",
+  "pro_name": "RG2022 中科大RoboGame2022官方分电板（公共电源板） copy_2026-12-31_12-36-58",
+  "migrated_at": "2026-12-31T04:37:00.924Z"
+ },
+ "3cc951979ef94ac48818a0274e1aa7d7": {
+  "name": "Dynamixel 电源通信模块",
+  "clone_uuid": "51bc778936874675994dec1cce7c4c51",
+  "clone_title": "Dynamixel 电源通信模块 copy",
+  "pro_uuid": "eabf994900c64dc3a4d80536420d76ce",
+  "pro_name": "Dynamixel 电源通信模块 copy_2026-12-31_12-37-05",
+  "migrated_at": "2026-12-31T04:37:10.571Z"
+ },
+ "1a1e865568d04db59a5a140dd3f13581": {
+  "name": "支持PD3.1/米PPS与Emarker读取的USB电压电流表",
+  "clone_uuid": "f351b90e7c884a9fb1db16922d5f4145",
+  "clone_title": "支持PD3.1/米PPS与Emarker读取的USB电压电流表 copy",
+  "pro_uuid": "428a4a06d0b24f2c954d457babeaebf8",
+  "pro_name": "支持PD3.1/米PPS与Emarker读取的USB电压电流表 copy_2026-12-31_12-37-15",
+  "migrated_at": "2026-12-31T04:37:18.268Z"
+ },
+ "201d355452dc48d988f0ddbd981a8a4d": {
+  "name": "自平衡的莱洛三角_esp32_可充电_10*10版本",
+  "clone_uuid": "4baee93c9bfd4a5cadacf140ad905d87",
+  "clone_title": "自平衡的莱洛三角_esp32_可充电_10*10版本 copy",
+  "pro_uuid": "ab2b5fb346c74363a1ed09814a279169",
+  "pro_name": "自平衡的莱洛三角_esp32_可充电_10*10版本 copy_2026-12-31_12-37-27",
+  "migrated_at": "2026-12-31T04:37:30.671Z"
+ },
+ "ce949d32c86f448398bd5fdbeb026a77": {
+  "name": "【电路已验证】基于VL813的USB3.0-HUB设计",
+  "clone_uuid": "eee5243de6b9445c927150e2e631cac9",
+  "clone_title": "【电路已验证】基于VL813的USB3.0-HUB设计 copy",
+  "pro_uuid": "df93aeb2766b408fa7e259e68aed6faa",
+  "pro_name": "【电路已验证】基于VL813的USB3.0-HUB设计 copy_2026-12-31_12-37-35",
+  "migrated_at": "2026-12-31T04:37:39.148Z"
+ },
+ "398781411c164a2ab588b815d36c1c5c": {
+  "name": "基于ESP07S的多参数微型环境质量检测仪",
+  "clone_uuid": "81031577327243b7992cd9c7e28b1724",
+  "clone_title": "基于ESP07S的多参数微型环境质量检测仪 copy",
+  "pro_uuid": "bf2f1fa6b8dc43c89c2ba7fc8ead86d4",
+  "pro_name": "基于ESP07S的多参数微型环境质量检测仪 copy_2026-12-31_12-37-46",
+  "migrated_at": "2026-12-31T04:37:51.175Z"
+ },
+ "d3fe50654cfd4899b360bbaf171b8c8b": {
+  "name": "TinySerial，可装入Type-C头的USB转TTL串口",
+  "clone_uuid": "d4c681450d714033ad3fea04b33c6bac",
+  "clone_title": "TinySerial，可装入Type-C头的USB转TTL串口 copy",
+  "pro_uuid": "b2888174ed754329a66568e0da7e10ee",
+  "pro_name": "TinySerial，可装入Type-C头的USB转TTL串口 copy_2026-12-31_12-37-55",
+  "migrated_at": "2026-12-31T04:37:57.897Z"
+ },
+ "904c035d50064f4db9704780f8eff17c": {
+  "name": "六路249W桌面充电器",
+  "fork_err": "200 {\"code\":104019,\"success\":false,\"msg\":\"\"}"
+ },
+ "cdfcd8eb3cb24d0192790d18897f9e62": {
+  "name": "TYPE-C无极调光夜灯V1.1 外形改进",
+  "clone_uuid": "b1492a55dd904dff84fd6a7c99983a8a",
+  "clone_title": "TYPE-C无极调光夜灯V1.1 外形改进 copy",
+  "pro_uuid": "3ee7559779134cc6903a013cfcbab827",
+  "pro_name": "TYPE-C无极调光夜灯V1.1 外形改进 copy_2026-12-31_12-38-05",
+  "migrated_at": "2026-12-31T04:38:08.632Z"
+ },
+ "09cb8289017c4de4acda024ea3b2f7b6": {
+  "name": "【霜秋凛然】储能站二代 3S 21700电池盒",
+  "clone_uuid": "2bc1305dc6884c3182ce6080c15d4652",
+  "clone_title": "【霜秋凛然】储能站二代 3S 21700电池盒 copy",
+  "pro_uuid": "61eebede242e42a3b6bca0da3cc5f0e5",
+  "pro_name": "【霜秋凛然】储能站二代 3S 21700电池盒 copy_2026-12-31_12-38-12",
+  "migrated_at": "2026-12-31T04:38:15.210Z"
+ },
+ "0446bf62332948298b03dab84b3cb7c0": {
+  "name": "屏显100W快充充电宝",
+  "fork_err": "200 {\"code\":104019,\"success\":false,\"msg\":\"工程克隆失败，请稍后再试!\"}"
+ },
+ "b770e67b6a4047fea5953f7c066d9b26": {
+  "name": "T12-PD-ESP32S2",
+  "clone_uuid": "4996d38b234b4f05b0ab614c3433e827",
+  "clone_title": "T12-PD-ESP32S2 copy",
+  "pro_uuid": "027272c5ca29410891cdf4d1ce9757d1",
+  "pro_name": "T12-PD-ESP32S2 copy_2026-12-31_12-38-20",
+  "migrated_at": "2026-12-31T04:38:24.163Z"
+ },
+ "1ba083a1015848a9acc8fdbc2e9b91a5": {
+  "name": "RTL9210 NVME 2230 转接板（硬盘盒）",
+  "clone_uuid": "132e727383bc4e4597cf27f3e2dd284d",
+  "clone_title": "RTL9210 NVME 2230 转接板（硬盘盒） copy",
+  "pro_uuid": "6c0eedf14f2b474eb670e7e156e8015e",
+  "pro_name": "RTL9210 NVME 2230 转接板（硬盘盒） copy_2026-12-31_12-38-28",
+  "migrated_at": "2026-12-31T04:38:30.601Z"
+ },
+ "0de38701708142158e227398c95637d3": {
+  "name": "IP5389快充充电宝V1.2",
+  "clone_uuid": "81a6d7d6a5ec4fbeafa834242effd62a",
+  "clone_title": "IP5389快充充电宝V1.2 copy",
+  "pro_uuid": "8db469fc04d64a8da5d13f1ba6a7128b",
+  "pro_name": "IP5389快充充电宝V1.2 copy_2026-12-31_12-38-35",
+  "migrated_at": "2026-12-31T04:38:38.690Z"
+ },
+ "bbec349419b144019100ec3358d369a6": {
+  "name": "基于LDR6023B手机OTG扩展坞",
+  "clone_uuid": "ccc34092ce5b42df853dcdf86eb1439c",
+  "clone_title": "基于LDR6023B手机OTG扩展坞 copy",
+  "pro_uuid": "b847d3b425504f50b11f4da8655d93eb",
+  "pro_name": "基于LDR6023B手机OTG扩展坞 copy_2026-12-31_12-38-46",
+  "migrated_at": "2026-12-31T04:38:49.508Z"
+ },
+ "ec958a6db3c14c13a299f346b2e27d63": {
+  "name": "QCC303X蓝牙接收器",
+  "clone_uuid": "1a0f3170a941426eb372227d37b5afcd",
+  "clone_title": "QCC303X蓝牙接收器 copy",
+  "pro_uuid": "09198b961457445291a5cc6ef91293d8",
+  "pro_name": "QCC303X蓝牙接收器 copy_2026-12-31_12-38-53",
+  "migrated_at": "2026-12-31T04:38:56.606Z"
+ },
+ "b2bb128b873a43cda4b7dcb8a2cd7828": {
+  "name": "胡桃摇充电底板",
+  "clone_uuid": "87505a7d1d9b4e6badb06f35358047bf",
+  "clone_title": "胡桃摇充电底板 copy",
+  "pro_uuid": "f8c30f0e1edd4887b1ecc66c37ffa0d8",
+  "pro_name": "胡桃摇充电底板 copy_2026-12-31_12-39-02",
+  "migrated_at": "2026-12-31T04:39:04.839Z"
+ },
+ "5591460423624b3098d6f305bedc82b8": {
+  "name": "分立元件QC可调诱骗器，已验证",
+  "clone_uuid": "7f5bd503ed0b475cbe1e1f2dcb8fcd7b",
+  "clone_title": "分立元件QC可调诱骗器，已验证 copy",
+  "pro_uuid": "cd505c2c42d54d4f8fe621fc3c48fe0c",
+  "pro_name": "分立元件QC可调诱骗器，已验证 copy_2026-12-31_12-39-09",
+  "migrated_at": "2026-12-31T04:39:12.327Z"
+ },
+ "77e28b550dfd4cafbe9a2f9959853d2e": {
+  "name": "【充电宝小电流防断电插件】",
+  "clone_uuid": "2217f52f90d041b5b51a7b5add62d0b5",
+  "clone_title": "【充电宝小电流防断电插件】 copy",
+  "pro_uuid": "71b08a731ff841198ca789b3576e8999",
+  "pro_name": "【充电宝小电流防断电插件】 copy_2026-12-31_12-39-17",
+  "migrated_at": "2026-12-31T04:39:20.012Z"
+ },
+ "ff981fc4958640f7b0d1aeb156c963c0": {
+  "name": "富斯6X航模遥控 电池仓改ELRS高频头",
+  "clone_uuid": "7c03b509780b44dd8d18008b47211b58",
+  "clone_title": "富斯6X航模遥控 电池仓改ELRS高频头 copy",
+  "pro_uuid": "ab18c76ac43546508efe88666b9992bf",
+  "pro_name": "富斯6X航模遥控 电池仓改ELRS高频头 copy_2026-12-31_12-39-25",
+  "migrated_at": "2026-12-31T04:39:28.146Z"
+ },
+ "10c862baac564c09a76c6b9c375837aa": {
+  "name": "基于无线电感式充电的抽水系统",
+  "clone_uuid": "432c30bae1d44adeab2969f678a53e75",
+  "clone_title": "基于无线电感式充电的抽水系统 copy",
+  "pro_uuid": "5f53a938d4ad468a9e9919cc74c512d0",
+  "pro_name": "基于无线电感式充电的抽水系统 copy_2026-12-31_12-39-31",
+  "migrated_at": "2026-12-31T04:39:34.366Z"
+ },
+ "766b89cd189e4f6eb068ec10a97a85d9": {
+  "name": "SIMPLEFOC_无刷电机大功率双通道驱动（已验证）",
+  "clone_uuid": "895d9e4126ed46e79aa22f1b4b5a3ae3",
+  "clone_title": "SIMPLEFOC_无刷电机大功率双通道驱动（已验证） copy",
+  "pro_uuid": "9460c7f9e6a24e83a20f83f2e7823a87",
+  "pro_name": "SIMPLEFOC_无刷电机大功率双通道驱动（已验证） copy_2026-12-31_12-39-38",
+  "migrated_at": "2026-12-31T04:39:42.254Z"
+ },
+ "d9c172442b774ab9bd740f730d5458d9": {
+  "name": "【FOC】无刷电机驱动器ODrive AP1.0-DRV8303版",
+  "fork_err": "200 {\"code\":104019,\"success\":false,\"msg\":\"\"}"
+ },
+ "977d57378a9c42459c37155ce04c0021": {
+  "name": "STM32无刷电机驱动",
+  "clone_uuid": "0c9b9598002f44139ca4ea4b6d1412f5",
+  "clone_title": "STM32无刷电机驱动 copy",
+  "pro_uuid": "25bafc2a2a274b81bb09c572976e0265",
+  "pro_name": "STM32无刷电机驱动 copy_2026-12-31_12-39-46",
+  "migrated_at": "2026-12-31T04:39:50.346Z"
+ },
+ "98bbd78fad8943668fbb8959a6e57ebe": {
+  "name": "【新春快乐】柠檬FOC开源板",
+  "clone_uuid": "0ef0f0c62ecf41d0bcd0beff2920ab7f",
+  "clone_title": "【新春快乐】柠檬FOC开源板 copy",
+  "pro_uuid": "88af0cee04684b6b967015be6d33dd52",
+  "pro_name": "【新春快乐】柠檬FOC开源板 copy_2026-12-31_12-39-54",
+  "migrated_at": "2026-12-31T04:39:58.295Z"
+ },
+ "81cc40f0e7914db19c8f9736ab952894": {
+  "name": "Mini_SimpleFOC无刷电机驱控一体板",
+  "clone_uuid": "caeea8a52a254beab5263a86aada78b1",
+  "clone_title": "Mini_SimpleFOC无刷电机驱控一体板 copy",
+  "pro_uuid": "d8f31d108a744b8f9a22c74176468fce",
+  "pro_name": "Mini_SimpleFOC无刷电机驱控一体板 copy_2026-12-31_12-40-06",
+  "migrated_at": "2026-12-31T04:40:09.859Z"
+ },
+ "f07513021f274c94aaca0b1815a2535e": {
+  "name": "无刷电调PN双层 v2",
+  "clone_uuid": "fca4356bb83e4204a05ff0a01249e945",
+  "clone_title": "无刷电调PN双层 v2 copy",
+  "pro_uuid": "34efeeace3f547578d46d69e28a4e057",
+  "pro_name": "无刷电调PN双层 v2 copy_2026-12-31_12-40-15",
+  "migrated_at": "2026-12-31T04:40:21.760Z"
+ },
+ "a7f629b2ee1440229867496573642f1b": {
+  "name": "3旋钮13键自定义小键盘",
+  "clone_uuid": "11f6d00339014678bd8f96e9cdf80d3c",
+  "clone_title": "3旋钮13键自定义小键盘 copy",
+  "pro_uuid": "10c8a99f522240e0ac321f9143977051",
+  "pro_name": "3旋钮13键自定义小键盘 copy_2026-12-31_12-40-26",
+  "migrated_at": "2026-12-31T04:40:29.406Z"
+ },
+ "5792c1640c6e4aada4f4cef491b6c5e5": {
+  "name": "【CW32】32x32mm极限尺寸一体式FOC驱动器",
+  "clone_uuid": "2264036a38554b97aa6a62a048cd201b",
+  "clone_title": "【CW32】32x32mm极限尺寸一体式FOC驱动器 copy",
+  "pro_uuid": "a519d84e1296438986e3b4f6bc11a442",
+  "pro_name": "【CW32】32x32mm极限尺寸一体式FOC驱动器 copy_2026-12-31_12-40-34",
+  "migrated_at": "2026-12-31T04:40:39.138Z"
+ },
+ "9bc6dacc1e8f43158145f07f26a6be3c": {
+  "name": "红外+MQTT,ESP32C3+PWM无刷小吊扇",
+  "clone_uuid": "73a0d28e075f4becb53d63370636aebe",
+  "clone_title": "红外+MQTT,ESP32C3+PWM无刷小吊扇 copy",
+  "pro_uuid": "162dd840923b4dc7b7a1cfbf6be92fdd",
+  "pro_name": "红外+MQTT,ESP32C3+PWM无刷小吊扇 copy_2026-12-31_12-40-48",
+  "migrated_at": "2026-12-31T04:40:51.351Z"
+ },
+ "c52de40e26014704964f014f3693a9ff": {
+  "name": "Mechanical flower（机械郁金香）",
+  "clone_uuid": "20682aa632c246a4bf3443e500a61f9d",
+  "clone_title": "Mechanical flower（机械郁金香） copy",
+  "pro_uuid": "10052b4be9d54ecc93ab18b332b091cc",
+  "pro_name": "Mechanical flower（机械郁金香） copy_2026-12-31_12-40-56",
+  "migrated_at": "2026-12-31T04:40:58.873Z"
+ },
+ "0fbcee39ede24a9abe7edff53c7e490d": {
+  "name": "直流无刷电机驱动板QC-DRV-NN_V1.0",
+  "clone_uuid": "0f4becd239a64a74b7eed2e37fd752c9",
+  "clone_title": "直流无刷电机驱动板QC-DRV-NN_V1.0 copy",
+  "pro_uuid": "5131b4ec64ec4c90b8f6cb1913cfc99b",
+  "pro_name": "直流无刷电机驱动板QC-DRV-NN_V1.0 copy_2026-12-31_12-41-03",
+  "migrated_at": "2026-12-31T04:41:05.972Z"
+ },
+ "4bb407b8b6d842e2badd31fd0a3146a5": {
+  "name": "FOC shield",
+  "clone_uuid": "516dabd1f69042c9a0e2effe9d1d83fe",
+  "clone_title": "FOC shield copy",
+  "pro_uuid": "d0c00d0e95534b71bf61e12c98aa89a4",
+  "pro_name": "FOC shield copy_2026-12-31_12-41-10",
+  "migrated_at": "2026-12-31T04:41:13.110Z"
+ },
+ "1c023db861b4494a849830ace3d187cc": {
+  "name": "基于51单片机的智能栏杆",
+  "clone_uuid": "37edaa4b28954d259a5d4e710caa60c5",
+  "clone_title": "基于51单片机的智能栏杆 copy",
+  "pro_uuid": "f8b4aecff31949da80b53e73867bf412",
+  "pro_name": "基于51单片机的智能栏杆 copy_2026-12-31_12-41-17",
+  "migrated_at": "2026-12-31T04:41:19.869Z"
+ },
+ "2913313f9055405a9e20e2f90d7972b0": {
+  "name": "as5600磁编码器",
+  "clone_uuid": "ca9a1d7b549e4c09864312d428c88040",
+  "clone_title": "as5600磁编码器 copy",
+  "pro_uuid": "a3385facab9b43b3b12076e066462368",
+  "pro_name": "as5600磁编码器 copy_2026-12-31_12-41-27",
+  "migrated_at": "2026-12-31T04:41:29.644Z"
+ },
+ "50cf04f2befe41bb972e2d01db41edea": {
+  "name": "基于CH32的检测有无佩戴安全帽装置",
+  "clone_uuid": "a4c90a97cf06456c92db81dd61caff4d",
+  "clone_title": "基于CH32的检测有无佩戴安全帽装置 copy",
+  "pro_uuid": "5d173658698b4df3b0122adf52e2af0d",
+  "pro_name": "基于CH32的检测有无佩戴安全帽装置 copy_2026-12-31_12-41-37",
+  "migrated_at": "2026-12-31T04:41:40.504Z"
+ },
+ "af7c08c3e74b4620a14a22208732cd7c": {
+  "name": "自平衡莱洛三角形V2电机无货的解决方案",
+  "clone_uuid": "dbeec692b2be45759718b1e90ab8cfe4",
+  "clone_title": "自平衡莱洛三角形V2电机无货的解决方案 copy",
+  "pro_uuid": "c3610aface7e43bb8f2563d7cd1a4525",
+  "pro_name": "自平衡莱洛三角形V2电机无货的解决方案 copy_2026-12-31_12-41-44",
+  "migrated_at": "2026-12-31T04:41:47.334Z"
+ },
+ "230d527b4e854fc59b077a3ebffd8c34": {
+  "name": "基于CW32的多模式电机驱动模块——以洗衣机应用为例",
+  "clone_uuid": "3485f63fa65e49b283d87b2e01f1d935",
+  "clone_title": "基于CW32的多模式电机驱动模块——以洗衣机应用为例 copy",
+  "pro_uuid": "ed148634b37842599b7162d43dc46d40",
+  "pro_name": "基于CW32的多模式电机驱动模块——以洗衣机应用为例 copy_2026-12-31_12-41-54",
+  "migrated_at": "2026-12-31T04:41:57.633Z"
+ },
+ "f647631b2d864f73955395e0eb1d227b": {
+  "name": "as5600-16mm",
+  "clone_uuid": "0087e439013941cd9aa7a707e08582bd",
+  "clone_title": "as5600-16mm copy",
+  "pro_uuid": "5a5bff4479ae4ff1a39832e85facfaf5",
+  "pro_name": "as5600-16mm copy_2026-12-31_12-42-03",
+  "migrated_at": "2026-12-31T04:42:06.039Z"
+ },
+ "546fe8e5caae4f36b666408a7a978f90": {
+  "name": "基于ESP32的双路FOC控制器",
+  "clone_uuid": "ac4c37400a1145eba5ab5a266578344d",
+  "clone_title": "基于ESP32的双路FOC控制器 copy",
+  "pro_uuid": "5508da4063d94f4f83e3feb199076c5f",
+  "pro_name": "基于ESP32的双路FOC控制器 copy_2026-12-31_12-42-10",
+  "migrated_at": "2026-12-31T04:42:14.044Z"
+ },
+ "ec8a8499750b4e729d3e93e842edc68b": {
+  "name": "PN532读写卡器（支持NFC、RFID）",
+  "clone_uuid": "14ee71f11d6d443b84ab5badba03dc11",
+  "clone_title": "PN532读写卡器（支持NFC、RFID） copy",
+  "pro_uuid": "16136a0c00044d98b6b0a19bea98371a",
+  "pro_name": "PN532读写卡器（支持NFC、RFID） copy_2026-12-31_12-42-23",
+  "migrated_at": "2026-12-31T04:42:26.842Z"
+ },
+ "ed6510c40a904eb7989568cd8f45866c": {
+  "name": "4轴CNC/3D打印主板，支持蓝牙和Wifi，支持脱机",
+  "clone_uuid": "d15fad3023704860a01fb1f839d2d595",
+  "clone_title": "4轴CNC/3D打印主板，支持蓝牙和Wifi，支持脱机 copy",
+  "pro_uuid": "8f5e408c33c744adaa4cfd7ecc10ed20",
+  "pro_name": "4轴CNC/3D打印主板，支持蓝牙和Wifi，支持脱机 copy_2026-12-31_12-42-32",
+  "migrated_at": "2026-12-31T04:42:35.592Z"
+ },
+ "4279b52fbf1f42e68100eea6a0440de0": {
+  "name": "WiFi天线 蹭网神器 PCB版本 哔哩哔哩科技羽辰",
+  "clone_uuid": "13bb2d2052c74327a211697ee0390d70",
+  "clone_title": "WiFi天线 蹭网神器 PCB版本 哔哩哔哩科技羽辰 copy",
+  "pro_uuid": "38e013d56e974250b863af693b9a1dcd",
+  "pro_name": "WiFi天线 蹭网神器 PCB版本 哔哩哔哩科技羽辰 copy_2026-12-31_12-42-41",
+  "migrated_at": "2026-12-31T04:42:43.596Z"
+ },
+ "9465d85628c6487c999490fda7629e9c": {
+  "name": "YuzukiRuler 随身Linux小尺子",
+  "clone_uuid": "b07c6973e4794460a90064ee966aee3a",
+  "clone_title": "YuzukiRuler 随身Linux小尺子 copy",
+  "pro_uuid": "f19e53b0dbe641c0aa8721f9cde41092",
+  "pro_name": "YuzukiRuler 随身Linux小尺子 copy_2026-12-31_12-42-47",
+  "migrated_at": "2026-12-31T04:42:51.154Z"
+ },
+ "a392b8c7066940e9ada9282145f28087": {
+  "name": "双频射频管家V1.3",
+  "clone_uuid": "0df60907761643528d7130ec67bcc1ee",
+  "clone_title": "双频射频管家V1.3 copy",
+  "pro_uuid": "43592d5305774aeeb4f30cdc5fd19df3",
+  "pro_name": "双频射频管家V1.3 copy_2026-12-31_12-42-56",
+  "migrated_at": "2026-12-31T04:42:59.443Z"
+ },
+ "6b332617e8b14102ac1958a95c87682c": {
+  "name": "ELRS 2.4G发射-TFT彩屏版",
+  "clone_uuid": "dc03e38f78d94b5886e6a46e054f2e24",
+  "clone_title": "ELRS 2.4G发射-TFT彩屏版 copy",
+  "pro_uuid": "a0c18b05f124409c8224060ff687f4d5",
+  "pro_name": "ELRS 2.4G发射-TFT彩屏版 copy_2026-12-31_12-43-08",
+  "migrated_at": "2026-12-31T04:43:11.486Z"
+ },
+ "39affb4f3d874fc98e6b6e3633a388b6": {
+  "name": "变色龙ChameleonMini",
+  "clone_uuid": "2206fbf40de94ad1b5430ecc07d67bec",
+  "clone_title": "变色龙ChameleonMini copy",
+  "pro_uuid": "85de117e2eeb4bf1996954317851f1d6",
+  "pro_name": "变色龙ChameleonMini copy_2026-12-31_12-43-18",
+  "migrated_at": "2026-12-31T04:43:21.401Z"
+ },
+ "1a296c718ccc4c37b92f7b1d2bc97a45": {
+  "name": "ELRS 2.4G发射DIY(模块化E28 ESP32)",
+  "clone_uuid": "612b8b2530794247a389db6f5be98d76",
+  "clone_title": "ELRS 2.4G发射DIY(模块化E28 ESP32) copy",
+  "pro_uuid": "e3bbf30e42a74083ac6fed61786ee42c",
+  "pro_name": "ELRS 2.4G发射DIY(模块化E28 ESP32) copy_2026-12-31_12-43-26",
+  "migrated_at": "2026-12-31T04:43:29.163Z"
+ },
+ "4e365f611cf04bf4befac7416cf22ec7": {
+  "name": "8266通过NFC控制继电器",
+  "clone_uuid": "3daa4fedf9db48d99d82efbed31fd29b",
+  "clone_title": "8266通过NFC控制继电器 copy",
+  "pro_uuid": "f112d69e377041da8386a8ee58734d5e",
+  "pro_name": "8266通过NFC控制继电器 copy_2026-12-31_12-43-33",
+  "migrated_at": "2026-12-31T04:43:35.896Z"
+ },
+ "b1d75398c36b4e288d9351888f5ed88c": {
+  "name": "蓝牙空鼠",
+  "clone_uuid": "0995214dcfd748a7a3d5701d0c833f23",
+  "clone_title": "蓝牙空鼠 copy",
+  "pro_uuid": "20c644f4d78a414ab35884aa5e87acd6",
+  "pro_name": "蓝牙空鼠 copy_2026-12-31_12-43-40",
+  "migrated_at": "2026-12-31T04:43:42.649Z"
+ },
+ "fe99a99f03134251ba8ed39aa9305c22": {
+  "name": "迷你蓝牙功放M01-桌面听响系列",
+  "clone_uuid": "14daf0abfcb442da90043d7752af08a4",
+  "clone_title": "迷你蓝牙功放M01-桌面听响系列 copy",
+  "pro_uuid": "63677eccf69b497badc46f99b4649a3b",
+  "pro_name": "迷你蓝牙功放M01-桌面听响系列 copy_2026-12-31_12-43-52",
+  "migrated_at": "2026-12-31T04:43:55.592Z"
+ },
+ "71f6677a2f904961ae8fb3c6aacc8c5a": {
+  "name": "RTL8188_USB WIFI网卡",
+  "clone_uuid": "40bef6013cc54404969ea8aff411bc69",
+  "clone_title": "RTL8188_USB WIFI网卡 copy",
+  "pro_uuid": "1fd7d83053b34577967c1d97090d1130",
+  "pro_name": "RTL8188_USB WIFI网卡 copy_2026-12-31_12-43-59",
+  "migrated_at": "2026-12-31T04:44:02.269Z"
+ },
+ "2bf24e524ab8407fa8db5ad2262af430": {
+  "name": "5.8G双双菱天线",
+  "clone_uuid": "2c7bbaa3b2944dfea4185575cc7e7f07",
+  "clone_title": "5.8G双双菱天线 copy",
+  "pro_uuid": "2a524ed6442e4473a278ce21446f90a2",
+  "pro_name": "5.8G双双菱天线 copy_2026-12-31_12-44-06",
+  "migrated_at": "2026-12-31T04:44:09.678Z"
+ },
+ "84cb2329206145f381b04d6e66cb89bb": {
+  "name": "WiFi-Switch-iot",
+  "clone_uuid": "fa5dc6c32eb64cf79e1160057eaaf983",
+  "clone_title": "WiFi-Switch-iot copy",
+  "pro_uuid": "e5c558161cef4e36a9964229772cafef",
+  "pro_name": "WiFi-Switch-iot copy_2026-12-31_12-44-15",
+  "migrated_at": "2026-12-31T04:44:18.407Z"
+ },
+ "9954e4d2acde4be8ac14107f714d50aa": {
+  "name": "BD-2 RealyPass",
+  "clone_uuid": "5d17c5bc69b347fda20ce9ef81fa2f66",
+  "clone_title": "BD-2 RealyPass copy",
+  "pro_uuid": "8daeb67eb6bd4f62b7eb5ce294d9c353",
+  "pro_name": "BD-2 RealyPass copy_2026-12-31_12-44-26",
+  "migrated_at": "2026-12-31T04:44:30.886Z"
+ },
+ "f6ea38c5b0a441318740667a2bb55be6": {
+  "name": "433/315M遥控器（外接天线）",
+  "clone_uuid": "cefed0b750a241a8a492b607563cf261",
+  "clone_title": "433/315M遥控器（外接天线） copy",
+  "pro_uuid": "4bd3eb9db3604bee87c24819e995973e",
+  "pro_name": "433/315M遥控器（外接天线） copy_2026-12-31_12-44-38",
+  "migrated_at": "2026-12-31T04:44:40.403Z"
+ },
+ "38f5b0881c454cbe8af3a240d9fca4d3": {
+  "name": "（D 题）无线话筒扩音系统（本科）",
+  "clone_uuid": "5e66ba4a19e74d999ae22ac58f893539",
+  "clone_title": "（D 题）无线话筒扩音系统（本科） copy",
+  "pro_uuid": "64dc146b0af74b139788911eec04c74e",
+  "pro_name": "（D 题）无线话筒扩音系统（本科） copy_2026-12-31_12-44-44",
+  "migrated_at": "2026-12-31T04:44:47.136Z"
+ },
+ "b38847543af34f64bd034e24c94c130e": {
+  "name": "SuperUAV",
+  "clone_uuid": "1ce3482c066540839483717098374e95",
+  "clone_title": "SuperUAV copy",
+  "pro_uuid": "37d03301735541b1ababf2fc27b0a5d3",
+  "pro_name": "SuperUAV copy_2026-12-31_12-44-51",
+  "migrated_at": "2026-12-31T04:44:54.187Z"
+ },
+ "d53cd4f3355c45319a36b19cc9ff252e": {
+  "name": "STM F405飞控 bf inav  穿越机 固定翼飞控",
+  "clone_uuid": "0e16dd6125d644dcb01815c7bac630a3",
+  "clone_title": "STM F405飞控 bf inav  穿越机 固定翼飞控 copy",
+  "pro_uuid": "09a70a5dd68e4d6bb8b23f0395a0fe8c",
+  "pro_name": "STM F405飞控 bf inav  穿越机 固定翼飞控 copy_2026-12-31_12-44-58",
+  "migrated_at": "2026-12-31T04:45:01.518Z"
+ },
+ "48e9476ede004d37886f0d9710f48af6": {
+  "name": "YMFC开源小四轴",
+  "clone_uuid": "b82d3aa7cf864f7782612fed45224ae6",
+  "clone_title": "YMFC开源小四轴 copy",
+  "pro_uuid": "231527d9f4a2404494f5a100dd2144dd",
+  "pro_name": "YMFC开源小四轴 copy_2026-12-31_12-45-05",
+  "migrated_at": "2026-12-31T04:45:08.534Z"
+ },
+ "3019f17a449249a18390c46594f03cfb": {
+  "name": "NAZE32飞控",
+  "clone_uuid": "3f8ff573682d4a8f919b23ad1b261108",
+  "clone_title": "NAZE32飞控 copy",
+  "pro_uuid": "9f6dec624c254f108bf84e2fa3c2cea7",
+  "pro_name": "NAZE32飞控 copy_2026-12-31_12-45-15",
+  "migrated_at": "2026-12-31T04:45:19.176Z"
+ },
+ "731b2c3baf114567bd1d78818ea8ec04": {
+  "name": "自平衡的莱洛三角形",
+  "clone_uuid": "0662d06c344e4c7b8edd82744e920b78",
+  "clone_title": "自平衡的莱洛三角形 copy",
+  "pro_uuid": "232a49c5fc6b4b7c8a4a28468817c8a7",
+  "pro_name": "自平衡的莱洛三角形 copy_2026-12-31_12-45-28",
+  "migrated_at": "2026-12-31T04:45:31.415Z"
+ },
+ "a609489062c54eb79652f47cfa82b0cb": {
+  "name": "ESP32微型麦轮车底盘V3_驭风",
+  "clone_uuid": "e0a5c8ed42664471a1f32882a1b81baf",
+  "clone_title": "ESP32微型麦轮车底盘V3_驭风 copy",
+  "pro_uuid": "5fcff038422c43e9aa4ab5e3d11c0432",
+  "pro_name": "ESP32微型麦轮车底盘V3_驭风 copy_2026-12-31_12-45-35",
+  "migrated_at": "2026-12-31T04:45:38.482Z"
+ },
+ "dde1f2a4f2534b35b0f79e2191990e20": {
+  "name": "NN机器人--微型视觉控制振动机器人",
+  "clone_uuid": "42161538ef26499380e7ccc047351a34",
+  "clone_title": "NN机器人--微型视觉控制振动机器人 copy",
+  "pro_uuid": "0ebffa85e97c4dbd9e75ef25246f81f4",
+  "pro_name": "NN机器人--微型视觉控制振动机器人 copy_2026-12-31_12-45-42",
+  "migrated_at": "2026-12-31T04:45:45.393Z"
+ },
+ "ef948c1e69a640d8bd1e61c15656e93e": {
+  "name": "平衡自行车+独轮车",
+  "clone_uuid": "53a0ccc71fb6425686991646dec04f70",
+  "clone_title": "平衡自行车+独轮车 copy",
+  "pro_uuid": "873b5049aba4445485c123861e442ab0",
+  "pro_name": "平衡自行车+独轮车 copy_2026-12-31_12-45-49",
+  "migrated_at": "2026-12-31T04:45:52.351Z"
+ },
+ "6625cbb0a1fe46dda75500fd781193e0": {
+  "name": "GLDrone_PX4",
+  "clone_uuid": "be6d4d4280f44523867a123d28be50f8",
+  "clone_title": "GLDrone_PX4 copy",
+  "pro_uuid": "a8400fb1e9b2498fb080a3079451eeae",
+  "pro_name": "GLDrone_PX4 copy_2026-12-31_12-45-57",
+  "migrated_at": "2026-12-31T04:46:00.728Z"
+ },
+ "df5a43c03a9c4de980f3f4fe2acbadba": {
+  "name": "2021年I题-具有发电功能的储能小车2223",
+  "clone_uuid": "1e961413353c4a9b98cb198f5b67636c",
+  "clone_title": "2021年I题-具有发电功能的储能小车2223 copy",
+  "pro_uuid": "c65e2ab07fbd46968d65014bd5d4663f",
+  "pro_name": "2021年I题-具有发电功能的储能小车2223 copy_2026-12-31_12-46-05",
+  "migrated_at": "2026-12-31T04:46:07.637Z"
+ },
+ "bddfe608e1834c1f9112c52387ebf6ad": {
+  "name": "听话的狗子",
+  "clone_uuid": "665019c4863b4bbfa583a38e0806476b",
+  "clone_title": "听话的狗子 copy",
+  "pro_uuid": "caea4188743146e286933356ba63af3a",
+  "pro_name": "听话的狗子 copy_2026-12-31_12-46-14",
+  "migrated_at": "2026-12-31T04:46:16.776Z"
+ },
+ "ffa471b3df9f480f956e2ae92028aeb2": {
+  "name": "2022电子设计竞赛省赛F题跟随小车设计",
+  "clone_uuid": "dabda1992dde4dbe87eaf24bd2f173d1",
+  "clone_title": "2022电子设计竞赛省赛F题跟随小车设计 copy",
+  "std_blocked": "confirm_no_effect_2026-12-31"
+ },
+ "e1523c8f4ef448db9bc3ca23583a951c": {
+  "name": "#第七届立创电赛#基于状态空间的平衡单车",
+  "clone_uuid": "4a8d817cb23d4e8f9f09f6f8b41c3613",
+  "clone_title": "#第七届立创电赛#基于状态空间的平衡单车 copy",
+  "pro_uuid": "29f50c2a6f814d77b34d8478de5578b9",
+  "pro_name": "#第七届立创电赛#基于状态空间的平衡单车 copy_2026-12-31_12-48-09",
+  "migrated_at": "2026-12-31T04:48:15.165Z"
+ },
+ "a1a3604ad84c4f5b9bb0be7418923466": {
+  "name": "平衡三棱柱V01",
+  "clone_uuid": "741cee1ed1d44af6a7851ec114873c0b",
+  "clone_title": "平衡三棱柱V01 copy",
+  "pro_uuid": "f55521006fbe47da9abc17e3edd26120",
+  "pro_name": "平衡三棱柱V01 copy_2026-12-31_12-48-19",
+  "migrated_at": "2026-12-31T04:48:23.722Z"
+ },
+ "c19a4fc2119f4a44860ccb55ed171e8e": {
+  "name": "P150C Pro-D数控电子负载 电池容量测试仪",
+  "clone_uuid": "ae53a2a59241436db341c96e52ad5197",
+  "clone_title": "P150C Pro-D数控电子负载 电池容量测试仪 copy",
+  "pro_uuid": "05d144b6434e451f91c6f299d205e401",
+  "pro_name": "P150C Pro-D数控电子负载 电池容量测试仪 copy_2026-12-31_12-48-28",
+  "migrated_at": "2026-12-31T04:48:31.731Z"
+ },
+ "4ab3407a7fa24d8daab2fddd9e7355f4": {
+  "name": "M644晶体管测试仪G01",
+  "clone_uuid": "2c1d5ceaa7df48e6a1d74af77d597f41",
+  "clone_title": "M644晶体管测试仪G01 copy",
+  "pro_uuid": "ca5849ec43254ad0b909446a085be2dc",
+  "pro_name": "M644晶体管测试仪G01 copy_2026-12-31_12-48-38",
+  "migrated_at": "2026-12-31T04:48:43.256Z"
+ },
+ "7052f88c157047c1a5e06e812eb95b53": {
+  "name": "低成本带双路电子电位器的电压电流表",
+  "clone_uuid": "fe73346735454a74b2ab890d1812918d",
+  "clone_title": "低成本带双路电子电位器的电压电流表 copy",
+  "pro_uuid": "db0e611946eb46ffab81b5d56ff99db8",
+  "pro_name": "低成本带双路电子电位器的电压电流表 copy_2026-12-31_12-48-49",
+  "migrated_at": "2026-12-31T04:48:52.788Z"
+ },
+ "1841aba850764cf98d8210b63875fc93": {
+  "name": "升级版M328电子负载G01",
+  "clone_uuid": "7cb1543796a94b23a8101045083f576f",
+  "clone_title": "升级版M328电子负载G01 copy",
+  "pro_uuid": "fad30571562f4c1e9b5e4e59db8650c2",
+  "pro_name": "升级版M328电子负载G01 copy_2026-12-31_12-48-59",
+  "migrated_at": "2026-12-31T04:49:03.951Z"
+ },
+ "1010dafb67394a6bbfbad793b35c75dd": {
+  "name": "USB示波器+信号发生器+USB存储 三合一",
+  "clone_uuid": "13bfe2a76e8042fb9aa2b7d4c70608b2",
+  "clone_title": "USB示波器+信号发生器+USB存储 三合一 copy",
+  "pro_uuid": "35a927f6b7d14da5a2239c4718f3ccba",
+  "pro_name": "USB示波器+信号发生器+USB存储 三合一 copy_2026-12-31_12-49-08",
+  "migrated_at": "2026-12-31T04:49:11.510Z"
+ },
+ "1036929fdd1848d3b8b4049860539931": {
+  "name": "电子负载仪V1.2",
+  "clone_uuid": "e1d6c43f44b14d0bb9229d04d462d91b",
+  "clone_title": "电子负载仪V1.2 copy",
+  "pro_uuid": "8c2000f6ae744e06b4a5ad24ae9bda2c",
+  "pro_name": "电子负载仪V1.2 copy_2026-12-31_12-49-17",
+  "migrated_at": "2026-12-31T04:49:20.597Z"
+ },
+ "c55d7464f67640bf92bccefcc0ec88ef": {
+  "name": "耐压仪/高压兆欧表/晶体管耐压测试仪",
+  "clone_uuid": "6c5407f663be4c89a68aff4dee34ca74",
+  "clone_title": "耐压仪/高压兆欧表/晶体管耐压测试仪 copy",
+  "pro_uuid": "e4fa5a19a5e34bdd83fab6bcda3afadd",
+  "pro_name": "耐压仪/高压兆欧表/晶体管耐压测试仪 copy_2026-12-31_12-49-27",
+  "migrated_at": "2026-12-31T04:49:29.896Z"
+ },
+ "897df15b1d18422ebb486f3381c92085": {
+  "name": "MicroPython 电子负载",
+  "clone_uuid": "a842fd4d0f7248be9c11c859518ac6a3",
+  "clone_title": "MicroPython 电子负载 copy",
+  "pro_uuid": "bc80376d0a724499a5c3b85cb8148548",
+  "pro_name": "MicroPython 电子负载 copy_2026-12-31_12-49-38",
+  "migrated_at": "2026-12-31T04:49:40.872Z"
+ },
+ "8ec8d5ac0ed543fe9a7539681ab31797": {
+  "name": "MLX90640热成像仪",
+  "clone_uuid": "5811d5436d604db7a185e790363a9b95",
+  "clone_title": "MLX90640热成像仪 copy",
+  "pro_uuid": "71dca099894f4fe6bf608eb7f4e5e3a4",
+  "pro_name": "MLX90640热成像仪 copy_2026-12-31_12-49-45",
+  "migrated_at": "2026-12-31T04:49:48.112Z"
+ },
+ "1b09581d66d34438a1e6513e457e0532": {
+  "name": "手持红外热成像",
+  "clone_uuid": "88544c7893a34ffcb6a1e6332701abb5",
+  "clone_title": "手持红外热成像 copy",
+  "pro_uuid": "c863099066ba400f941faf122a51173a",
+  "pro_name": "手持红外热成像 copy_2026-12-31_12-49-52",
+  "migrated_at": "2026-12-31T04:49:55.499Z"
+ },
+ "fed5ce6f611c42799a4523ce50c1c5ec": {
+  "name": "QF-HEYE迷你热成像仪",
+  "clone_uuid": "bda702a5981749a9a1bde66a948e8a31",
+  "clone_title": "QF-HEYE迷你热成像仪 copy",
+  "pro_uuid": "160979fddc76430ab3b4d4495e5e253d",
+  "pro_name": "QF-HEYE迷你热成像仪 copy_2026-12-31_12-50-01",
+  "migrated_at": "2026-12-31T04:50:04.290Z"
+ },
+ "b7a45d5ee9ea4488b23d7c74ad63c223": {
+  "name": "热成像相机",
+  "clone_uuid": "e952dd1f04d54cf89b2c0894c21c995e",
+  "clone_title": "热成像相机 copy",
+  "pro_uuid": "801dd8a2d96846dcadc5a8d18e0c2375",
+  "pro_name": "热成像相机 copy_2026-12-31_12-50-08",
+  "migrated_at": "2026-12-31T04:50:11.164Z"
+ },
+ "028e89e29c274b31af28e36647fe0c34": {
+  "name": "基于华为LiteOS的智慧楼宇消防系统",
+  "clone_uuid": "04746c2c8bc440a09b5c0bb87ec14951",
+  "clone_title": "基于华为LiteOS的智慧楼宇消防系统 copy",
+  "pro_uuid": "610c0bc803a54006ab3b153948ffe817",
+  "pro_name": "基于华为LiteOS的智慧楼宇消防系统 copy_2026-12-31_12-50-15",
+  "migrated_at": "2026-12-31T04:50:20.105Z"
+ },
+ "5089e537f97d4be1a13252fb120f9962": {
+  "name": "2021年G题-植保飞行器+380844A",
+  "clone_uuid": "705e679135ec4debbaf58cd71646c18d",
+  "clone_title": "2021年G题-植保飞行器+380844A copy",
+  "pro_uuid": "a4af1bf56a114963bd62c1a4e814d9ca",
+  "pro_name": "2021年G题-植保飞行器+380844A copy_2026-12-31_12-50-28",
+  "migrated_at": "2026-12-31T04:50:31.580Z"
+ },
+ "aa5351807e654cf3ae4bea0f4a5f125d": {
+  "name": "【毕设】二维激光雷达",
+  "clone_uuid": "50bde6a833b7428eaa1468aa92af1e10",
+  "clone_title": "【毕设】二维激光雷达 copy",
+  "pro_uuid": "e126287e6b2e4b829bdc5e9256eb89a7",
+  "pro_name": "【毕设】二维激光雷达 copy_2026-12-31_12-50-36",
+  "migrated_at": "2026-12-31T04:50:38.828Z"
+ },
+ "7c227fd50bcd410fbfec06823bc17bd7": {
+  "name": "M8030_GPS模块30孔",
+  "clone_uuid": "a5164b941ff14c7693d39669c02c457f",
+  "clone_title": "M8030_GPS模块30孔 copy",
+  "pro_uuid": "3465c0453b194c0cb578f5d4abf2366c",
+  "pro_name": "M8030_GPS模块30孔 copy_2026-12-31_12-50-43",
+  "migrated_at": "2026-12-31T04:50:46.713Z"
+ },
+ "ad53060467a8437da085ef959e83726a": {
+  "name": "显示器频闪检测传感器",
+  "clone_uuid": "5cc8d93dd78a40cc82fa9028ef94893c",
+  "clone_title": "显示器频闪检测传感器 copy",
+  "pro_uuid": "d4099b6b1e1b48a08305ea120113cc0b",
+  "pro_name": "显示器频闪检测传感器 copy_2026-12-31_12-50-50",
+  "migrated_at": "2026-12-31T04:50:53.164Z"
+ },
+ "1e8ad86ad43348f1bbb3ba50f6f81ad1": {
+  "name": "触摸屏电子气动量仪",
+  "clone_uuid": "1c7aa983b34c435996b8793e6b0addd0",
+  "clone_title": "触摸屏电子气动量仪 copy",
+  "pro_uuid": "e8bc437dcf5e4fd2b53a98779feea3d7",
+  "pro_name": "触摸屏电子气动量仪 copy_2026-12-31_12-50-57",
+  "migrated_at": "2026-12-31T04:51:00.834Z"
+ },
+ "828b94fab2844938b01a2134a9051bff": {
+  "name": "航模高度（气压）计",
+  "clone_uuid": "14da7e5d30d245c3972f005fa1b6a378",
+  "clone_title": "航模高度（气压）计 copy",
+  "pro_uuid": "5b2e570d8c104c29a2c48e2d4febba86",
+  "pro_name": "航模高度（气压）计 copy_2026-12-31_12-51-05",
+  "migrated_at": "2026-12-31T04:51:07.693Z"
+ },
+ "298873b7fdbe44f8ba0e7351e023bc2c": {
+  "name": "自制ST-LINK V2-1（开源版本）",
+  "clone_uuid": "3e6c8b54d8dd40509de9282bba17dbd7",
+  "clone_title": "自制ST-LINK V2-1（开源版本） copy",
+  "pro_uuid": "ee7877a0ac76484ca012eeb37ae5a753",
+  "pro_name": "自制ST-LINK V2-1（开源版本） copy_2026-12-31_12-51-15",
+  "migrated_at": "2026-12-31T04:51:17.649Z"
+ },
+ "892dbc4ebca74227ac6269a1693380d8": {
+  "name": "QF ZERO V2 智能手表终端V1.0.9-24-6-29",
+  "clone_uuid": "8ddafe76d45e4892b53f6f0580981c6a",
+  "clone_title": "QF ZERO V2 智能手表终端V1.0.9-24-6-29 copy",
+  "pro_uuid": "f6a85f39b9f04ce8a6358e6536d152cd",
+  "pro_name": "QF ZERO V2 智能手表终端V1.0.9-24-6-29 copy_2026-12-31_12-51-22",
+  "migrated_at": "2026-12-31T04:51:25.835Z"
+ },
+ "20f79536eaf842a1b50a0fbfbd8d66d9": {
+  "name": "律动灯条",
+  "clone_uuid": "cdcf542f9b594cf8a703e76d2cf1c263",
+  "clone_title": "律动灯条 copy",
+  "pro_uuid": "c94cb54bd9b9445a9a5845a9e43e8937",
+  "pro_name": "律动灯条 copy_2026-12-31_12-51-30",
+  "migrated_at": "2026-12-31T04:51:33.142Z"
+ },
+ "a76c7d50a6c345628eae36dfa7d40541": {
+  "name": "电赛神器：FPGA+STM32开发板",
+  "clone_uuid": "3d4bb644e0f844b585b76fedee5b2362",
+  "clone_title": "电赛神器：FPGA+STM32开发板 copy",
+  "pro_uuid": "1937c1d4a15647b5a6f32c63cc6c2e35",
+  "pro_name": "电赛神器：FPGA+STM32开发板 copy_2026-12-31_12-51-37",
+  "migrated_at": "2026-12-31T04:51:41.268Z"
+ },
+ "39906ecb3a6b4066983ab99908ecde59": {
+  "name": "MSP430 2.13寸墨水屏时钟",
+  "clone_uuid": "a3c8bb58683a4b979ef9c13d9e8dd3e3",
+  "clone_title": "MSP430 2.13寸墨水屏时钟 copy",
+  "pro_uuid": "3e7d4669badc4351b26f24a5ca44f7eb",
+  "pro_name": "MSP430 2.13寸墨水屏时钟 copy_2026-12-31_12-51-47",
+  "migrated_at": "2026-12-31T04:51:51.693Z"
+ },
+ "fe09209bdb624880a25e9a07b74bbb60": {
+  "name": "STC8G-51单片机开发板",
+  "clone_uuid": "90d6679ccd1f4fb1abbcf86ae32093a2",
+  "clone_title": "STC8G-51单片机开发板 copy",
+  "pro_uuid": "46973577bc38459ca603d264403afe03",
+  "pro_name": "STC8G-51单片机开发板 copy_2026-12-31_12-51-59",
+  "migrated_at": "2026-12-31T04:52:03.628Z"
+ },
+ "059701c9a1c348608a0adf48093da7d1": {
+  "name": "ESP32便携点焊机 2.0",
+  "clone_uuid": "44470b8d283f4c6d832d5f677a8d25fd",
+  "clone_title": "ESP32便携点焊机 2.0 copy",
+  "pro_uuid": "86d22cef69fc43a791171fadeaccfbdb",
+  "pro_name": "ESP32便携点焊机 2.0 copy_2026-12-31_12-52-08",
+  "migrated_at": "2026-12-31T04:52:12.048Z"
+ },
+ "38e7c4f6af4b490c97481ea1e3335f29": {
+  "name": "ESP32-PICO-D4智能手表",
+  "clone_uuid": "dfb520b1fd3d42f0b2d0446505d436a0",
+  "clone_title": "ESP32-PICO-D4智能手表 copy",
+  "pro_uuid": "b552c115cd81407fa2fc14d7b844e58e",
+  "pro_name": "ESP32-PICO-D4智能手表 copy_2026-12-31_12-52-16",
+  "migrated_at": "2026-12-31T04:52:19.487Z"
+ },
+ "e168fcd5b8ac4997a5442f25a27c9690": {
+  "name": "驭风ESP_Mini遥控器",
+  "clone_uuid": "c69923311aaf48ec9dcaa52950c6391f",
+  "clone_title": "驭风ESP_Mini遥控器 copy",
+  "pro_uuid": "b17ca495c84f4147a146606cf2ee4637",
+  "pro_name": "驭风ESP_Mini遥控器 copy_2026-12-31_12-52-23",
+  "migrated_at": "2026-12-31T04:52:26.354Z"
+ },
+ "a51479d39b404f9996266105c0263da0": {
+  "name": "SnailCard_v3s",
+  "clone_uuid": "02d6fa4736be4164a011b8e55b64e88b",
+  "clone_title": "SnailCard_v3s copy",
+  "pro_uuid": "06800c3f210245c1abe11b3940b32669",
+  "pro_name": "SnailCard_v3s copy_2026-12-31_12-52-30",
+  "migrated_at": "2026-12-31T04:52:34.174Z"
+ },
+ "59581fa30e904ce099a5dff0b4ed2e6f": {
+  "name": "STC示波器笔",
+  "clone_uuid": "784ee3aa25034e7692c3f8997354a3a6",
+  "clone_title": "STC示波器笔 copy",
+  "pro_uuid": "c71b676668f4432281b515c1fd3dfee7",
+  "pro_name": "STC示波器笔 copy_2026-12-31_12-52-41",
+  "migrated_at": "2026-12-31T04:52:44.018Z"
+ },
+ "8a9541b6578c4a24811710580e4d1147": {
+  "name": "永不断电的ESP32门禁系统",
+  "clone_uuid": "2faec4d928b74b368e9a3b4525029e99",
+  "clone_title": "永不断电的ESP32门禁系统 copy",
+  "pro_uuid": "29a7ea2f90314d8aae082a3232eb3fa6",
+  "pro_name": "永不断电的ESP32门禁系统 copy_2026-12-31_12-52-48",
+  "migrated_at": "2026-12-31T04:52:52.122Z"
+ },
+ "2e07c2fa32384ef393686dfa7c7222f6": {
+  "name": "ESP32遥控",
+  "clone_uuid": "91384a085fc0422ebe53d531d9e3a868",
+  "clone_title": "ESP32遥控 copy",
+  "pro_uuid": "af9bc38aaf7e429e84cc1fcbb8cdf3ef",
+  "pro_name": "ESP32遥控 copy_2026-12-31_12-52-56",
+  "migrated_at": "2026-12-31T04:52:59.250Z"
+ },
+ "35f9985a54984939be97967073eafd94": {
+  "name": "超高性能十核Linux开发板",
+  "clone_uuid": "f7b6d1d2120441b683e8ff35fbbbf751",
+  "clone_title": "超高性能十核Linux开发板 copy",
+  "pro_uuid": "0ea65b5f1de34e1d9df76af5f461d15d",
+  "pro_name": "超高性能十核Linux开发板 copy_2026-12-31_12-53-04",
+  "migrated_at": "2026-12-31T04:53:08.160Z"
+ },
+ "3bd06176f4014314a9bce406d3f0ab63": {
+  "name": "热敏打印机V3.0",
+  "clone_uuid": "c32138fedf794239ae263fc7adccce81",
+  "clone_title": "热敏打印机V3.0 copy",
+  "pro_uuid": "efc1a449a14a4359a67d93c674067af3",
+  "pro_name": "热敏打印机V3.0 copy_2026-12-31_12-53-13",
+  "migrated_at": "2026-12-31T04:53:16.717Z"
+ },
+ "710f33dd348b4911958bfc3c4a82d2a9": {
+  "name": "合宙luat 昆仑镜开发板Air724",
+  "clone_uuid": "f017a41ead0d472d995fce9cabf1aae8",
+  "clone_title": "合宙luat 昆仑镜开发板Air724 copy",
+  "pro_uuid": "d86e96d73e164aeaaffa84ba54920ea7",
+  "pro_name": "合宙luat 昆仑镜开发板Air724 copy_2026-12-31_12-53-24",
+  "migrated_at": "2026-12-31T04:53:28.441Z"
+ },
+ "f449f751639d4c72b9f6e0af7d5cbc34": {
+  "name": "【单片机】电子琴电路设计",
+  "clone_uuid": "9ee2efc6f6e543cca4925637861cd783",
+  "clone_title": "【单片机】电子琴电路设计 copy",
+  "pro_uuid": "85e38f343d594a21bf2b3db937816ebf",
+  "pro_name": "【单片机】电子琴电路设计 copy_2026-12-31_12-53-32",
+  "migrated_at": "2026-12-31T04:53:35.449Z"
+ },
+ "b4a490405bbd43b8a7577a8faf4b35c2": {
+  "name": "墨水屏阅读器-持续添加更多尺寸",
+  "clone_uuid": "1c1cf7bfc1e64c0da5814d6a6e1c6ef2",
+  "clone_title": "墨水屏阅读器-持续添加更多尺寸 copy",
+  "pro_uuid": "09cc80c84cdb4d8aa710626eb7f40676",
+  "pro_name": "墨水屏阅读器-持续添加更多尺寸 copy_2026-12-31_12-53-40",
+  "migrated_at": "2026-12-31T04:53:44.394Z"
+ },
+ "bbc1b23422244dc0be4a1a1238a1faf0": {
+  "name": "300W桌面级数字功放(持续更新)",
+  "clone_uuid": "1255473e0d13400fa11a269f7e0ddd3a",
+  "clone_title": "300W桌面级数字功放(持续更新) copy",
+  "pro_uuid": "3676c92f09a049fa93e4c96fe49a07ca",
+  "pro_name": "300W桌面级数字功放(持续更新) copy_2026-12-31_12-53-50",
+  "migrated_at": "2026-12-31T04:53:56.515Z"
+ },
+ "b4db54dab6bf48c4bf195f40e793c31c": {
+  "name": "LM_R2 测光表",
+  "clone_uuid": "90831d66100b4972b7b5185be0a1273b",
+  "clone_title": "LM_R2 测光表 copy",
+  "pro_uuid": "69739bc012db42cf9663c6a6c3e0f829",
+  "pro_name": "LM_R2 测光表 copy_2026-12-31_12-54-01",
+  "migrated_at": "2026-12-31T04:54:04.657Z"
+ },
+ "6a1f2f2404ce496295b6c3fe9830f264": {
+  "name": "box-keychain",
+  "clone_uuid": "fb2a348ecd3343c7b1faffe56e574040",
+  "clone_title": "box-keychain copy",
+  "pro_uuid": "157f84705aa04af994d96068146f8a4e",
+  "pro_name": "box-keychain copy_2026-12-31_12-54-12",
+  "migrated_at": "2026-12-31T04:54:15.344Z"
+ },
+ "8a3695ad49774bf688fc4d1e4d9b897e": {
+  "name": "最丐17PRO机械数字键盘",
+  "clone_uuid": "cf3f9ff8b92747d58478b8747701e30e",
+  "clone_title": "最丐17PRO机械数字键盘 copy",
+  "pro_uuid": "3cdac64a494049d2b95f1d83d3a9932c",
+  "pro_name": "最丐17PRO机械数字键盘 copy_2026-12-31_12-54-20",
+  "migrated_at": "2026-12-31T04:54:23.391Z"
+ },
+ "7bbba20611a647618dbb595d6ce1a974": {
+  "name": "CH9329鼠标键盘模拟器",
+  "clone_uuid": "094808f9dca447f7b6f95a26518f3bce",
+  "clone_title": "CH9329鼠标键盘模拟器 copy",
+  "pro_uuid": "d03e62684e50427dacf04409bf30884f",
+  "pro_name": "CH9329鼠标键盘模拟器 copy_2026-12-31_12-54-27",
+  "migrated_at": "2026-12-31T04:54:31.120Z"
+ },
+ "b38397334822463480a016dff6be49e3": {
+  "name": "手机用usb手柄",
+  "clone_uuid": "895d667caccb4589beab077031b16bb5",
+  "clone_title": "手机用usb手柄 copy",
+  "pro_uuid": "9f1d153f9c78475b870556cf7ec6c1f6",
+  "pro_name": "手机用usb手柄 copy_2026-12-31_12-54-36",
+  "migrated_at": "2026-12-31T04:54:39.108Z"
+ },
+ "3b6d07a40a824f87941a5aab85763ba1": {
+  "name": "一把带rgb的Alice键盘",
+  "clone_uuid": "e96b437ec8f242bc883eb654fc42946e",
+  "clone_title": "一把带rgb的Alice键盘 copy",
+  "pro_uuid": "17e3e57905a24a378fd19a1f31e177b0",
+  "pro_name": "一把带rgb的Alice键盘 copy_2026-12-31_12-54-43",
+  "migrated_at": "2026-12-31T04:54:48.627Z"
+ },
+ "5970ce6097604ee69e35830156952331": {
+  "name": "32U4键盘-Kawvin_KB1002_V1.2",
+  "clone_uuid": "e31218aeacc947a6ba4856214866ce05",
+  "clone_title": "32U4键盘-Kawvin_KB1002_V1.2 copy",
+  "pro_uuid": "cf8ee4a65115444e8523ebab4db48d0b",
+  "pro_name": "32U4键盘-Kawvin_KB1002_V1.2 copy_2026-12-31_12-54-54",
+  "migrated_at": "2026-12-31T04:55:00.852Z"
+ },
+ "e726bb3a2b9245a6952042dc561e2d02": {
+  "name": "PLC按键测试、调试一体板",
+  "clone_uuid": "64ae897aa75447f8b04397b52acfc28c",
+  "clone_title": "PLC按键测试、调试一体板 copy",
+  "pro_uuid": "c2cfbac7ab3d49d69293b07f682c2dd4",
+  "pro_name": "PLC按键测试、调试一体板 copy_2026-12-31_12-55-06",
+  "migrated_at": "2026-12-31T04:55:09.444Z"
+ },
+ "7b6a398811f14eba9a952b8d2ddd7ace": {
+  "name": "加热台量产计划",
+  "clone_uuid": "0802fa0cf8b44841b51296bdd5b45a8f",
+  "clone_title": "加热台量产计划 copy",
+  "pro_uuid": "7b1b83ce037043e5957f67400c115127",
+  "pro_name": "加热台量产计划 copy_2026-12-31_12-55-15",
+  "migrated_at": "2026-12-31T04:55:19.656Z"
+ },
+ "d3606e81d3084d34890e2fa4198d9b7a": {
+  "name": "QF-HP物联网加热台",
+  "clone_uuid": "7d5562aca16f48bbb1dea8092f9bb0a5",
+  "clone_title": "QF-HP物联网加热台 copy",
+  "pro_uuid": "2bb18f8d44854d8faa5ee5cad70388dc",
+  "pro_name": "QF-HP物联网加热台 copy_2026-12-31_12-55-26",
+  "migrated_at": "2026-12-31T04:55:29.965Z"
+ },
+ "3e2f893d74664e01b755ccf2582792de": {
+  "name": "t12-858d烙铁热风枪通用焊台二合一",
+  "fork_err": "200 {\"code\":104019,\"success\":false,\"msg\":\"\"}"
+ },
+ "d3b010ef90dc406b810d1ac5357d7daf": {
+  "name": "直流低压加热台 DC/Mini",
+  "clone_uuid": "75cc6df04bbd461099986c4722bd8bd8",
+  "clone_title": "直流低压加热台 DC/Mini copy",
+  "pro_uuid": "dec058c20d0a4d259d87ff433650c750",
+  "pro_name": "直流低压加热台 DC/Mini copy_2026-12-31_12-55-43",
+  "migrated_at": "2026-12-31T04:55:47.372Z"
+ },
+ "2e2a5518efed4e8dbb223f935fa72075": {
+  "name": "便携T12 -主板616",
+  "clone_uuid": "3dda7f34e91c41b5b72c8a71779210a8",
+  "clone_title": "便携T12 -主板616 copy",
+  "pro_uuid": "5839b8d810d54a3095b9bf1a2cda138b",
+  "pro_name": "便携T12 -主板616 copy_2026-12-31_12-24-25",
+  "migrated_by": "manual"
+ }
+}
