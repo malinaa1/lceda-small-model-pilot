@@ -21,6 +21,9 @@ Desktop.ini
 
 # 数据集：只提交代码与指纹，不提交工程压缩包
 data/oshwhub/*.epro2
+# 铜层截图/网表实体等大二进制不入库（索引与指纹仍入库）
+data/oshwhub/assets/
+data/oshwhub/assets_test/
 data/oshwhub/*_x/
 data/oshwhub/_*
 scratch/_bk_test/
