@@ -1,0 +1,60 @@
+{
+  "lcsc": "C596326",
+  "name": "22nF 0603 X7R 电容",
+  "category": "电容",
+  "package": "0603",
+  "footprint": "0603",
+  "manufacturer": "YAGEO(国巨)",
+  "value": "22nF",
+  "description": "22nF ±20% 25V X7R 陶瓷电容（CC0603MRX7R8BB223），常用于同步降压自举电容。",
+  "template_values": [
+    "22nF"
+  ],
+  "template_kinds": [
+    "电容"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {
+    "c": "22nF",
+    "v": "25V",
+    "dielectric": "X7R"
+  },
+  "typical_application": [
+    "MT2492 自举电容 C3：跨接在 BS 与 SW 之间。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "自举电容两端分别接 BS 和 SW，形成浮动电源，不能直接接地。"
+  ],
+  "common_mistakes": [
+    "把自举电容当普通旁路电容接到 GND"
+  ],
+  "sources": [
+    {
+      "title": "立创 SMT C596326 商品页",
+      "url": "https://www.jlc-smt.com/lcsc/detail/C596326.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "lcsc": "C2286",
+  "name": "KT-0603R 红色 LED",
+  "category": "发光二极管",
+  "manufacturer": "KENTO",
+  "description": "0603 红色贴片 LED，Vf 1.8~2.4V，测试电流 20mA，功率 40mW。",
+  "footprint": "0603",
+  "template_values": [
+    "红色LED"
+  ],
+  "template_kinds": [
+    "发光二极管"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "cascade_ldo_5v_33_25",
+    "diode_or_gate",
+    "dual_led_555_pot",
+    "dual_led_state_delay",
+    "ldo_with_enable_softstart",
+    "liion_charger_3v3_guard",
+    "module_full_33_adc_led",
+    "single_ldo_with_indicator",
+    "three_tap_divider",
+    "two_stage_rc_lowpass"
+  ],
+  "pin_geometry": {
+    "1": [
+      20,
+      0
+    ],
+    "2": [
+      -20,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "ANODE",
+      "role": "anode",
+      "note": "阳极（立创符号/模板方向：pin1 接限流电阻/正端）"
+    },
+    "2": {
+      "name": "CATHODE",
+      "role": "cathode",
+      "note": "阴极，接 GND 或低有效驱动端"
+    }
+  },
+  "electrical": {
+    "vf": "1.8~2.4V（典型约 2.0V）",
+    "if_test": "20mA",
+    "pd": "40mW"
+  },
+  "typical_application": [
+    "限流电阻 R = (VCC - Vf) / If；例如 3.3V、Vf=2.0V、If=2mA 时 R≈650Ω，用 1k 约 1.3mA。",
+    "LED 阳极经限流电阻接正电源或 GPI0 高电平，阴极接 GND；由开漏输出驱动时阳极经电阻接 VCC，阴极接开漏引脚。"
+  ],
+  "external_components": [
+    {
+      "role": "限流电阻",
+      "value": "按电流选，典型 330Ω~1k",
+      "note": "3.3V 用 1k 约 1.3mA 指示足够"
+    }
+  ],
+  "design_rules": [
+    "必须串联限流电阻，不可直接接电源与地。",
+    "注意阳极/阴极方向，接反不亮。"
+  ],
+  "common_mistakes": [
+    "无电阻直接接电源",
+    "极性接反"
+  ],
+  "sources": [
+    {
+      "title": "立创商城 C2286 KT-0603R 参数",
+      "url": "https://item.szlcsc.com/2659.html"
+    },
+    {
+      "title": "JLCPCB C2286 参数",
+      "url": "https://jlcpcb.com/partdetail/Hubei_KentoElec-KT0603R/C2286"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

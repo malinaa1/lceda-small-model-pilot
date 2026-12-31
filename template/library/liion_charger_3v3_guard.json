@@ -190,6 +190,7 @@
       "J1.B1A12",
       "R3.2",
       "R9.2",
+      "U1.1",
       "U1.3",
       "U1.9",
       "U2.2",
@@ -699,28 +700,13 @@
       }
     },
     {
-      "action": "add_wire",
+      "action": "attach_port",
       "arguments": {
-        "net": "GND",
-        "points": [
-          [
-            340,
-            520
-          ],
-          [
-            340,
-            480
-          ]
-        ]
-      }
-    },
-    {
-      "action": "add_power_port",
-      "arguments": {
+        "designator": "R9",
+        "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "x": 340,
-        "y": 480
+        "offset": -40
       }
     },
     {
@@ -950,12 +936,12 @@
             660
           ],
           [
-            980,
-            690
+            950,
+            660
           ],
           [
-            940,
-            690
+            950,
+            675
           ]
         ]
       }
@@ -965,8 +951,8 @@
       "arguments": {
         "net_name": "VBATS",
         "style": "power",
-        "x": 940,
-        "y": 690
+        "x": 950,
+        "y": 675
       }
     },
     {
@@ -1020,34 +1006,6 @@
         "style": "gnd",
         "x": 1000,
         "y": 600
-      }
-    },
-    {
-      "action": "add_wire",
-      "arguments": {
-        "net": "TAP",
-        "points": [
-          [
-            920,
-            560
-          ],
-          [
-            920,
-            585
-          ],
-          [
-            750,
-            585
-          ],
-          [
-            750,
-            530
-          ],
-          [
-            760,
-            530
-          ]
-        ]
       }
     },
     {
@@ -1110,23 +1068,38 @@
       }
     },
     {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U3",
+        "pin": "1",
+        "net_name": "LBO",
+        "style": "power",
+        "offset": 60
+      }
+    },
+    {
       "action": "add_wire",
       "arguments": {
         "net": "LBO",
         "points": [
           [
-            760,
-            570
-          ],
-          [
-            740,
-            570
-          ],
-          [
             740,
             380
+          ],
+          [
+            740,
+            440
           ]
         ]
+      }
+    },
+    {
+      "action": "add_power_port",
+      "arguments": {
+        "net_name": "LBO",
+        "style": "power",
+        "x": 740,
+        "y": 380
       }
     },
     {
@@ -1449,6 +1422,74 @@
         "style": "gnd",
         "offset": 40
       }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "GND",
+        "points": [
+          [
+            375,
+            625
+          ],
+          [
+            340,
+            625
+          ],
+          [
+            340,
+            570
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_power_port",
+      "arguments": {
+        "net_name": "GND",
+        "style": "gnd",
+        "x": 340,
+        "y": 570
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U3",
+        "pin": "3",
+        "net_name": "TAP",
+        "style": "power",
+        "offset": -60
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "net": "VREF",
+        "points": [
+          [
+            760,
+            540
+          ],
+          [
+            710,
+            540
+          ],
+          [
+            710,
+            500
+          ]
+        ]
+      }
+    },
+    {
+      "action": "add_power_port",
+      "arguments": {
+        "net_name": "VREF",
+        "style": "power",
+        "x": 710,
+        "y": 500
+      }
     }
   ],
   "verified": {
@@ -1460,5 +1501,6 @@
     "authoritative_pins": 65,
     "nets_gaps": [],
     "placeable": true
-  }
+  },
+  "notes": " | 2026-12-31 手册修正：TP4056 1脚 TEMP 不用时按手册接地（原悬空） | 2026-12-31 第二轮：U3 LM393 左排密脚改命名端口/分车道，R9.2/R2.1 改端口，TEMP 走 (340,570) 避让 VBUS"
 }

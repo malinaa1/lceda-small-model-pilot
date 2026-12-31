@@ -1,0 +1,118 @@
+{
+  "lcsc": "C2997434",
+  "name": "Type-C 16P 母座",
+  "category": "连接器",
+  "manufacturer": "通用",
+  "description": "USB Type-C 16P 贴片母座，仅供电/基础数据应用。",
+  "footprint": "USB-C-SMD",
+  "template_values": [
+    "Type-C 16P 母座"
+  ],
+  "template_kinds": [
+    "连接器"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "A1B12": [
+      -50,
+      60
+    ],
+    "A4B9": [
+      -50,
+      50
+    ],
+    "B4A9": [
+      -50,
+      -40
+    ],
+    "B1A12": [
+      -50,
+      -50
+    ],
+    "1": [
+      40,
+      -50
+    ],
+    "2": [
+      40,
+      -40
+    ],
+    "3": [
+      40,
+      50
+    ],
+    "4": [
+      40,
+      60
+    ]
+  },
+  "pins": {
+    "A4B9": {
+      "name": "VBUS",
+      "role": "power_in"
+    },
+    "B4A9": {
+      "name": "VBUS",
+      "role": "power_in"
+    },
+    "A1B12": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "B1A12": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "1": {
+      "name": "外壳固定脚",
+      "role": "ground",
+      "note": "当前立创符号 1~4 为外壳固定脚，模板接 GND"
+    },
+    "2": {
+      "name": "外壳固定脚",
+      "role": "ground"
+    },
+    "3": {
+      "name": "外壳固定脚",
+      "role": "ground"
+    },
+    "4": {
+      "name": "外壳固定脚",
+      "role": "ground"
+    }
+  },
+  "electrical": {
+    "vbus": "5V 典型"
+  },
+  "typical_application": [
+    "当前工程约定：A4B9/B4A9=VBUS，A1B12/B1A12=GND，1~4 外壳固定脚接 GND。",
+    "VBUS 加储能/去耦电容（如 1uF~10uF），外壳固定脚与 GND 连接。",
+    "若换用完整 16P 引脚符号（带 CC1/CC2），受电端需 CC1/CC2 各 5.1k 下拉到 GND 才能取得 5V。"
+  ],
+  "external_components": [
+    {
+      "role": "VBUS 电容",
+      "value": "1uF~10uF",
+      "note": "靠近连接器"
+    },
+    {
+      "role": "CC 下拉电阻（若符号含 CC 脚）",
+      "value": "5.1k ×2",
+      "note": "当前简化符号无 CC 脚，换符号时必补"
+    }
+  ],
+  "design_rules": [
+    "使用前按当前符号核对引脚：1~4 为外壳固定脚接 GND。",
+    "若换用带 CC 脚的完整符号，受电端必须补 CC 5.1k 下拉。"
+  ],
+  "common_mistakes": [
+    "换符号后漏接 CC 电阻导致 C-C 线无 5V",
+    "VBUS/GND 弄反"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "updated": "2026-12-31"
+}

@@ -1,0 +1,73 @@
+{
+  "lcsc": "C6515397",
+  "name": "18650 电池座",
+  "category": "电池座",
+  "manufacturer": "通用",
+  "description": "18650 单节锂电池直插/贴片电池座，4 个固定/接触脚。",
+  "footprint": "BAT-TH",
+  "template_values": [
+    "18650 电池座"
+  ],
+  "template_kinds": [
+    "电池座"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -20,
+      10
+    ],
+    "2": [
+      20,
+      10
+    ],
+    "3": [
+      -20,
+      -10
+    ],
+    "4": [
+      20,
+      -10
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "电池+（待核对）",
+      "role": "battery_pos",
+      "note": "模板 BT1.1/BT1.3 接 VBAT，使用前核对丝印/封装"
+    },
+    "2": {
+      "name": "GND（待核对）",
+      "role": "ground",
+      "note": "模板 BT1.2/BT1.4 接 GND"
+    },
+    "3": {
+      "name": "电池+（待核对）",
+      "role": "battery_pos"
+    },
+    "4": {
+      "name": "GND（待核对）",
+      "role": "ground"
+    }
+  },
+  "electrical": {
+    "cell": "18650 单节锂电 3.6/3.7V 标称，满电 4.2V"
+  },
+  "typical_application": [
+    "正极接 TP4056 BAT 与系统 VBAT，负极接 GND；大电流路径加宽走线。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "确认正负极与封装方向，避免反插短路。",
+    "电池座大焊盘不要被走线穿过。"
+  ],
+  "common_mistakes": [
+    "正负极反接"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "updated": "2026-12-31"
+}

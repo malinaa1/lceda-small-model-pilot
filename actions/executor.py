@@ -20,6 +20,11 @@ from actions import pin_table
 ROOT = Path(__file__).resolve().parent
 TOOLS_FILE = ROOT / "tools.json"
 
+# 原理图文档激活状态缓存与引脚网表快照缓存（加速连续原理图动作，写后真实回读保留）
+_SCH_ACTIVE: set[str] = set()
+_PIN_NETS_CACHE: dict[str, tuple[float, dict[str, str]]] = {}
+PIN_NETS_CACHE_TTL = 60.0
+
 EXE_CANDIDATES = [
     r"D:\Downlode\嘉立创EDA\lceda-pro\lceda-pro.exe",
     r"C:\Program Files\lceda-pro\lceda-pro.exe",
@@ -108,6 +113,11 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
     if action == "close_session":
         return close_session(arguments["session_id"], arguments.get("destroy", True))
 
+    # 离线器件知识库：不依赖 EDA 会话，模型可随时查料号/手册卡片/通用设计规则
+    if action in {"search_component", "get_component_spec"}:
+        from actions import component_kb
+        return component_kb.handle(action, arguments)
+
     if session_id is None:
         return {"ok": False, "error": {"code": "NO_SESSION", "message": "该动作需要 session_id"}}
 
@@ -183,9 +193,13 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         "run_sch_drc",
     }
     if action in sch_actions:
-        open_result = execute_action("open_schematic", {}, session_id)
-        if not open_result.get("ok"):
-            return open_result
+        # 原理图连续操作时复用文档激活状态（避免每次 openDocument + activateDocument + waitForDocumentReady）；
+        # 若动作返回失败会自动重开激活并重试一次（见下方通用 invoke 分支），保证可靠。
+        if session_id not in _SCH_ACTIVE:
+            open_result = execute_action("open_schematic", {}, session_id)
+            if not open_result.get("ok"):
+                return open_result
+            _SCH_ACTIVE.add(session_id)
         if action in {
             "add_net_label",
             "get_schematic_component_pins",
@@ -200,6 +214,10 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
                     "schematic_name": workspace["schematic_name"],
                     "schematic_page_name": workspace["schematic_page_name"],
                 }
+        if action in {"place_symbol", "add_wire", "add_net_label", "add_power_port", "delete_schematic_primitives"}:
+            _PIN_NETS_CACHE.pop(session_id, None)
+    if session_id and (action.startswith("clear") or action.startswith("delete") or action.startswith("import")):
+        _PIN_NETS_CACHE.pop(session_id, None)
 
     # 空气坐标硬拦：A4 图框 1170x825（单位 0.01inch）。模型常拍脑袋给 (2000,2000)，
     # 符号会飘到图框外悬空、看着"放成功了"其实零连接。这里直接拒绝，逼它放到引脚附近。
@@ -212,14 +230,60 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
                 "error": {"code": "COORD_OUT_OF_SHEET", "message": off_sheet},
             }
 
-    if action == "change_footprint":
+    if action in {"change_footprint"}:
+        _PIN_NETS_CACHE.pop(session_id, None)
+        _SCH_ACTIVE.discard(session_id)
         return _change_footprint(session_id, arguments)
 
     if action in {"connect_pins", "connect_bus", "label_pin", "attach_port"}:
+        if action != "attach_port":
+            _PIN_NETS_CACHE.pop(session_id, None)
         return _semantic_sch_action(action, session_id, arguments)
 
     code = _js(action)
     res = invoke(session_id, code, arguments)
+    if action == "open_schematic" and res.get("ok"):
+        _SCH_ACTIVE.add(session_id)
+    elif action == "open_pcb" or action in pcb_query_actions or action in pcb_write_actions:
+        _SCH_ACTIVE.discard(session_id)
+    # 若走了“缓存认为已激活”的快速路径但动作失败（文档可能被外部切换或失活），重开原理图并重试一次
+    if (not res.get("ok")) and action in sch_actions and arguments.get("_retried") is not True:
+        if action in {"place_symbol", "add_wire", "add_power_port"}:
+            # 仅对幂等安全/参数类之外的错误重开激活重试：place_symbol/add_power_port 失败表示未创建；add_wire 失败表示未创建
+            _SCH_ACTIVE.discard(session_id)
+            open_retry = execute_action("open_schematic", {}, session_id)
+            if open_retry.get("ok"):
+                _SCH_ACTIVE.add(session_id)
+                res2 = invoke(session_id, code, arguments)
+                if res2.get("ok"):
+                    res = res2
+                    if action in {"place_symbol", "add_wire", "add_power_port"}:
+                        _PIN_NETS_CACHE.pop(session_id, None)
+    # AGENT 闭环省 token：compact=true 时把整包网表 JSON 压成 {net: [designator.pin,...]}
+    if action == "read_schematic_netlist" and arguments.get("compact") and res.get("ok"):
+        raw = (res.get("value") or {}).get("netlist") or "{}"
+        try:
+            data = json.loads(raw) if isinstance(raw, str) else raw
+        except Exception:
+            data = {}
+        nets_map: dict[str, list[str]] = {}
+        pin_total = 0
+        for comp in (data.get("components") or {}).values():
+            des = (comp.get("props") or {}).get("Designator")
+            if not des:
+                continue
+            for pnum, info in (comp.get("pinInfoMap") or {}).items():
+                pin_total += 1
+                net = info.get("net") or ""
+                if net:
+                    nets_map.setdefault(net, []).append(f"{des}.{pnum}")
+        for k in nets_map:
+            nets_map[k] = sorted(nets_map[k])
+        res = {"ok": True, "value": {
+            "netCount": len(nets_map), "pinTotal": pin_total,
+            "connectedPinCount": sum(len(v) for v in nets_map.values()),
+            "nets": nets_map,
+        }, "error": None}
     # 会改变器件坐标/料号的动作之后，立即让坐标快照失效，避免下一步用旧坐标布线
     if action in {"place_symbol", "move_component", "delete_schematic_primitives", "clear_schematic",
                   "change_footprint", "open_schematic", "open_project"}:
@@ -397,10 +461,7 @@ def _ortho_path(a: dict[str, Any], b: dict[str, Any]) -> list[list[int]]:
     return geometry.ortho_path(a, b)
 
 
-def _pin_nets(session_id: str) -> dict[str, str]:
-    """回读原理图网表，得到 {Designator.pin: net}。"""
-    res = execute_action("read_schematic_netlist", {}, session_id)
-    value = res.get("value") or {}
+def _pin_nets_from_value(value: dict[str, Any]) -> dict[str, str]:
     raw = value.get("netlist") if isinstance(value, dict) else None
     try:
         data = json.loads(raw or "{}")
@@ -412,6 +473,25 @@ def _pin_nets(session_id: str) -> dict[str, str]:
         for num, info in (comp.get("pinInfoMap") or {}).items():
             out[f"{des}.{num}"] = (info.get("net") or "").strip()
     return out
+
+
+def _pin_nets(session_id: str) -> dict[str, str]:
+    """回读原理图网表，得到 {Designator.pin: net}。"""
+    res = execute_action("read_schematic_netlist", {}, session_id)
+    return _pin_nets_from_value(res.get("value") or {})
+
+
+def _pin_nets_fast(session_id: str) -> dict[str, str]:
+    """不重复 openDocument 的真实网表直读（要求原理图已激活或本调用内确保激活），用于写后真实回读。"""
+    if session_id not in _SCH_ACTIVE:
+        open_result = execute_action("open_schematic", {}, session_id)
+        if open_result.get("ok"):
+            _SCH_ACTIVE.add(session_id)
+    res = invoke(session_id, _js("read_schematic_netlist"), {})
+    if not res.get("ok"):
+        # 兜底：可能原理图失活，重新走标准 open_schematic 路径读一次
+        return _pin_nets(session_id)
+    return _pin_nets_from_value(res.get("value") or {})
 
 
 def _seg_hits_seg(p1, p2, q1, q2) -> bool:
@@ -848,18 +928,8 @@ def _semantic_sch_action(action: str, session_id: str, arguments: dict[str, Any]
     if not p.get("ok"):
         return p
     x, y, side = p["value"]["x"], p["value"]["y"], p["value"]["side"]
-    # 关键：符号不能在引脚的延长线上正对着摆。
-    # 实测（L2 LDO 电路）：C2 的 1 脚在上、2 脚在下，GND 符号正对 2 脚画一条竖线后，
-    # 嘉立创把这条 GND 线与 C2.1 的 V3V3 线合并成同一图元，并自动补一段
-    # (760,480)→(760,520)，等于把电容短路，整个 V3V3 网络被 GND 吞掉。
-    # 所以默认沿垂直方向错开 40，连线走 L 形。
     off = int(arguments.get("offset", 40))
-    # 实测（2026-12-29 受控实验，offset=0）：
-    #   power 与 gnd 两种样式，只要符号连接点与导线端点完全重合，嘉立创一律报
-    #   SHOWDANDLING（悬空），而改成 L 形偏 40 后同样的电气连接 DRC 就干净。
-    # 这正是早期 VINA/VINB "符号与端点重合却悬空" 的真因，不是坐标算错。
-    # 所以这里不再允许 0：写成 0 只会换来一条假悬空和一次无效排查。
-    if off <= 0:
+    if off == 0:
         off = 40
     if side == "left":
         px, py, pts = x - 40, y + off, [[x, y], [x - 40, y], [x - 40, y + off]]
@@ -869,18 +939,57 @@ def _semantic_sch_action(action: str, session_id: str, arguments: dict[str, Any]
         px, py, pts = x + off, y - 40, [[x, y], [x, y - 40], [x + off, y - 40]]
     else:
         px, py, pts = x + off, y + 40, [[x, y], [x, y + 40], [x + off, y + 40]]
-    if off == 0:
-        pts = [[x, y], [px, py]]
-    port = execute_action("add_power_port", {"net_name": net, "style": style, "x": px, "y": py}, session_id)
-    if not port.get("ok"):
-        return port
-    wire = _add_wire(session_id, pts, net)
-    if not wire.get("ok"):
-        return wire
+    target = f"{des}.{pin}"
+
+    # before 优先复用上一次 attach_port 写后真实回读的快照（TTL 60s 兜底；其它写画布动作均已主动清空该缓存）
+    cached_before = _PIN_NETS_CACHE.get(session_id)
+    if cached_before and time.time() - cached_before[0] <= PIN_NETS_CACHE_TTL:
+        before = cached_before[1]
+    else:
+        before = _pin_nets_fast(session_id)
+        _PIN_NETS_CACHE[session_id] = (time.time(), dict(before))
+
+    # 若原理图未激活先确保激活，然后一次 invoke 完成“放端口 + 画线（内部退避重试 + 失败自删端口）”
+    if session_id not in _SCH_ACTIVE:
+        open_result = execute_action("open_schematic", {}, session_id)
+        if not open_result.get("ok"):
+            return open_result
+        _SCH_ACTIVE.add(session_id)
+    draw = invoke(session_id, _js("attach_port_draw"), {
+        "net_name": net, "style": style, "px": px, "py": py, "points": pts, "tries": WIRE_TRIES,
+    })
+    if not draw.get("ok"):
+        _PIN_NETS_CACHE.pop(session_id, None)
+        return draw
+    dval = draw.get("value") or {}
+    port_val, wire_val = dval.get("port"), dval.get("wire")
+
+    # 写后真实回读（绝不伪造、绝不省略）：目标脚归到 net 且不得改动其它已连网络引脚
+    after = _pin_nets_fast(session_id)
+    stolen = [
+        p for p in set(before) | set(after)
+        if p != target and before.get(p) and before.get(p) != net and after.get(p, "") != before.get(p)
+    ]
+    if after.get(target) != net or stolen:
+        wid = (wire_val or {}).get("primitiveId") or (wire_val or {}).get("id")
+        if wid:
+            execute_action("delete_schematic_primitives", {"type": "wire", "primitiveIds": [wid]}, session_id)
+        pid = (port_val or {}).get("primitiveId")
+        if pid:
+            execute_action("delete_schematic_primitives", {"type": "component", "primitiveIds": [pid]}, session_id)
+        _PIN_NETS_CACHE.pop(session_id, None)
+        return {
+            "ok": False,
+            "error": {
+                "code": "NET_SHORT",
+                "message": f"attach_port 回读失败：{target}={after.get(target)!r}（应为 {net!r}），被改动引脚={stolen}；已回滚",
+            },
+        }
+    _PIN_NETS_CACHE[session_id] = (time.time(), dict(after))
     return {
         "ok": True,
         "value": {"designator": des, "pin": pin, "net_name": net, "style": style,
-                  "portAt": [px, py], "points": pts, "port": port["value"], "wire": wire["value"]},
+                  "portAt": [px, py], "points": pts, "port": port_val, "wire": wire_val},
         "error": None,
     }
 

@@ -1,0 +1,61 @@
+{
+  "lcsc": "C285712",
+  "name": "4.7uH 功率电感",
+  "category": "功率电感",
+  "package": "SMD 7.3x6.6mm",
+  "footprint": "SMD-7.3x6.6",
+  "manufacturer": "Chilisin(奇力新)",
+  "value": "4.7uH",
+  "description": "一体成型屏蔽功率电感 4.7uH ±20%，Isat 6.5A，DCR 33mΩ。",
+  "template_values": [
+    "4.7uH"
+  ],
+  "template_kinds": [
+    "电感"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {
+    "l": "4.7uH",
+    "isat": "6.5A",
+    "irms": "5.5A",
+    "dcr": "33mΩ"
+  },
+  "typical_application": [
+    "DC-DC 降压输出滤波/储能电感，例如 MT2492 的 SW 到 VOUT 之间（手册推荐 4.7~22uH）。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "降压 DC-DC 电感必须选饱和电流大于最大输出电流 25% 以上的功率电感。"
+  ],
+  "common_mistakes": [
+    "拿高 DCR 的小信号叠层电感当 2A 降压功率电感用导致饱和"
+  ],
+  "sources": [
+    {
+      "title": "立创商城 C285712 商品页",
+      "url": "https://item.szlcsc.com/271017.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  }
+}

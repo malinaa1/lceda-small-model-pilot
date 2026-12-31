@@ -1,0 +1,92 @@
+{
+  "lcsc": "C15127",
+  "name": "AO3401A",
+  "category": "P沟道MOSFET",
+  "package": "SOT-23",
+  "footprint": "SOT-23",
+  "manufacturer": "AOS",
+  "value": "AO3401A",
+  "description": "30V P沟道增强型 MOSFET，低 RDS(on)，常用于高边负载开关与电源防反接保护。",
+  "template_values": [
+    "AO3401A"
+  ],
+  "template_kinds": [
+    "MOSFET",
+    "防反接"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "G",
+      "role": "gate",
+      "note": "栅极，P沟道低电平导通（相对 Source 负压）"
+    },
+    "2": {
+      "name": "S",
+      "role": "source",
+      "note": "源极"
+    },
+    "3": {
+      "name": "D",
+      "role": "drain",
+      "note": "漏极"
+    }
+  },
+  "electrical": {
+    "vds": "-30V",
+    "vgs_max": "±12V",
+    "vgs_th": "约 -0.9V",
+    "id": "-4A",
+    "rdson": "60mΩ @ Vgs=-4.5V"
+  },
+  "typical_application": [
+    "防反接高边开关（ADI/Nexperia 应用笔记）：PMOS 体二极管电流方向为 D→S，正常电流方向应从 D 流向 S，即 D(3) 接输入电源、S(2) 接负载，栅极(1) 经 10k~47k 电阻下拉到 GND。",
+    "正接时体二极管先导通抬升 S 电位使 Vgs 为负，MOSFET 完全导通；电源反接时体二极管反偏且 Vgs≈0，PMOS 关断。",
+    "Vgs 绝对最大额定值仅 ±12V，输入电压不宜超过 9~10V，高压输入需加 GS 稳压管/分压保护。"
+  ],
+  "external_components": [
+    {
+      "role": "栅极下拉电阻",
+      "value": "10k~47k",
+      "note": "G 到 GND，确保正接时建立 Vgs 负压"
+    }
+  ],
+  "design_rules": [
+    "AO3401A 引脚 1=G、2=S、3=D；PMOS 防反接高边用法 D 接输入、S 接负载。",
+    "Vgs 耐压只有 ±12V，不能超压驱动栅源极。"
+  ],
+  "common_mistakes": [
+    "按 NMOS 习惯把 S 接电源导致体二极管一直正偏失去防反接",
+    "12V 以上输入直接栅极接地，Vgs 超出 ±12V 损坏栅氧"
+  ],
+  "sources": [
+    {
+      "title": "AOS AO3401A 官方产品页",
+      "url": "https://www.aosmd.com/zh/products/mosfets/p-channel-mosfets-8v-60v/ao3401a"
+    },
+    {
+      "title": "ADI Reverse-Current Circuitry Protection",
+      "url": "https://www.analog.com/cn/resources/design-notes/reversecurrent-circuitry-protection.html"
+    },
+    {
+      "title": "立创商城 AO3401A 商品页",
+      "url": "https://item.szlcsc.com/15801.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      0,
+      -20
+    ],
+    "3": [
+      0,
+      20
+    ]
+  }
+}

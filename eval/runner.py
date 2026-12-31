@@ -14,7 +14,7 @@ from actions import executor
 from actions.guard_gate import GateConfig, run_sequence
 
 
-def _clear_board(session_id: str) -> dict[str, Any]:
+def _clear_board_once(session_id: str) -> dict[str, Any]:
     removed: dict[str, list[str]] = {
         "pcb": [],
         "schematic": [],
@@ -67,6 +67,22 @@ def _clear_board(session_id: str) -> dict[str, Any]:
             removed["vias"] = via_ids
 
     return removed
+
+
+def _clear_board(session_id: str) -> dict[str, Any]:
+    """清板并复核：单次删除后偶发残留（EDA 删除有延迟/级联），循环到彻底干净或最多 4 次。"""
+    merged: dict[str, list[str]] = {"pcb": [], "schematic": [], "tracks": [], "vias": [], "wires": []}
+    for i in range(4):
+        rem = _clear_board_once(session_id)
+        any_removed = False
+        for k, v in rem.items():
+            if v:
+                merged[k].extend(v)
+                any_removed = True
+        if not any_removed:
+            break
+    merged["passes"] = []
+    return merged
 
 
 def run_task(

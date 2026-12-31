@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DesignSpec",
+  "type": "object",
+  "required": [
+    "goal",
+    "category",
+    "blocks"
+  ],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "description": "一句话设计目标（英文 snake_case）"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "power",
+        "charger",
+        "timer",
+        "filter",
+        "divider",
+        "adc_frontend",
+        "protection",
+        "interface",
+        "indicator"
+      ]
+    },
+    "power": {
+      "type": "object",
+      "properties": {
+        "vin": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "vout": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "imax_mA": {
+          "type": "number"
+        },
+        "input_type": {
+          "type": "string",
+          "enum": [
+            "dc",
+            "usb_c",
+            "battery",
+            "unspecified"
+          ]
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "需要的电路功能块，与 template library 对应"
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "board_layers": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "offline": {
+          "type": "boolean"
+        },
+        "indicator": {
+          "type": "boolean"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

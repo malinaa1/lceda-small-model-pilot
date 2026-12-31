@@ -1,0 +1,50 @@
+[
+ {
+  "uuid": "365828a1eb7c452fae11106a179616a0",
+  "name": "无抽头ZVS感应加热 2管",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "428a4a06d0b24f2c954d457babeaebf8",
+  "name": "支持PD3.1/米PPS与Emarker读取的USB电压电流表",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "6c0eedf14f2b474eb670e7e156e8015e",
+  "name": "RTL9210 NVME 2230 转接板（硬盘盒）",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "ab18c76ac43546508efe88666b9992bf",
+  "name": "富斯6X航模遥控 电池仓改ELRS高频头",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "10c8a99f522240e0ac321f9143977051",
+  "name": "3旋钮13键自定义小键盘",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "2a524ed6442e4473a278ce21446f90a2",
+  "name": "5.8G双双菱天线",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "157f84705aa04af994d96068146f8a4e",
+  "name": "box-keychain",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "dec058c20d0a4d259d87ff433650c750",
+  "name": "直流低压加热台 DC/Mini",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ }
+]

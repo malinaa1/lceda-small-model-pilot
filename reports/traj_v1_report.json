@@ -1,0 +1,18 @@
+{
+ "total": 1,
+ "passed": 1,
+ "failed": 0,
+ "pass_rate": 1.0,
+ "train": 1,
+ "val": 0,
+ "by_template": {
+  "breath555_typec_liion": {
+   "total": 1,
+   "passed": 1
+  }
+ },
+ "turns": {
+  "11": 1
+ },
+ "seconds": 331.0
+}

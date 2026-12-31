@@ -1,0 +1,155 @@
+{
+  "lcsc": "C17702041",
+  "name": "TP4056",
+  "category": "单节锂电线性充电 IC",
+  "manufacturer": "南京拓品微 / 拓微",
+  "description": "1A 线性锂离子电池充电器，ESOP-8 带散热焊盘；恒流/恒压，4.2V 浮充。",
+  "footprint": "ESOP-8",
+  "template_values": [
+    "TP4056"
+  ],
+  "template_kinds": [
+    "锂电充电 IC"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -45,
+      5
+    ],
+    "2": [
+      -45,
+      -5
+    ],
+    "3": [
+      -45,
+      -15
+    ],
+    "4": [
+      -45,
+      15
+    ],
+    "5": [
+      45,
+      -15
+    ],
+    "6": [
+      45,
+      -5
+    ],
+    "7": [
+      45,
+      5
+    ],
+    "8": [
+      45,
+      15
+    ],
+    "9": [
+      0,
+      35
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "TEMP",
+      "role": "temp_sense",
+      "note": "温度检测；不用时必须接 GND 关闭该功能"
+    },
+    "2": {
+      "name": "PROG",
+      "role": "current_program",
+      "note": "接电阻到 GND 设定充电电流"
+    },
+    "3": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "4": {
+      "name": "VCC",
+      "role": "power_in",
+      "note": "输入 4.5~5.5V 典型 USB 5V"
+    },
+    "5": {
+      "name": "BAT",
+      "role": "battery_out",
+      "note": "接电池正极，4.2V 浮充"
+    },
+    "6": {
+      "name": "STDBY",
+      "role": "open_drain_out",
+      "note": "充满指示，开漏低有效"
+    },
+    "7": {
+      "name": "CHRG",
+      "role": "open_drain_out",
+      "note": "充电指示，开漏低有效"
+    },
+    "8": {
+      "name": "CE",
+      "role": "enable",
+      "note": "高使能，接 VCC 常开"
+    },
+    "9": {
+      "name": "EP",
+      "role": "ground",
+      "note": "散热焊盘，必须接 GND 并铺铜"
+    }
+  },
+  "electrical": {
+    "vcc_range": "4.5~5.5V",
+    "vfloat": "4.2V",
+    "ichg_max": "1A",
+    "prog_formula": "I_CHG ≈ 1000/R_PROG（部分手册写 1200/R_PROG，1V 限流采样）"
+  },
+  "typical_application": [
+    "VCC 接 5V 并放 1uF~10uF 输入电容；CE(pin8) 接 VCC 常开。",
+    "PROG(pin2) 经 R_PROG 到 GND：2.4k 约 0.42~0.5A 充电电流。",
+    "TEMP(pin1) 不用时必须接 GND，否则温度检测悬空可能暂停充电。",
+    "CHRG(pin7)/STDBY(pin6) 为开漏低有效：LED 阳极经限流电阻接 VCC，阴极接引脚。",
+    "EP(pin9) 接 GND 并大面积铺铜散热。"
+  ],
+  "external_components": [
+    {
+      "role": "电流设定电阻",
+      "value": "R_PROG = 1000 / I_CHG（Ω）",
+      "note": "如 2.4k 约 0.42A；贴近 PROG 与 GND"
+    },
+    {
+      "role": "输入电容",
+      "value": "1uF~10uF",
+      "note": "VCC 到 GND，靠近 pin4"
+    },
+    {
+      "role": "充电指示电阻",
+      "value": "1k",
+      "note": "LED 串电阻接 VCC，LED 阴极接 CHRG/STDBY"
+    }
+  ],
+  "design_rules": [
+    "不用 TEMP 必须接地（现有 liion 模板缺 U1.1 接地，已列入修正）。",
+    "CE 高电平使能，不能悬空。",
+    "大电流时散热焊盘铺铜，热量大时芯片会折返限流。"
+  ],
+  "common_mistakes": [
+    "TEMP 悬空",
+    "CE 悬空",
+    "LED 直接接引脚不串限流电阻",
+    "EP 焊盘未接地"
+  ],
+  "sources": [
+    {
+      "title": "TP4056X Datasheet（TEMP 不用需接地）",
+      "url": "http://toppwr.com/uploadfile/file/20240130/65b892cad921f.pdf"
+    },
+    {
+      "title": "TP4056 充电电流设定与引脚功能（立创手册）",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260303/6A74825CF492DB0DFA5C994B656849FA.pdf"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

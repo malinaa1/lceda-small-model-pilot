@@ -1,0 +1,727 @@
+[
+ {
+  "uuid": "dc91a91e669349898d709a5ba02f5b5f",
+  "name": "（高颜值）220V供电300W四路彩屏桌面电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c8142997cb5c4e43acc5be42f54be6d2",
+  "name": "Exlink最好用的嵌入式多功能调试器",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ddcc963f6e234ee5b25bdf62d13c4a6b",
+  "name": "【星火计划】USB可编程电源/功率监测",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "03b939e5e6e544408e0879202ebc20ce",
+  "name": "USB可调电源V3,硬件V4.7全面升级",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d46ef2f68e334a72961d48ba0cfbcae2",
+  "name": "3.5KW大功率逆变器 【星火计划】",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "35f1ad8dcc4e48d586e91f7e900ebd59",
+  "name": "迷你数控电源-FL Power V3",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "401aa32ddfe64a9080826e7a7fc48397",
+  "name": "迷你数字可调电源/数控电源--Xuemeng V6",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1eca5385dc5245708e40ac692f80aac3",
+  "name": "UIPE 1.47寸全面屏 C2C 伏安表",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0ad800ee27d7439bbcad954bc5f3a506",
+  "name": "易扩展的迷你数控可调电源 FLPowerPro",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "15ea4e7bdef94ddd9da3039b7f346008",
+  "name": "碳化硅3KW图腾柱PFC",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c6853699d41840979efccd40a02870de",
+  "name": "1000W大功率220V输入可调电源（0-100V输出）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "8fce9ebd515d487e8062a3baef0a6452",
+  "name": "具有独立稳压电源的USB3.2拓展盒",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "992e9dd31f9347c1b82fe7d10dd66105",
+  "name": "100MHz高压差分探头",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ec06b5c36f294fea96fa16c19ae0060a",
+  "name": "350W 功率闭环焊台 T12-C115-210-245-470",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "9efe320809f3446cb8d09dd1d088caee",
+  "name": "超薄逆变器Pocket mini X1.1",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "23ebff7f21274cd3bb6030fa1b98e6ce",
+  "name": "Link Hub 让连接更简单、更高效！",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "994e9e28d51b44cb999647d8c651a90a",
+  "name": "220V/380V双电压输入可调电源输出DC 5-24V",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d90422435e7d4423a771e1e23428f0a8",
+  "name": "物联型多协议电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "e2253d60220e4c65a474f61908099e0e",
+  "name": "手撕buck-boost电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1634281d284548cd9a6d2445d96a4d49",
+  "name": "DELL服务器电源智能取电盒",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "cd5a30acea1c4e708609ebd8d22d872b",
+  "name": "大功率微型桌面充电坞",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "21045070ed944c8bb29e40cb8083f65b",
+  "name": "USB3.0高速集线器，1转4",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bddd92ab85fc43428a17f5359463a383",
+  "name": "200W数字升降压电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4b2cc890ef8547748782ff9ecc7cc328",
+  "name": "多功能电流电压检测usb_hub",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "5d423eb319f04f439b0f810bb90f0490",
+  "name": "无叶风扇台灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "2685b31277e94ef9b2fced6df44d9cf4",
+  "name": "TG28-ESP-MOD【专业电源管理】",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "550e6370f2f74583a54c3ab281207af6",
+  "name": "LED拟辉光管",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "25b28cedd60f43e6abfbea348fb79496",
+  "name": "四开关BUCK-BOOST开发板",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bc8c491a57c24db0a2e61f5916c6ba29",
+  "name": "魔刻版胡桃摇",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4c110a28d29240089353e9d17c28cfe5",
+  "name": "200W超低纹波可调数字电源-LRP3212",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "8d98e62edc544715914e46cc7c700e37",
+  "name": "无线开关功率计Pro",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
+  "name": "12V桌面电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "169923c803744757ab2eb8a398609466",
+  "name": "2、电动车100V",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "5f1048cef79148a0974377158b8d204a",
+  "name": "MP4560-DCDC模块",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c05c3fa0025f4e1eb10ac7c0ca0bfb82",
+  "name": "数控电源_V3",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4146311a2b6a47e198b1949fc47b64bc",
+  "name": "#第七届立创电赛#小型功率分析仪",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "03be80023e84401085de81dabfe0e2f5",
+  "name": "3D打印笔",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "8b6143a417274f8998ad01e666d49cac",
+  "name": "大功率可调数字电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6aaae495f27e4afd8bd932881214b8fd",
+  "name": "光锤500 45000流明 2500米射程 160万光强 手电筒",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "12fbc065d97c4780b3b5270e6750750d",
+  "name": "大功率多色温手电筒",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1701a457b91847b9bfa47f12b67f9062",
+  "name": "【全开源】晓醒·智能唤醒灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "37bafa882aa04dc398de5e79bef64c21",
+  "name": "MoH618 我把 AI Agent 装进了一个 3 英寸盒子",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bb7e60184df7473b8565808df0b7fea6",
+  "name": "GEM多功能测量工具-功率计-PPS可调-TOF-高温计-转速计",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0a81fb0d2f5b46efbe736eb87490deb0",
+  "name": "【训练营】基于Hi3861—OpenHarmony Puppy",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "31a9a46976d849b7819c4b90df950c49",
+  "name": "SY8368QNC大功率电源板",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "00340c84e7004f99af92d8973199aacd",
+  "name": "大功率触控桌充",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "2df7434b993d4fb984ec1b3a3d7c64dc",
+  "name": "【活动获奖作品】MP9928-ESP32C3 降压型便携数控电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "dac491ad80324bc1a5416e0211d3af89",
+  "name": "300W大功率宿舍UPS电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ec6c0b4a2be14477bb78948ccaeaca8b",
+  "name": "C210电烙铁【便携式电池供电】",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "426211b4fc0042bd874eb1eb2424bc0a",
+  "name": "RM2022超级电容工程-开源工程",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4ba6499a87a24ce9989d8310eee2ac58",
+  "name": "绿荫搭子",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ac62a834964144f9b63aa0e00b03d21d",
+  "name": "1.8W LED球泡灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ac6e80971e074395b8a80bd35a0d9c5e",
+  "name": "Mini-ITX电脑供电系统",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "140728d55f924d98859e1b24a5dea1b4",
+  "name": "桌面暴力净化冷却风扇2.0 升级版",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "e9a7173ec55e4824a6751b910fa800ef",
+  "name": "Power_Mini_V3",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "f68833d0a63d485cb5cd8af4d365c36b",
+  "name": "mini宝荣口大功率补光灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6c553ae5067e44bfa0cc08eac832fafb",
+  "name": "6路带显示屏USB2.0集线器（FE2.1）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4b78317be581405e84c44c0e327ae7bc",
+  "name": "基于ESP32-S3的CRPS服务器电源智能取电板",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d1b3a600f609415a9ebcaf6adadd1088",
+  "name": "无线高压直流功率计",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "430e572ad2c34030a11bbb37c303243f",
+  "name": "大功率USB集线器",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "977b637a85fa44fbb5d4214373576a04",
+  "name": "[PD协议 | 高颜值]mini加热台",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "10f36e0612d04a29854a7b9fc7f4aac8",
+  "name": "智能体重秤",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "52030ce925bb4be7b0448d989e0998d8",
+  "name": "260W多口快充桌面电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b9216d98d74a46ef923cd00401434af5",
+  "name": "PowerPico：便携uA级电流功耗计，可调PD诱骗电源！",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "41e31934066d4477a5768de2d11dfef5",
+  "name": "USB3.0 PDHUB，Type-C 100W反向快充",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6ea29d2dd0bf43ada49ed09b00e6940d",
+  "name": "Type-C SSD硬盘盒",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "dff8db20c1ec4e4c94a0117b038f4699",
+  "name": "SW3538彩屏桌面充电站",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "3cc9490340b049ed82e5d3d139b1ecc2",
+  "name": "[低功耗 | 可充电] ESP8266无线开关",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b46b98864cb24bf6aad37308fca30c19",
+  "name": "多协议桌面充电站3.0",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "47b929002a8f422b9c3bbad7ddae4bb6",
+  "name": "超迷你版！！USB HUB！",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0331cb2f845042d28fa8e8ef545a9793",
+  "name": "神之眼S3“Pro”版",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "48fede8d925a457180af9a170acb10c0",
+  "name": "Type-c超声波切割刀",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "91cb11534c0a43959c094add51409aed",
+  "name": "磁带随身听（带杜比降噪、自动倒带、调试教程）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "15d7c49fdb8d48128b88c66e74049670",
+  "name": "TYPE-C转HDMI+USB3.1+PD",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0329db199c2c46bea2eb7a7533197cdc",
+  "name": "TypeC转DP1.4+USB3.2 Gen1",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d6aec5c814904d2ca03e9435f502d2f1",
+  "name": "SATA 6Gb/s 转 USB3.1 Gen1-JMS578",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1a0fa7400f994349a7fa50ce2f7ed87d",
+  "name": "TypeC转HDMI视频输出模块",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "9ecd92c39b6a49c4859bf248742c8aa7",
+  "name": "基于ASM1153E的TYPEC接口的MSATA硬盘盒子",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1f988b9e4d1c428cbd79f2b0e9e01e91",
+  "name": "立创DAPLINK调试工具",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "235b7807908d40cf8ded31432cec14a7",
+  "name": "高速USB3.0共享器 四进四出选择 HUB+切换器",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "f24ab5ae594a4e6abb6482158aa1031e",
+  "name": "【开源】立创器件收纳盒,纯PCB版本",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4968f7ef5c004545b4e2ac95bb517670",
+  "name": "带MUX可正反插的TYPE-C转HDMI+USB3+PD+VGA",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ede4868e553d4574beb5dda4dd76902b",
+  "name": "柔性灯丝氛围灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "61f073c2ff33487e9f7f71093c899bee",
+  "name": "便携内阻仪",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "3f4d737973e74c40a1c605224e30ea32",
+  "name": "多快充协议多发热芯兼容的诱骗器/焊笔一体化应用工具VoltPen",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "5e4ea497fba743e58fc077291885ac7f",
+  "name": "IoT桌面环境监测仪",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0e45cda14ac04d05b7c1cce7f96e6e88",
+  "name": "做一个很骚的工作台充电站,满足你一切插入的需要",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bbae0fb1e7764f7d909984ef46854d84",
+  "name": "Excam基于openmv的多功能机器视觉小相机",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "65658e4036034f449777218befe1933c",
+  "name": "TypeC转DP视频输出模块",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "8dd2397d8e7b4b0d990c6e2fe0e51087",
+  "name": "可乐充电宝4.0(带无线充)",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "35b6f28a4ff2450c88efa249d41f8bc5",
+  "name": "【软翼灵蝶】FPC软板蝴蝶",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "85d13e77844040428dcec1bbec6193a7",
+  "name": "【开源】DIY内置300W全协议手机电脑桌面超级充电站",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0cc0abea526341759aa16696d96b726c",
+  "name": "【基于Air001的智能彩灯钥匙扣】",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "8d1b5e20d12a4d22bd2db8ed32515933",
+  "name": "[初中毕设]电磁炮",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "dcc71f14e060473ba3da6b406d37fdc5",
+  "name": "泰拉瑞亚瓶装水-电子音乐磁流体-模拟火焰",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b3e476a66b7f45afbfcc6ee0a179c6b1",
+  "name": "lyfPrinter热敏打印机",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1df1c558a05645d59455376589a488b8",
+  "name": "IPD100-手持数字电桥（LCR）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c33c760133444b1b9c7af087f4b559cf",
+  "name": "低成本迷你放电负载",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "f25720c675724c9680342d124cfbf6e9",
+  "name": "Q302桌面多媒体HiFi主机+充电站",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "e4cb491dde1547b59ee2b449e70de2dd",
+  "name": "【很新但很旧】如何用最古老的技术造一台现代手机？",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4de9b6adaefe476694e972dda4c87420",
+  "name": "超级桌面充电站",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bd3b711aa27c4835944df2796658a1fa",
+  "name": "#第七届立创电赛#N32G430电流表及快充采样",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c02b167f8ff54d42ac3fec994f5e81eb",
+  "name": "车载无线充气泵移动电源",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "512e9fbd6811416e81f1a60fe99fe24e",
+  "name": "大功率超级快速桌面充电站",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "a832b7eaca4640e687972cd6a26866e0",
+  "name": "手持式激光测量仪项目",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "40655eac893d49e4b27bb80d99501792",
+  "name": "感应&触摸开关小夜灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "dc5687f9c7964fdfb3d9aafeb099ba25",
+  "name": "ESP32-Typec电流表（PPS诱骗器&监听器）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6b1dcf3fc45840079311166bbdba394e",
+  "name": "空气质量检测器与空气净化扩展部分",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "cef83b3e9bed423bbed8f2925aae0416",
+  "name": "无线充电反重力悬浮台灯",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "15a975ed52034aadb852ec4e032236c3",
+  "name": "AM29便携编程器",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "15be4a7c98bc4213a91daded58553ee8",
+  "name": "FOC触感反馈智能旋钮",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d83f52970f5c4d3eb10537b982875563",
+  "name": "【星火计划】MOONPILOT H743 飞控&电调 套装",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "7f7565ef11504863938c0de79622dd54",
+  "name": "Super Dial 电机旋钮屏—esp32s3—v2",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b6b8d4020c49444a992d85ecc674de4f",
+  "name": "Mini FOC无刷平衡车 V2.0版本",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "f1dd5ccbb8644b32931c332bad85d992",
+  "name": "32位四合一电调MK1.1",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "f7f0db26695c43bbbd71908ca7689ac8",
+  "name": "旺财-仿生四足机器狗",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "0e57bb30c129448999285c39ac6d4df2",
+  "name": "一个可 AI 控制的桌面机器人，智能旋钮的变换形态",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "fe53787deb4540fb846fd8d02ea70712",
+  "name": "[米家 | ESP8266]窗帘电机",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ae6f6bd76bda407ba24c09173a5398d4",
+  "name": "基于FOC控制的双电机力矩反馈控制系统",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "989de44140a24871950635fa8e414e82",
+  "name": "【开源】Reborn Wing机械蝴蝶",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6eb508d58ac24a6bb36ee217c3c9d0b1",
+  "name": "单体翻页时钟",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "bef7b7e17d1949dcba9ab1b967054271",
+  "name": "gsm-fm桌面收音机",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "3e7961f29248425abed99c71705bfa4f",
+  "name": "【CW32】KODO-ESC无刷电机控制器",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "4062105baf3c4dbd9b9e164d4253cbc3",
+  "name": "2025年TI杯作品E题-简易自行瞄准装置",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "e96f51f899084c3b9b0bcb399b7a80c2",
+  "name": "RP2040六轴3D打印机控制板",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c20a56183fbd49ffbb9028fc3c41d411",
+  "name": "史无前例的 FOC 自动回卷 焊锡架",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b5f03923e6f943c49fe4f71b80b99cf6",
+  "name": "ESP-VoCat 喵伴旋转底座",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "ff34151097f4478694ccd06e963b33a5",
+  "name": "集成Windows Hello指纹、DIAL、HUB的桌面工具",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "892260243d1f4ce4ba10ed45399faf99",
+  "name": "FOC力反馈方向盘手柄，带挡杆",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "cd16a0b3bcd747bf899908a7a0f8b84a",
+  "name": "太阳能追光系统",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "b14e17d226e04812add8d5634daafbc3",
+  "name": "流浪地球 球形方向盘",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "708d039065744c90a44150f967b4a7e1",
+  "name": "EDA-SuperBear机器熊",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "6af4e03fc80345f59688746fef76ee87",
+  "name": "微型滚轮电子尺",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "90ff271cead143a3af59a6d3de74ed40",
+  "name": "基于SC1088的迷你卡片式电调谐调频收音机（线条小狗）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "33fc9f01a21e45c088cfcccf39b164ad",
+  "name": "电子摩天轮",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "1e3f108aa121406f9b9430e13dafe315",
+  "name": "【CW32】无刷电机在广告显示中的应用",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "da55d50b394b4553bbcb799dc27a7e63",
+  "name": "智能手表OV-Watch",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "672fa5e1b430434caa0d6d25f363bfd1",
+  "name": "基于BK4802的迷你对讲机：灵犀LXB",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "2d032653f6de483abafe7e41eef34042",
+  "name": "立创蓝牙模组的插件版小智AI机器人",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "284af153477e46888bb935d52c33a804",
+  "name": "【RA】农田环境数据无线采集灌溉自律系统（基于瑞萨MCU）",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "86231b3494334f7a9e72423da3c2b284",
+  "name": "AirLink｜无线 USB 共享终端",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c41252b135a043d6b0d4069542c4939b",
+  "name": "小米米家8键蓝牙无线开关-V2",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "7e33b3d823c843ea892ce166af009ef0",
+  "name": "ESP32 WiFi/蓝牙网关 ESP32 GetWay",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "c7a9927dceba4ab09de0ec629ee3b037",
+  "name": "收音机和对讲机-立创小白缝合怪。",
+  "kind": "专业版"
+ },
+ {
+  "uuid": "d0a8cd0e479b46fc8684b6cc4e750457",
+  "name": "无线WIFI转有线路由",
+  "kind": "专业版"
+ }
+]

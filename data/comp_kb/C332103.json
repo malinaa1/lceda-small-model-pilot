@@ -1,0 +1,76 @@
+{
+  "lcsc": "C332103",
+  "name": "2N7002",
+  "category": "NMOS",
+  "package": "SOT-23",
+  "footprint": "SOT-23",
+  "manufacturer": "通用 2N7002",
+  "value": "2N7002",
+  "description": "N 沟道小信号 MOSFET 2N7002，SOT-23，耐压 60V，Vgs(th) 典型约 2.1V（最大 3V），适用于 3.3V 驱动小负载开关和 I2C 双向电平转换。",
+  "pins": {
+    "1": {
+      "name": "G",
+      "role": "gate",
+      "note": "栅极（静电敏感，开关驱动建议串 100Ω~1k 电阻或按电路需求直连）"
+    },
+    "2": {
+      "name": "S",
+      "role": "source",
+      "note": "源极"
+    },
+    "3": {
+      "name": "D",
+      "role": "drain",
+      "note": "漏极"
+    }
+  },
+  "electrical": {
+    "vds_max_v": 60,
+    "vgs_th_typ_v": 2.1,
+    "id_max_ma": 115
+  },
+  "typical_application": "I2C 双向电平转换（NXP AN10441）：Q1 G 接低压电源 LV(3.3V)、S 接低压数据线 SDA_LV、D 接高压数据线 SDA_HV；SDA_LV 用 10k 上拉到 LV(3.3V)，SDA_HV 用 10k 上拉到 HV(5V)；SCL 用同样电路的 Q2。",
+  "external_components": [
+    {
+      "role": "I2C 低压侧上拉电阻",
+      "value": "10kΩ",
+      "note": "分别接在 SDA_LV、SCL_LV 与 3.3V 之间"
+    },
+    {
+      "role": "I2C 高压侧上拉电阻",
+      "value": "10kΩ",
+      "note": "分别接在 SDA_HV、SCL_HV 与 5V 之间"
+    }
+  ],
+  "design_rules": [
+    "2N7002 用于 I2C 电平转换时：栅极 G 接低压侧电源（如 3.3V），源极 S 朝低压总线，漏极 D 朝高压总线。",
+    "高低压两侧总线必须各自加上拉电阻到各自电源轨（10k 常用，速率高可降到 4.7k/2.2k），否则开漏总线无法拉高。",
+    "I2C 电平转换原理依赖体二极管与 Vgs 导通：双向电平转换的体二极管方向为 S→D（2N7002 体二极管阳极在 S）。",
+    "作小信号低边开关时 Vgs(th) 上限 3V，3.3V GPIO 直驱导通电阻偏大，大电流负载优先选逻辑电平 MOSFET（如 AO3400A）。"
+  ],
+  "common_mistakes": [
+    "I2C 电平转换把 G 接到 5V 高压侧，导致低压 3.3V 侧总线也被拉到 5V 烧坏 3.3V MCU",
+    "高低压两侧漏掉上拉电阻，总线一直是低电平无法通信",
+    "把源极 S 与漏极 D 对调导致体二极管常导通，电平无法隔离"
+  ],
+  "sources": [
+    "NXP AN10441 Level shifting techniques",
+    "立创 C332103 2N7002-SOT23"
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      0,
+      -20
+    ],
+    "3": [
+      0,
+      20
+    ]
+  }
+}

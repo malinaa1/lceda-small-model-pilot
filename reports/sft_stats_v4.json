@@ -1,0 +1,25 @@
+{
+  "total": 42804,
+  "max_len": 1280,
+  "by_kind": {
+    "board_profile": 505,
+    "layer_length": 1166,
+    "net_pins": 16856,
+    "comp_item": 24277
+  },
+  "over_max_len": {
+    "net_pins": 21
+  },
+  "p50_tokens": {
+    "board_profile": 212,
+    "layer_length": 56,
+    "net_pins": 72,
+    "comp_item": 90
+  },
+  "max_tokens": {
+    "board_profile": 236,
+    "layer_length": 68,
+    "net_pins": 7327,
+    "comp_item": 132
+  }
+}

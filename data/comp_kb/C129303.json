@@ -1,0 +1,60 @@
+{
+  "lcsc": "C129303",
+  "name": "22uF 25V 0805 MLCC 电容",
+  "category": "电容",
+  "package": "0805",
+  "footprint": "0805",
+  "manufacturer": "FH(风华)",
+  "value": "22uF",
+  "description": "22uF ±20% 25V X5R 陶瓷电容（0805X226M250NT），可作电源输入/输出储能滤波。",
+  "template_values": [
+    "22uF"
+  ],
+  "template_kinds": [
+    "电容"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {
+    "c": "22uF",
+    "v": "25V",
+    "dielectric": "X5R"
+  },
+  "typical_application": [
+    "MT2492 等 DC-DC 降压输入 C1 或输出 C2（低 ESR 陶瓷电容）。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "选择电容额定电压应高于最高工作电压（含余量），12V 输入选 25V 耐压。"
+  ],
+  "common_mistakes": [
+    "用高压电解大电容替代陶瓷低 ESR 电容或耐压不足导致击穿"
+  ],
+  "sources": [
+    {
+      "title": "立创商城 C129303 商品页",
+      "url": "https://item.szlcsc.com/140589.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -15,
+      0
+    ],
+    "2": [
+      15,
+      0
+    ]
+  }
+}

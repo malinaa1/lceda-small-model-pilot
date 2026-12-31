@@ -1,0 +1,68 @@
+{
+  "lcsc": "C129869",
+  "name": "1N4148W",
+  "category": "开关二极管",
+  "manufacturer": "蓝箭/晶导/丽风",
+  "description": "SOD-123 小信号开关二极管，反向恢复快；Vr 75V，If 150mA。",
+  "footprint": "SOD-123",
+  "template_values": [
+    "1N4148W"
+  ],
+  "template_kinds": [
+    "开关二极管"
+  ],
+  "used_in_templates": [
+    "diode_or_gate",
+    "module_full_33_adc_led",
+    "reverse_polarity_clamp"
+  ],
+  "pin_geometry": {
+    "1": [
+      -25,
+      0
+    ],
+    "2": [
+      25,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "CATHODE",
+      "role": "cathode",
+      "note": "阴极（二极管色环/竖线端）"
+    },
+    "2": {
+      "name": "ANODE",
+      "role": "anode",
+      "note": "阳极"
+    }
+  },
+  "electrical": {
+    "vf": "约 1.0V @ 10mA",
+    "vr": "75V",
+    "if": "150mA",
+    "trr": "约 8ns"
+  },
+  "typical_application": [
+    "正向导通方向：ANODE(pin2) → CATHODE(pin1)。",
+    "反接钳位：阴极接被保护正电源/节点，阳极接 GND/PGND（反接或负瞬态时导通钳位）。",
+    "串联防反：ANODE(pin2) 接输入，CATHODE(pin1) 接后级。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "注意立创库 1N4148W 的 pin1 是阴极，不要按 pin1=阳极 接反。",
+    "仅适合小信号/钳位，不能当大电流电源防反二极管。"
+  ],
+  "common_mistakes": [
+    "引脚方向接反导致串联不通或反接钳位失效"
+  ],
+  "sources": [
+    {
+      "title": "蓝箭 1N4148W Datasheet（PIN1: Cathode, PIN2: Anode）",
+      "url": "https://www.fsbrec.com/pdf/1N4148W.pdf"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

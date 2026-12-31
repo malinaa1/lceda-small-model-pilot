@@ -1,0 +1,149 @@
+[
+  {
+    "template": "breath555_typec_liion",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "cascade_ldo_5v_33_25",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "dcdc_buck_mt2492_3v3",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "diode_or_gate",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "dual_channel_adc_front",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "dual_led_555_pot",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "dual_led_state_delay",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "i2c_level_shifter_2n7002",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "ldo_with_enable_softstart",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "liion_charger_3v3_guard",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "lm393_low_batt_alarm",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "module_full_33_adc_led",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "npn_lowside_driver_5v",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "opamp_lm358_noninv_gain2",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "pmos_reverse_protection",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "resistor_divider_rc",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "reverse_polarity_clamp",
+    "placeable": true,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warn",
+        "code": "LEGACY_BENCH",
+        "message": "该模板源自 L2_07 语义/连通性基准，并非按 1N4148W 极性（pin1=K,pin2=A）设计的真实反接保护；勿当电气参考",
+        "refs": [
+          "template"
+        ]
+      }
+    ]
+  },
+  {
+    "template": "single_ldo_with_indicator",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "three_tap_divider",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "tl431_vref_2v5",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "two_stage_rc_lowpass",
+    "placeable": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "typec_16p_cc_5v_sink",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "template": "usb_uart_ch340c_5v",
+    "placeable": false,
+    "errors": [],
+    "warnings": []
+  }
+]

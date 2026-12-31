@@ -263,13 +263,17 @@
   },
   {
     "name": "read_schematic_netlist",
-    "description": "读取当前原理图的 JLCEDA 网表。",
+    "description": "读取当前原理图的 JLCEDA 网表。 AGENT 闭环建议传 compact=true 只看网络归脚。",
     "input_schema": {
       "type": "object",
       "properties": {
         "type": {
           "type": "string",
           "description": "默认 JLCEDA"
+        },
+        "compact": {
+          "type": "boolean",
+          "description": "true 时只返回 {netCount, nets: {网络名:[器件.脚号,...]}}，省上下文；默认 false 返回完整网表"
         }
       }
     }
@@ -874,6 +878,46 @@
         "designator",
         "pin",
         "net_name"
+      ]
+    }
+  },
+  {
+    "name": "search_component",
+    "description": "查询本地离线器件知识库：按料号/型号/品类关键词找器件卡片（含引脚、典型应用、推荐外围、设计规则、来源）。不联网。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "料号(如 C5205141)或关键词(如 AMS1117、LDO、指示灯)"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "返回条数，默认5"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "get_component_spec",
+    "description": "读取本地器件知识库中某料号的手册精简卡（默认返回引脚名、推荐外围参数、设计规则/常见错误；加 full=true 返回完整卡片）。lcsc 也可填 family:ldo / family:resistor 取通用规则。不联网。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lcsc": {
+          "type": "string",
+          "description": "立创料号或 family:<topic>"
+        },
+        "full": {
+          "type": "boolean",
+          "description": "true 返回完整卡片（较长），默认 false 返回精简卡"
+        }
+      },
+      "required": [
+        "lcsc"
       ]
     }
   }

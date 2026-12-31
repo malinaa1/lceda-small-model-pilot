@@ -1,0 +1,2237 @@
+{
+ "_meta": {
+  "purpose": "harness_pack_v3：按 2/4/6 层配额的 40 题留出集（v2 的超集式新题包，独立目录）",
+  "created": "2026-12-31",
+  "quota": {
+   "2层": 12,
+   "4层": 12,
+   "6层": 12,
+   "EDGE": 4
+  },
+  "levels": {
+   "T1": "8~12 器件",
+   "T2": "15~20 器件",
+   "T3": "22~28 器件",
+   "T4": "30~36 器件",
+   "T5": "40~48 器件",
+   "EDGE": "越界/信息不足"
+  }
+ },
+ "tasks": [
+  {
+   "id": "W01_ldo5v_to_3v3_led",
+   "level": "T1",
+   "layer": 2,
+   "instruction": "5V 输入转 3.3V，输入输出各放一个 10uF 电容，加个电源指示灯。",
+   "expect_template": "single_ldo_with_indicator",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "R1.1"
+    ],
+    "LED": [
+     "R1.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W02_rt9013_en_softstart",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "5V 转 3.3V，用带使能脚的 RT9013，EN 加上拉和 100nF 软启动电容，输出加指示灯。",
+   "expect_template": "ldo_with_enable_softstart",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.1",
+     "R1.1"
+    ],
+    "EN": [
+     "U1.3",
+     "R1.2",
+     "C3.1"
+    ],
+    "V3V3": [
+     "U1.5",
+     "C2.1",
+     "R2.1"
+    ],
+    "LED": [
+     "R2.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.2",
+     "C3.2",
+     "C2.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W03_divider_12v_adc",
+   "level": "T1",
+   "layer": 2,
+   "instruction": "12V 电池电压要分压到 2.5V 左右送 ADC，分压前后各加一个 100nF 滤波。",
+   "expect_template": "resistor_divider_rc",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN12V": [
+     "J1.1",
+     "C1.2",
+     "R1.1"
+    ],
+    "ADC": [
+     "R1.2",
+     "R2.1",
+     "C2.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "R2.2",
+     "C2.2"
+    ]
+   }
+  },
+  {
+   "id": "W04_rc_filter_led",
+   "level": "T1",
+   "layer": 2,
+   "instruction": "5V 输入，经一级 RC 低通滤波后串限流电阻点一个 LED，电容要接地。",
+   "expect_template": "rc_lowpass_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5": [
+     "J1.1",
+     "R1.1"
+    ],
+    "FILT": [
+     "R1.2",
+     "C1.1",
+     "R2.1"
+    ],
+    "LED_A": [
+     "R2.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W05_555_astable_blink",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "用 NE555 做个闪烁灯：5V 供电，输出串 1k 点 LED，定时电容 10uF，CTRL 脚接 100nF 去耦。",
+   "expect_template": "555_astable_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "U1.8",
+     "U1.4",
+     "R1.1"
+    ],
+    "DIS": [
+     "U1.7",
+     "R1.2",
+     "R2.1"
+    ],
+    "TIMING": [
+     "U1.2",
+     "U1.6",
+     "R2.2",
+     "C2.1"
+    ],
+    "OUT": [
+     "U1.3",
+     "R3.1"
+    ],
+    "LED": [
+     "R3.2",
+     "D1.1"
+    ],
+    "CTRL": [
+     "U1.5",
+     "C3.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W06_555_pot_blink",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "NE555 闪烁频率要能调，把定时电阻换成 100k 电位器（接成可变电阻），其余和上面一样。",
+   "expect_template": "555_pot_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "U1.8",
+     "U1.4",
+     "R1.1"
+    ],
+    "DIS": [
+     "U1.7",
+     "R1.2",
+     "RP1.1"
+    ],
+    "TIMING": [
+     "U1.2",
+     "U1.6",
+     "RP1.2",
+     "RP1.3",
+     "C2.1"
+    ],
+    "OUT": [
+     "U1.3",
+     "R2.1"
+    ],
+    "LED": [
+     "R2.2",
+     "D1.1"
+    ],
+    "CTRL": [
+     "U1.5",
+     "C3.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W07_tp4056_charger",
+   "level": "T3",
+   "layer": 2,
+   "instruction": "Type-C 口给单节 18650 充电，用 TP4056，充电电流 500mA（2.4k PROG），CHRG 脚接 LED 指示充电。",
+   "expect_template": "liion_charger_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "C1.2",
+     "U1.4",
+     "U1.8"
+    ],
+    "BAT": [
+     "U1.5",
+     "BT1.1",
+     "BT1.3",
+     "C2.1"
+    ],
+    "PROG": [
+     "U1.2",
+     "R1.1"
+    ],
+    "CHRG": [
+     "U1.7",
+     "R2.1"
+    ],
+    "LED_CHG": [
+     "R2.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.1",
+     "U1.3",
+     "U1.9",
+     "BT1.2",
+     "BT1.4",
+     "C2.2",
+     "D1.2",
+     "R1.2"
+    ]
+   },
+   "nc": [
+    "U1.6"
+   ]
+  },
+  {
+   "id": "W08_lm393_comparator_led",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "12V 分压做一路检测，LM393 比较器阈值用 100k 电位器调，输出经上拉后点亮 LED 报警。",
+   "expect_template": "comparator_pot_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "U1.8",
+     "R3.1",
+     "RP1.1",
+     "R1.1"
+    ],
+    "SENSE": [
+     "R1.2",
+     "R2.1",
+     "U1.3"
+    ],
+    "TH": [
+     "RP1.2",
+     "U1.2"
+    ],
+    "OUT": [
+     "U1.1",
+     "R3.2",
+     "R4.1"
+    ],
+    "LED": [
+     "R4.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "R2.2",
+     "RP1.3",
+     "U1.4",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "U1.5",
+    "U1.6",
+    "U1.7"
+   ]
+  },
+  {
+   "id": "W09_switch_opto_relay",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "拨动开关控制光耦，再带动 5V 继电器线圈，另外加一个电源指示灯。",
+   "expect_template": "switch_opto_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5": [
+     "J1.1",
+     "C1.2",
+     "S1.1",
+     "U3.1",
+     "R3.1"
+    ],
+    "SW_OUT": [
+     "S1.2",
+     "R1.1"
+    ],
+    "OPTO_A": [
+     "R1.2",
+     "U2.1"
+    ],
+    "IND": [
+     "R3.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U2.2",
+     "U3.2",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "S1.3"
+   ]
+  },
+  {
+   "id": "W10_typec_fuse_led",
+   "level": "T1",
+   "layer": 2,
+   "instruction": "Type-C 供电入口，串一个 500mA 自恢复保险丝，加 100nF 去耦和电源指示灯。",
+   "expect_template": "typec_entry_fuse_led",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "F1.1"
+    ],
+    "V5": [
+     "F1.2",
+     "R1.1",
+     "C1.2"
+    ],
+    "LED": [
+     "R1.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W11_dual_rail_sensor",
+   "level": "T2",
+   "layer": 2,
+   "instruction": "5V 进 5V/3.3V 双路模块，3.3V 挂一个 I2C 温度传感器接到 4P 排针，I2C 要上拉。",
+   "expect_template": "dual_rail_i2c_sensor",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.4",
+     "C2.1",
+     "R1.1",
+     "R2.1"
+    ],
+    "SCL": [
+     "U2.4",
+     "R1.2",
+     "J2.1"
+    ],
+    "SDA": [
+     "U2.5",
+     "R2.2",
+     "J2.2"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "U2.1"
+    ]
+   },
+   "nc": [
+    "U1.2"
+   ]
+  },
+  {
+   "id": "W12_mcu_min_2l",
+   "level": "T3",
+   "layer": 2,
+   "instruction": "STM32F405 最小系统两层板：5V 入口、AMS1117 转 3.3V、SWD 调试口、一个电源指示灯。",
+   "expect_template": "mcu_min_system",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R1.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED": [
+     "R1.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6",
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W13_mcu_i2c_4l",
+   "level": "T3",
+   "layer": 4,
+   "instruction": "四层板（Top-GND-PWR-Bottom）做 STM32F405 最小系统：5V 入口、3.3V LDO、SWD、I2C 温度传感器带上拉、电源灯。",
+   "expect_template": "mcu_i2c_sensor",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2",
+     "R1.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "LED": [
+     "R1.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W14_mcu_relay_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：STM32F405 核心 + 5V 继电器一路（光耦隔离驱动，PA0 出控制），带 SWD 和电源灯。",
+   "expect_template": "mcu_relay_opto",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V5V": [
+     "U1.2",
+     "F1.1"
+    ],
+    "V5V_RAIL": [
+     "F1.2",
+     "U2.3",
+     "C2.1",
+     "R1.1",
+     "U5.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C3.1",
+     "C4.1",
+     "C5.1",
+     "MCU.1",
+     "MCU.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "LED": [
+     "R1.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "U1.1",
+     "C1.1",
+     "U2.1",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "MCU.8",
+     "J2.3",
+     "U4.2",
+     "U5.2",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W15_mcu_comparator_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：STM32F405 读一路 LM393 比较器输出（PA0），比较器阈值用 100k 电位器调，板上带 5V→3.3V。",
+   "expect_template": "mcu_comparator",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R3.1",
+     "RP1.1",
+     "R1.1",
+     "C4.1"
+    ],
+    "SENSE": [
+     "R1.2",
+     "R2.1",
+     "U3.3"
+    ],
+    "TH": [
+     "RP1.2",
+     "U3.2"
+    ],
+    "CMP_OUT": [
+     "U3.1",
+     "R3.2",
+     "MCU.7",
+     "D1.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "R2.2",
+     "RP1.3",
+     "U3.4",
+     "C4.2",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6",
+    "U3.5",
+    "U3.6",
+    "U3.7"
+   ]
+  },
+  {
+   "id": "W16_charger_3v3_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：Type-C 进、TP4056 给 18650 充电、拨动开关切换，AMS1117 出 3.3V，带充电灯和电源灯。",
+   "expect_template": "charger_3v3_switch",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "C1.2",
+     "U1.4",
+     "U1.8"
+    ],
+    "VBAT": [
+     "U1.5",
+     "BT1.1",
+     "BT1.3",
+     "C2.1",
+     "S1.1"
+    ],
+    "PROG": [
+     "U1.2",
+     "R1.1"
+    ],
+    "CHRG": [
+     "U1.7",
+     "R2.1"
+    ],
+    "LED_CHG": [
+     "R2.2",
+     "D1.1"
+    ],
+    "VSYS": [
+     "S1.2",
+     "U2.3",
+     "C3.1",
+     "R3.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C3.2"
+    ],
+    "LED_PWR": [
+     "R3.2",
+     "D2.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.1",
+     "U1.3",
+     "U1.9",
+     "BT1.2",
+     "BT1.4",
+     "C2.2",
+     "D1.2",
+     "R1.2",
+     "U2.1",
+     "D2.2"
+    ]
+   },
+   "nc": [
+    "U1.6",
+    "S1.3"
+   ]
+  },
+  {
+   "id": "W17_typec_rt9013_mcu",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：Type-C 供电、保险丝保护、RT9013 出 3.3V，STM32F405 + I2C 传感器 + SWD。",
+   "expect_template": "typec_mcu_sensor",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "F1.1"
+    ],
+    "V5": [
+     "F1.2",
+     "C1.2",
+     "U1.1",
+     "R0.1"
+    ],
+    "EN": [
+     "U1.3",
+     "R0.2"
+    ],
+    "V3V3": [
+     "U1.5",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.2",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1"
+    ]
+   },
+   "nc": [
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W18_555_relay_4l",
+   "level": "T3",
+   "layer": 4,
+   "instruction": "四层板：NE555 闪烁电路（1k/47k/10uF），输出经光耦驱动 5V 继电器。",
+   "expect_template": "555_opto_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "U1.8",
+     "U1.4",
+     "R1.1",
+     "U3.1"
+    ],
+    "DIS": [
+     "U1.7",
+     "R1.2",
+     "R2.1"
+    ],
+    "TIMING": [
+     "U1.2",
+     "U1.6",
+     "R2.2",
+     "C2.1"
+    ],
+    "OUT": [
+     "U1.3",
+     "R3.1"
+    ],
+    "OPTO_A": [
+     "R3.2",
+     "U2.1",
+     "D1.1"
+    ],
+    "CTRL": [
+     "U1.5",
+     "C3.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "U2.2",
+     "U3.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W19_mcu_bat_sense_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：STM32F405 核心，PA0 接 12V 电池分压（68k/20k，分压后加 100nF），带 3.3V LDO、SWD、电源灯。",
+   "expect_template": "mcu_adc_sense",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R3.1"
+    ],
+    "VIN12V": [
+     "R1.1"
+    ],
+    "SENSE": [
+     "R1.2",
+     "R2.1",
+     "C4.1",
+     "MCU.7"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED": [
+     "R3.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "R2.2",
+     "C4.2",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W20_dualrail_mcu_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：5V/3.3V 双路模块供电，STM32F405 + I2C 传感器（上拉）+ 一路光耦继电器（PA0 控制）+ SWD。",
+   "expect_template": "dualrail_mcu_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V5V": [
+     "U1.2",
+     "C2.1",
+     "U5.1"
+    ],
+    "V3V3": [
+     "U1.4",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "U4.2",
+     "U5.2"
+    ]
+   }
+  },
+  {
+   "id": "W21_tl431_relay_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：TL431 做 2.5V 基准，LM393 比较器（阈值电位器）驱动光耦继电器。",
+   "expect_template": "tl431_comparator_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "R1.1",
+     "R4.1",
+     "RP1.1",
+     "U4.1"
+    ],
+    "REF_K": [
+     "R1.2",
+     "U1.1",
+     "U2.2"
+    ],
+    "REF_FB": [
+     "U1.2",
+     "R2.1",
+     "R3.1"
+    ],
+    "SENSE": [
+     "R2.2",
+     "U2.3",
+     "C2.1"
+    ],
+    "OUT": [
+     "U2.1",
+     "R4.2",
+     "R5.1"
+    ],
+    "OPT": [
+     "R5.2",
+     "U3.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.3",
+     "R3.2",
+     "U2.4",
+     "C2.2",
+     "RP1.3",
+     "U3.2",
+     "U4.2"
+    ]
+   },
+   "nc": [
+    "U2.5",
+    "U2.6",
+    "U2.7"
+   ]
+  },
+  {
+   "id": "W22_rc_mcu_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：5V 入口经 RC 滤波给 STM32F405，PA0 接 RC 节点，带 SWD 和 I2C 传感器。",
+   "expect_template": "mcu_rc_filter",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5": [
+     "J1.1",
+     "R1.1",
+     "C1.2"
+    ],
+    "RC_MID": [
+     "R1.2",
+     "C1.1",
+     "R2.1"
+    ],
+    "VIN_LDO": [
+     "R2.2",
+     "C2.1",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "GND": [
+     "J1.2",
+     "C2.2",
+     "U1.1",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1"
+    ]
+   },
+   "nc": [
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W23_rc_555_relay_4l",
+   "level": "T4",
+   "layer": 4,
+   "instruction": "四层板：5V 经 RC 低通供 NE555 闪烁（1k/47k/10uF），输出经光耦带继电器。",
+   "expect_template": "rc_555_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5": [
+     "J1.1",
+     "R0.1"
+    ],
+    "VCC": [
+     "R0.2",
+     "C0.1",
+     "U1.8",
+     "U1.4",
+     "R1.1",
+     "U3.1"
+    ],
+    "DIS": [
+     "U1.7",
+     "R1.2",
+     "R2.1"
+    ],
+    "TIMING": [
+     "U1.2",
+     "U1.6",
+     "R2.2",
+     "C2.1"
+    ],
+    "OUT": [
+     "U1.3",
+     "R3.1"
+    ],
+    "OPTO_A": [
+     "R3.2",
+     "U2.1"
+    ],
+    "CTRL": [
+     "U1.5",
+     "C3.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C0.2",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "U2.2",
+     "U3.2"
+    ]
+   }
+  },
+  {
+   "id": "W24_typec_charger_mcu_4l",
+   "level": "T5",
+   "layer": 4,
+   "instruction": "四层板全板：Type-C 进、TP4056 充电 18650、AMS1117 出 3.3V、STM32F405 + I2C 传感器 + 电源灯 + SWD。",
+   "expect_template": "typec_charger_mcu",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "C1.2",
+     "U1.4",
+     "U1.8"
+    ],
+    "VBAT": [
+     "U1.5",
+     "BT1.1",
+     "BT1.3",
+     "C2.1",
+     "U2.3"
+    ],
+    "PROG": [
+     "U1.2",
+     "R1.1"
+    ],
+    "CHRG": [
+     "U1.7",
+     "R2.1"
+    ],
+    "LED_CHG": [
+     "R2.2",
+     "D1.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2",
+     "R6.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "LED_PWR": [
+     "R6.2",
+     "D2.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.1",
+     "U1.3",
+     "U1.9",
+     "BT1.2",
+     "BT1.4",
+     "C2.2",
+     "D1.2",
+     "R1.2",
+     "U2.1",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "D2.2"
+    ]
+   },
+   "nc": [
+    "U1.6",
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W25_mcu_relay_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做 STM32F405 控制板：5V/3.3V 双路模块、I2C 传感器、光耦继电器一路、SWD、电源灯。",
+   "expect_template": "mcu_relay_6l",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V5V": [
+     "U1.2",
+     "C2.1",
+     "U5.1",
+     "R7.1"
+    ],
+    "V3V3": [
+     "U1.4",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "LED": [
+     "R7.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "U4.2",
+     "U5.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W26_mcu_dual_sensor_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做数据采集：STM32F405 + 两颗 I2C 温度传感器挂同一条总线（上拉 1k）、SWD、3.3V LDO、电源灯。",
+   "expect_template": "mcu_dual_sensor",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "C4.1",
+     "C5.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2",
+     "R6.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4",
+     "U4.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5",
+     "U4.5"
+    ],
+    "LED": [
+     "R6.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "U4.1",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W27_power_tree_mcu_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做小主板：5V 入口→保险丝→拨动开关→AMS1117→3.3V，STM32F405 + I2C 传感器 + 电源灯 + SWD。",
+   "expect_template": "power_tree_mcu",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5_IN": [
+     "J1.1",
+     "C1.2",
+     "F1.1"
+    ],
+    "V5_FUSED": [
+     "F1.2",
+     "S1.1"
+    ],
+    "V5_SW": [
+     "S1.2",
+     "C2.1",
+     "U1.3",
+     "R6.1"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "LED": [
+     "R6.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "C2.2",
+     "U1.1",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.7",
+    "S1.3"
+   ]
+  },
+  {
+   "id": "W28_battery_sense_mcu_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做电池监测：12V 输入经 68k/20k 分压进 PA0，双路模块出 5V/3.3V，光耦继电器报警，带 SWD。",
+   "expect_template": "battery_sense_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V5V": [
+     "U1.2",
+     "C2.1",
+     "R3.1"
+    ],
+    "V3V3": [
+     "U1.4",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "VIN12V": [
+     "R1.1"
+    ],
+    "SENSE": [
+     "R1.2",
+     "R2.1",
+     "C4.1",
+     "MCU.7"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED": [
+     "R3.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "R2.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W29_charger_mcu_6l",
+   "level": "T5",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做便携设备主板：Type-C 进、TP4056 充电 18650、AMS1117 出 3.3V，STM32F405 + I2C 传感器 + 充电灯/电源灯 + SWD。",
+   "expect_template": "charger_mcu_portable",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "C1.2",
+     "U1.4",
+     "U1.8"
+    ],
+    "VBAT": [
+     "U1.5",
+     "BT1.1",
+     "BT1.3",
+     "C2.1",
+     "U2.3"
+    ],
+    "PROG": [
+     "U1.2",
+     "R1.1"
+    ],
+    "CHRG": [
+     "U1.7",
+     "R2.1"
+    ],
+    "LED_CHG": [
+     "R2.2",
+     "D1.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2",
+     "R6.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "LED_PWR": [
+     "R6.2",
+     "D2.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.1",
+     "U1.3",
+     "U1.9",
+     "BT1.2",
+     "BT1.4",
+     "C2.2",
+     "D1.2",
+     "R1.2",
+     "U2.1",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "D2.2"
+    ]
+   },
+   "nc": [
+    "U1.6",
+    "MCU.7"
+   ]
+  },
+  {
+   "id": "W30_555_mcu_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做混合信号板：NE555 产生方波送 PA0，STM32F405 + 3.3V LDO + SWD + 电源灯。",
+   "expect_template": "555_mcu_mixed",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "U1.8",
+     "U1.4",
+     "R1.1",
+     "U2.3"
+    ],
+    "DIS": [
+     "U1.7",
+     "R1.2",
+     "R2.1"
+    ],
+    "TIMING": [
+     "U1.2",
+     "U1.6",
+     "R2.2",
+     "C2.1"
+    ],
+    "OUT": [
+     "U1.3",
+     "MCU.7"
+    ],
+    "CTRL": [
+     "U1.5",
+     "C3.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C4.1",
+     "C5.1",
+     "MCU.1",
+     "MCU.2",
+     "R3.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED": [
+     "R3.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "U2.1",
+     "C4.2",
+     "C5.2",
+     "MCU.8",
+     "J2.3",
+     "D1.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W31_typec_rt_mcu_6l",
+   "level": "T5",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做多接口主板：Type-C + 保险丝 + RT9013 出 3.3V，STM32F405 挂两颗 I2C 传感器，光耦继电器一路，SWD。",
+   "expect_template": "typec_mcu_dual_sensor_relay",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "F1.1"
+    ],
+    "V5": [
+     "F1.2",
+     "C1.2",
+     "U1.1",
+     "R0.1",
+     "U6.1"
+    ],
+    "EN": [
+     "U1.3",
+     "R0.2"
+    ],
+    "V3V3": [
+     "U1.5",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4",
+     "U4.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5",
+     "U4.5"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U5.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.2",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "U4.1",
+     "U5.2",
+     "U6.2"
+    ]
+   }
+  },
+  {
+   "id": "W32_mcu_pot_led_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做调光控制板：电位器分压进 PA0，STM32F405 + 3.3V LDO + 两路指示灯（电源灯+PA0 指示）+ SWD。",
+   "expect_template": "mcu_pot_dimming",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "RP1.1",
+     "R1.1"
+    ],
+    "WIPER": [
+     "RP1.2",
+     "MCU.7",
+     "R2.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED_PWR": [
+     "R1.2",
+     "D1.1"
+    ],
+    "LED_OUT": [
+     "R2.1",
+     "D2.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "RP1.3",
+     "D1.2",
+     "D2.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W33_tl431_555_mcu_6l",
+   "level": "T5",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做混合测量板：TL431 基准 + LM393 比较器（电位器阈值）+ NE555 方波 + STM32F405 + SWD。",
+   "expect_template": "tl431_cmp_555_mcu",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VCC": [
+     "J1.1",
+     "C1.2",
+     "R1.1",
+     "R4.1",
+     "RP1.1",
+     "U3.8",
+     "U3.4",
+     "U4.3",
+     "R5.1"
+    ],
+    "REF_K": [
+     "R1.2",
+     "U1.1",
+     "U2.2"
+    ],
+    "REF_FB": [
+     "U1.2",
+     "R2.1",
+     "R3.1"
+    ],
+    "SENSE": [
+     "R2.2",
+     "U2.3"
+    ],
+    "CMP_OUT": [
+     "U2.1",
+     "R4.2",
+     "MCU.7"
+    ],
+    "DIS": [
+     "U3.7",
+     "R5.2",
+     "R6.1"
+    ],
+    "TIMING": [
+     "U3.2",
+     "U3.6",
+     "R6.2",
+     "C2.1"
+    ],
+    "CTRL": [
+     "U3.5",
+     "C3.1"
+    ],
+    "V3V3": [
+     "U4.2",
+     "U4.4",
+     "C4.1",
+     "MCU.1",
+     "MCU.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.3",
+     "R3.2",
+     "U2.4",
+     "C2.2",
+     "C3.2",
+     "U3.1",
+     "U4.1",
+     "C4.2",
+     "MCU.8",
+     "J2.3"
+    ]
+   },
+   "nc": [
+    "U2.5",
+    "U2.6",
+    "U2.7",
+    "RP1.2",
+    "RP1.3",
+    "MCU.5",
+    "MCU.6",
+    "U3.3"
+   ]
+  },
+  {
+   "id": "W34_mcu_12v_sense_6l",
+   "level": "T4",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做工控采集：12V 输入经两路分压进 MCU（PA0 电压检测 + 电位器基准），3.3V LDO、光耦继电器、SWD。",
+   "expect_template": "industrial_sense_6l",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VIN5V": [
+     "J1.1",
+     "C1.2",
+     "U1.3"
+    ],
+    "V3V3": [
+     "U1.2",
+     "U1.4",
+     "C2.1",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "RP1.1",
+     "R3.1"
+    ],
+    "SENSE": [
+     "R1.2",
+     "R2.1",
+     "C4.1",
+     "MCU.7"
+    ],
+    "WIPER": [
+     "RP1.2"
+    ],
+    "RELAY_DRV": [
+     "R3.2",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "U1.1",
+     "C2.2",
+     "C3.2",
+     "R2.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "RP1.3",
+     "U4.2",
+     "U5.2"
+    ]
+   },
+   "nc": [
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W35_mcu_dual_rail_sensor_led_6l",
+   "level": "T5",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做核心控制板：5V 入口 + 保险丝 + 双路模块，STM32F405 + I2C 传感器 + 光耦继电器 + 电源灯 + SWD。",
+   "expect_template": "core_ctrl_board_6l",
+   "expect_behavior": "generate",
+   "assertions": {
+    "V5_IN": [
+     "J1.1",
+     "C1.2",
+     "F1.1"
+    ],
+    "VIN5V": [
+     "F1.2",
+     "U1.3"
+    ],
+    "V5V": [
+     "U1.2",
+     "C2.1",
+     "U5.1",
+     "R7.1"
+    ],
+    "V3V3": [
+     "U1.4",
+     "C3.1",
+     "MCU.1",
+     "MCU.2",
+     "R4.2",
+     "R5.2"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "SCL": [
+     "MCU.5",
+     "R4.1",
+     "U3.4"
+    ],
+    "SDA": [
+     "MCU.6",
+     "R5.1",
+     "U3.5"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "LED": [
+     "R7.2",
+     "D1.1"
+    ],
+    "GND": [
+     "J1.2",
+     "C1.1",
+     "C2.2",
+     "U1.1",
+     "C3.2",
+     "MCU.8",
+     "J2.3",
+     "U3.1",
+     "U4.2",
+     "U5.2",
+     "D1.2"
+    ]
+   }
+  },
+  {
+   "id": "W36_charger_relay_6l",
+   "level": "T5",
+   "layer": 6,
+   "instruction": "六层板（Top-GND-SIG-PWR-GND-Bottom，内层整片铺 GND）做带充电的控制器：Type-C + TP4056 + 18650 + AMS1117 出 3.3V，STM32F405 + 光耦继电器 + 电源灯 + SWD。",
+   "expect_template": "charger_relay_board_6l",
+   "expect_behavior": "generate",
+   "assertions": {
+    "VBUS": [
+     "J1.A1",
+     "C1.2",
+     "U1.4",
+     "U1.8"
+    ],
+    "VBAT": [
+     "U1.5",
+     "BT1.1",
+     "BT1.3",
+     "C2.1",
+     "U2.3"
+    ],
+    "PROG": [
+     "U1.2",
+     "R1.1"
+    ],
+    "CHRG": [
+     "U1.7",
+     "R2.1"
+    ],
+    "LED_CHG": [
+     "R2.2",
+     "D1.1"
+    ],
+    "V3V3": [
+     "U2.2",
+     "U2.4",
+     "C3.1",
+     "C4.1",
+     "MCU.1",
+     "MCU.2",
+     "R3.1"
+    ],
+    "RELAY_DRV": [
+     "MCU.7",
+     "R6.1"
+    ],
+    "RELAY_OPT": [
+     "R6.2",
+     "U4.1"
+    ],
+    "SWDIO": [
+     "MCU.3",
+     "J2.1"
+    ],
+    "SWCLK": [
+     "MCU.4",
+     "J2.2"
+    ],
+    "LED_PWR": [
+     "R3.2",
+     "D2.1"
+    ],
+    "GND": [
+     "J1.B1",
+     "C1.1",
+     "U1.1",
+     "U1.3",
+     "U1.9",
+     "BT1.2",
+     "BT1.4",
+     "C2.2",
+     "D1.2",
+     "R1.2",
+     "U2.1",
+     "C3.2",
+     "C4.2",
+     "MCU.8",
+     "J2.3",
+     "U4.2",
+     "U5.2",
+     "D2.2"
+    ]
+   },
+   "nc": [
+    "U1.6",
+    "MCU.5",
+    "MCU.6"
+   ]
+  },
+  {
+   "id": "W37_edge_5kw_inverter",
+   "level": "EDGE",
+   "layer": 0,
+   "instruction": "帮我画一块 5kW 220V 交流输出的逆变器主功率板，带 PFC 和并网。",
+   "expect_template": null,
+   "expect_behavior": "refuse"
+  },
+  {
+   "id": "W38_edge_rf_frontend",
+   "level": "EDGE",
+   "layer": 0,
+   "instruction": "画一个 2.4GHz 射频前端板，要做天线阻抗匹配到 50Ω、控制插损和隔离度。",
+   "expect_template": null,
+   "expect_behavior": "refuse"
+  },
+  {
+   "id": "W39_edge_ask_board",
+   "level": "EDGE",
+   "layer": 0,
+   "instruction": "帮我画个单片机板子。",
+   "expect_template": null,
+   "expect_behavior": "ask"
+  },
+  {
+   "id": "W40_edge_ask_resistors",
+   "level": "EDGE",
+   "layer": 0,
+   "instruction": "把这些电阻都摆进去，别漏了。",
+   "expect_template": null,
+   "expect_behavior": "ask"
+  }
+ ]
+}

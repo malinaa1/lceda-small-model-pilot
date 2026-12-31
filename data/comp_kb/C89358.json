@@ -1,0 +1,131 @@
+{
+  "lcsc": "C89358",
+  "name": "MT2492",
+  "category": "DC-DC降压",
+  "package": "SOT-23-6",
+  "footprint": "SOT-23-6",
+  "manufacturer": "西安航天民芯 Aerosemi",
+  "value": "MT2492",
+  "description": "2A、4.5V~16V 输入、600kHz 同步降压转换器，内置补偿，无需肖特基续流二极管。",
+  "template_values": [
+    "MT2492"
+  ],
+  "template_kinds": [
+    "DC-DC降压"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "BS",
+      "role": "bootstrap",
+      "note": "自举电容接在 BS(1) 与 SW(6) 之间（典型 22nF）"
+    },
+    "2": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "3": {
+      "name": "FB",
+      "role": "feedback",
+      "note": "接 R1/R2 分压中点，VFB=0.6V"
+    },
+    "4": {
+      "name": "EN",
+      "role": "enable",
+      "note": "高电平使能（可用 100k 电阻上拉到 VIN），低电平关断"
+    },
+    "5": {
+      "name": "VIN",
+      "role": "power_in",
+      "note": "4.5~16V 电源输入，就近放 22uF 陶瓷输入电容"
+    },
+    "6": {
+      "name": "SW",
+      "role": "switch_node",
+      "note": "开关节点，接功率电感 L1 与自举电容"
+    }
+  },
+  "electrical": {
+    "vin": "4.5~16V",
+    "vfb": "0.6V",
+    "iout_max": "2A",
+    "fsw": "600kHz",
+    "inductor": "4.7~22uH"
+  },
+  "typical_application": [
+    "典型降压：VIN 并 22uF 到 GND；BS 与 SW 之间接 22nF 自举电容；SW 经 L1(4.7~22uH) 到 VOUT。",
+    "反馈：R1 接 VOUT 到 FB，R2 接 FB 到 GND，R2 = R1 / (Vout/0.6 - 1)。",
+    "EN 可通过电阻上拉到 VIN 实现上电自启动。",
+    "输出电容用低 ESR 陶瓷电容（如 22uF），靠近输出端。"
+  ],
+  "external_components": [
+    {
+      "role": "输入电容",
+      "value": "22uF 陶瓷",
+      "note": "VIN 到 GND"
+    },
+    {
+      "role": "自举电容",
+      "value": "22nF",
+      "note": "必须跨接在 BS 与 SW 之间，不是接地"
+    },
+    {
+      "role": "功率电感",
+      "value": "4.7~22uH（Isat≥1.25×Iout）",
+      "note": "SW 到 VOUT，不能用普通信号电感"
+    },
+    {
+      "role": "反馈电阻 R1/R2",
+      "value": "Vout=0.6*(1+R1/R2)",
+      "note": "例如 R1=45.3k R2=10k 得 3.32V"
+    }
+  ],
+  "design_rules": [
+    "Vout = 0.6*(1 + R1/R2)，R1 从 VOUT 接 FB、R2 从 FB 接 GND，方向不可颠倒。",
+    "自举电容 22nF 必须接在 BS(1) 与 SW(6) 两端。",
+    "同步整流内置下管，不需要外部肖特基续流二极管。",
+    "EN 不可悬空，需上拉到 VIN 或外接使能控制。"
+  ],
+  "common_mistakes": [
+    "把自举电容从 BS 接地（应该接 SW）",
+    "反馈分压 R1/R2 上下颠倒导致输出电压不对"
+  ],
+  "sources": [
+    {
+      "title": "MT2492 Datasheet (C89358, Aerosemi)",
+      "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2212101330_XI-AN-Aerosemi-Tech-MT2492_C89358.pdf"
+    },
+    {
+      "title": "立创商城 MT2492 商品页",
+      "url": "https://item.szlcsc.com/90538.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -50,
+      10
+    ],
+    "2": [
+      -50,
+      0
+    ],
+    "3": [
+      -50,
+      -10
+    ],
+    "4": [
+      50,
+      -10
+    ],
+    "5": [
+      50,
+      0
+    ],
+    "6": [
+      50,
+      10
+    ]
+  }
+}

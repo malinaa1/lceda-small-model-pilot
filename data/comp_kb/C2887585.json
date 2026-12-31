@@ -1,0 +1,89 @@
+{
+  "lcsc": "C2887585",
+  "name": "TL431",
+  "category": "可调精密基准源",
+  "manufacturer": "TI/Nexperia 兼容",
+  "description": "三端可调分流基准，Vref≈2.495V，SOT-23-3 封装。",
+  "footprint": "SOT-23-3",
+  "template_values": [
+    "TL431"
+  ],
+  "template_kinds": [
+    "可调基准"
+  ],
+  "used_in_templates": [
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -55,
+      5
+    ],
+    "2": [
+      -55,
+      -5
+    ],
+    "3": [
+      55,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "CATHODE",
+      "role": "cathode",
+      "note": "阴极，需注意正常工作电流方向"
+    },
+    "2": {
+      "name": "REF",
+      "role": "reference",
+      "note": "参考端，阈值 2.495V"
+    },
+    "3": {
+      "name": "ANODE",
+      "role": "ground",
+      "note": "阳极，接 GND"
+    }
+  },
+  "electrical": {
+    "vref": "2.495V typ",
+    "vout_max": "36V",
+    "min_cathode_current": "约 1mA（保证稳压）"
+  },
+  "typical_application": [
+    "2.5V 基准：CATHODE 与 REF 短接，经限流电阻接 VIN，ANODE 接 GND。",
+    "可调输出：VOUT = VREF * (1 + R1/R2)，分压节点接 REF，需保证阴极电流 ≥1mA。"
+  ],
+  "external_components": [
+    {
+      "role": "限流电阻",
+      "value": "R = (VIN - Vka) / Ika",
+      "note": "保证阴极电流至少约 1mA"
+    },
+    {
+      "role": "分压电阻",
+      "value": "按输出目标计算",
+      "note": "REF 接分压中点，阻值不宜过大"
+    }
+  ],
+  "design_rules": [
+    "SOT-23 普通引脚：1=K、2=REF、3=A（Nexperia normal pinning）；注意与 TL432 引脚不同。",
+    "阴极电流不足会失去稳压。"
+  ],
+  "common_mistakes": [
+    "把 TL431 当普通三极管引脚接",
+    "限流电阻过大导致阴极电流不足"
+  ],
+  "sources": [
+    {
+      "title": "Nexperia TL431 family（SOT23 normal pinning: 1 K, 2 REF, 3 A）",
+      "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/nexperia/7B/81/TL431_FAM.pdf"
+    },
+    {
+      "title": "TI TL431 Datasheet",
+      "url": "https://www.ti.com/cn/lit/ds/symlink/tl431.pdf"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

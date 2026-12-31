@@ -1,0 +1,64 @@
+{
+  "lcsc": "C183163",
+  "name": "100nF 16V 0603 电容（X7R）",
+  "category": "电容",
+  "manufacturer": "",
+  "description": "100nF 贴片陶瓷电容，0603，2 脚无极性；常用于电源去耦与高频旁路。",
+  "footprint": "0603",
+  "template_values": [
+    "100nF"
+  ],
+  "template_kinds": [
+    "电容"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "cascade_ldo_5v_33_25",
+    "diode_or_gate",
+    "dual_channel_adc_front",
+    "dual_led_555_pot",
+    "dual_led_state_delay",
+    "ldo_with_enable_softstart",
+    "liion_charger_3v3_guard",
+    "module_full_33_adc_led",
+    "resistor_divider_rc",
+    "reverse_polarity_clamp",
+    "single_ldo_with_indicator",
+    "three_tap_divider",
+    "two_stage_rc_lowpass"
+  ],
+  "pin_geometry": {
+    "1": [
+      0,
+      -20
+    ],
+    "2": [
+      0,
+      20
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {},
+  "typical_application": [
+    "数字/模拟 IC 电源引脚就近去耦（每个电源脚 100nF 到 GND）。",
+    "NE555 CONT 旁路、信号滤波。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "去耦电容必须靠近 IC 电源引脚，走线短。",
+    "不能代替 LDO 的 10uF/22uF 储能与稳定电容。"
+  ],
+  "common_mistakes": [],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

@@ -1,0 +1,107 @@
+{
+  "lcsc": "C5205141",
+  "name": "AMS1117-3.3V",
+  "category": "LDO 线性稳压器",
+  "manufacturer": "AMS",
+  "description": "1A 低压差固定 3.3V 线性稳压器，SOT-223 封装；典型压差 1.2V@1A。",
+  "footprint": "SOT-223",
+  "template_values": [
+    "AMS1117-3.3V"
+  ],
+  "template_kinds": [
+    "LDO 稳压器"
+  ],
+  "used_in_templates": [
+    "cascade_ldo_5v_33_25",
+    "module_full_33_adc_led",
+    "single_ldo_with_indicator"
+  ],
+  "pin_geometry": {
+    "1": [
+      -60,
+      10
+    ],
+    "2": [
+      -60,
+      0
+    ],
+    "3": [
+      -60,
+      -10
+    ],
+    "4": [
+      50,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "GND/ADJ",
+      "role": "ground",
+      "note": "固定电压版本直接接地"
+    },
+    "2": {
+      "name": "VOUT",
+      "role": "power_out",
+      "note": "3.3V 输出"
+    },
+    "3": {
+      "name": "VIN",
+      "role": "power_in",
+      "note": "输入电源"
+    },
+    "4": {
+      "name": "VOUT(tab)",
+      "role": "power_out",
+      "note": "SOT-223 散热焊盘，与输出同电位；立创符号给出第 4 脚"
+    }
+  },
+  "electrical": {
+    "vin_range": "推荐 VIN ≥ VOUT + 1.2V（典型 5V 输入）",
+    "vout": "3.3V",
+    "iout_max": "1A"
+  },
+  "typical_application": [
+    "固定输出版本：VIN 经 10uF 旁路电容到 GND，VOUT 经 22uF 钽电容到 GND；引脚 1(GND/ADJ) 直接接地。",
+    "输入/输出电容必须靠近器件引脚放置，减小输入环路与输出 ESR 影响。",
+    "SOT-223 的 tab/散热焊盘应连接 VOUT 并铺铜散热。"
+  ],
+  "external_components": [
+    {
+      "role": "输入旁路电容",
+      "value": "10uF",
+      "note": "X7R/钽电容，紧贴 VIN 引脚；原模板用 100nF 过小，应改"
+    },
+    {
+      "role": "输出稳定电容",
+      "value": "22uF",
+      "note": "手册要求钽电容保证稳定性；原模板 100nF 不足，会不稳定"
+    }
+  ],
+  "design_rules": [
+    "AMS1117 输出电容是频率补偿的一部分，不能省或用过小容量。",
+    "固定版 ADJ/GND 直接接地，不要串电阻。",
+    "1A 负载时功耗 (Vin-Vout)*Iout，注意温升与散热铜箔。"
+  ],
+  "common_mistakes": [
+    "把 VIN 与 VOUT 短接",
+    "只放 100nF 输出电容",
+    "输入电压低于 Vout+压差导致跌出稳压"
+  ],
+  "sources": [
+    {
+      "title": "AMS1117 1A Low Dropout Voltage Regulator Datasheet",
+      "url": "https://files.cdn.easygerber.com/library/datasheets/sha256/3f/3f2eb8a0ad144da9f809ab3d1713f6f563d0192c270bdcc3d9f901678207632b.pdf"
+    },
+    {
+      "title": "AMS1117 Series Datasheet (stability 22uF tantalum)",
+      "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/ams/EC/2D/ds1117.pdf"
+    },
+    {
+      "title": "AMS1117 典型应用与输入电容说明",
+      "url": "http://www.shturl.cc/3e6e8a34f3bfd727a87848220c4c8bf4"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

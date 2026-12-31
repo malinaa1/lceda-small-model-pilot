@@ -12,14 +12,16 @@
 | 维度 | 现状 |
 |---|---|
 | 底座模型 | `Qwen3-VL-4B-Instruct`（4bit nf4 + LoRA，冻结 ViT，`max_len 1280`，r=8） |
-| 训练数据基座 | 开源广场成品板数据集 v4：**505 块有效板**（专业版直开/直采 373 + 标准版克隆迁移 132，全部经真实客户端剖解，见下） |
-| 电路模板库 | `template/library/` **15 个已验证模板**（网表 + 版图骨架 + 参数槽位） |
-| 评测题包 | `eval/harness_pack_v2`：**H01–H14 共 14 题**（12 道 `generate` / 1 道 `refuse` / 1 道 `ask`） |
+| 训练数据基座 | 开源广场成品板数据集 v4：**505 块有效板**（专业版 373 + 标准版迁移 132），资产目录 **505/505 已齐**（铜层截图 + JLCEDA/Protel2 网表）；2 层 362 / 4 层 126 / 6+ 层 12（层数偏科已纳入下轮配额计划） |
+| 电路模板库 | `template/library/` 共 23 个定义，**20 个经真实 EDA 逐脚网表回读 `placeable=True`**（19 块非基准可采模板 + 1 块基准模板；另 3 块未达标老模板已禁用）。今日按原厂手册新做/修复 11 块，**11/11 全部逐脚回读 100% PASS**（含 MT2492 Buck、CH340C、Type-C 16P CC、TL431、LM358 等） |
+| 本地器件知识库 | `data/comp_kb/` **35 张离线手册卡**（覆盖全部 19 块模板 148 个 BOM 器件封装提示 100%）；`search_component` / `get_component_spec` 纯本地离线检索；KB 工具调用轨迹 **105 条**（全部过 1280 token 与 JSON 合法性检查） |
+| 真实闭环 AGENT 轨迹 | `scratch/build_traj_v2.py` 正在桌面 EDA 实画采集：单次沙盒画端口+导线、激活缓存、写后真实网表回读（较旧版提速约 4–5 倍），正样本离线网络改名增广，失败/超长样本自动隔离 |
+| 评测题包 | `eval/harness_pack_v2`：**H01–H14 共 14 题**；新建 `eval/harness_pack_v3`：**40 题**（2 / 4 / 6 层各 12 题 + 边界 4 题，待跑基线） |
 | 基线对照 | DeepSeek V4.1 Flash（DSH harness 干净轮）：**8/13 = 62%**；oracle 自检 **13/13** |
 | 自训小模型 | 4B 模板选择范式 v10（`artifacts/lceda_adapter_v10`）：14 题留出集 **14/14 = 100%**（模板选择口径：9 题命中模板 + 3 题无模板诚实拒答 + 2 题边界行为；与 DeepSeek 判卷尺不同，勿直接相减，详见 `eval/harness_pack_v2/REPORT_compare_v2.md`） |
-| PCB 侧 | 评分器 + 45° 布线器 + 真实板闭环已通（详见 `pcb/` 与 `p2_progress.md`） |
+| 训练准入保护 | `train_lceda_agent.py` 内置 `is_verified_record` 硬闸：默认拒绝一切未验证/失败轨迹（`passed=False` 或 `verified=False` 一律拦截） |
 
-> 详细逐日进展：`p2_progress.md`（含所有失败现场与可复用规则）；路线规划：`PLAN_V3.md`（唯一权威规划，旧 `PLAN*.md` 已归档 `archive/`）。
+> 详细逐日进展：`p2_progress.md`（含所有失败现场与可复用规则）；**当前唯一权威执行路线：`PLAN_CURRENT.md`**（含 2026-12-31 全项目体检、真实家底数字与自我对抗审查；旧 `PLAN_V3.md` 仅作历史存档）。
 
 ---
 
@@ -85,11 +87,7 @@ Qwen3-VL-4B (本地 / 4bit)  ──►  工具动作 JSON 序列   （place_comp
 2. **标准版迁移**（已批量跑通）：开源广场 `POST /api/project/<uuid>/fork` 批量克隆（150 条中 141 条克隆成功，5 条返回 `104019 工程克隆失败`）+ 专业版网页「迁移标准版」对话框自动化（工程标签→搜索→勾选→确认→导入；140/141 成功迁移，1 条「确认」无响应记 `std_blocked`）→ 拿新 pro uuid → `scratch/batch_std_pro_dissect.py` headless 剖解 → `data/oshwhub/fingerprints_std_v4.jsonl`。状态表 `data/oshwhub/std_pipeline.json`（`src uuid → clone_uuid → pro_uuid`）。详见 `reports/std_migration_v4.md`。
 3. **本地 `.epro2` 离线解析**：`data/oshwhub/epro.py` / `epcb.py` / `fingerprint.py`，毫秒级读本地备份工程。
 
-**补资产**（`scratch/export_assets.js` + `scratch/batch_assets_v4.py`，后台进行中 ~190/372；仅覆盖原 373 主表，新并入的 132 块标准版迁移工程待第二轮补做）：
-- 铜层截图：`zoomToBoardOutline()` → 逐层 `setLayerVisible(id, true)` 只显该层 → `getCurrentRenderedAreaImage` 抓 PNG → 落盘 `data/oshwhub/assets/<uuid>/L<层号>_<层名>.png`。
-- 网表实体：`getNetlist()`（JLCEDA JSON）+ `getNetlist("Protel2")`（带网络分组文本），
-  落盘 `netlist_jlceda.json` / `netlist_protel2.txt`。
-- 实时进度看板：`python scratch/progress_site.py --watch` → `reports/progress_dashboard.html`（15 秒自刷新）。
+**补资产（已完成 505/505 目录）**：`scratch/export_assets.js` + `scratch/batch_assets_v4.py` 逐块抓取铜层截图与两份网表落盘 `data/oshwhub/assets/<uuid>/`。
 
 ---
 
@@ -160,29 +158,30 @@ python scratch\progress_site.py --watch     # 实时进度看板
 ## 目录结构
 
 ```
-actions/            确定性动作层（工具定义 / 执行器 / 几何 / 排版九项 / 校验 / JS 脚本）
-template/library/   15 个已验证电路模板（H01–H09 金标都来自这里）
+actions/            确定性动作层（工具定义 / 执行器 / 几何 / 排版九项 / 校验 / JS 脚本 / 离线器件KB）
+template/library/   23 个电路模板定义（20 个真实 EDA 回读 placeable=True，19 块非基准模板入采集池）
 pcb/                PCB 闭环：布局 floorplan · 45° 布线 · 铺铜 · DRC/连通性检查 · 渲染
-eval/               评测：baseline 36 题 · L2 十题 · holdout 留出集 · harness_pack_v2 题包与判卷
-data/oshwhub/       开源广场数据集：fingerprints_v4.jsonl · assets/ · 离线 epro 解析器 · 待跑队列
-reports/            数据集分析报告 · 进度看板 · 进度页
-scratch/            设计与采集脚本（批量剖解 / 资产导出 / 清洗复验 / 看板生成）
-docs/               方案、复盘、规则实测（pcb_rules_measured.md 等）
-runs/               评测与训练运行产物（json / 截图）
+eval/               评测：baseline 36 题 · holdout · harness_pack_v2（14题）与 v3（40题）· grade_agent_v1.py
+data/comp_kb/       离线器件手册知识卡（35 张）与索引
+data/oshwhub/       开源广场数据集：fingerprints_v4.jsonl（505）· assets/（505 已齐）· 隔离表
+train_lceda_agent.py 4B AGENT 两阶段 QLoRA 训练器（max_len 1280、r=8、冻结 ViT、未验证轨迹硬闸）
+scratch/            设计与采集脚本（轨迹采集 build_traj_v2.py / KB 轨迹 / 离线布局 bench 等）
+reports/            数据集与验真报告 · 方案 v5 存档 · 进度看板
+docs/               复盘与规则实测（pcb_rules_measured.md 等）
+PLAN_CURRENT.md     当前唯一权威执行路线与项目体检（取代 PLAN_V3.md / PLAN_data_train_v5.md）
 p2_progress.md      逐日研发记录（含踩坑与解决）
-PLAN_V3.md          唯一权威规划
 ```
 
 ---
 
-## 已知限制（如实说明）
+## 已知限制（2026-12-31 如实说明）
 
-1. **标准版 150 条尚未批量入库**：克隆 → 迁移 → 剖解链路已通但迁移步骤仍是网页手工/半自动，批量待做。
-2. **资产补齐进行中**：铜层截图 + 网表实体当前 40/373，预计 4 小时左右跑完。
-3. **PCB 评分器只覆盖已接入的几何维度**：利用率/可制造性等更多维度待补；极端复杂板（10 层）单块耗时长。
-4. **4B 模型仍依赖模板选择范式**：脱离模板库（H10–H12 类无模板新电路）仍是弱项，需继续扩模板 + 轨迹蒸馏。
-5. **回读抖动**：`read_schematic_netlist` 连续调用可能返回旧快照，验收侧必须带重试；导线创建偶发失败已加退避重试。
-6. **模型权重不入库**：仓库只保留训练脚本、评测集与报告。
+1. **真实闭环 AGENT 轨迹仍在积累期**：当前已验真模板集中在单功能原理图模块（5–74 步），离线网络改名增广不能替代真实拓扑多样性；正按 `PLAN_CURRENT.md` P2 推进参数化变体、复合电路拼接与 ≥20% 失败修正轨迹。
+2. **开源数据层数与品类偏科**：2 层板占 72.4%，6 层以上仅 12 块；品类偏电源/充电。下一轮按层数与品类双配额定向补 6+ 层板（目标 ≥80 块）及 MCU/电机/射频板。
+3. **v5 中间数据集含带图 VLM 样本，纯文本训练器会跳过**：`data/sft_v5` 仅为中间产物；正式训练须按 `PLAN_CURRENT.md` P1 分离纯文本包与 VLM 包，并启用训练器未验证样本过滤。
+4. **PCB 泛化布局布线尚未稳定**：离线 45° A* 布线器对部分布局存在搜索超时（120s）或未布通网络，下一步加 A* 节点预算上限并在更多真实模板上跑通 DRC 闭环。
+5. **4B 端到端自由画板能力尚待本轮训练验证**：14/14 成绩属于“模板选择口径”，不等于端到端连线正确率；v3 40 题分层基线与训练前后对照尚未完成。
+6. **回读抖动与硬件预算**：`read_schematic_netlist` 偶发旧快照需重试比对；8G 显存 / 16G 内存硬约束下训练须关 EDA/浏览器但保留豆包，模型权重与高清截图不入库。
 
 ---
 

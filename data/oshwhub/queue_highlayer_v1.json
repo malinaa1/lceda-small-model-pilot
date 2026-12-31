@@ -1,0 +1,125 @@
+{
+ "_meta": {
+  "purpose": "下一轮扩 1000 块时 6 层以上配额采集队列（先配额、后普通）",
+  "created": "2026-12-31",
+  "note": "oshwhub 直接 HTTP 请求返回 418（反爬），抓取需走内置浏览器会话；本文件作为配额与检索关键词清单",
+  "targets": {
+   "6层以上新增": 80,
+   "总目标": 1000
+  }
+ },
+ "existing_highlayer": [
+  {
+   "uuid": "2507dcb6e20646e29377e4abd4922bfa",
+   "name": "立创·泰山派3M（RK3576)开发板",
+   "copper_layers": 10,
+   "tracks": 24119,
+   "components": 947
+  },
+  {
+   "uuid": "7360e73de5dd428e9f29e10573f2d8ac",
+   "name": "立创·泰山派RK3566开发板",
+   "copper_layers": 8,
+   "tracks": 9632,
+   "components": 497
+  },
+  {
+   "uuid": "cc8d8467b33b44cb90e99dda6ea7564c",
+   "name": "12V桌面电源",
+   "copper_layers": 6,
+   "tracks": 555,
+   "components": 144
+  },
+  {
+   "uuid": "d83f52970f5c4d3eb10537b982875563",
+   "name": "【星火计划】MOONPILOT H743 飞控&电调 套装",
+   "copper_layers": 6,
+   "tracks": 912,
+   "components": 141
+  },
+  {
+   "uuid": "f1dd5ccbb8644b32931c332bad85d992",
+   "name": "32位四合一电调MK1.1",
+   "copper_layers": 6,
+   "tracks": 317,
+   "components": 87
+  },
+  {
+   "uuid": "86231b3494334f7a9e72423da3c2b284",
+   "name": "AirLink｜无线 USB 共享终端",
+   "copper_layers": 6,
+   "tracks": 4639,
+   "components": 405
+  },
+  {
+   "uuid": "71b170061c5742b0b3f207157c074414",
+   "name": "P1自动驾驶仪(飞控)",
+   "copper_layers": 6,
+   "tracks": 3608,
+   "components": 322
+  },
+  {
+   "uuid": "7fdfd37006b041faa13fe5e46cf9d180",
+   "name": "基于昇腾310的卫星在线状态监测平台",
+   "copper_layers": 6,
+   "tracks": 4248,
+   "components": 570
+  },
+  {
+   "uuid": "72312817efb6449ca520216c820c432c",
+   "name": "全志H6开发板-从零入门ARM高速电路设计",
+   "copper_layers": 6,
+   "tracks": 5698,
+   "components": 320
+  },
+  {
+   "uuid": "e1a4f6ff0d6c404090b5c751d392dec9",
+   "name": "立创·庐山派K230-CanMV开发板",
+   "copper_layers": 6,
+   "tracks": 5534,
+   "components": 405
+  },
+  {
+   "uuid": "067665346a7f4fbc97f7ee6340b066a9",
+   "name": "Muse Cube : STM32掌上终端/mp3",
+   "copper_layers": 6,
+   "tracks": 1512,
+   "components": 217
+  },
+  {
+   "uuid": "61327d881e5f4f0c834908cf28c3eb08",
+   "name": "立创·逻辑派FPGA-G1开发板",
+   "copper_layers": 6,
+   "tracks": 9522,
+   "components": 281
+  }
+ ],
+ "search_keywords": [
+  "核心板",
+  "开发板",
+  "主板",
+  "FPGA",
+  "工控",
+  "六层",
+  "六层板",
+  "4层板",
+  "多层板",
+  "H743",
+  "H7",
+  "RK3566",
+  "RK3576",
+  "A40i",
+  "T113",
+  "飞控",
+  "服务器",
+  "NAS",
+  "软路由",
+  "扩展坞",
+  "DDR"
+ ],
+ "next_actions": [
+  "在 bib 浏览器打开 oshwhub 搜索页面按关键词检索",
+  "逐项目导出 .epro2 后剖解读取 copper_layers，>=6 才入高层池",
+  "凑满 80 块或候选枯竭为止"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "boards": 505,
+ "counts": {
+  "KNOW": 1076,
+  "VLM": 2103,
+  "EDGE": 12
+ },
+ "split": {
+  "train": 2809,
+  "val": 382
+ },
+ "dropped_long": 0,
+ "answer_in_prompt_dropped": 0,
+ "total": 3191
+}

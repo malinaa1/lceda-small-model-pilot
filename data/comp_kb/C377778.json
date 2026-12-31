@@ -1,0 +1,49 @@
+{
+  "lcsc": "C377778",
+  "name": "10uF 16V 0805 电容（X7R）",
+  "category": "电容",
+  "manufacturer": "",
+  "description": "10uF 贴片陶瓷电容，0805，2 脚无极性。",
+  "footprint": "0805",
+  "template_values": [
+    "10uF 16V X7R"
+  ],
+  "template_kinds": [
+    "电容"
+  ],
+  "used_in_templates": [
+    "dual_led_555_pot"
+  ],
+  "pin_geometry": {
+    "1": [
+      0,
+      -20
+    ],
+    "2": [
+      0,
+      20
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {},
+  "typical_application": [
+    "电源输入旁路（AMS1117 输入推荐 10uF）、大容量去耦、555 定时电容（10uF 对应约 Hz 级）。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "陶瓷电容存在直流偏压降容，重要储能/稳定场合按手册选钽电容或核对曲线。"
+  ],
+  "common_mistakes": [],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

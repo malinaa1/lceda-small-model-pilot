@@ -1,0 +1,117 @@
+{
+  "lcsc": "C504553",
+  "name": "LM393",
+  "category": "双比较器",
+  "manufacturer": "TI/通用",
+  "description": "双路开路输出比较器，SOP-8；单电源或双电源工作。",
+  "footprint": "SOP-8",
+  "template_values": [
+    "LM393"
+  ],
+  "template_kinds": [
+    "双比较器"
+  ],
+  "used_in_templates": [
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -40,
+      30
+    ],
+    "3": [
+      -40,
+      -10
+    ],
+    "2": [
+      -40,
+      0
+    ],
+    "4": [
+      -40,
+      -20
+    ],
+    "8": [
+      40,
+      30
+    ],
+    "7": [
+      40,
+      20
+    ],
+    "6": [
+      40,
+      -10
+    ],
+    "5": [
+      40,
+      -20
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "OUT1",
+      "role": "open_collector_out"
+    },
+    "2": {
+      "name": "IN1-",
+      "role": "input_minus"
+    },
+    "3": {
+      "name": "IN1+",
+      "role": "input_plus"
+    },
+    "4": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "5": {
+      "name": "IN2+",
+      "role": "input_plus"
+    },
+    "6": {
+      "name": "IN2-",
+      "role": "input_minus"
+    },
+    "7": {
+      "name": "OUT2",
+      "role": "open_collector_out"
+    },
+    "8": {
+      "name": "VCC",
+      "role": "power_in"
+    }
+  },
+  "electrical": {
+    "vcc_range": "2~36V（单电源）",
+    "output": "开漏/集电极开路，需外部上拉"
+  },
+  "typical_application": [
+    "输出需经上拉电阻接 VCC（或目标逻辑电源）。",
+    "VCC 就近放 100nF 去耦电容。",
+    "电源电压监测/低电检测：REF 接 IN-，分压接 IN+，OUT 经上拉输出状态。"
+  ],
+  "external_components": [
+    {
+      "role": "输出上拉电阻",
+      "value": "1k~100k（视功耗与速度）",
+      "note": "开漏输出不接上拉无法输出高电平"
+    },
+    {
+      "role": "去耦电容",
+      "value": "100nF",
+      "note": "VCC 到 GND"
+    }
+  ],
+  "design_rules": [
+    "输出为开集，必须上拉。",
+    "输入共模范围包含 GND（单电源可检测接近地信号）。"
+  ],
+  "common_mistakes": [
+    "输出直接当推挽用不接上拉",
+    "忘记共地或输入超共模范围"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

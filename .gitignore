@@ -30,3 +30,19 @@ scratch/_bk_test/
 scratch/dissect_log*.txt
 
 data/external/
+
+# 本轮新增：大体积中间产物 / 资产小图 / 桌面原始截图 / 备份与运行日志不入库
+data/oshwhub/assets_small/
+data/oshwhub/sft_v4.jsonl
+data/oshwhub/slices_v4.jsonl
+data/oshwhub/*.bak*
+data/design_specs/*.bak*
+data/traj_v2*.bak_*
+data/sft_v5/traj_smoke.jsonl
+reports/screenshots/
+scratch/pipeline_logs/
+scratch/*.log
+scratch/*.err
+scratch/*.pid
+scratch/_*.py
+scratch/__pycache__/

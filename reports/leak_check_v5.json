@@ -1,0 +1,22 @@
+{
+ "train": 2869,
+ "val": 389,
+ "train_by_type": {
+  "KNOW": 949,
+  "VLM": 1850,
+  "EDGE": 10,
+  "TEMPLATE": 60
+ },
+ "val_by_type": {
+  "KNOW": 127,
+  "VLM": 253,
+  "EDGE": 2,
+  "TEMPLATE": 7
+ },
+ "train_boards": 444,
+ "val_boards": 60,
+ "board_overlap": 0,
+ "issues": [
+  "PASS: 无问题"
+ ]
+}

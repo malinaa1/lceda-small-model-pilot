@@ -1,0 +1,63 @@
+{
+  "lcsc": "C5205024",
+  "name": "RM065-104 100k 电位器",
+  "category": "可调电阻",
+  "manufacturer": "通用",
+  "description": "RM065 卧式可调电位器，100kΩ，3 脚。",
+  "footprint": "RES-ADJ-SMD",
+  "template_values": [
+    "RM065-104 100k"
+  ],
+  "template_kinds": [
+    "电位器"
+  ],
+  "used_in_templates": [
+    "dual_led_555_pot"
+  ],
+  "pin_geometry": {
+    "1": [
+      -30,
+      0
+    ],
+    "2": [
+      0,
+      -30
+    ],
+    "3": [
+      30,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "END1",
+      "role": "terminal"
+    },
+    "2": {
+      "name": "WIPER",
+      "role": "wiper",
+      "note": "中间滑动端"
+    },
+    "3": {
+      "name": "END2",
+      "role": "terminal"
+    }
+  },
+  "electrical": {
+    "resistance": "100kΩ",
+    "note": "具体功率/温度系数以丝印与手册为准"
+  },
+  "typical_application": [
+    "作变阻器（rheostat）时将 wiper(2) 与一端(3) 短接，剩余 1-2 间阻值 0~100k 可调。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "作可变电阻时把 wiper 与一端短接，避免 wiper 接触不良开路。"
+  ],
+  "common_mistakes": [
+    "只接 1、3 当固定 100k 用"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "updated": "2026-12-31"
+}

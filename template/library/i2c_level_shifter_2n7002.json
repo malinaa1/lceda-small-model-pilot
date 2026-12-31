@@ -1,0 +1,346 @@
+{
+  "id": "i2c_level_shifter_2n7002",
+  "name": "2N7002 I²C 双向电平转换（3.3V 转 5V）",
+  "level": "T2",
+  "task_id": "",
+  "archetype": "i2c_level_shifter",
+  "aliases": [],
+  "summary": "按 NXP AN10441 双向电平转换拓扑：Q1(SDA)/Q2(SCL) 栅极 G 接低压电源 V3V3_LV(3.3V)（绝不能接 5V），源极 S 接低压侧总线 SDA_33/SCL_33，漏极 D 接高压侧总线 SDA_5V/SCL_5V；四颗 10k 上拉电阻分别把 SDA_33/SCL_33 拉到 3.3V、把 SDA_5V/SCL_5V 拉到 5V；两侧电源各加 100nF 去耦。",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "Q1",
+      "lcsc": "C332103",
+      "value": "2N7002",
+      "kind": "N沟道MOSFET",
+      "footprint": "SOT-23"
+    },
+    {
+      "designator": "Q2",
+      "lcsc": "C332103",
+      "value": "2N7002",
+      "kind": "N沟道MOSFET",
+      "footprint": "SOT-23"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R4",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C1",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "V3V3_LV": [
+      "Q1.1",
+      "Q2.1",
+      "R1.1",
+      "R3.1",
+      "C1.2"
+    ],
+    "V5V_HV": [
+      "R2.1",
+      "R4.1",
+      "C2.2"
+    ],
+    "GND": [
+      "C1.1",
+      "C2.1"
+    ],
+    "SDA_33": [
+      "Q1.2",
+      "R1.2"
+    ],
+    "SDA_5V": [
+      "Q1.3",
+      "R2.2"
+    ],
+    "SCL_33": [
+      "Q2.2",
+      "R3.2"
+    ],
+    "SCL_5V": [
+      "Q2.3",
+      "R4.2"
+    ]
+  },
+  "place": [
+    {
+      "designator": "Q1",
+      "x": 203,
+      "y": 565,
+      "rotation": 0
+    },
+    {
+      "designator": "Q2",
+      "x": 458,
+      "y": 565,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 713,
+      "y": 565,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 968,
+      "y": 565,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 203,
+      "y": 335,
+      "rotation": 0
+    },
+    {
+      "designator": "R4",
+      "x": 458,
+      "y": 335,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "x": 713,
+      "y": 335,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 968,
+      "y": 335,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "V3V3_LV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "V5V_HV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "1",
+        "net_name": "V3V3_LV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "2",
+        "net_name": "SDA_33",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "3",
+        "net_name": "SDA_5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q2",
+        "pin": "1",
+        "net_name": "V3V3_LV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q2",
+        "pin": "2",
+        "net_name": "SCL_33",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q2",
+        "pin": "3",
+        "net_name": "SCL_5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "1",
+        "net_name": "V3V3_LV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "2",
+        "net_name": "SDA_33",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "1",
+        "net_name": "V5V_HV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "2",
+        "net_name": "SDA_5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R3",
+        "pin": "1",
+        "net_name": "V3V3_LV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R3",
+        "pin": "2",
+        "net_name": "SCL_33",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R4",
+        "pin": "1",
+        "net_name": "V5V_HV",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R4",
+        "pin": "2",
+        "net_name": "SCL_5V",
+        "style": "power",
+        "offset": 16
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "source_script": "scratch/build_new_templates.py",
+    "datasheet_driven": true,
+    "derived_pins": 18,
+    "authoritative_pins": 18,
+    "nets_gaps": [],
+    "placeable": true,
+    "note": "已生成，待 scratch/verify_template_plan.py 真实落图回读全对后再把 placeable 改 True",
+    "last_verify_ts": "2026-12-31 19:43:15",
+    "last_verify_passed": true
+  }
+}

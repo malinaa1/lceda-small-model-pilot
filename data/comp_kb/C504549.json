@@ -1,0 +1,148 @@
+{
+  "lcsc": "C504549",
+  "name": "NE555",
+  "category": "定时器 IC",
+  "manufacturer": "TI/通用",
+  "description": "精密计时器，SOP-8；可做无稳态多谐振荡、单稳态延时、PWM。",
+  "footprint": "SOP-8",
+  "template_values": [
+    "NE555"
+  ],
+  "template_kinds": [
+    "定时器"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "dual_led_555_pot"
+  ],
+  "pin_geometry": {
+    "4": [
+      -60,
+      -10
+    ],
+    "3": [
+      -60,
+      0
+    ],
+    "2": [
+      -60,
+      10
+    ],
+    "1": [
+      -60,
+      20
+    ],
+    "8": [
+      50,
+      20
+    ],
+    "7": [
+      50,
+      10
+    ],
+    "6": [
+      50,
+      0
+    ],
+    "5": [
+      50,
+      -10
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "2": {
+      "name": "TRIG",
+      "role": "input",
+      "note": "触发输入，低于 1/3 CONT 置输出高"
+    },
+    "3": {
+      "name": "OUT",
+      "role": "output",
+      "note": "推挽输出"
+    },
+    "4": {
+      "name": "RESET",
+      "role": "input",
+      "note": "低有效复位，不用时接 VCC"
+    },
+    "5": {
+      "name": "CONT",
+      "role": "control",
+      "note": "控制电压，2/3 VCC；经 10nF~100nF 到 GND"
+    },
+    "6": {
+      "name": "THRES",
+      "role": "input",
+      "note": "阈值输入，高于 2/3 CONT 输出低"
+    },
+    "7": {
+      "name": "DISCH",
+      "role": "open_collector",
+      "note": "放电端，定时电容经 RB 接此脚"
+    },
+    "8": {
+      "name": "VCC",
+      "role": "power_in",
+      "note": "4.5V~16V"
+    }
+  },
+  "electrical": {
+    "vcc_range": "4.5~16V",
+    "astable_f": "f ≈ 1.44 / ((R1 + 2*R2) * C)",
+    "t_high": "0.693*(R1+R2)*C",
+    "t_low": "0.693*R2*C",
+    "duty": "(R1+R2)/(R1+2*R2)"
+  },
+  "typical_application": [
+    "无稳态：R1 接 VCC 到 DISCH(pin7)，R2 接 DISCH 到 THRES(pin6)+TRIG(pin2)，C 接 THRES 到 GND；RESET(pin4) 接 VCC；CONT(pin5) 经 100nF 到 GND。",
+    "输出可驱动 LED（串限流电阻）或作为 PWM 信号。"
+  ],
+  "external_components": [
+    {
+      "role": "定时电容 C",
+      "value": "按频率公式选，如 10uF 对应约 1Hz 级别",
+      "note": "接 THRES/TRIG 到 GND"
+    },
+    {
+      "role": "定时电阻 R1/R2",
+      "value": "按 f 公式选；R1 不宜过小",
+      "note": "R1 接 VCC→DISCH，R2 接 DISCH→THRES"
+    },
+    {
+      "role": "CONT 旁路电容",
+      "value": "100nF",
+      "note": "pin5 到 GND，靠近芯片"
+    },
+    {
+      "role": "电源去耦",
+      "value": "100nF + 1uF",
+      "note": "VCC 到 GND"
+    }
+  ],
+  "design_rules": [
+    "RESET 不用时接 VCC，不能悬空。",
+    "标准无稳态占空比恒 >50%；要 <50% 需加二极管或反相。",
+    "CONT 引脚加旁路电容提高抗干扰。"
+  ],
+  "common_mistakes": [
+    "RESET 悬空导致复位",
+    "CONT 悬空未旁路",
+    "把 NE555 直接接 3.3V 供电（低于 4.5V 最低工作电压）"
+  ],
+  "sources": [
+    {
+      "title": "TI NE555 Datasheet（引脚与无稳态模式）",
+      "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
+    },
+    {
+      "title": "555 无稳态频率/占空比公式",
+      "url": "https://www.circuits-diy.com/555-astable-multivibrator"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

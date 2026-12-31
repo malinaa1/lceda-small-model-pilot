@@ -1,0 +1,196 @@
+{
+  "lcsc": "C668624",
+  "name": "TYPE-C 16P(073)",
+  "category": "连接器",
+  "package": "USB-C-16P",
+  "footprint": "USB-C-SMD",
+  "manufacturer": "SHOU HAN",
+  "value": "Type-C 16P",
+  "description": "Type-C 16P 贴片母座（支持 USB 2.0 + CC + VBUS + SBU），纯受电 5V 取电只需处理 VBUS、GND、CC1、CC2 并做 USB2.0 数据线 A/B 并联。",
+  "pins": {
+    "A4B9": {
+      "name": "VBUS",
+      "role": "power_in",
+      "note": "A4/B9 合并焊盘，接 5V VBUS 主电源"
+    },
+    "B4A9": {
+      "name": "VBUS",
+      "role": "power_in",
+      "note": "B4/A9 合并焊盘，同样接 5V VBUS 主电源"
+    },
+    "A1B12": {
+      "name": "GND",
+      "role": "ground",
+      "note": "GND 合并焊盘，接 GND"
+    },
+    "B1A12": {
+      "name": "GND",
+      "role": "ground",
+      "note": "GND 合并焊盘，接 GND"
+    },
+    "1": {
+      "name": "SHELL",
+      "role": "ground",
+      "note": "金属外壳固定脚，接 GND"
+    },
+    "2": {
+      "name": "SHELL",
+      "role": "ground",
+      "note": "金属外壳固定脚，接 GND"
+    },
+    "3": {
+      "name": "SHELL",
+      "role": "ground",
+      "note": "金属外壳固定脚，接 GND"
+    },
+    "4": {
+      "name": "SHELL",
+      "role": "ground",
+      "note": "金属外壳固定脚，接 GND"
+    },
+    "A5": {
+      "name": "CC1",
+      "role": "cc",
+      "note": "配置通道 CC1，纯受电设备(Sink)须独立接 5.1kΩ 下拉到 GND"
+    },
+    "B5": {
+      "name": "CC2",
+      "role": "cc",
+      "note": "配置通道 CC2，纯受电设备(Sink)须独立接 5.1kΩ 下拉到 GND（不可与 CC1 共用一颗）"
+    },
+    "A6": {
+      "name": "DP1",
+      "role": "usb_dp",
+      "note": "USB2.0 D+ A 面，与 B6(DP2) 短接为 USB_DP"
+    },
+    "B6": {
+      "name": "DP2",
+      "role": "usb_dp",
+      "note": "USB2.0 D+ B 面，与 A6(DP1) 短接为 USB_DP"
+    },
+    "A7": {
+      "name": "DN1",
+      "role": "usb_dm",
+      "note": "USB2.0 D- A 面，与 B7(DN2) 短接为 USB_DM"
+    },
+    "B7": {
+      "name": "DN2",
+      "role": "usb_dm",
+      "note": "USB2.0 D- B 面，与 A7(DN1) 短接为 USB_DM"
+    },
+    "A8": {
+      "name": "SBU1",
+      "role": "nc_sbu",
+      "note": "SBU1 辅助信号，USB2.0 纯取电应用悬空 NC"
+    },
+    "B8": {
+      "name": "SBU2",
+      "role": "nc_sbu",
+      "note": "SBU2 辅助信号，USB2.0 纯取电应用悬空 NC"
+    }
+  },
+  "electrical": {
+    "default_sink_v": 5
+  },
+  "typical_application": "纯 5V 受电（USB-C Sink）：两个 VBUS 合并脚都接 VBUS_5V，两个 GND 脚与外壳脚接 GND；A5(CC1) 经一颗独立 5.1kΩ 电阻接 GND，B5(CC2) 经另一颗独立 5.1kΩ 电阻接 GND；A6/B6 并联接 USB_DP，A7/B7 并联接 USB_DM；SBU(A8/B8) 悬空；VBUS 加 10~22uF 储能/滤波电容到 GND。",
+  "external_components": [
+    {
+      "role": "CC1 下拉电阻",
+      "value": "5.1kΩ",
+      "note": "A5(CC1) 到 GND，必须单独一颗"
+    },
+    {
+      "role": "CC2 下拉电阻",
+      "value": "5.1kΩ",
+      "note": "B5(CC2) 到 GND，必须与 CC1 分开两颗"
+    },
+    {
+      "role": "VBUS 滤波/储能电容",
+      "value": "10uF~22uF",
+      "note": "VBUS 到 GND（输入热插拔注意浪涌，大容量可选 22uF 陶瓷）"
+    }
+  ],
+  "design_rules": [
+    "CC1(A5) 和 CC2(B5) 必须各自用独立的 5.1kΩ 电阻下拉到 GND，绝对禁止两颗 CC 脚短接后共用一个电阻（会导致 C-to-C 线材无法识别取电）。",
+    "纯 USB2.0 应用时 A6(DP1) 与 B6(DP2) 接同一 D+ 网络，A7(DN1) 与 B7(DN2) 接同一 D- 网络（正反插自动切换），不可 D+ 接 D-。",
+    "两个 VBUS 合并脚（A4B9 与 B4A9）都要接入 5V 电源网络，两个 GND 合并脚和 1~4 外壳脚都接 GND。",
+    "USB2.0 取电不用 SBU，A8/B8 保持悬空不接线；VBUS 就近加 10uF~22uF 电容到 GND。"
+  ],
+  "common_mistakes": [
+    "CC1 与 CC2 短接共用一颗 5.1k 下拉，正反插或 C-to-C 纯 Type-C 充电线下无法识别 Sink 而不输出 5V",
+    "漏接一侧的 VBUS 或 GND 合并脚（A4B9/B4A9 只接一个），单边供电触点电流翻倍且可靠性差",
+    "误以为 CC 要直接接 MCU GPIO 上拉（Sink 是下拉 5.1k，只有 Source 才是上拉）"
+  ],
+  "sources": [
+    "USB Type-C Specification (R2.0) Sink 端 Rd=5.1kΩ",
+    "SHOU HAN TYPE-C 16P(073) C668624"
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "4": [
+      -30,
+      -70
+    ],
+    "3": [
+      -30,
+      -60
+    ],
+    "2": [
+      -30,
+      -50
+    ],
+    "1": [
+      -30,
+      -40
+    ],
+    "B1A12": [
+      -30,
+      -30
+    ],
+    "B4A9": [
+      -30,
+      -20
+    ],
+    "B8": [
+      -30,
+      -10
+    ],
+    "B7": [
+      -30,
+      0
+    ],
+    "B6": [
+      -30,
+      10
+    ],
+    "B5": [
+      -30,
+      20
+    ],
+    "A8": [
+      -30,
+      30
+    ],
+    "A7": [
+      -30,
+      40
+    ],
+    "A6": [
+      -30,
+      50
+    ],
+    "A5": [
+      -30,
+      60
+    ],
+    "A4B9": [
+      -30,
+      70
+    ],
+    "A1B12": [
+      -30,
+      80
+    ]
+  }
+}

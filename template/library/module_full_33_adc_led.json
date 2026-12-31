@@ -9,10 +9,10 @@
   "bom": [
     {
       "designator": "C1",
-      "lcsc": "C183163",
-      "value": "100nF",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
       "kind": "电容",
-      "footprint": "0603"
+      "footprint": "0805"
     },
     {
       "designator": "U1",
@@ -23,17 +23,17 @@
     },
     {
       "designator": "C2",
-      "lcsc": "C183163",
-      "value": "100nF",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
       "kind": "电容",
-      "footprint": "0603"
+      "footprint": "0805"
     },
     {
       "designator": "C3",
-      "lcsc": "C183163",
-      "value": "100nF",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
       "kind": "电容",
-      "footprint": "0603"
+      "footprint": "0805"
     },
     {
       "designator": "R1",
@@ -76,6 +76,13 @@
       "value": "1N4148W",
       "kind": "开关二极管",
       "footprint": "SOD-123"
+    },
+    {
+      "designator": "C4",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
+      "kind": "电容",
+      "footprint": "0805"
     }
   ],
   "nets": {
@@ -90,7 +97,8 @@
       "D1.2",
       "D2.2",
       "R2.2",
-      "U1.1"
+      "U1.1",
+      "C4.1"
     ],
     "LED_33": [
       "D1.1",
@@ -102,7 +110,8 @@
       "R1.1",
       "R3.1",
       "U1.2",
-      "U1.4"
+      "U1.4",
+      "C4.2"
     ],
     "VADC": [
       "R1.2",
@@ -379,5 +388,6 @@
       "V3V3: 权威6脚 推导5脚 缺['C3.1'] 多-"
     ],
     "placeable": false
-  }
+  },
+  "notes": " | 2026-12-31 手册修正：AMS1117 输入旁路 C1 由 100nF 改为 10uF(0805 X7R) | 2026-12-31 手册化：输入 C1=10uF，输出 C2+C3+C4=30uF（非 placeable，仅 BOM/网表同步）"
 }

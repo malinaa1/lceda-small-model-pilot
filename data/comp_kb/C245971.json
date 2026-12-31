@@ -1,0 +1,60 @@
+{
+  "lcsc": "C245971",
+  "name": "45.3kΩ 1% 0603 电阻",
+  "category": "电阻",
+  "package": "0603",
+  "footprint": "0603",
+  "manufacturer": "YAGEO(国巨)",
+  "value": "45.3kΩ",
+  "description": "45.3kΩ ±1% 100mW 0603 厚膜电阻（RC0603FR-0745K3L），常用于精密反馈分压。",
+  "template_values": [
+    "45.3k"
+  ],
+  "template_kinds": [
+    "电阻"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {
+    "r": "45.3kΩ",
+    "tol": "1%",
+    "p": "0.1W"
+  },
+  "typical_application": [
+    "开集电极/开漏输出上拉（如 LM393 OUT、I2C 总线）、基极/栅极下拉、反馈分压。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "开集电极比较器/开漏总线必须外接上拉电阻才能输出高电平。"
+  ],
+  "common_mistakes": [
+    "忘记给开漏输出加上拉电阻导致输出永远为低"
+  ],
+  "sources": [
+    {
+      "title": "立创商城 C245971 商品页",
+      "url": "https://item.szlcsc.com/"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  }
+}

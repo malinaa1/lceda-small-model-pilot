@@ -1,0 +1,49 @@
+{
+  "lcsc": "C375512",
+  "name": "47kΩ 1% 0603 电阻",
+  "category": "电阻",
+  "manufacturer": "",
+  "description": "0603 贴片固定电阻，2 脚无极性。",
+  "footprint": "0603",
+  "template_values": [
+    "47kΩ 1%"
+  ],
+  "template_kinds": [
+    "电阻"
+  ],
+  "used_in_templates": [
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {},
+  "typical_application": [
+    "分压、限流、上拉/下拉；阻值见名称。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "无极性；注意功率与精度（1% / 5%）。"
+  ],
+  "common_mistakes": [],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

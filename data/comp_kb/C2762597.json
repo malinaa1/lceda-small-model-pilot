@@ -1,0 +1,54 @@
+{
+  "lcsc": "C2762597",
+  "name": "1uF 16V 0603 电容（X7R）",
+  "category": "电容",
+  "manufacturer": "",
+  "description": "1uF 贴片陶瓷电容，0603，2 脚无极性。",
+  "footprint": "0603",
+  "template_values": [
+    "1uF 16V X7R"
+  ],
+  "template_kinds": [
+    "电容"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "dual_led_555_pot",
+    "ldo_with_enable_softstart",
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {},
+  "typical_application": [
+    "LDO 输入/输出去耦（RT9013 手册 1uF 陶瓷即可稳定）。",
+    "局部储能、滤波。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "靠近 IC 引脚放置。",
+    "耐压裕量至少 2 倍工作电压。"
+  ],
+  "common_mistakes": [],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

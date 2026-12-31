@@ -1,0 +1,109 @@
+{
+  "lcsc": "C47773",
+  "name": "RT9013-33GB",
+  "category": "LDO 线性稳压器",
+  "manufacturer": "Richtek",
+  "description": "500mA 低噪声低压差 CMOS LDO，固定 3.3V，SOT-23-5；支持 1uF 陶瓷电容稳定。",
+  "footprint": "SOT-23-5",
+  "template_values": [
+    "RT9013-33GB"
+  ],
+  "template_kinds": [
+    "LDO 稳压器"
+  ],
+  "used_in_templates": [
+    "ldo_with_enable_softstart",
+    "liion_charger_3v3_guard"
+  ],
+  "pin_geometry": {
+    "1": [
+      -45,
+      20
+    ],
+    "2": [
+      -45,
+      0
+    ],
+    "3": [
+      -45,
+      -20
+    ],
+    "4": [
+      45,
+      -10
+    ],
+    "5": [
+      45,
+      10
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "VIN",
+      "role": "power_in"
+    },
+    "2": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "3": {
+      "name": "EN",
+      "role": "enable",
+      "note": "高电平使能，低电平关断"
+    },
+    "4": {
+      "name": "NC",
+      "role": "nc",
+      "note": "无内部连接，悬空"
+    },
+    "5": {
+      "name": "VOUT",
+      "role": "power_out"
+    }
+  },
+  "electrical": {
+    "vin_range": "2.2V ~ 5.5V",
+    "vout": "3.3V",
+    "iout_max": "500mA",
+    "dropout": "250mV @ 500mA",
+    "iq": "25uA typ"
+  },
+  "typical_application": [
+    "VIN 与 VOUT 各接 1uF 陶瓷电容到 GND，靠近引脚。",
+    "EN 高电平开启；常开时通过电阻上拉到 VIN，可通过 RC 延时实现软启动。",
+    "pin4 NC 悬空。"
+  ],
+  "external_components": [
+    {
+      "role": "输入电容",
+      "value": "1uF",
+      "note": "X7R，紧贴 VIN"
+    },
+    {
+      "role": "输出电容",
+      "value": "1uF",
+      "note": "低 ESR 陶瓷电容，手册标明 1uF 即可稳定"
+    }
+  ],
+  "design_rules": [
+    "EN 不可悬空，需明确拉高或由前级控制。",
+    "VIN 不得超过 5.5V。",
+    "pin4 NC 不接线。"
+  ],
+  "common_mistakes": [
+    "EN 悬空导致不确定开关",
+    "把 pin4 当使能或接地"
+  ],
+  "sources": [
+    {
+      "title": "Richtek RT9013 官方产品页",
+      "url": "https://www.richtek.com/zh-cn/product-specifications/rt90/rt9013"
+    },
+    {
+      "title": "RT9013 SOT-23-5 引脚说明（立创手册）",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230705/1D6536D82D93AC1E044F3DAE104751D9.pdf"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

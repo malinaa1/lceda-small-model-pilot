@@ -1,0 +1,65 @@
+{
+  "lcsc": "C5879572",
+  "name": "0603 电阻（通用占位）",
+  "category": "电阻",
+  "manufacturer": "",
+  "description": "0603 贴片电阻，2 脚无极性；具体阻值按电路计算选型。",
+  "footprint": "0603",
+  "template_values": [
+    "0603电阻",
+    "1k"
+  ],
+  "template_kinds": [
+    "电阻"
+  ],
+  "used_in_templates": [
+    "breath555_typec_liion",
+    "cascade_ldo_5v_33_25",
+    "diode_or_gate",
+    "dual_channel_adc_front",
+    "dual_led_555_pot",
+    "dual_led_state_delay",
+    "ldo_with_enable_softstart",
+    "liion_charger_3v3_guard",
+    "module_full_33_adc_led",
+    "resistor_divider_rc",
+    "reverse_polarity_clamp",
+    "single_ldo_with_indicator",
+    "three_tap_divider",
+    "two_stage_rc_lowpass"
+  ],
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  },
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {},
+  "typical_application": [
+    "分压、限流、上拉/下拉、RC 滤波；无极性。",
+    "分压比 Vout=Vin*R2/(R1+R2)；限流 R=(V-Vf)/I。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "确认功率：0603 常见 1/10W，电流大时换封装。",
+    "高阻分压注意输入漏电流与噪声。"
+  ],
+  "common_mistakes": [],
+  "sources": [],
+  "confidence": "high",
+  "updated": "2026-12-31"
+}

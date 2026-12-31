@@ -1,0 +1,217 @@
+{
+  "lcsc": "C84681",
+  "name": "CH340C",
+  "category": "USB转串口",
+  "package": "SOP-16",
+  "footprint": "SOP-16",
+  "manufacturer": "WCH(沁恒)",
+  "value": "CH340C",
+  "description": "内置晶振 USB 转 TTL 串口芯片，SOP-16；支持 5V 或 3.3V 供电。",
+  "template_values": [
+    "CH340C"
+  ],
+  "template_kinds": [
+    "USB转串口"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "GND",
+      "role": "ground"
+    },
+    "2": {
+      "name": "TXD",
+      "role": "uart_tx",
+      "note": "串行数据输出，接 MCU 的 RXD"
+    },
+    "3": {
+      "name": "RXD",
+      "role": "uart_rx",
+      "note": "串行数据输入（内置可控上下拉），接 MCU 的 TXD"
+    },
+    "4": {
+      "name": "V3",
+      "role": "v3_reg",
+      "note": "5V 供电时外接 0.1uF 电容到 GND；3.3V 供电时接 VCC"
+    },
+    "5": {
+      "name": "UD+",
+      "role": "usb_dp",
+      "note": "直接连 USB D+，不要串联电阻"
+    },
+    "6": {
+      "name": "UD-",
+      "role": "usb_dm",
+      "note": "直接连 USB D-，不要串联电阻"
+    },
+    "7": {
+      "name": "XI/NC",
+      "role": "nc",
+      "note": "CH340C 内部集成晶振，此脚为空脚必须悬空"
+    },
+    "8": {
+      "name": "OUT#",
+      "role": "output",
+      "note": "MODEM 通用输出，不用可悬空"
+    },
+    "9": {
+      "name": "CTS#",
+      "role": "input",
+      "note": "清除发送，内置上拉，低有效"
+    },
+    "10": {
+      "name": "DSR#",
+      "role": "input",
+      "note": "数据装置就绪，内置上拉，可悬空"
+    },
+    "11": {
+      "name": "RI#",
+      "role": "input",
+      "note": "振铃指示，内置上拉，可悬空"
+    },
+    "12": {
+      "name": "DCD#",
+      "role": "input",
+      "note": "载波检测，内置上拉，可悬空"
+    },
+    "13": {
+      "name": "DTR#",
+      "role": "output",
+      "note": "数据终端就绪，可用于 MCU 自动下载"
+    },
+    "14": {
+      "name": "RTS#",
+      "role": "output",
+      "note": "请求发送，可用于 MCU 复位控制"
+    },
+    "15": {
+      "name": "R232",
+      "role": "input",
+      "note": "RS232 辅助使能，内置下拉；普通 TTL 串口接地"
+    },
+    "16": {
+      "name": "VCC",
+      "role": "power_in",
+      "note": "正电源输入，就近外接 0.1uF 退耦电容"
+    }
+  },
+  "electrical": {
+    "vcc_5v": "4.5~5.5V，V3 接 0.1uF 到 GND",
+    "vcc_3v3": "3.0~3.6V，V3 接 VCC"
+  },
+  "typical_application": [
+    "5V 供电：VCC(16) 接 5V 并加 0.1uF 退耦，V3(4) 接 0.1uF 电容到 GND。",
+    "UD+(5)、UD-(6) 直接连 USB D+/D-，禁止串电阻。",
+    "CH340C 的 XI(7) 必须悬空（内部集成晶振，不能接晶振也不能接地）。",
+    "普通 TTL 串口：R232(15) 接 GND，TXD(2) 对 MCU RXD，RXD(3) 对 MCU TXD。"
+  ],
+  "external_components": [
+    {
+      "role": "VCC 退耦电容",
+      "value": "100nF",
+      "note": "靠近 16 脚，到 GND"
+    },
+    {
+      "role": "V3 退耦电容(5V供电)",
+      "value": "100nF",
+      "note": "V3 脚到 GND，不能悬空也不能直接接 5V"
+    },
+    {
+      "role": "USB 电源储能电容",
+      "value": "1uF~10uF",
+      "note": "VBUS 到 GND"
+    }
+  ],
+  "design_rules": [
+    "5V 供电时 V3 脚必须接 100nF 到 GND；只有 3.3V 供电时才把 V3 接 VCC。",
+    "UD+/UD- 直连 USB 数据线，不加串联电阻。",
+    "CH340C 不需要外部晶振，7 脚 XI 必须悬空。",
+    "普通串口应用 R232(15) 接 GND（低电平关闭 RS232 辅助）。"
+  ],
+  "common_mistakes": [
+    "把 V3 脚悬空或接到 5V，导致 5V 模式下 USB 工作异常",
+    "给 CH340C 的 7 脚接了晶振或拉地，造成 NC 脚误连接"
+  ],
+  "sources": [
+    {
+      "title": "WCH CH340 数据手册（C84681 官方 PDF）",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200819/C84681_ADBED554CE321879DBD6B1D06488689C.pdf"
+    },
+    {
+      "title": "CH340DS1 English datasheet",
+      "url": "https://cdn.sparkfun.com/assets/5/0/a/8/5/CH340DS1.PDF"
+    },
+    {
+      "title": "LCSC C84681 商品页",
+      "url": "https://item.szlcsc.com/"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -45,
+      35
+    ],
+    "2": [
+      -45,
+      25
+    ],
+    "3": [
+      -45,
+      15
+    ],
+    "4": [
+      -45,
+      5
+    ],
+    "5": [
+      -45,
+      -5
+    ],
+    "6": [
+      -45,
+      -15
+    ],
+    "7": [
+      -45,
+      -25
+    ],
+    "8": [
+      -45,
+      -35
+    ],
+    "9": [
+      45,
+      -35
+    ],
+    "10": [
+      45,
+      -25
+    ],
+    "11": [
+      45,
+      -15
+    ],
+    "12": [
+      45,
+      -5
+    ],
+    "13": [
+      45,
+      5
+    ],
+    "14": [
+      45,
+      15
+    ],
+    "15": [
+      45,
+      25
+    ],
+    "16": [
+      45,
+      35
+    ]
+  }
+}

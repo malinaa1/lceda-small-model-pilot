@@ -1,0 +1,11 @@
+{
+  "v0": {
+    "passed": true,
+    "missing": [],
+    "extra": [],
+    "fails": 0,
+    "seconds": 351.7,
+    "template_sha1_12": "f020c6afa1a1",
+    "ts": "2026-12-31T19:13:41"
+  }
+}

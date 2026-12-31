@@ -1,0 +1,60 @@
+{
+  "lcsc": "C25804",
+  "name": "10kΩ 1% 0603 电阻",
+  "category": "电阻",
+  "package": "0603",
+  "footprint": "0603",
+  "manufacturer": "UNI-ROYAL(厚声)",
+  "value": "10kΩ",
+  "description": "10kΩ ±1% 100mW 0603 厚膜电阻（0603WAF1002T5E），常用于上拉/下拉与分压。",
+  "template_values": [
+    "10k"
+  ],
+  "template_kinds": [
+    "电阻"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "端子1",
+      "role": "passive"
+    },
+    "2": {
+      "name": "端子2",
+      "role": "passive"
+    }
+  },
+  "electrical": {
+    "r": "10kΩ",
+    "tol": "1%",
+    "p": "0.1W"
+  },
+  "typical_application": [
+    "开集电极/开漏输出上拉（如 LM393 OUT、I2C 总线）、基极/栅极下拉、反馈分压。"
+  ],
+  "external_components": [],
+  "design_rules": [
+    "开集电极比较器/开漏总线必须外接上拉电阻才能输出高电平。"
+  ],
+  "common_mistakes": [
+    "忘记给开漏输出加上拉电阻导致输出永远为低"
+  ],
+  "sources": [
+    {
+      "title": "立创商城 C25804 商品页",
+      "url": "https://item.szlcsc.com/26547.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -20,
+      0
+    ],
+    "2": [
+      20,
+      0
+    ]
+  }
+}

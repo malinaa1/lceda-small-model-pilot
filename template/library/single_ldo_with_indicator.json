@@ -12,23 +12,103 @@
   ],
   "summary": "5V 输入经 AMS1117-3.3V 降到 3.3V，输入侧一颗 100nF 去耦、输出侧一颗 100nF 去耦，3.3V 经 1k 限流点亮一颗红色 LED 作电源指示。",
   "slots": {
-    "vin_net": {"type": "net", "default": "VIN5V", "desc": "输入网络名"},
-    "vout_net": {"type": "net", "default": "V3V3", "desc": "输出网络名"},
-    "led_net": {"type": "net", "default": "LED_NET", "desc": "限流电阻到 LED 中间网络"},
-    "gnd_net": {"type": "net", "default": "GND", "desc": "地网络名"}
+    "vin_net": {
+      "type": "net",
+      "default": "VIN5V",
+      "desc": "输入网络名"
+    },
+    "vout_net": {
+      "type": "net",
+      "default": "V3V3",
+      "desc": "输出网络名"
+    },
+    "led_net": {
+      "type": "net",
+      "default": "LED_NET",
+      "desc": "限流电阻到 LED 中间网络"
+    },
+    "gnd_net": {
+      "type": "net",
+      "default": "GND",
+      "desc": "地网络名"
+    }
   },
   "bom": [
-    {"designator": "C1", "lcsc": "C183163", "value": "100nF", "role": "输入去耦", "footprint": "0603"},
-    {"designator": "U1", "lcsc": "C5205141", "value": "AMS1117-3.3V", "role": "LDO 稳压器", "footprint": "SOT-223"},
-    {"designator": "C2", "lcsc": "C183163", "value": "100nF", "role": "输出去耦", "footprint": "0603"},
-    {"designator": "R1", "lcsc": "C5879572", "value": "1k", "role": "LED 限流", "footprint": "0603"},
-    {"designator": "D1", "lcsc": "C2286", "value": "红色LED", "role": "电源指示", "footprint": "0603"}
+    {
+      "designator": "C1",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
+      "role": "输入去耦",
+      "footprint": "0805"
+    },
+    {
+      "designator": "U1",
+      "lcsc": "C5205141",
+      "value": "AMS1117-3.3V",
+      "role": "LDO 稳压器",
+      "footprint": "SOT-223"
+    },
+    {
+      "designator": "C2",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
+      "role": "输出去耦",
+      "footprint": "0805"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C5879572",
+      "value": "1k",
+      "role": "LED 限流",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "role": "电源指示",
+      "footprint": "0603"
+    },
+    {
+      "designator": "C5",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
+      "kind": "电容",
+      "footprint": "0805"
+    },
+    {
+      "designator": "C6",
+      "lcsc": "C377778",
+      "value": "10uF 16V X7R 0805",
+      "kind": "电容",
+      "footprint": "0805"
+    }
   ],
   "nets": {
-    "VIN5V": ["C1.2", "U1.3"],
-    "GND": ["C1.1", "U1.1", "C2.2", "D1.2"],
-    "V3V3": ["U1.2", "U1.4", "C2.1", "R1.1"],
-    "LED_NET": ["R1.2", "D1.1"]
+    "VIN5V": [
+      "C1.2",
+      "U1.3"
+    ],
+    "GND": [
+      "C1.1",
+      "U1.1",
+      "C2.2",
+      "D1.2",
+      "C5.1",
+      "C6.1"
+    ],
+    "V3V3": [
+      "U1.2",
+      "U1.4",
+      "C2.1",
+      "R1.1",
+      "C5.2",
+      "C6.2"
+    ],
+    "LED_NET": [
+      "R1.2",
+      "D1.1"
+    ]
   },
   "pin_notes": {
     "U1": {
@@ -42,23 +122,204 @@
     }
   },
   "place": [
-    {"designator": "C1", "x": 300, "y": 500, "rotation": 0},
-    {"designator": "U1", "x": 600, "y": 500, "rotation": 0},
-    {"designator": "C2", "x": 760, "y": 500, "rotation": 0},
-    {"designator": "R1", "x": 900, "y": 500, "rotation": 0},
-    {"designator": "D1", "x": 1050, "y": 500, "rotation": 180}
+    {
+      "designator": "C1",
+      "x": 300,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "x": 600,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 760,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 900,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 1050,
+      "y": 500,
+      "rotation": 180
+    },
+    {
+      "designator": "C5",
+      "x": 500,
+      "y": 260,
+      "rotation": 0
+    },
+    {
+      "designator": "C6",
+      "x": 650,
+      "y": 260,
+      "rotation": 0
+    }
   ],
   "steps": [
-    {"action": "attach_port", "arguments": {"designator": "C1", "pin": "2", "net_name": "VIN5V", "style": "power"}},
-    {"action": "attach_port", "arguments": {"designator": "C1", "pin": "1", "net_name": "GND", "style": "gnd"}},
-    {"action": "connect_pins", "arguments": {"a_designator": "C1", "a_pin": "2", "b_designator": "U1", "b_pin": "3", "net": "VIN5V"}},
-    {"action": "label_pin", "arguments": {"designator": "U1", "pin": "1", "net_name": "GND", "lead": 60, "offset": 0}},
-    {"action": "label_pin", "arguments": {"designator": "U1", "pin": "2", "net_name": "V3V3", "lead": 40, "offset": 40}},
-    {"action": "connect_pins", "arguments": {"a_designator": "U1", "a_pin": "4", "b_designator": "C2", "b_pin": "1", "net": "V3V3"}},
-    {"action": "connect_pins", "arguments": {"a_designator": "C2", "a_pin": "1", "b_designator": "R1", "b_pin": "1", "net": "V3V3"}},
-    {"action": "connect_pins", "arguments": {"a_designator": "R1", "a_pin": "2", "b_designator": "D1", "b_pin": "1", "net": "LED_NET"}},
-    {"action": "attach_port", "arguments": {"designator": "C2", "pin": "2", "net_name": "GND", "style": "gnd"}},
-    {"action": "attach_port", "arguments": {"designator": "D1", "pin": "2", "net_name": "GND", "style": "gnd"}}
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VIN5V",
+        "style": "power"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "3",
+        "net_name": "VIN5V",
+        "style": "power",
+        "offset": -40
+      }
+    },
+    {
+      "action": "add_wire",
+      "arguments": {
+        "points": [
+          [
+            540,
+            500
+          ],
+          [
+            460,
+            500
+          ],
+          [
+            460,
+            380
+          ],
+          [
+            760,
+            380
+          ],
+          [
+            760,
+            480
+          ]
+        ],
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "U1",
+        "a_pin": "4",
+        "b_designator": "C2",
+        "b_pin": "1",
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "C2",
+        "a_pin": "1",
+        "b_designator": "R1",
+        "b_pin": "1",
+        "net": "V3V3"
+      }
+    },
+    {
+      "action": "connect_pins",
+      "arguments": {
+        "a_designator": "R1",
+        "a_pin": "2",
+        "b_designator": "D1",
+        "b_pin": "1",
+        "net": "LED_NET"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd"
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C5",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C5",
+        "pin": "2",
+        "net_name": "V3V3",
+        "style": "power",
+        "offset": 40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C6",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 40
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C6",
+        "pin": "2",
+        "net_name": "V3V3",
+        "style": "power",
+        "offset": 40
+      }
+    }
   ],
   "layout_notes": [
     "主链水平排 y=500：C1(300) U1(600) C2(760) R1(900) D1(1050)，跨度 750，在 A4 可用区 x∈[40,1130] 内",
@@ -73,6 +334,11 @@
     "gates": "PASS",
     "layout_check": "未跑（早期脚本，早于 layout_check 九项尺子）",
     "nets_gaps": [],
-    "placeable": true
-  }
+    "placeable": true,
+    "steps_v2": "2026-12-31 修复 U1 密集引脚附着：改用 attach_port 上下错开 ±40 + 显式绕行 add_wire，去掉 label_pin",
+    "pending_fix_verify": "2026-12-31 移下电容避免 attach_port 端口 y=880 超 A4 y<=825",
+    "last_verify_ts": "2026-12-31 18:53:36",
+    "last_verify_passed": true
+  },
+  "notes": " | 2026-12-31 手册修正：AMS1117 输入旁路 C1 由 100nF 改为 10uF(0805 X7R) | 2026-12-31 手册化：输入 C1=10uF，输出 C2+C5+C6 并联 30uF（22uF 钽料在 EDA 符号脚位未探明，先用已实测 10uF 0805 并联满足 22uF 下限）"
 }

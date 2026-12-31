@@ -1,0 +1,414 @@
+{
+  "id": "lm393_low_batt_alarm",
+  "name": "LM393 电池欠压比较告警（开集上拉）",
+  "level": "T2",
+  "task_id": "",
+  "archetype": "comparator_alarm",
+  "aliases": [],
+  "summary": "LM393 监测 VBAT_IN：20k/20k 分压得 VSENSE=VBAT/2 接 IN1+(3)，VCC5V 经两组 20k 分压得参考 VREF=2.5V 接 IN1-(2)；当 VBAT<5V 时 OUT1(1) 开集输出拉低，10k 上拉电阻保证高电平有效，低电平时经 1k 电阻点亮 LED。VCC 就近 100nF 去耦，未用通道 IN2+(5) 接 VREF、IN2-(6) 接 GND 使输出关断、OUT2(7) 悬空。",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "U1",
+      "lcsc": "C504553",
+      "value": "LM393",
+      "kind": "双比较器",
+      "footprint": "SOP-8"
+    },
+    {
+      "designator": "C1",
+      "lcsc": "C183163",
+      "value": "100nF",
+      "kind": "电容",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C269707",
+      "value": "20kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C269707",
+      "value": "20kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C269707",
+      "value": "20kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R4",
+      "lcsc": "C269707",
+      "value": "20kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R5",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R6",
+      "lcsc": "C269704",
+      "value": "1kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "value": "红色LED",
+      "kind": "LED",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "VCC5V": [
+      "U1.8",
+      "C1.2",
+      "R1.1",
+      "R5.1",
+      "R6.1"
+    ],
+    "GND": [
+      "U1.4",
+      "U1.6",
+      "C1.1",
+      "R2.2",
+      "R4.2"
+    ],
+    "VREF": [
+      "U1.2",
+      "U1.5",
+      "R1.2",
+      "R2.1"
+    ],
+    "VBAT_IN": [
+      "R3.1"
+    ],
+    "VSENSE": [
+      "U1.3",
+      "R3.2",
+      "R4.1"
+    ],
+    "ALARM": [
+      "U1.1",
+      "R5.2",
+      "D1.2"
+    ],
+    "LED_A": [
+      "R6.2",
+      "D1.1"
+    ]
+  },
+  "place": [
+    {
+      "designator": "U1",
+      "x": 233,
+      "y": 665,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "x": 468,
+      "y": 665,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 703,
+      "y": 665,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 938,
+      "y": 665,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 233,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "R4",
+      "x": 468,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "R5",
+      "x": 703,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "R6",
+      "x": 938,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 585,
+      "y": 235,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "1",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "C1",
+        "pin": "2",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "1",
+        "net_name": "LED_A",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "ALARM",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "1",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "2",
+        "net_name": "VREF",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "1",
+        "net_name": "VREF",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R3",
+        "pin": "1",
+        "net_name": "VBAT_IN",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R3",
+        "pin": "2",
+        "net_name": "VSENSE",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R4",
+        "pin": "1",
+        "net_name": "VSENSE",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R4",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R5",
+        "pin": "1",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R5",
+        "pin": "2",
+        "net_name": "ALARM",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R6",
+        "pin": "1",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R6",
+        "pin": "2",
+        "net_name": "LED_A",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "1",
+        "net_name": "ALARM",
+        "style": "power",
+        "offset": 8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "2",
+        "net_name": "VREF",
+        "style": "power",
+        "offset": 8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "3",
+        "net_name": "VSENSE",
+        "style": "power",
+        "offset": -8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "4",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": -8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "5",
+        "net_name": "VREF",
+        "style": "power",
+        "offset": -8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "6",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 8
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "U1",
+        "pin": "8",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 8
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "source_script": "scratch/build_new_templates.py",
+    "datasheet_driven": true,
+    "derived_pins": 23,
+    "authoritative_pins": 23,
+    "nets_gaps": [],
+    "placeable": true,
+    "note": "已生成，待 scratch/verify_template_plan.py 真实落图回读全对后再把 placeable 改 True",
+    "last_verify_ts": "2026-12-31 19:28:21",
+    "last_verify_passed": true
+  }
+}

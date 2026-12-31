@@ -1,0 +1,98 @@
+{
+  "lcsc": "C2146",
+  "name": "S8050 J3Y",
+  "category": "NPN三极管",
+  "package": "SOT-23",
+  "footprint": "SOT-23",
+  "manufacturer": "CJ(江苏长电/长晶)",
+  "value": "S8050",
+  "description": "NPN 开关三极管，Ic 0.5A，Vceo 25V，hFE 200~350（J3Y 丝印），SOT-23。",
+  "template_values": [
+    "S8050"
+  ],
+  "template_kinds": [
+    "三极管",
+    "低边驱动"
+  ],
+  "used_in_templates": [],
+  "pins": {
+    "1": {
+      "name": "B",
+      "role": "base",
+      "note": "基极（部分厂牌 SOT-23 排列不同，务必按 C2146 手册 1=B/2=E/3=C）"
+    },
+    "2": {
+      "name": "E",
+      "role": "emitter",
+      "note": "发射极"
+    },
+    "3": {
+      "name": "C",
+      "role": "collector",
+      "note": "集电极"
+    }
+  },
+  "electrical": {
+    "ic_max": "0.5A",
+    "vceo": "25V",
+    "hfe": "200~350",
+    "vbe_sat": "约0.7V"
+  },
+  "typical_application": [
+    "低边开关：E(2) 接 GND，负载接在 VCC 与 C(3) 之间；控制信号经基极电阻 Rb 接到 B(1)。",
+    "基极电流估算 Ib≈(Vdrv-0.7)/Rb，按强制 β≈10~30 设计饱和驱动（例如 3.3V 经 1k 驱动约 100mA 负载）。",
+    "B-E 之间并 10k 下拉电阻，保证 MCU 上电复位期间可靠关断。",
+    "继电器/蜂鸣器等感性负载必须在线圈两端反并联续流二极管（阴极接 VCC、阳极接 C 极节点）。"
+  ],
+  "external_components": [
+    {
+      "role": "基极限流电阻",
+      "value": "1kΩ",
+      "note": "MCU GPIO 到 B 极，限基极电流"
+    },
+    {
+      "role": "基极下拉电阻",
+      "value": "10kΩ",
+      "note": "B 到 GND，防上电误导通"
+    },
+    {
+      "role": "续流二极管(感性负载)",
+      "value": "1N4148W",
+      "note": "阴极接 VCC、阳极接 C 极"
+    }
+  ],
+  "design_rules": [
+    "C2146 SOT-23 引脚定义为 1=B、2=E、3=C，不要套别的封装排列。",
+    "感性负载必须加续流二极管且极性为反并联（阴极朝 VCC）。"
+  ],
+  "common_mistakes": [
+    "续流二极管接成正向串联导致电源被短路",
+    "基极不加限流电阻直接接 GPIO 烧坏引脚"
+  ],
+  "sources": [
+    {
+      "title": "CJ 长晶 AD-S8050 数据手册",
+      "url": "https://www.jscj-elec.com/uploads/pdf/20221009/AD-S8050%20series.pdf"
+    },
+    {
+      "title": "立创商城 C2146 商品参数",
+      "url": "https://item.szlcsc.com/2503.html"
+    }
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -10,
+      0
+    ],
+    "2": [
+      10,
+      -20
+    ],
+    "3": [
+      10,
+      20
+    ]
+  }
+}

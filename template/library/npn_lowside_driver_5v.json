@@ -1,0 +1,191 @@
+{
+  "id": "npn_lowside_driver_5v",
+  "name": "S8050 NPN 低边负载驱动（带续流保护）",
+  "level": "T2",
+  "task_id": "",
+  "archetype": "bjt_lowside_driver",
+  "aliases": [],
+  "summary": "5V 感性负载（继电器/蜂鸣器，≤100mA，外接于 VCC5V 与 LOAD_SW 端口间）低边开关：S8050 发射极 E(2) 接地、集电极 C(3) 接 LOAD_SW，MCU 控制信号 DRV_IN 经 1k 限流接基极 B(1)，基极 10k 下拉到 GND 防上电误触发，1N4148W 续流二极管阴极(K,1脚) 接 VCC5V、阳极(A,2脚) 接 LOAD_SW。",
+  "slots": {},
+  "bom": [
+    {
+      "designator": "Q1",
+      "lcsc": "C2146",
+      "value": "S8050",
+      "kind": "NPN三极管",
+      "footprint": "SOT-23"
+    },
+    {
+      "designator": "D1",
+      "lcsc": "C129869",
+      "value": "1N4148W",
+      "kind": "二极管",
+      "footprint": "SOD-123"
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C269704",
+      "value": "1kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C25804",
+      "value": "10kΩ",
+      "kind": "电阻",
+      "footprint": "0603"
+    }
+  ],
+  "nets": {
+    "VCC5V": [
+      "D1.1"
+    ],
+    "LOAD_SW": [
+      "Q1.3",
+      "D1.2"
+    ],
+    "BASE": [
+      "Q1.1",
+      "R1.2",
+      "R2.1"
+    ],
+    "DRV_IN": [
+      "R1.1"
+    ],
+    "GND": [
+      "Q1.2",
+      "R2.2"
+    ]
+  },
+  "place": [
+    {
+      "designator": "Q1",
+      "x": 195,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 455,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 715,
+      "y": 450,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 975,
+      "y": 450,
+      "rotation": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "1",
+        "net_name": "VCC5V",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "D1",
+        "pin": "2",
+        "net_name": "LOAD_SW",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "1",
+        "net_name": "BASE",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "Q1",
+        "pin": "3",
+        "net_name": "LOAD_SW",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "1",
+        "net_name": "DRV_IN",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R1",
+        "pin": "2",
+        "net_name": "BASE",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "1",
+        "net_name": "BASE",
+        "style": "power",
+        "offset": 16
+      }
+    },
+    {
+      "action": "attach_port",
+      "arguments": {
+        "designator": "R2",
+        "pin": "2",
+        "net_name": "GND",
+        "style": "gnd",
+        "offset": 16
+      }
+    }
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "source_script": "scratch/build_new_templates.py",
+    "datasheet_driven": true,
+    "derived_pins": 9,
+    "authoritative_pins": 9,
+    "nets_gaps": [],
+    "placeable": true,
+    "note": "已生成，待 scratch/verify_template_plan.py 真实落图回读全对后再把 placeable 改 True",
+    "last_verify_ts": "2026-12-31 19:21:06",
+    "last_verify_passed": true
+  }
+}

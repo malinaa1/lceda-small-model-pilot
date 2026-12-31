@@ -1,0 +1,35 @@
+{"lcsc": "C116674", "name": "100kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "100kΩ 1%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C129303", "name": "22uF 25V 0805 MLCC 电容", "category": "电容", "footprint": "0805", "value": "22uF", "description": "22uF ±20% 25V X5R 陶瓷电容（0805X226M250NT），可作电源输入/输出储能滤波。", "confidence": "high", "sources": 1}
+{"lcsc": "C129869", "name": "1N4148W", "category": "开关二极管", "footprint": "SOD-123", "value": "1N4148W", "description": "SOD-123 小信号开关二极管，反向恢复快；Vr 75V，If 150mA。", "confidence": "high", "sources": 1}
+{"lcsc": "C15127", "name": "AO3401A", "category": "P沟道MOSFET", "footprint": "SOT-23", "value": "AO3401A", "description": "30V P沟道增强型 MOSFET，低 RDS(on)，常用于高边负载开关与电源防反接保护。", "confidence": "high", "sources": 3}
+{"lcsc": "C17702041", "name": "TP4056", "category": "单节锂电线性充电 IC", "footprint": "ESOP-8", "value": "TP4056", "description": "1A 线性锂离子电池充电器，ESOP-8 带散热焊盘；恒流/恒压，4.2V 浮充。", "confidence": "high", "sources": 2}
+{"lcsc": "C183163", "name": "100nF 16V 0603 电容（X7R）", "category": "电容", "footprint": "0603", "value": "100nF", "description": "100nF 贴片陶瓷电容，0603，2 脚无极性；常用于电源去耦与高频旁路。", "confidence": "high", "sources": 0}
+{"lcsc": "C2146", "name": "S8050 J3Y", "category": "NPN三极管", "footprint": "SOT-23", "value": "S8050", "description": "NPN 开关三极管，Ic 0.5A，Vceo 25V，hFE 200~350（J3Y 丝印），SOT-23。", "confidence": "high", "sources": 2}
+{"lcsc": "C22355741", "name": "SS-12D00-G3 拨动开关", "category": "开关", "footprint": "SW-TH-3P", "value": "SS-12D00-G3", "description": "1P2T（SPDT）三脚拨动开关，0.3A 30VDC 小电流信号/电源开关。", "confidence": "medium", "sources": 1}
+{"lcsc": "C2286", "name": "KT-0603R 红色 LED", "category": "发光二极管", "footprint": "0603", "value": "红色LED", "description": "0603 红色贴片 LED，Vf 1.8~2.4V，测试电流 20mA，功率 40mW。", "confidence": "high", "sources": 2}
+{"lcsc": "C23186", "name": "5.1kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "5.1kΩ", "description": "5.1kΩ ±1% 0603 电阻，USB Type-C 受电设备 CC1/CC2 下拉专用经典阻值。", "confidence": "high", "sources": 1}
+{"lcsc": "C245971", "name": "45.3kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "45.3kΩ", "description": "45.3kΩ ±1% 100mW 0603 厚膜电阻（RC0603FR-0745K3L），常用于精密反馈分压。", "confidence": "high", "sources": 1}
+{"lcsc": "C25804", "name": "10kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "10kΩ", "description": "10kΩ ±1% 100mW 0603 厚膜电阻（0603WAF1002T5E），常用于上拉/下拉与分压。", "confidence": "high", "sources": 1}
+{"lcsc": "C25993", "name": "2.4kΩ 5% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "2.4kΩ 5%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C269704", "name": "1kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "1kΩ 1%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C269707", "name": "20kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "20kΩ 1%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C2762597", "name": "1uF 16V 0603 电容（X7R）", "category": "电容", "footprint": "0603", "value": "1uF 16V X7R", "description": "1uF 贴片陶瓷电容，0603，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C285712", "name": "4.7uH 功率电感", "category": "功率电感", "footprint": "SMD-7.3x6.6", "value": "4.7uH", "description": "一体成型屏蔽功率电感 4.7uH ±20%，Isat 6.5A，DCR 33mΩ。", "confidence": "high", "sources": 1}
+{"lcsc": "C2887585", "name": "TL431", "category": "可调精密基准源", "footprint": "SOT-23-3", "value": "TL431", "description": "三端可调分流基准，Vref≈2.495V，SOT-23-3 封装。", "confidence": "high", "sources": 2}
+{"lcsc": "C2997434", "name": "Type-C 16P 母座", "category": "连接器", "footprint": "USB-C-SMD", "value": "Type-C 16P 母座", "description": "USB Type-C 16P 贴片母座，仅供电/基础数据应用。", "confidence": "medium", "sources": 0}
+{"lcsc": "C325627", "name": "68kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "68kΩ 1%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C329455", "name": "LM358", "category": "运放"}
+{"lcsc": "C332103", "name": "2N7002", "category": "NMOS"}
+{"lcsc": "C375512", "name": "47kΩ 1% 0603 电阻", "category": "电阻", "footprint": "0603", "value": "47kΩ 1%", "description": "0603 贴片固定电阻，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C377778", "name": "10uF 16V 0805 电容（X7R）", "category": "电容", "footprint": "0805", "value": "10uF 16V X7R", "description": "10uF 贴片陶瓷电容，0805，2 脚无极性。", "confidence": "high", "sources": 0}
+{"lcsc": "C47773", "name": "RT9013-33GB", "category": "LDO 线性稳压器", "footprint": "SOT-23-5", "value": "RT9013-33GB", "description": "500mA 低噪声低压差 CMOS LDO，固定 3.3V，SOT-23-5；支持 1uF 陶瓷电容稳定。", "confidence": "high", "sources": 2}
+{"lcsc": "C504549", "name": "NE555", "category": "定时器 IC", "footprint": "SOP-8", "value": "NE555", "description": "精密计时器，SOP-8；可做无稳态多谐振荡、单稳态延时、PWM。", "confidence": "high", "sources": 2}
+{"lcsc": "C504553", "name": "LM393", "category": "双比较器", "footprint": "SOP-8", "value": "LM393", "description": "双路开路输出比较器，SOP-8；单电源或双电源工作。", "confidence": "high", "sources": 0}
+{"lcsc": "C5205024", "name": "RM065-104 100k 电位器", "category": "可调电阻", "footprint": "RES-ADJ-SMD", "value": "RM065-104 100k", "description": "RM065 卧式可调电位器，100kΩ，3 脚。", "confidence": "medium", "sources": 0}
+{"lcsc": "C5205141", "name": "AMS1117-3.3V", "category": "LDO 线性稳压器", "footprint": "SOT-223", "value": "AMS1117-3.3V", "description": "1A 低压差固定 3.3V 线性稳压器，SOT-223 封装；典型压差 1.2V@1A。", "confidence": "high", "sources": 3}
+{"lcsc": "C5879572", "name": "0603 电阻（通用占位）", "category": "电阻", "footprint": "0603", "value": "0603电阻/1k", "description": "0603 贴片电阻，2 脚无极性；具体阻值按电路计算选型。", "confidence": "high", "sources": 0}
+{"lcsc": "C596326", "name": "22nF 0603 X7R 电容", "category": "电容", "footprint": "0603", "value": "22nF", "description": "22nF ±20% 25V X7R 陶瓷电容（CC0603MRX7R8BB223），常用于同步降压自举电容。", "confidence": "high", "sources": 1}
+{"lcsc": "C6515397", "name": "18650 电池座", "category": "电池座", "footprint": "BAT-TH", "value": "18650 电池座", "description": "18650 单节锂电池直插/贴片电池座，4 个固定/接触脚。", "confidence": "medium", "sources": 0}
+{"lcsc": "C668624", "name": "TYPE-C 16P(073)", "category": "连接器"}
+{"lcsc": "C84681", "name": "CH340C", "category": "USB转串口", "footprint": "SOP-16", "value": "CH340C", "description": "内置晶振 USB 转 TTL 串口芯片，SOP-16；支持 5V 或 3.3V 供电。", "confidence": "high", "sources": 3}
+{"lcsc": "C89358", "name": "MT2492", "category": "DC-DC降压", "footprint": "SOT-23-6", "value": "MT2492", "description": "2A、4.5V~16V 输入、600kHz 同步降压转换器，内置补偿，无需肖特基续流二极管。", "confidence": "high", "sources": 2}

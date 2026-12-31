@@ -1,0 +1,123 @@
+{
+  "lcsc": "C329455",
+  "name": "LM358",
+  "category": "运放",
+  "package": "SOP-8",
+  "footprint": "SOP-8",
+  "manufacturer": "国产/通用 LM358",
+  "value": "LM358",
+  "description": "双通道通用运算放大器 LM358，单电源 3V~30V（或双电源 ±1.5V~±15V）供电，输入共模范围包含 GND，推挽输出（区别于 LM393 开集输出）。",
+  "pins": {
+    "1": {
+      "name": "OUT1",
+      "role": "output",
+      "note": "通道1输出（推挽，可拉源/吸电流，无开集上拉要求）"
+    },
+    "2": {
+      "name": "IN1-",
+      "role": "input",
+      "note": "通道1反相输入"
+    },
+    "3": {
+      "name": "IN1+",
+      "role": "input",
+      "note": "通道1同相输入"
+    },
+    "4": {
+      "name": "GND",
+      "role": "ground",
+      "note": "单电源时接 GND"
+    },
+    "5": {
+      "name": "2IN+",
+      "role": "input",
+      "note": "通道2同相输入（未用通道须端接，不可悬空）"
+    },
+    "6": {
+      "name": "2IN-",
+      "role": "input",
+      "note": "通道2反相输入"
+    },
+    "7": {
+      "name": "OUT2",
+      "role": "output",
+      "note": "通道2输出"
+    },
+    "8": {
+      "name": "VCC",
+      "role": "power_in",
+      "note": "正电源（如 +5V），就近 100nF 去耦到 GND"
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3,
+    "supply_max_v": 30,
+    "output_type": "push_pull"
+  },
+  "typical_application": "同相放大：VOUT = VIN*(1+Rf/Rg)，Rf 接 OUT 与 IN- 之间、Rg 接 IN- 与参考（GND）之间；VIN 经串联电阻接 IN+。单电源下输入与输出摆幅约 0~VCC-1.5V，设计直流工作点要留够裕量。",
+  "external_components": [
+    {
+      "role": "电源退耦电容",
+      "value": "100nF",
+      "note": "VCC(8) 到 GND，靠近芯片放置"
+    },
+    {
+      "role": "反馈电阻 Rf/Rg",
+      "value": "如 Rf=10k Rg=10k（增益 2）",
+      "note": "增益 G=1+Rf/Rg，电阻精度影响增益精度"
+    }
+  ],
+  "design_rules": [
+    "同相放大闭环：OUT(1) 经 Rf 接 IN-(2)，IN-(2) 再经 Rg 到 GND/参考电压，不能缺反馈或把反馈接到 VCC。",
+    "运放输出是推挽式，OUT 上不需要像 LM393 那样加上拉电阻。",
+    "VCC(8) 必须加 100nF 退耦电容到 GND，GND(4) 接 GND。",
+    "未使用的第二通道按跟随器端接：OUT2(7) 接 IN2-(6)，IN2+(5) 接 GND（或中点参考），绝不能让输入悬空。",
+    "单电源 5V 供电时输入共模不要超过 VCC-1.5V（约 3.5V），输入输出信号幅度需留裕量。"
+  ],
+  "common_mistakes": [
+    "把 LM358 当 LM393 开集输出用，多余加输出上拉；或反过来把 LM393 直接当运放做线性放大（开集不可做线性反馈）",
+    "未用通道 5/6/7 脚悬空，导致输出振荡耗电发热",
+    "反馈电阻接到 VCC 而非形成负反馈环路，运放饱和到电源轨",
+    "输入信号超过共模范围（如 5V 供电时输入 4.5V）导致输出削顶/反相异常"
+  ],
+  "sources": [
+    "TI LM358 Datasheet (SLOS068)",
+    "立创 LM358 C329455"
+  ],
+  "confidence": "high",
+  "updated": "2026-12-31",
+  "pin_geometry": {
+    "1": [
+      -45,
+      15
+    ],
+    "2": [
+      -45,
+      5
+    ],
+    "3": [
+      -45,
+      -5
+    ],
+    "4": [
+      -45,
+      -15
+    ],
+    "5": [
+      45,
+      -15
+    ],
+    "6": [
+      45,
+      -5
+    ],
+    "7": [
+      45,
+      5
+    ],
+    "8": [
+      45,
+      15
+    ]
+  }
+}

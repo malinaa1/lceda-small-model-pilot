@@ -272,6 +272,9 @@
     "derived_pins": 16,
     "authoritative_pins": 16,
     "nets_gaps": [],
-    "placeable": true
+    "placeable": true,
+    "legacy_bench": true,
+    "electrical_reference": false,
+    "note": "2026-12-31：L2_07 连通性基准（实测16/16连通对），但非按1N4148W极性设计的防反接电路；不进 AGENT 正样本"
   }
 }
