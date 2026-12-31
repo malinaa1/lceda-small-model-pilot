@@ -57,3 +57,14 @@
 - **剩余 5 个非 GND 未连的工艺约束与下一步路线**：
   - `U1_5/U1_7` 在顶层被既有自写 VBUS 走廊（铜间距 23.56mil 规则）围死，不动原线则焊盘外狗骨引线无合法路径；绝不再用盘中孔或违规挤线凑 0。
   - 候选干净路线：A（首选，不动原线语义、升级自写算法本身）在 `pcb/route.py` 中提高 VBAT/CHRG 布线优先级并强制最小 24mil 铜净距、禁压槽孔与禁盘中孔，重出全板 Track B 再接本套已验证 GND 铺铜直连；B 仅局部让位 2~3 段自写 VBUS 走廊做狗骨桥（需用户认可局部让位）。
+
+## 第 6 步：局部补布清零剩余 5 根非 GND 飞线（最终全连通闭环）
+- **起因**：用户在嘉立创窗口亲眼看到仍有蓝色飞线（对应剩余 VBAT 3 + CHRG 2 非 GND 断连），要求板子真正布通而不是只看铺铜和盘中孔指标。
+- **方法**：保留自写 Track B 的既有 213 段走线与 GND 铺铜直连结果不动，调用官方常规自动布线（非极速引擎，支持按网络局部布线）：
+  `startAutoRouting({RoutingNets: ['VBAT','CHRG'], ignoreNets: ['GND'], optimization: 1 (COMPLETION), existingPrimitiveMode: 'keep'})`，作业 `autoroute-2` 10.6s `completed`（100%）。
+- **验收（API + 截图双闭环）**：
+  - `checkDetailed`（`reports/trackB_after_local_route_drc.json`）：非 GND 未连 **0**，GND 未连 **0**，间距/其它违规 **2（仅 J1 封装固有槽孔 0.151/0.15mm vs 0.152mm，新增违规 0）**，278 段 / 26 过孔 / 24246mil，45° 比 **0.982**。
+  - 盘中孔全量扫描 `inPad=[]`（**0 个盘中孔**），仅新增 3 个焊盘外过孔。
+  - 截图 `reports/screenshots/after_local_route_check.png` 已 Read 亲眼确认：画布上蓝色飞线全部消失，底部 DRC 面板「总计 2 条」且无连接性错误。文档已 save。
+  - 几何存档：`runs/trackB_hybrid_all_connected_clean.json`。
+- **经验沉淀**：自写 A* 在密脚 Type-C 局部走廊容易把长跨度电源/充电网络留成死结；在双轨对比中应把「纯自写 Track B 布通率（非 GND 未连 5）」与「自写为主 + 原生局部消尾差后的全连通成品」如实分开记录，不混淆口径。
