@@ -16,7 +16,7 @@
 | 电路模板库 | `template/library/` **15 个已验证模板**（网表 + 版图骨架 + 参数槽位） |
 | 评测题包 | `eval/harness_pack_v2`：**H01–H14 共 14 题**（12 道 `generate` / 1 道 `refuse` / 1 道 `ask`） |
 | 基线对照 | DeepSeek V4.1 Flash（DSH harness 干净轮）：**8/13 = 62%**；oracle 自检 **13/13** |
-| 自训小模型 | 4B 模板选择范式 v10（adapter `artifacts/lceda_adapter_v10`）：14 题留出集 **14/14 = 100%** |
+| 自训小模型 | 4B 模板选择范式 v10（`artifacts/lceda_adapter_v10`）：14 题留出集 **14/14 = 100%**（模板选择口径：9 题命中模板 + 3 题无模板诚实拒答 + 2 题边界行为；与 DeepSeek 判卷尺不同，勿直接相减，详见 `eval/harness_pack_v2/REPORT_compare_v2.md`） |
 | PCB 侧 | 评分器 + 45° 布线器 + 真实板闭环已通（详见 `pcb/` 与 `p2_progress.md`） |
 
 > 详细逐日进展：`p2_progress.md`（含所有失败现场与可复用规则）；路线规划：`PLAN_V3.md`（唯一权威规划，旧 `PLAN*.md` 已归档 `archive/`）。
@@ -107,7 +107,7 @@ Qwen3-VL-4B (本地 / 4bit)  ──►  工具动作 JSON 序列   （place_comp
 |---|---|---|
 | oracle（以断言为答案） | 13/13 = 100% | 判卷器自检 |
 | DeepSeek V4.1 Flash（干净轮） | 8/13 = 62% | 34 项真实拓扑差异；H07/H11 断言偏严待复议 |
-| Qwen3-VL-4B + 模板选择 adapter v10 | **14/14 = 100%** | 留出 14 题；换底座路线验证 |
+| Qwen3-VL-4B + 模板选择 adapter v10 | **14/14 = 100%** | 留出 14 题，模板选择口径（9 命中 + 3 缺口拒答 + 2 边界）；逐题对照见 `REPORT_compare_v2.md` |
 
 ### 训练脚本
 
