@@ -96,3 +96,18 @@
 
 ### 7.3 采集扩容初始进展
 - 新文件 `data/oshwhub/fingerprints_overnight.jsonl` 独立落盘（覆盖 PCB 图元、焊盘、层叠、原理图网表），前 31 块成功率 100%，以 2 层板为主兼顾多层板；每满 100 块自动写统计快照 `reports/dissect_100_snapshots.md`，权限失败单独入 `overnight_failed_queue.json` 待补。
+
+## 第 8 步：缝合孔（stitching vias）接入与闭环自净复盘（2027-01-01 00:31）
+
+1. 现象与 DRC 明细定位（截图 + checkDetailed 双重证据）：
+   - 首版缝合孔仅按 Pad 中心/简单矩形过滤，出现 18 个孔全部创建但恢复最优板 GND 未连变为 8、间距违规变 10。
+   - DRC JSON 实锤：8 条 `Via(GND) vs Slot Region dist_mm=0`，坐标均在 x≈630/2837, y=315/1035 的封装内部挖槽区域；根因是电池盒/定位封装内的挖槽属于封装自带 Slot Region（不挂在单个 Pad 的 getState_Hole() 上），且多层焊盘 getState_Pad() 返回 w/h 单位混用（mm 与 mil 混、w=0.001 占位），导致几何预筛漏判槽孔禁区。
+2. 根因修复（写入 scratch/night_board_ops.py 的 place_stitching_vias）：
+   - 多层焊盘用 getState_Layer()===12 判定，焊盘中心 85mil 圆域全部禁放缝合孔（远超 1.18mm=46.5mil 槽孔净距规则）；SMD 铜面外 12mil 内禁放（0 盘中孔）；避开非 GND 走线 ≥26mil 净距。
+   - 增加官方 DRC 闭环自净：打孔并 rebuild 后运行 checkDetailed，按官方报出的违规精确坐标 pos（单位 mil）反向定位，距新增违规点 ≤26mil 的缝合孔立即删除（排除 J1 固有的 (453, 560.9)/(453, 789.1) 两处固有项）；若复查 GND 未连或间距违规仍高于放孔前基线，整批回滚全部新增缝合孔，保证绝不把干净板子弄脏。
+   - 首版还验证了“不检查铺铜连通就直接保留孔”的后果：部分缝合孔落在被走线切碎的铜皮孤岛边缘，导致过孔自身报 GND 未连。闭环版已彻底杜绝此问题。
+3. 实测验收（live_stitching_verified，一次恢复成功）：
+   - 过孔总数 40（原有 22 + 新打缝合孔 18 全部合规保留），非 GND 未连 0、GND 未连 0、盘中孔 0、45° 比 0.9809。
+   - DRC 仅剩 J1 封装固有 2 条（面板原文：“同封装内间距错误：贴片焊盘到挖槽区域，距离 0.151/0.15mm 应 >=0.152mm”），0 外部新增违规，0 飞线。
+   - 已保存文档，后续夜间所有 trial 子进程（实验铺铜与最优基线恢复铺铜）均自动执行带闭环自净的缝合孔流程。
+   - 截图工具改进：改用 EDA 进程 PID 精确锁定 lceda-pro 窗口并配合 PrintWindow 抓句柄（避免误抓 Edge 浏览器标题含“嘉立创EDA”的页面或被豆包窗口遮挡），截图文件 reports/screenshots/stitching_verified_full_clean.png。
