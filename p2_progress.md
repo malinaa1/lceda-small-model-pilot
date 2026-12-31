@@ -895,3 +895,43 @@ C. 把压在挖槽上的 5 处器件挪开（J1/U1/D1/R7 周边），再重布�
 - 该版本无 accesskey 'A' 直达本地分支；getByText 不存在（可用 getByRole/getState 索引 + click(index)）。
 结论：过去 13 个 ProPrj_*.epro2 的来源仍未定位，候选=备份管理存储目录 或 导出/文件源码。排查优先级：备份管理 > 导出 hover > 文件源码。
 副作用待清：云端多出副本「XM_POWER_KIT四合一」，未经用户确认不删。
+
+## 10.17 打通标准版开源工程的数据线：克隆 → 迁移标准版 → 专业版 → 客户端剖解（2026-12-31 09:40-10:00）
+
+**背景/定位**
+- 待跑 387 条抽样 30 条**全部是标准版**（oshwhub 工程页标题旁徽标：标准版 `detail_std__7alc3`，专业版 `detail_pro__BZ3fd`）。
+- 所以 `openProject(oshwhub uuid)` 返回「没有权限」不是登录问题（headless 会话 probe_user 是 tangfljw），而是**标准版工程不走专业版的 openProject**。（已剖的 145 条是专业版工程。）
+- 本地 `.epro2` 用 `lceda-pro open --path` 或离线 epro.py 能读（此前用户打开的 X86 主板已验证）。
+
+**已打通的链路（实测 3 个项目）**
+1. **克隆**（标准版→自己工作区）：在开源广场同源页面上下文 `fetch('/api/project/<uuid>/fork',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})`
+   → `{success:true,result:{uuid:<clone>,title:"<name> copy"}}`（重复克隆会返回 code 104019，但列表里已有副本）
+2. **迁移标准版 → 专业版**（网页版 pro.lceda.cn/editor 4.1.148 开始页）：
+   - 点「迁移标准版」→ 弹窗列表 = 用户的标准版云工程（克隆件都在这儿），每行前有 `label>i.checkbox_5JRDx` 复选框（AX 里没有，只能用 DOM click）。第一行 label 是全选表头，点一下把当前页 7 条全选（已选：7）。
+   - 点 确认 → 弹「导入文档」→ 点 导入 → 进度条 → 完成后得到新的**专业版工程**（名字 `<原名> copy_2026-12-31_HH-MM-SS`，uuid 从网络请求 `/api/v4/projects/<uuid>` 里抓）。
+   - 名字映射：页内 `fetch('/api/v4/projects/<uuid>')` 取 friendlyName。
+   - 注意：迁移后**标准版里的克隆不会消失**，还会留在迁移标准版列表里 → 下次要按新克隆顺序只勾新行（列表按更新时间倒序）或先做去重标记。
+3. **桌面客户端 headless 打开 + 剖解**：
+   - 新开 headless 会话后**前几秒 openProject 可能报「尚未登录，请登录后再试」**，等 ~3-10s 或先跑一次 `scratch/probe_user.js` 再 open 就 ok（不是真没登录）。
+   - `openProject(迁移后的专业版uuid)` → ok:true → `pcb_stats_v4.js` → 完整 stats + netlist。
+
+**实测产出**
+- RT300-MKV（迁移后 e6838b62...）：225 器件 / 1162 走线 / 1065 过孔 / 680 焊盘 / 52 铺铜(50 填) / 2 层 / 总长 92526 mil / angle_ok 0.9974 / 网表 227 器件 2 页。
+- 大功率感应加热 2500W ZVS（迁移后 7fd1a569...）：36 器件 / 50 走线 / 419 过孔 / 6 铺铜(6 填) / 2 层 / 总长 15429 mil / 线宽 p50 59 mil。
+- 第 2 批迁移 7 条克隆 → 新专业版 uuid：7fd1a569(ZVS)、2b4e4d89(AT32_POWER)、05bcba5a(ESP32 MPPT)、c78d230f/0392054d/0fe6703d/d2fc5112（4 个 RT300 克隆副本）。
+
+**副作用（要记的账）**
+- 用户工作区多了 8 个标准版克隆（RT300 4 个：copy×4，ZVS 1，AT32 1，ESP32 1）+ 8 个迁移出的专业版工程（名字带 `_2026-12-31_09-48-54` 等时间戳），暂时没删——批跑完要清理（或问用户留哪个）。
+- 网页 4.1.148 的「另存为→工程另存为」只有云副本（无本地选项）；「导出(E)」hover 子菜单= BOM/PDF/网表/Altium/PADS/T-DISA，无 epro2；标准版网页的「导出→嘉立创EDA...」落 `PCB_<title>_<date>.json`。
+
+**下一批要做**
+- 批量：①页面上下文循环 fork 待跑队列（记录 src→clone uuid）②pro 开始页「迁移标准版」勾新行→确认→导入 ③从网络请求抓新 uuid 并 fetch 名字映射 ④headless 会话（轮换/防 OOM）逐个 openProject+pcb_stats_v4 写 fingerprints_v4.jsonl / progress.html；失败记队列。
+
+## 10.18 v4 待跑谱系落地：专业版 235 条「直开」批量剖解完成（2026-12-31 09:54-11:23）
+
+- 决策依据：v4_types 打标后 pending 387 = 专业版 235 / 标准版 150 / no-path 1 / unknown 1（此前“387 全标准版”是抽样偏了）。专业版工程用 oshwhub uuid 可直接 `openProject`，无需克隆/迁移。
+- 新脚本：`scratch/pcb_stats_v4b.js`（在 v4 基础上增加 no_pcb 分支：无 PCB 的工程自动抓原理图网表返回 `stage:no_pcb, sch_only, net`）；`scratch/batch_v4_pro.py`（读 pending_v4_types.json 过滤 kind=专业版，跳过已 ok，每 8 块/7 分钟换会话，SESSION_DEAD/尚未登录自动重开重试，写 fingerprints_v4.jsonl + 实时进度页 `reports/progress_v4_pro.html`，失败写 `failed_queue_v4_pro.json`）。
+- 小批 4 条实测 4/4 通过（含 1 条 sch-only 129 元件）后全量跑：231 条待跑 → 226 成功、5 失败，用时约 88 分钟（均 ~22 s/块）。
+- 失败 5 条：均为 `no_pcb_no_net`（`getNetlist` 返回空 JSON，疑无原理图页/纯 PCB 工程），uuid 见 failed_queue_v4_pro.json，后续可单独补或改抓 PCB。
+- 当前数据集汇总（fingerprints_v4.jsonl）：records 380 / ok 375 / sch_only 2 / 有走线 PCB 366；层数分布 2层 247、4层 107、6层 10、8层 1、10层 1（4 层及以上 119 块）；走线中位 504.5、过孔中位 156.5；带网表 369；铺铜全填 328。
+- 待办：标准版 150 条仍需走 10.17 的“fork→迁移标准版→专业版→剖解”链路（批量方案待做）；用户工作区里 8 克隆+8 迁移副本待清理。

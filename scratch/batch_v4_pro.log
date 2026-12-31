@@ -1,0 +1,234 @@
+专业版计划 387 条，已 ok 149，本批待跑 231
+SID 8f06763e-aeff-42a1-b8f8-f5d805b182e1
+1/231 [15.9s] 迷你便携无线WIFI热成像 | ok=True sch=False T=0 V=0 L=2 SCH=3
+2/231 [16.5s] 蓝牙5.1无损音频播放器 | ok=True sch=False T=253 V=89 L=2 SCH=44
+3/231 [25.1s] 杰理彩色丝印开发板 JL AC7916A 蓝 | ok=True sch=False T=1218 V=1318 L=2 SCH=237
+4/231 [16.8s] 4.2寸蓝牙电子相册&amp;日历 | ok=True sch=False T=505 V=210 L=2 SCH=48
+5/231 [23.7s] 离线语音蓝牙音箱 | ok=True sch=False T=455 V=129 L=2 SCH=62
+6/231 [20.9s] MINI边界路由器 | ok=True sch=False T=1158 V=320 L=2 SCH=111
+7/231 [17.1s] 无线激光雕刻机—无界PLUS | ok=True sch=False T=462 V=59 L=2 SCH=61
+8/231 [13.3s] 迷你无线测距tof 基于EPS32-PICO | ok=True sch=False T=499 V=99 L=4 SCH=35
+9/231 [26.3s] 大学生方程式赛车方向盘。可用于实车和模拟器。 | ok=True sch=False T=1887 V=302 L=4 SCH=127
+10/231 [14.9s] ESP-Dongle | ok=True sch=False T=364 V=45 L=2 SCH=39
+11/231 [17.3s] ESP-VoCat-S31 喵伴：视觉与蓝牙 | ok=True sch=False T=984 V=179 L=4 SCH=81
+12/231 [13.6s] 51单片机无线下载器 | ok=True sch=False T=103 V=21 L=2 SCH=16
+13/231 [16.4s] YuzukiRuler Pro 随身Linu | ok=True sch=False T=0 V=0 L=2 SCH=0
+14/231 [17.1s] 百变小樱 NFC 鸟头杖 | ok=True sch=False T=46 V=2 L=2 SCH=1
+15/231 [12.0s] 我 DIY 了一款不太一样的迷你对讲机！ | ok=True sch=False T=693 V=41 L=2 SCH=44
+16/231 [20.0s] 立创面板打印|RF 433 315射频网关盒 | ok=True sch=False T=315 V=67 L=2 SCH=48
+17/231 [14.3s] WIFIkill缩小版板厚1.2mm | ok=True sch=False T=286 V=50 L=2 SCH=0
+18/231 [16.8s] WiFi-USB-DAPLink | ok=True sch=False T=442 V=223 L=2 SCH=39
+19/231 [13.5s] 蓝牙指纹识别TouchID | ok=True sch=False T=228 V=34 L=2 SCH=38
+20/231 [15.5s] 无线激光雕刻机 | ok=True sch=False T=426 V=50 L=2 SCH=62
+21/231 [19.6s] 【FreeSound】年轻人的第一台蓝牙音箱 | ok=True sch=False T=0 V=0 L=2 SCH=4
+22/231 [39.7s] 【MT7621】WIFI6_AX1800无线 | ok=True sch=False T=5133 V=902 L=4 SCH=445
+23/231 [21.0s] 基于【立创梁山派】的避障循迹蓝牙小车 | ok=True sch=False T=399 V=32 L=2 SCH=38
+24/231 [14.6s] Le远控2.0|RC遥控改4G遥控 | ok=True sch=False T=147 V=29 L=2 SCH=24
+25/231 [14.8s] 【物联网】鸿蒙智控节点 | ok=True sch=False T=242 V=20 L=2 SCH=54
+26/231 [15.3s] TagCube，支持NFC无线供电的5x7L | ok=True sch=False T=185 V=7 L=2 SCH=22
+27/231 [16.4s] 初音未来 | ok=True sch=False T=171 V=34 L=2 SCH=44
+28/231 [13.7s] 墨水屏时钟温湿度计(可蓝牙读取小米温湿度计信 | ok=True sch=False T=699 V=262 L=2 SCH=86
+29/231 [17.9s] 基于CH582F的索尼MultiPort接口 | ok=True sch=False T=360 V=134 L=4 SCH=44
+30/231 [22.1s] [DIY]基于RT-Thread的辉光管语音 | ok=True sch=False T=645 V=192 L=2 SCH=69
+31/231 [19.4s] 智能Lora网关-OpenAI家庭中枢 | ok=True sch=False T=19 V=6 L=2 SCH=8
+32/231 [12.1s] 北极熊NFC唱片机 | ok=True sch=False T=170 V=70 L=2 SCH=30
+33/231 [23.3s] 带菜单显示屏的高颜值桌面蓝牙HI-FI耳放( | ok=True sch=False T=1059 V=272 L=2 SCH=215
+34/231 [19.0s] 时间管理大师の魔方(Ⅰ) | ok=True sch=False T=151 V=118 L=2 SCH=61
+35/231 [23.4s] 立创·梁山派-环境检测扩展板 | ok=True sch=False T=396 V=177 L=2 SCH=51
+36/231 [32.8s] 智能无线交互辅助开门装置 | ok=True sch=False T=906 V=765 L=2 SCH=110
+37/231 [19.3s] POV-LED-V2 分体式自定义图文应援棒 | ok=True sch=False T=473 V=217 L=2 SCH=52
+38/231 [14.2s] BL618智能牙刷 | ok=True sch=False T=247 V=33 L=2 SCH=31
+39/231 [17.8s] 【立创开源六周年】知音·纪 | ok=True sch=False T=207 V=91 L=2 SCH=43
+40/231 [22.8s] f1c模块化终端-sdr-电子通行证-电子徽 | ok=True sch=False T=1101 V=151 L=4 SCH=97
+41/231 [15.3s] 双模式 BLE 无线串口调试助手 | ok=True sch=False T=167 V=34 L=2 SCH=23
+42/231 [12.7s] BW16双频WiFi测试器第四版 | ok=True sch=False T=288 V=35 L=2 SCH=45
+43/231 [24.8s] AiPi-SCP-2.4 | ok=True sch=False T=1451 V=838 L=2 SCH=187
+44/231 [17.8s] HubDial | ok=True sch=False T=332 V=144 L=2 SCH=55
+45/231 [14.2s] 弹幕蜡烛《语烛》 | ok=True sch=False T=427 V=305 L=2 SCH=39
+46/231 [16.5s] 迷你掌上平衡车miniBot | ok=True sch=False T=335 V=135 L=2 SCH=36
+47/231 [22.1s] LeTian-robot2（轮腿机器人） | ok=True sch=False T=1318 V=304 L=2 SCH=72
+48/231 [23.6s] 【自动驾驶】迷你智能车Liguanxi-sm | ok=True sch=False T=1024 V=597 L=4 SCH=118
+49/231 [17.4s] Moji 2.0 小智AI桌面机器人 5G  | ok=True sch=False T=757 V=144 L=2 SCH=89
+50/231 [23.2s] 【毕设】一只瓦力机器人 | ok=True sch=False T=2296 V=248 L=4 SCH=173
+51/231 [23.0s] 【毕业设计】履带四足复合机器人 | ok=True sch=False T=0 V=0 L=2 SCH=0
+52/231 [15.6s] STM32空心杯四轴飞行器/无人机 | ok=True sch=False T=777 V=234 L=2 SCH=96
+53/231 [16.3s] 4G遥控车，无限距离控制 | ok=True sch=False T=140 V=11 L=2 SCH=27
+54/231 [15.7s] STM32动量轮平衡自行车 | ok=True sch=False T=224 V=29 L=2 SCH=35
+55/231 [27.7s] 【全开源】ATom-Bot 桌面机器人 | ok=True sch=False T=553 V=224 L=2 SCH=77
+56/231 [41.7s] P1自动驾驶仪(飞控) | ok=True sch=False T=3608 V=928 L=6 SCH=322
+57/231 [21.2s] 3D打印机械臂 | ok=True sch=False T=485 V=101 L=2 SCH=43
+58/231 [16.2s] 小智Moon带氛围灯的圆屏Ai聊天机器人 | ok=True sch=False T=964 V=401 L=4 SCH=124
+59/231 [19.0s] 小智AI聊天机器人 | ok=True sch=False T=1348 V=193 L=2 SCH=107
+60/231 [20.9s] 四舵轮小车Mini UGV | ok=True sch=False T=491 V=67 L=4 SCH=44
+61/231 [19.9s] 小白机器人Newbot开源ROS机器人 | ok=True sch=False T=981 V=258 L=2 SCH=75
+62/231 [15.0s] 基于stm32全向轮步兵机器人 | ok=True sch=False T=151 V=17 L=2 SCH=24
+63/231 [23.2s] 适用于比赛的一种通用小车控制器 | ok=True sch=False T=1694 V=271 L=4 SCH=127
+64/231 [26.5s] 【电子竞赛】21年电赛F题-智能送药小车 | ok=True sch=False T=1012 V=646 L=4 SCH=90
+65/231 [22.1s] STM32无人机飞控·立创地阔星支持BF、I | ok=True sch=False T=373 V=53 L=2 SCH=42
+66/231 [16.5s] 激光雕刻机 | ok=True sch=False T=1036 V=166 L=2 SCH=67
+67/231 [13.6s] 穿越机分电板2-6s(已测试) | ok=True sch=False T=84 V=113 L=4 SCH=45
+68/231 [17.5s] 改装小米无人机遥控器 | ok=True sch=False T=225 V=43 L=2 SCH=29
+69/231 [20.6s] 离线语音机器人 | ok=True sch=False T=715 V=252 L=4 SCH=106
+70/231 [12.2s] 8bit街机_桌面机器人 | ok=True sch=False T=133 V=140 L=2 SCH=27
+71/231 [18.0s] 球员训练机器人“逐日”1.0 | ok=True sch=False T=583 V=412 L=2 SCH=55
+72/231 [17.2s] 四轮独立转向小车 | ok=True sch=False T=1012 V=562 L=2 SCH=123
+73/231 [16.3s] 球形六足双形态机器人 | ok=True sch=False T=434 V=429 L=2 SCH=52
+74/231 [19.8s] 智能电脑鼠高级迷宫小车 | ok=True sch=False T=207 V=135 L=4 SCH=21
+75/231 [40.4s] 泰山派ROS小车 | ok=True sch=False T=4162 V=0 L=8 SCH=497
+76/231 [27.8s] 平衡步兵机器人 | ok=True sch=False T=813 V=374 L=4 SCH=189
+77/231 [15.1s] ottoRobot_NINJA | ok=True sch=False T=751 V=309 L=2 SCH=105
+78/231 [15.4s] DooiRobot AI桌面小机器人 | ok=True sch=False T=43 V=5 L=2 SCH=5
+79/231 [12.8s] 小智平衡车 | ok=True sch=False T=20 V=11 L=2 SCH=7
+80/231 [47.3s] 简易双轮足平衡“机器人” | ok=False sch=False T=None V=None L=None SCH=None
+81/231 [19.4s] 全球首发！瑞克和莫蒂 专属定制黄油机器人！ | ok=True sch=False T=80 V=14 L=2 SCH=18
+82/231 [20.5s] AI夜视相机 | ok=True sch=False T=32 V=48 L=2 SCH=15
+83/231 [22.3s] 【训练营】hidog 12自由度四足机器人  | ok=True sch=False T=811 V=156 L=2 SCH=113
+84/231 [41.8s] 便携式示波器-主体部分 | ok=True sch=False T=3982 V=705 L=4 SCH=424
+85/231 [18.6s] 【训练营官方案例】USB电流表 | ok=True sch=False T=218 V=15 L=2 SCH=30
+86/231 [18.7s] Cube-443_示波镊子 | ok=True sch=False T=553 V=179 L=4 SCH=61
+87/231 [14.1s] 35M带宽200M采样率14位任意波发生器: | ok=True sch=False T=76 V=36 L=2 SCH=3
+88/231 [31.8s] YQ-PCS低功耗分析仪 | ok=True sch=False T=1149 V=414 L=4 SCH=195
+89/231 [30.3s] ThunderScope开源复刻 | ok=True sch=False T=148 V=22 L=2 SCH=2
+90/231 [29.7s] LogicPi双通道示波器V2 | ok=True sch=False T=3064 V=1187 L=4 SCH=254
+91/231 [19.8s] 可编程电流表 | ok=True sch=False T=438 V=129 L=2 SCH=68
+92/231 [36.6s] 便携式示波器-显示模块 | ok=True sch=False T=616 V=67 L=2 SCH=105
+93/231 [20.8s] 立创·梁山派-示波器扩展板 | ok=True sch=False T=417 V=57 L=2 SCH=67
+94/231 [26.4s] 立创·地文星CW32数字电压电流表扩展板 | ok=True sch=False T=325 V=50 L=2 SCH=58
+95/231 [30.9s] 基于AD620的程控仪表放大电路设计 | ok=True sch=False T=449 V=156 L=4 SCH=159
+96/231 [21.3s] 基于CW32F030的电压电流表 | ok=True sch=False T=304 V=50 L=2 SCH=50
+97/231 [16.1s] 100个LED组成不需要编程的示波器 | ok=True sch=False T=354 V=1 L=2 SCH=119
+98/231 [13.0s] 立创·地奇星RA6E2数字电压电流表扩展板 | ok=True sch=False T=292 V=48 L=2 SCH=56
+99/231 [23.2s] [LiThermal] 热成像相机 | ok=True sch=False T=970 V=199 L=2 SCH=88
+100/231 [32.2s] 泰山派通话智能手机设计 | ok=True sch=False T=1499 V=522 L=2 SCH=162
+101/231 [26.9s] 基于CH334H与AT32F403A的电流检 | ok=True sch=False T=908 V=221 L=2 SCH=75
+102/231 [18.3s] 鸭式布局制导探空火箭 | ok=True sch=False T=71 V=27 L=2 SCH=36
+103/231 [13.0s] 仿生蝴蝶 | ok=True sch=False T=375 V=55 L=2 SCH=36
+104/231 [15.9s] 毫米波人体存在传感器_ESP32C3+LD2 | ok=True sch=False T=277 V=67 L=2 SCH=22
+105/231 [22.4s] 智能夜灯 人体存在传感器 esp32 | ok=True sch=False T=949 V=390 L=2 SCH=152
+106/231 [23.0s] #第七届立创电赛#基于N32/STM32物联 | ok=True sch=False T=450 V=59 L=2 SCH=88
+107/231 [15.2s] Homekit 多合一传感器 | ok=True sch=False T=247 V=39 L=2 SCH=28
+108/231 [16.8s] 梁山派扩展板-热成像 | ok=True sch=False T=322 V=70 L=2 SCH=28
+109/231 [19.0s] 3D打印机PID恒温热风干燥箱 | ok=True sch=False T=183 V=41 L=2 SCH=46
+110/231 [17.4s] 并联臂四足机器狗 | ok=True sch=False T=453 V=272 L=2 SCH=109
+111/231 [22.6s] HomeAssistant 智能红外遥控器 | ok=True sch=False T=434 V=250 L=2 SCH=59
+112/231 [25.4s] 环境气象监测仪2 | ok=True sch=False T=970 V=436 L=4 SCH=142
+113/231 [19.5s] 【星火计划-悬赏赛道】手持热成像仪-Heat | ok=True sch=False T=545 V=119 L=2 SCH=84
+114/231 [13.2s] 基于泰山派的简易热成像 | ok=True sch=False T=32 V=12 L=2 SCH=2
+115/231 [15.0s] 双光融合热成像仪 | ok=True sch=False T=425 V=89 L=2 SCH=48
+116/231 [24.7s] 【星火计划】ProtoBlade调试终端 | ok=True sch=False T=3237 V=438 L=4 SCH=253
+117/231 [20.9s] 带重力感应的桥式压感智能秤基于立创·地奇星R | ok=True sch=False T=568 V=570 L=2 SCH=127
+118/231 [12.5s] CH571K紫外线监测钥匙扣 | ok=True sch=False T=118 V=68 L=2 SCH=17
+119/231 [15.9s] 吸顶式可调角度多功能人体传感器 | ok=True sch=False T=35 V=0 L=2 SCH=9
+120/231 [14.1s] SlimeVR_BMI270 | ok=True sch=False T=245 V=144 L=2 SCH=54
+121/231 [19.2s] ESP-SensairShuttle：可更换 | ok=True sch=False T=1105 V=160 L=4 SCH=118
+122/231 [37.2s] 基于昇腾310的卫星在线状态监测平台 | ok=True sch=False T=4248 V=748 L=6 SCH=570
+123/231 [22.4s] 【训练营】鸿蒙+TinyML四足平台控制器 | ok=True sch=False T=927 V=69 L=2 SCH=75
+124/231 [16.1s] STM32智能桌面宠物 | ok=True sch=False T=397 V=178 L=2 SCH=46
+125/231 [14.8s] GD&STM32数字示波器项目（入门版） | ok=True sch=False T=275 V=39 L=2 SCH=59
+126/231 [21.9s] 【嵌入式】逐梦壹号-基于STC32的智能小车 | ok=True sch=False T=337 V=18 L=2 SCH=67
+127/231 [44.3s] 全志H6开发板-从零入门ARM高速电路设计 | ok=True sch=False T=5698 V=956 L=6 SCH=320
+128/231 [18.0s] 【ESP32-S3】1.69寸触摸屏迷你控制 | ok=True sch=False T=549 V=185 L=4 SCH=33
+129/231 [24.8s] ESP32S3 86盒开发板 带触摸 | ok=True sch=False T=570 V=126 L=2 SCH=82
+130/231 [29.8s] ZYNQ7020核心板及各种射频模块 | ok=True sch=False T=1045 V=919 L=4 SCH=82
+131/231 [29.8s] #星火计划#ESP32墨水屏MP3收音机阅读 | ok=True sch=False T=589 V=177 L=2 SCH=109
+132/231 [31.9s] 立创·泰山派RK3566开发板 | ok=False sch=False T=None V=None L=None SCH=None
+133/231 [30.6s] Echo: AI桌面机器人 / RV1106 | ok=True sch=False T=1254 V=284 L=4 SCH=182
+134/231 [27.2s] 立创·梁山派开发板 | ok=True sch=False T=2438 V=429 L=4 SCH=85
+135/231 [23.0s] 【 Monica】DIY手表~ | ok=True sch=False T=869 V=234 L=4 SCH=78
+136/231 [15.4s] ESP-Hi：ESP32-C3 超低成本 A | ok=True sch=False T=549 V=110 L=2 SCH=74
+137/231 [16.2s] 多功能无线下载器 | ok=True sch=False T=91 V=32 L=2 SCH=17
+138/231 [22.6s] 简易小手表~ | ok=True sch=False T=788 V=175 L=4 SCH=90
+139/231 [13.5s] EDA-RobotPro AI智能机器狗 | ok=True sch=False T=171 V=128 L=2 SCH=44
+140/231 [20.1s] EDA-Camera照相机 | ok=True sch=False T=423 V=96 L=2 SCH=36
+141/231 [13.0s] 迷你四足机器人ESP32 | ok=True sch=False T=256 V=59 L=2 SCH=23
+142/231 [26.7s] 适合初学者系列之ESP-全波段收音机 | ok=True sch=False T=23 V=20 L=2 SCH=12
+143/231 [19.9s] #第十届立创电赛#流浪地球 550W（MOS | ok=True sch=False T=372 V=188 L=2 SCH=53
+144/231 [20.9s] 基于ESP32和STM32的智能鱼缸系统控制 | ok=True sch=False T=850 V=615 L=2 SCH=116
+145/231 [26.3s] 【立创开发板】梁山派•瓦力机器人 | ok=True sch=False T=664 V=101 L=4 SCH=95
+146/231 [29.9s] 【全网首发】ZYNQ7035核心板及高速AD | ok=True sch=False T=2403 V=693 L=4 SCH=44
+147/231 [34.3s] 心电监护（含12导联功能） | ok=True sch=False T=3174 V=476 L=4 SCH=347
+148/231 [16.8s] 立创·地阔星STM32F103C8T6开发板 | ok=True sch=False T=464 V=85 L=2 SCH=35
+149/231 [16.3s] USB3.0逻辑分析仪-16通道200MHz | ok=True sch=False T=1508 V=595 L=4 SCH=115
+150/231 [17.3s] 万能卡片OV-Card | ok=True sch=False T=576 V=126 L=4 SCH=82
+151/231 [20.9s] 立创·实战派ESP32-S3开发板 | ok=True sch=False T=1532 V=228 L=4 SCH=180
+152/231 [22.7s] LogicPi双通道FPGA数字示波器(基于 | ok=True sch=False T=2700 V=296 L=4 SCH=252
+153/231 [17.2s] ottoRobot | ok=True sch=False T=328 V=75 L=2 SCH=46
+154/231 [24.5s] 基于全志A133的一款平板 | ok=True sch=False T=315 V=0 L=2 SCH=6
+155/231 [19.7s] 【STM32开发板】 FryPi炸鸡派 | ok=True sch=False T=575 V=103 L=2 SCH=59
+156/231 [21.7s] 【复刻Nokia】使用ESP32复刻Noki | ok=True sch=False T=495 V=92 L=4 SCH=78
+157/231 [18.5s] 立创·ESP32S3R8N8开发板 | ok=True sch=False T=726 V=205 L=4 SCH=53
+158/231 [32.0s] 神之眼Plus | ok=True sch=False T=601 V=190 L=2 SCH=80
+159/231 [12.2s] STM32数字万用表 | ok=False sch=False T=None V=None L=None SCH=None
+160/231 [15.1s] ESPMonitor_Plus | ok=True sch=False T=524 V=381 L=2 SCH=42
+161/231 [17.2s] ESP32麦克纳姆轮图传小车 | ESP32 | ok=True sch=False T=801 V=157 L=2 SCH=69
+162/231 [19.2s] STC32G12K128核心板-串口下载 | ok=True sch=False T=315 V=48 L=2 SCH=22
+163/231 [34.0s] 【立创·泰山派】智能投影机-Sony CXN | ok=True sch=False T=2677 V=907 L=4 SCH=204
+164/231 [19.4s] 基于D133的智能手机 | ok=True sch=False T=3 V=4 L=2 SCH=2
+165/231 [17.3s] 示波器+音乐+视频stm32手表 | ok=True sch=False T=617 V=119 L=4 SCH=69
+166/231 [39.2s] 立创·庐山派K230-CanMV开发板 | ok=True sch=False T=5534 V=1312 L=6 SCH=405
+167/231 [28.4s] 赛博魔杖_STM32卷积神经网络 | ok=True sch=False T=65 V=10 L=2 SCH=4
+168/231 [21.4s] 附开发全流程#100米±2mm高精度激光测距 | ok=True sch=False T=653 V=391 L=2 SCH=112
+169/231 [24.4s] 2.8寸Miyoo横板掌机 | ok=True sch=False T=1153 V=634 L=4 SCH=69
+170/231 [20.5s] 51单片机DIY开发板（97%直插件） | ok=True sch=False T=850 V=133 L=2 SCH=86
+171/231 [19.7s] 基于STM32+移远EC20的CAN网络车载 | ok=True sch=False T=612 V=241 L=4 SCH=79
+172/231 [20.1s] 立创·实战派ESP32-C3开发板 | ok=True sch=False T=1149 V=260 L=4 SCH=124
+173/231 [17.5s] ESP-Spot 乐小方：AI 对话、动作识 | ok=True sch=False T=206 V=42 L=2 SCH=26
+174/231 [37.9s] 立创·黄山派SF32LB52开发板 | ok=True sch=False T=1883 V=306 L=4 SCH=156
+175/231 [22.4s] 开源！自制一瓶电子海洋！ | ok=True sch=False T=599 V=101 L=2 SCH=259
+176/231 [19.0s] 【Peak-T2.0】基于ESP32的2.0 | ok=True sch=False T=592 V=268 L=4 SCH=70
+177/231 [25.6s] 入门级八通道航模套件,基于国产乐鑫ESP32 | ok=True sch=False T=314 V=78 L=2 SCH=43
+178/231 [46.6s] 立创·泰山派3M（RK3576)开发板 | ok=True sch=False T=24119 V=2065 L=10 SCH=947
+179/231 [23.6s] Muse Cube : STM32掌上终端/ | ok=True sch=False T=1512 V=423 L=6 SCH=217
+180/231 [36.2s] 高性能异构边缘AI视觉开发板 Porject | ok=False sch=False T=None V=None L=None SCH=None
+181/231 [16.0s] 征集令 |智能全彩时钟 | ok=True sch=False T=365 V=67 L=2 SCH=47
+182/231 [15.3s] AI-Box离线DeepSeekR1助手 | ok=True sch=False T=163 V=27 L=2 SCH=43
+183/231 [15.7s] EDA-Pager寻呼机 | ok=True sch=False T=391 V=388 L=2 SCH=64
+184/231 [22.7s] Yuzukilizard 柚木PI 迷你 A | ok=True sch=False T=1770 V=285 L=4 SCH=129
+185/231 [23.1s] 物联网智能家居监测控制系统 | ok=True sch=False T=736 V=85 L=2 SCH=93
+186/231 [33.3s] 立创·逻辑派FPGA-G1开发板 | ok=True sch=False T=9522 V=701 L=6 SCH=281
+187/231 [19.1s] T12焊笔v6.1 | ok=True sch=False T=806 V=249 L=2 SCH=154
+188/231 [22.2s] YuToo墨水屏时钟 | ok=True sch=False T=1038 V=206 L=2 SCH=114
+189/231 [19.3s] 1.54寸多功能墨水屏 | ok=True sch=False T=503 V=102 L=2 SCH=0
+190/231 [21.5s] GSM-Weather-S3 | ok=True sch=False T=554 V=101 L=2 SCH=27
+191/231 [27.0s] 便携式USB Hi-Fi耳放 | ok=True sch=False T=668 V=131 L=4 SCH=80
+192/231 [36.7s] FAKE_POD_NANO无损音频播放器 | ok=True sch=False T=806 V=391 L=2 SCH=83
+193/231 [19.2s] 2.9寸/1.54寸桌面墨水屏摆件 | ok=True sch=False T=241 V=124 L=2 SCH=32
+194/231 [19.2s] 比掌上电子书更小的，是指尖阅读器！ | ok=True sch=False T=715 V=83 L=2 SCH=55
+195/231 [36.3s] 智能高速隔离USB Hub | ok=True sch=False T=1080 V=249 L=4 SCH=134
+196/231 [21.1s] 【单片机】简易数码管电子时钟 | ok=True sch=False T=360 V=130 L=4 SCH=51
+197/231 [18.5s] 【新手向】ESP小智同学AI智能音箱 | ok=True sch=False T=262 V=99 L=2 SCH=47
+198/231 [24.4s] 基于ESP32制作的多功能LED点阵屏幕，可 | ok=True sch=False T=794 V=126 L=2 SCH=58
+199/231 [20.7s] UINK墨水屏U盘+电子书（基于esp32） | ok=True sch=False T=460 V=73 L=2 SCH=34
+200/231 [45.3s] RK3568 AMOLED屏幕 小平板 | ok=True sch=False T=9764 V=1185 L=4 SCH=317
+201/231 [22.1s] 征集令 |物联网8x8炫彩随心屏 | ok=True sch=False T=637 V=109 L=2 SCH=178
+202/231 [23.6s] 带TF卡双卡双读功能的3.8寸HDMI屏 | ok=True sch=False T=1738 V=545 L=4 SCH=144
+203/231 [52.0s] 【瀚文】HelloWord-Keyboard | ok=True sch=False T=3941 V=587 L=2 SCH=247
+204/231 [37.1s] 承载我所有幻想的键盘 | ok=True sch=False T=5214 V=1296 L=4 SCH=483
+205/231 [21.2s] 最丐17+4TPRO机械键盘 | ok=True sch=False T=720 V=136 L=2 SCH=74
+206/231 [28.0s] 【MultiPad】stm32f103vet | ok=True sch=False T=899 V=358 L=2 SCH=59
+207/231 [21.8s] [iKun请进] 蒸汽朋克小键盘-基于at3 | ok=True sch=False T=424 V=136 L=2 SCH=74
+208/231 [18.2s] 多功能宏键盘 3Plus | ok=True sch=False T=70 V=32 L=2 SCH=11
+209/231 [18.9s] EDA-Keypad小键盘 | ok=True sch=False T=312 V=134 L=2 SCH=37
+210/231 [22.7s] 神奇按钮2.0  MagiClick   可 | ok=True sch=False T=210 V=72 L=2 SCH=34
+211/231 [26.9s] HTXStudio单手键盘 | ok=True sch=False T=1068 V=1168 L=4 SCH=269
+212/231 [22.3s] RGBWW 全彩补光灯V2.0 | ok=True sch=False T=442 V=158 L=2 SCH=96
+213/231 [27.7s] kb84 QMK 键盘 | ok=True sch=False T=2449 V=321 L=2 SCH=244
+214/231 [17.5s] 电动升降桌 | ok=True sch=False T=153 V=369 L=2 SCH=32
+215/231 [22.9s] 专业级全键盘电子钢琴 | ok=True sch=False T=158 V=31 L=2 SCH=34
+216/231 [16.3s] FolderShell便携折叠模块化键盘 | ok=True sch=True T=None V=None L=None SCH=214
+217/231 [24.2s] 多功能恒温加热台-新方案新材料 | ok=True sch=False T=44 V=0 L=2 SCH=8
+218/231 [18.4s] 【MiniT12】彩屏便携式电烙铁 | ok=True sch=False T=872 V=217 L=2 SCH=93
+219/231 [17.1s] 便携迷你加热台V2.0 | ok=True sch=False T=267 V=79 L=2 SCH=34
+220/231 [32.0s] 多功能触屏焊台 | ok=False sch=False T=None V=None L=None SCH=None
+221/231 [19.8s] 超迷你T12焊台 | ok=True sch=False T=777 V=73 L=2 SCH=97
+222/231 [22.6s] 红龙加热台 - 支持恒温、回流焊 | ok=True sch=False T=129 V=288 L=2 SCH=52
+223/231 [35.8s] 多功能控制台 | ok=True sch=False T=2471 V=483 L=2 SCH=384
+224/231 [23.0s] 烙铁风枪二合一焊台 | ok=True sch=False T=463 V=330 L=2 SCH=109
+225/231 [27.9s] 朱雀T12焊台（改） | ok=True sch=False T=716 V=73 L=2 SCH=97
+226/231 [19.3s] 多功能旋转焊台 | ok=True sch=False T=590 V=618 L=2 SCH=90
+227/231 [23.5s] LW焊台 | ok=True sch=False T=663 V=214 L=2 SCH=101
+228/231 [20.2s] 恒温加热台 | ok=True sch=False T=503 V=80 L=2 SCH=66
+229/231 [15.8s] 交流电桌面加热台 | ok=True sch=False T=115 V=199 L=2 SCH=55
+230/231 [15.0s] 三合一焊台 | ok=True sch=False T=382 V=43 L=2 SCH=64
+231/231 [25.5s] 【星火计划-悬赏赛道】MINI加热台-Ato | ok=True sch=False T=416 V=453 L=2 SCH=131
+完成：成功 375 失败 5

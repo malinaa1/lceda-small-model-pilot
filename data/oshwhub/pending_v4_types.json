@@ -1,0 +1,2324 @@
+[
+ {
+  "uuid": "91206ca73e96455f946bfcdd73e814fd",
+  "name": "RT300-MKV 250W 数控升降压桌面可调电源",
+  "kind": "标准版",
+  "path": "XACT/rt300-mkv"
+ },
+ {
+  "uuid": "f974b06d9c01470bb319e7df6d4512c9",
+  "name": "大功率感应加热2500W 增强型ZVS",
+  "kind": "标准版",
+  "path": "diy17102800/tu-teng-zvs"
+ },
+ {
+  "uuid": "13f634be49f647319760111c0f7474fa",
+  "name": "ESP32升降压光伏MPPT+数字可调电源",
+  "kind": "标准版",
+  "path": "muyan2020/wei-yan-zheng-esp32-guang-fu-pv-mppt-ina226_copy_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "51d8c6efcb95428f9e0f496d69559255",
+  "name": "AT32_POWER_同步整流降压BUCK数字电源",
+  "kind": "标准版",
+  "path": "lovewjl/at32_power"
+ },
+ {
+  "uuid": "b7443b19f4f0441da76def948c7d31c9",
+  "name": "无抽头ZVS感应加热 2管",
+  "kind": "标准版",
+  "path": "Soviet_lynx/ZVS_IH_2MOS"
+ },
+ {
+  "uuid": "5c8a4a9be8aa48e0a5779e0b01a339fd",
+  "name": "TYPEC输入可调电源",
+  "kind": "标准版",
+  "path": "wesd/TYPECshu-ru-ke-diao-dian-yuan"
+ },
+ {
+  "uuid": "9ea8b98b414745dc8e471b138ee249a3",
+  "name": "23-5-1启凡科创_PD数控电源_SPPOWER",
+  "kind": "标准版",
+  "path": "dhx233/qi-fan-ke-chuang-_pd-shuo-kong-dian-yuan"
+ },
+ {
+  "uuid": "f23d39396cf3427a9cad0477d4d0aa48",
+  "name": "[已验证]ESP32光伏MPPT降压同步整流[INA226]",
+  "kind": "标准版",
+  "path": "muyan2020/wei-yan-zheng-esp32-guang-fu-pv-mppt-ina226"
+ },
+ {
+  "uuid": "2012b2064a6b402bad1fd76094ac9ee1",
+  "name": "usb功率计mini",
+  "kind": "标准版",
+  "path": "sjj12345/gong-shuai-jimini_copy"
+ },
+ {
+  "uuid": "0d07a9dde5ba4b2a93527a9b613854b3",
+  "name": "#第七届立创电赛#多功能功率计",
+  "kind": "标准版",
+  "path": "zero--0/di-gong-ha"
+ },
+ {
+  "uuid": "90eecda4f987437bbe483d6bd48398aa",
+  "name": "【单片机】数控可调稳压电源设计-V1.0",
+  "kind": "标准版",
+  "path": "LCEDAshe-ji-tuan-dui/dian-zi-mu-kuai-shuo-kong-ke-diao-wen-ya-dian-yuan-she-ji-v1-0"
+ },
+ {
+  "uuid": "a906d9134c114d169da56fc5b64caacf",
+  "name": "电压电流功率表",
+  "kind": "标准版",
+  "path": "eda_kkxnnjebk/dian-ya-dian-liu-gong-shuai-biao"
+ },
+ {
+  "uuid": "7a1e5e90816b4a3ba45544addfa26d6f",
+  "name": "小汐 -> 便携桌面不间断电源",
+  "kind": "标准版",
+  "path": "yanranxiaoxi/Portable-Desktop-Uninterruptible-Power-Supply"
+ },
+ {
+  "uuid": "3e1c1fc530dd4800bef66a97172f9f19",
+  "name": "2015年电赛电源题,双向DC-DC",
+  "kind": "标准版",
+  "path": "jianyanccc/li-chuang-eda-zhi-zuo-shu-chu-9v-di-shuang-xiang-dcdc-zi-dong-wen-ya-ji-tong"
+ },
+ {
+  "uuid": "69766e397abe4f9d9bb5b028ef1c24f1",
+  "name": "2021电赛 | C题-三端口DC-DC变换器",
+  "kind": "标准版",
+  "path": "sjkhn/new-project"
+ },
+ {
+  "uuid": "1d5e8dcd9c774220a8441bb3bebf4959",
+  "name": "手摇发电灯 TPS63070整流稳压模块",
+  "kind": "标准版",
+  "path": "nasa/zheng-liu-wen-ya-mu-kuai"
+ },
+ {
+  "uuid": "bda174e3a3b74ae6b348eda5583d9641",
+  "name": "同步降压MPPT太阳能控制器-支持网页本地远程查看数据",
+  "kind": "标准版",
+  "path": "lhg888888/ce-shi-tai-yang-neng-kong-zhi-qi-v1-3"
+ },
+ {
+  "uuid": "58d20cc63d48442d960e0360c3791984",
+  "name": "M128数控电源G01",
+  "kind": "标准版",
+  "path": "zhqsoft/M128-DP-G01"
+ },
+ {
+  "uuid": "09caaee7ecc845b193e601645ff5a271",
+  "name": "迷你可调面包板电源",
+  "kind": "标准版",
+  "path": "zengxianhui/mian-bao-ban-dian-yuan"
+ },
+ {
+  "uuid": "5aa5229d8253405e9e07f32622834998",
+  "name": "QS30辉光管",
+  "kind": "标准版",
+  "path": "hiahia1979/qs30-hui-guang-guan"
+ },
+ {
+  "uuid": "30b04bd2311e46c692c1f19303b5bbca",
+  "name": "EG1163S_II型",
+  "kind": "标准版",
+  "path": "aierzhiguang/eg1163s_ii-xing"
+ },
+ {
+  "uuid": "2f81c2afaed14bcba25a108dc044a445",
+  "name": "智慧实验室管理系统-主机",
+  "kind": "标准版",
+  "path": "jinkevoid/zhi-neng-shi-yan-shi-zhu-ji_copy"
+ },
+ {
+  "uuid": "bbb9f0894b1e44f791f53aa7a02f4a15",
+  "name": "【毕设】TFT LCD数字BOOST升压电路",
+  "kind": "标准版",
+  "path": "Kurodakannbe/tft-lcd-shuo-ziboost-sheng-ya-dian-lu"
+ },
+ {
+  "uuid": "5d7e40a75d0b4c529debd1eaa2b13908",
+  "name": "【征集令】毕设 - 混合动力无人船",
+  "kind": "标准版",
+  "path": "xixiajin/bi-she-hun-ge-dong-li-wu-ren-chuan-neng-yuan-ji-tong-dian-yuan-gong-shuai-diao-du-ce-lve-yan-jiu-yu-shi-jian"
+ },
+ {
+  "uuid": "0bb3acb55b7c4847a4a5fb56da5544e6",
+  "name": "温控风扇---直流稳压电源",
+  "kind": "标准版",
+  "path": "xzcEDA/kong-zhi-ban"
+ },
+ {
+  "uuid": "43e2c15df05848b7a1e65d0ab728e038",
+  "name": "PL5501模组",
+  "kind": "标准版",
+  "path": "Bt-NO3/pl5501-mu-zu"
+ },
+ {
+  "uuid": "e8e1664fdb2b470cb599251832908887",
+  "name": "大功率串联型稳压电源",
+  "kind": "标准版",
+  "path": "eda_gynxgibz/tai-gong-shuai-chuan-lian-xing-wen-ya-dian-yuan"
+ },
+ {
+  "uuid": "f3583e3022ee4c7c8d244522eaa19a7e",
+  "name": "全分立LM324",
+  "kind": "标准版",
+  "path": "eda_xrjwnnux/lm324"
+ },
+ {
+  "uuid": "57a31997c8bd4ab88ebffed513df2dc2",
+  "name": "RG2022 中科大RoboGame2022官方分电板（公共电源板）",
+  "kind": "标准版",
+  "path": "Trojan/robogame2022-guan-fang-fen-dian-ban"
+ },
+ {
+  "uuid": "3cc951979ef94ac48818a0274e1aa7d7",
+  "name": "Dynamixel 电源通信模块",
+  "kind": "标准版",
+  "path": "sustech_def/dynamixel_power"
+ },
+ {
+  "uuid": "1a1e865568d04db59a5a140dd3f13581",
+  "name": "支持PD3.1/米PPS与Emarker读取的USB电压电流表",
+  "kind": "标准版",
+  "path": "qaxslk/dai-PD-QCyou-pian-jian-ce-yi-ji-"
+ },
+ {
+  "uuid": "201d355452dc48d988f0ddbd981a8a4d",
+  "name": "自平衡的莱洛三角_esp32_可充电_10*10版本",
+  "kind": "标准版",
+  "path": "45coll/zi-ping-heng-di-lai-luo-san-jiao_10-10-ban-ben"
+ },
+ {
+  "uuid": "ce949d32c86f448398bd5fdbeb026a77",
+  "name": "【电路已验证】基于VL813的USB3.0-HUB设计",
+  "kind": "标准版",
+  "path": "goodyuhuang/ji-yu-VL813de-USB3.0-HUBshe-ji"
+ },
+ {
+  "uuid": "398781411c164a2ab588b815d36c1c5c",
+  "name": "基于ESP07S的多参数微型环境质量检测仪",
+  "kind": "标准版",
+  "path": "eda_ssvuedyfj/ji-yu-ESP07Sde-duo-san-shuo-wei-"
+ },
+ {
+  "uuid": "d3fe50654cfd4899b360bbaf171b8c8b",
+  "name": "TinySerial，可装入Type-C头的USB转TTL串口",
+  "kind": "标准版",
+  "path": "metro/tinyserial"
+ },
+ {
+  "uuid": "904c035d50064f4db9704780f8eff17c",
+  "name": "六路249W桌面充电器",
+  "kind": "标准版",
+  "path": "zzzzzzzzz/zhuo-mian-chong-dian-qi-2-0_copy"
+ },
+ {
+  "uuid": "cdfcd8eb3cb24d0192790d18897f9e62",
+  "name": "TYPE-C无极调光夜灯V1.1 外形改进",
+  "kind": "标准版",
+  "path": "kaguyamokou/guang-min-wu-ji-diao-guang-ye-deng_copy_copy"
+ },
+ {
+  "uuid": "09cb8289017c4de4acda024ea3b2f7b6",
+  "name": "【霜秋凛然】储能站二代 3S 21700电池盒",
+  "kind": "标准版",
+  "path": "FrostAutumn/dian-chi-he-2"
+ },
+ {
+  "uuid": "0446bf62332948298b03dab84b3cb7c0",
+  "name": "屏显100W快充充电宝",
+  "kind": "标准版",
+  "path": "OliverLuo/ip5389-demo_copy_copy_copy"
+ },
+ {
+  "uuid": "b770e67b6a4047fea5953f7c066d9b26",
+  "name": "T12-PD-ESP32S2",
+  "kind": "标准版",
+  "path": "fuzongxian/t12-pd-esp_copy"
+ },
+ {
+  "uuid": "1ba083a1015848a9acc8fdbc2e9b91a5",
+  "name": "RTL9210 NVME 2230 转接板（硬盘盒）",
+  "kind": "标准版",
+  "path": "kx111111/rtl9210_2230_typec"
+ },
+ {
+  "uuid": "0de38701708142158e227398c95637d3",
+  "name": "IP5389快充充电宝V1.2",
+  "kind": "标准版",
+  "path": "OliverLuo/ip5389-demo_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "bbec349419b144019100ec3358d369a6",
+  "name": "基于LDR6023B手机OTG扩展坞",
+  "kind": "标准版",
+  "path": "zhqsoft/LDR6023B-OTG"
+ },
+ {
+  "uuid": "ec958a6db3c14c13a299f346b2e27d63",
+  "name": "QCC303X蓝牙接收器",
+  "kind": "标准版",
+  "path": "xyzDIY/qcc303x-lan-ya-jie-shou-qi"
+ },
+ {
+  "uuid": "b2bb128b873a43cda4b7dcb8a2cd7828",
+  "name": "胡桃摇充电底板",
+  "kind": "标准版",
+  "path": "levi_alice/hu-tao-yao-chong-dian-di-ban"
+ },
+ {
+  "uuid": "5591460423624b3098d6f305bedc82b8",
+  "name": "分立元件QC可调诱骗器，已验证",
+  "kind": "标准版",
+  "path": "jay_chou2022/qc-you-pian-qi"
+ },
+ {
+  "uuid": "77e28b550dfd4cafbe9a2f9959853d2e",
+  "name": "【充电宝小电流防断电插件】",
+  "kind": "标准版",
+  "path": "TangChengMing/chong-dian-bao-xiao-dian-liu-fan"
+ },
+ {
+  "uuid": "8ac94cbedb9a4d49a689e695cbecaac8",
+  "name": "#第七届立创电赛#充电桩（8512）",
+  "kind": "专业版",
+  "path": "momao/8712"
+ },
+ {
+  "uuid": "ff981fc4958640f7b0d1aeb156c963c0",
+  "name": "富斯6X航模遥控 电池仓改ELRS高频头",
+  "kind": "标准版",
+  "path": "baihe6600/i6x-elrs-E19"
+ },
+ {
+  "uuid": "10c862baac564c09a76c6b9c375837aa",
+  "name": "基于无线电感式充电的抽水系统",
+  "kind": "标准版",
+  "path": "cat-no-university/pump-wireless-charge"
+ },
+ {
+  "uuid": "766b89cd189e4f6eb068ec10a97a85d9",
+  "name": "SIMPLEFOC_无刷电机大功率双通道驱动（已验证）",
+  "kind": "标准版",
+  "path": "zjsxzc217/simplefoc_-tai-gong-shuai-shuang-tong-dao"
+ },
+ {
+  "uuid": "d9c172442b774ab9bd740f730d5458d9",
+  "name": "【FOC】无刷电机驱动器ODrive AP1.0-DRV8303版",
+  "kind": "标准版",
+  "path": "Knight_Sin/abcd_copy_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "977d57378a9c42459c37155ce04c0021",
+  "name": "STM32无刷电机驱动",
+  "kind": "标准版",
+  "path": "eda_vpwvdihxt/stm32_motror_copy_copy"
+ },
+ {
+  "uuid": "98bbd78fad8943668fbb8959a6e57ebe",
+  "name": "【新春快乐】柠檬FOC开源板",
+  "kind": "标准版",
+  "path": "a1804889557/xin-chun-kuai-le-ning-meng-FOCka"
+ },
+ {
+  "uuid": "81cc40f0e7914db19c8f9736ab952894",
+  "name": "Mini_SimpleFOC无刷电机驱控一体板",
+  "kind": "标准版",
+  "path": "iMcHineSe/mini_simplefoc"
+ },
+ {
+  "uuid": "f07513021f274c94aaca0b1815a2535e",
+  "name": "无刷电调PN双层 v2",
+  "kind": "标准版",
+  "path": "maker-lee/luo-li-wu-shua-dian-diao-2020-ban-pn-shuang-ceng-v1_copy"
+ },
+ {
+  "uuid": "a7f629b2ee1440229867496573642f1b",
+  "name": "3旋钮13键自定义小键盘",
+  "kind": "标准版",
+  "path": "HuiLong/kai-yuan3-xuan-niu13-jian-zi-ding-yi-xiao-jian-pan"
+ },
+ {
+  "uuid": "5792c1640c6e4aada4f4cef491b6c5e5",
+  "name": "【CW32】32x32mm极限尺寸一体式FOC驱动器",
+  "kind": "标准版",
+  "path": "knight_sin/ji-yucw32f0-di-yi-ti-shifoc-qu-dong-qi"
+ },
+ {
+  "uuid": "9bc6dacc1e8f43158145f07f26a6be3c",
+  "name": "红外+MQTT,ESP32C3+PWM无刷小吊扇",
+  "kind": "标准版",
+  "path": "hgq21102/zhi-liu-wu-shua-xiao-diao-shan_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "c52de40e26014704964f014f3693a9ff",
+  "name": "Mechanical flower（机械郁金香）",
+  "kind": "标准版",
+  "path": "Pinkman1/mechanical-flower"
+ },
+ {
+  "uuid": "0fbcee39ede24a9abe7edff53c7e490d",
+  "name": "直流无刷电机驱动板QC-DRV-NN_V1.0",
+  "kind": "标准版",
+  "path": "Beauty_Light/zhi-liu-wu-shua-dian-ji-qu-dong-"
+ },
+ {
+  "uuid": "4bb407b8b6d842e2badd31fd0a3146a5",
+  "name": "FOC shield",
+  "kind": "标准版",
+  "path": "arokh/foc-shield"
+ },
+ {
+  "uuid": "1c023db861b4494a849830ace3d187cc",
+  "name": "基于51单片机的智能栏杆",
+  "kind": "标准版",
+  "path": "Arrows/ji-yu-51-dan-pian-ji-di-zhi-neng-yi-qing-fang-kong-lan-gan"
+ },
+ {
+  "uuid": "2913313f9055405a9e20e2f90d7972b0",
+  "name": "as5600磁编码器",
+  "kind": "标准版",
+  "path": "Ajisa-i/as5600"
+ },
+ {
+  "uuid": "50cf04f2befe41bb972e2d01db41edea",
+  "name": "基于CH32的检测有无佩戴安全帽装置",
+  "kind": "标准版",
+  "path": "zjj20011011/jian-ce-you-wu-pei-dai-an-quan-mao-zhuang-zhi"
+ },
+ {
+  "uuid": "af7c08c3e74b4620a14a22208732cd7c",
+  "name": "自平衡莱洛三角形V2电机无货的解决方案",
+  "kind": "标准版",
+  "path": "chong2/motor3205"
+ },
+ {
+  "uuid": "230d527b4e854fc59b077a3ebffd8c34",
+  "name": "基于CW32的多模式电机驱动模块——以洗衣机应用为例",
+  "kind": "标准版",
+  "path": "sosomali/so-so-ma-li"
+ },
+ {
+  "uuid": "f647631b2d864f73955395e0eb1d227b",
+  "name": "as5600-16mm",
+  "kind": "标准版",
+  "path": "FranHawk/as5600-16mm"
+ },
+ {
+  "uuid": "546fe8e5caae4f36b666408a7a978f90",
+  "name": "基于ESP32的双路FOC控制器",
+  "kind": "标准版",
+  "path": "zdldcyy/ji-yuesp32-di-shuang-lufoc-kong-zhi-qi"
+ },
+ {
+  "uuid": "ec8a8499750b4e729d3e93e842edc68b",
+  "name": "PN532读写卡器（支持NFC、RFID）",
+  "kind": "标准版",
+  "path": "LiiGuang/pn532-bigant_copy_copy"
+ },
+ {
+  "uuid": "ed6510c40a904eb7989568cd8f45866c",
+  "name": "4轴CNC/3D打印主板，支持蓝牙和Wifi，支持脱机",
+  "kind": "标准版",
+  "path": "renyufei/xie-zi-ji-diao-ke-ji_copy_copy_copy_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "4279b52fbf1f42e68100eea6a0440de0",
+  "name": "WiFi天线 蹭网神器 PCB版本 哔哩哔哩科技羽辰",
+  "kind": "标准版",
+  "path": "eda_zyfxmohlx/new-project"
+ },
+ {
+  "uuid": "9465d85628c6487c999490fda7629e9c",
+  "name": "YuzukiRuler 随身Linux小尺子",
+  "kind": "标准版",
+  "path": "100askteam/yuzukiruler"
+ },
+ {
+  "uuid": "f3f9d08973fe4d52abd1cfa68fed4cc2",
+  "name": "5.1无线环绕K歌音响SoundBar",
+  "kind": "专业版",
+  "path": "aknice/5.1wu-xian-huan-rao-yin-xiang"
+ },
+ {
+  "uuid": "a392b8c7066940e9ada9282145f28087",
+  "name": "双频射频管家V1.3",
+  "kind": "标准版",
+  "path": "ys-tao/shuang-pin-ye-pin-guan-jia-v1-3"
+ },
+ {
+  "uuid": "8c160695b20e49a9830c1e98ce679ae3",
+  "name": "无线开机键",
+  "kind": "专业版",
+  "path": "morempty/ju-zhou-wu-xian-kai-ji-jian"
+ },
+ {
+  "uuid": "8786b8d5a9514a4db05d70b36d0f1553",
+  "name": "基于物联网的辉光管时钟系统",
+  "kind": "专业版",
+  "path": "mmjx/ji-yu-wu-lian-wang-de-hui-guang-"
+ },
+ {
+  "uuid": "c47182eb51314c95866f0e268342f161",
+  "name": "迷你便携无线WIFI热成像",
+  "kind": "专业版",
+  "path": "xzj2004/re-cheng-xiang"
+ },
+ {
+  "uuid": "6b332617e8b14102ac1958a95c87682c",
+  "name": "ELRS 2.4G发射-TFT彩屏版",
+  "kind": "标准版",
+  "path": "vinvaa/elrs-e28m30s-esp32wroom_copy_copy"
+ },
+ {
+  "uuid": "639db1fddb3b447f95378857873c9f8e",
+  "name": "蓝牙5.1无损音频播放器",
+  "kind": "专业版",
+  "path": "xyzdiy/ac6955_bluetooth_audio"
+ },
+ {
+  "uuid": "ad3c698c53114368b0a27310c0315eb4",
+  "name": "杰理彩色丝印开发板 JL AC7916A 蓝牙+WIFI双核",
+  "kind": "专业版",
+  "path": "aknice/jie-li-ac7916a-he-xin-ban"
+ },
+ {
+  "uuid": "2628ab7b330f4cc48ed6fcef84a41e67",
+  "name": "4.2寸蓝牙电子相册&amp;日历",
+  "kind": "专业版",
+  "path": "sakading/4-2-cun-lan-ya-dian-zi-xiang-ce"
+ },
+ {
+  "uuid": "3424d3dfa3034f02901bbbc400c484d5",
+  "name": "离线语音蓝牙音箱",
+  "kind": "专业版",
+  "path": "gongchengshi110/li-xian-yu-yin-lan-ya-yin-xiang"
+ },
+ {
+  "uuid": "39affb4f3d874fc98e6b6e3633a388b6",
+  "name": "变色龙ChameleonMini",
+  "kind": "标准版",
+  "path": "liiguang/chameleonmini_reve_rebooted_rechargeable"
+ },
+ {
+  "uuid": "1a296c718ccc4c37b92f7b1d2bc97a45",
+  "name": "ELRS 2.4G发射DIY(模块化E28 ESP32)",
+  "kind": "标准版",
+  "path": "vinvaa/elrs-e28m30s-esp32wroom"
+ },
+ {
+  "uuid": "d35e0b35d8424bffb2c0d2911a43c4c1",
+  "name": "MINI边界路由器",
+  "kind": "专业版",
+  "path": "movecall/sign-up-first"
+ },
+ {
+  "uuid": "6330950fc6d448c98b6de1f17e57c3b7",
+  "name": "无线激光雕刻机—无界PLUS",
+  "kind": "专业版",
+  "path": "supercaii/wu-jie-plus"
+ },
+ {
+  "uuid": "3c06a9d5783443c58f3429c3c1120d24",
+  "name": "迷你无线测距tof 基于EPS32-PICO-D4",
+  "kind": "专业版",
+  "path": "kjpig/wirelessds"
+ },
+ {
+  "uuid": "4e365f611cf04bf4befac7416cf22ec7",
+  "name": "8266通过NFC控制继电器",
+  "kind": "标准版",
+  "path": "dt27/wifi-switch_copy"
+ },
+ {
+  "uuid": "d05e05074b294a08b4069839657ea308",
+  "name": "大学生方程式赛车方向盘。可用于实车和模拟器。",
+  "kind": "专业版",
+  "path": "nolimy/steeringWheel_project"
+ },
+ {
+  "uuid": "93fa98017b664f0bb577c6ed9966a06e",
+  "name": "ESP-Dongle",
+  "kind": "专业版",
+  "path": "esp-college/esp-dongle"
+ },
+ {
+  "uuid": "39d8af0f513940fdbeacd8ef51a4b8a7",
+  "name": "ESP-VoCat-S31 喵伴：视觉与蓝牙音频的 AI 萌宠",
+  "kind": "专业版",
+  "path": "esp-college/project_fqjutmff"
+ },
+ {
+  "uuid": "b1d75398c36b4e288d9351888f5ed88c",
+  "name": "蓝牙空鼠",
+  "kind": "标准版",
+  "path": "13585h/esp32_air_mouse"
+ },
+ {
+  "uuid": "ba548119b3084d78983cf2ac700f49f5",
+  "name": "51单片机无线下载器",
+  "kind": "专业版",
+  "path": "q837877663/stc51-dan-pian-ji-wu-xian-xia-zai-qi"
+ },
+ {
+  "uuid": "e08b01e44f5a405db08f3a202ce03bd1",
+  "name": "YuzukiRuler Pro 随身Linux小尺子",
+  "kind": "专业版",
+  "path": "100askteam/yuzukirulerpro"
+ },
+ {
+  "uuid": "d968f2f972cf4791b1a32fcaafdbe00f",
+  "name": "百变小樱 NFC 鸟头杖",
+  "kind": "专业版",
+  "path": "realtix/sakura_nfc"
+ },
+ {
+  "uuid": "d5ecac59e1a64098af388a8643636f2e",
+  "name": "我 DIY 了一款不太一样的迷你对讲机！",
+  "kind": "专业版",
+  "path": "corebb/bbtalkie"
+ },
+ {
+  "uuid": "c4dd32089910477b85da020edad5214b",
+  "name": "立创面板打印|RF 433 315射频网关盒子",
+  "kind": "专业版",
+  "path": "yanqisui/rf-433-315-she-pin-wang-guan-he-zi"
+ },
+ {
+  "uuid": "da422e62d6cb4269a22c2ecfc5320a49",
+  "name": "WIFIkill缩小版板厚1.2mm",
+  "kind": "专业版",
+  "path": "dongbaokun/WIFIkillsu-xiao-ban"
+ },
+ {
+  "uuid": "7a8cba01b30d4f48987fae5c56698d11",
+  "name": "WiFi-USB-DAPLink",
+  "kind": "专业版",
+  "path": "cqzww/WiFi-USB-DAPLink"
+ },
+ {
+  "uuid": "8724bb37f4184c5f962d2bdd6dc4e5e6",
+  "name": "蓝牙指纹识别TouchID",
+  "kind": "专业版",
+  "path": "tomosawa/mynova-sparkin"
+ },
+ {
+  "uuid": "fe99a99f03134251ba8ed39aa9305c22",
+  "name": "迷你蓝牙功放M01-桌面听响系列",
+  "kind": "标准版",
+  "path": "zhqsoft/mi-ni-lan-ya-gong-fang-m01"
+ },
+ {
+  "uuid": "ec086a9591f544bfae01c10a9160e966",
+  "name": "无线激光雕刻机",
+  "kind": "专业版",
+  "path": "supercaii/wireless-laser-engraving-machine"
+ },
+ {
+  "uuid": "8579c833b2564591a2b499893ba08618",
+  "name": "【FreeSound】年轻人的第一台蓝牙音箱",
+  "kind": "专业版",
+  "path": "emowhh/free_sound_main_v2"
+ },
+ {
+  "uuid": "e0c8ae59854b443bbba90420786d4580",
+  "name": "【MT7621】WIFI6_AX1800无线路由器",
+  "kind": "专业版",
+  "path": "ssj1322320585/wifi6ax1800-wireless-router"
+ },
+ {
+  "uuid": "7c4a14262ea844ce9c6ff7c1bd54d1e1",
+  "name": "基于【立创梁山派】的避障循迹蓝牙小车",
+  "kind": "专业版",
+  "path": "yuzisoft/ji-yu-li-chuang-liang-shan-pai-d"
+ },
+ {
+  "uuid": "501d08c5dcb447749c10c75d6d7a3bee",
+  "name": "Le远控2.0|RC遥控改4G遥控",
+  "kind": "专业版",
+  "path": "LE12138/1f51ac624d2742d7a845f79a25eda0b2"
+ },
+ {
+  "uuid": "e2e0f672bb154aac93ae5ffd7d914498",
+  "name": "【物联网】鸿蒙智控节点",
+  "kind": "专业版",
+  "path": "PCBguy/uSPBGri2mj45mioEDFejlfLEuDxynjyQ_transfer"
+ },
+ {
+  "uuid": "1b1287e467834d8b880d3b92fb85ed78",
+  "name": "TagCube，支持NFC无线供电的5x7LED点阵定制名片",
+  "kind": "专业版",
+  "path": "metro/tagcube"
+ },
+ {
+  "uuid": "71f6677a2f904961ae8fb3c6aacc8c5a",
+  "name": "RTL8188_USB WIFI网卡",
+  "kind": "标准版",
+  "path": "eda_hwvextsln/wifi-wang-kausb"
+ },
+ {
+  "uuid": "2bf24e524ab8407fa8db5ad2262af430",
+  "name": "5.8G双双菱天线",
+  "kind": "标准版",
+  "path": "baihe6600/5-8g-shuang-ling-tian-xian"
+ },
+ {
+  "uuid": "6ea55782a0eb41f3b9d977112d6a943f",
+  "name": "初音未来",
+  "kind": "专业版",
+  "path": "ls12864/lan-ya-yin-xiang-2"
+ },
+ {
+  "uuid": "a55b6e099efe425cb61a684199961d35",
+  "name": "墨水屏时钟温湿度计(可蓝牙读取小米温湿度计信息双显)",
+  "kind": "专业版",
+  "path": "yyyxxw/ink_mith_first_release"
+ },
+ {
+  "uuid": "cf06b5d53269475ab540fc1ff43155c1",
+  "name": "基于CH582F的索尼MultiPort接口蓝牙快门",
+  "kind": "专业版",
+  "path": "cqyyjdw/sony-shutter"
+ },
+ {
+  "uuid": "fe88403f9f0f4cd8b06442bce80e4eb3",
+  "name": "[DIY]基于RT-Thread的辉光管语音番茄钟",
+  "kind": "专业版",
+  "path": "yuanzihao/71439defe4df4fd281e0669e989eb97f"
+ },
+ {
+  "uuid": "6b79419b02c44a2f823e569d6f3f8516",
+  "name": "智能Lora网关-OpenAI家庭中枢",
+  "kind": "专业版",
+  "path": "hzyyxhzgy/smart-gateway-openai-family-hub"
+ },
+ {
+  "uuid": "32351096f07b44db98ceaccecae0fcd3",
+  "name": "北极熊NFC唱片机",
+  "kind": "专业版",
+  "path": "yurix/project_nfhqsyjx"
+ },
+ {
+  "uuid": "52d0de2e9e904d4abcc08bd2e9affa87",
+  "name": "带菜单显示屏的高颜值桌面蓝牙HI-FI耳放(PCM1794)",
+  "kind": "专业版",
+  "path": "lyhnbnb/tpa6120-desktop-hi-fi-amp"
+ },
+ {
+  "uuid": "6c14182299fd414cbc8778dcb9412827",
+  "name": "时间管理大师の魔方(Ⅰ)",
+  "kind": "专业版",
+  "path": "eda_xdnnfnff/time-management-master-and-rubik"
+ },
+ {
+  "uuid": "7023325a0dc54f4c9d7961765ec3a6c2",
+  "name": "立创·梁山派-环境检测扩展板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/huan-jing-jian-ce-kuo-zhan-ban"
+ },
+ {
+  "uuid": "84cb2329206145f381b04d6e66cb89bb",
+  "name": "WiFi-Switch-iot",
+  "kind": "标准版",
+  "path": "qtghkat/wifi-switch-iot"
+ },
+ {
+  "uuid": "9954e4d2acde4be8ac14107f714d50aa",
+  "name": "BD-2 RealyPass",
+  "kind": "标准版",
+  "path": "ta-ban-xiao-wu/bd-2-realypass"
+ },
+ {
+  "uuid": "cd45b0316bbb445f8ed783a939e1e1ba",
+  "name": "智能无线交互辅助开门装置",
+  "kind": "专业版",
+  "path": "eda_biuixywwz/intelligent-wireless-interactive"
+ },
+ {
+  "uuid": "eaad693482d4432d8d8a2a308f7252ce",
+  "name": "POV-LED-V2 分体式自定义图文应援棒",
+  "kind": "专业版",
+  "path": "autumnsun/pov-led-v2-72pcs"
+ },
+ {
+  "uuid": "ef1aabbd7b30410c9803f59d5279a801",
+  "name": "BL618智能牙刷",
+  "kind": "专业版",
+  "path": "fangzeyu/bl618-smart-toothbrush"
+ },
+ {
+  "uuid": "f6ea38c5b0a441318740667a2bb55be6",
+  "name": "433/315M遥控器（外接天线）",
+  "kind": "标准版",
+  "path": "yu_chengcheng/433-315m-yao-kong-qi-wai-jie-tian-xian"
+ },
+ {
+  "uuid": "3e6e046dd8cf406eb4b0c292549d153d",
+  "name": "【立创开源六周年】知音·纪",
+  "kind": "专业版",
+  "path": "zk272761180/li-chuang-open-source-6th-annive"
+ },
+ {
+  "uuid": "87b59f0ca16f4a288a59f2ffc4beb6da",
+  "name": "f1c模块化终端-sdr-电子通行证-电子徽章-F1C200s",
+  "kind": "专业版",
+  "path": "nulltheyi/f1c-modular-terminal"
+ },
+ {
+  "uuid": "0fff0434627f49d2be65a646385c4eac",
+  "name": "双模式 BLE 无线串口调试助手",
+  "kind": "专业版",
+  "path": "wang0/project_gctxytnp"
+ },
+ {
+  "uuid": "38f5b0881c454cbe8af3a240d9fca4d3",
+  "name": "（D 题）无线话筒扩音系统（本科）",
+  "kind": "标准版",
+  "path": "nqyyyds/cd2399-yan-chi-dian-lu"
+ },
+ {
+  "uuid": "93cd5546b6da49bfbf288e51255502b6",
+  "name": "BW16双频WiFi测试器第四版",
+  "kind": "专业版",
+  "path": "chinaghost/bw16-shuang-pin-wifi-ce-shi-qi-di-san-ban"
+ },
+ {
+  "uuid": "49be91b617494666b2236212a7ce07ec",
+  "name": "AiPi-SCP-2.4",
+  "kind": "专业版",
+  "path": "ai-thiner_openteam/aipi-scp-2-4"
+ },
+ {
+  "uuid": "f972f054d8814b5faf650c81b86f7f1b",
+  "name": "HubDial",
+  "kind": "专业版",
+  "path": "l.163/dial"
+ },
+ {
+  "uuid": "14164111708949a9a5708a2e0f032c47",
+  "name": "弹幕蜡烛《语烛》",
+  "kind": "专业版",
+  "path": "lamploud/dan-mu-la-zhu-yu-zhu-1"
+ },
+ {
+  "uuid": "3190d99d2b674ddfa22133e43a445df8",
+  "name": "迷你掌上平衡车miniBot",
+  "kind": "专业版",
+  "path": "leannn/minibot"
+ },
+ {
+  "uuid": "63b2d16bc22145a89cf8bc5c9d9203d6",
+  "name": "LeTian-robot2（轮腿机器人）",
+  "kind": "专业版",
+  "path": "z.sir/letian-robot2"
+ },
+ {
+  "uuid": "b38847543af34f64bd034e24c94c130e",
+  "name": "SuperUAV",
+  "kind": "标准版",
+  "path": "aeromodeller/superuav"
+ },
+ {
+  "uuid": "e6c546f3969a42438c396b389bb43940",
+  "name": "【自动驾驶】迷你智能车Liguanxi-smart-car",
+  "kind": "专业版",
+  "path": "liguanxi/mini-smart-car"
+ },
+ {
+  "uuid": "506988101bcc4bb2b7382420751a0b7b",
+  "name": "Moji 2.0 小智AI桌面机器人 5G Wi-Fi 长续航",
+  "kind": "专业版",
+  "path": "movecall/moji2"
+ },
+ {
+  "uuid": "fabb43892a2440e592c99d9d395c2f74",
+  "name": "【毕设】一只瓦力机器人",
+  "kind": "专业版",
+  "path": "longmao/yi-zhi-wa-li-ji-qi-ren"
+ },
+ {
+  "uuid": "a20359c3646346e1a11eb9e653c83425",
+  "name": "【毕业设计】履带四足复合机器人",
+  "kind": "专业版",
+  "path": "PCBguy/2e3UWJAkJbkpLge9zfKt6Q9YRR9SX1Nb"
+ },
+ {
+  "uuid": "d53cd4f3355c45319a36b19cc9ff252e",
+  "name": "STM F405飞控 bf inav  穿越机 固定翼飞控",
+  "kind": "标准版",
+  "path": "zl4430/mpu-6500-280"
+ },
+ {
+  "uuid": "d5ba7e0410414e3c8e18e3c58c91ae75",
+  "name": "STM32空心杯四轴飞行器/无人机",
+  "kind": "专业版",
+  "path": "sngelswyh/coreless-quadcopter"
+ },
+ {
+  "uuid": "33766ddfea284920b93afb1084cb749e",
+  "name": "4G遥控车，无限距离控制",
+  "kind": "专业版",
+  "path": "le12138/40yuan-da-zao-4Gyao-kong-ju-wu-x"
+ },
+ {
+  "uuid": "48e9476ede004d37886f0d9710f48af6",
+  "name": "YMFC开源小四轴",
+  "kind": "标准版",
+  "path": "jamesshao8/mini-drone"
+ },
+ {
+  "uuid": "b60eed0c16ba47789406d12645d33fa4",
+  "name": "STM32动量轮平衡自行车",
+  "kind": "专业版",
+  "path": "bonus/stm32_bike"
+ },
+ {
+  "uuid": "fab6740ceb514f84ae925c8400dd6055",
+  "name": "【全开源】ATom-Bot 桌面机器人",
+  "kind": "专业版",
+  "path": "rbbbb/ATom-Bot"
+ },
+ {
+  "uuid": "3019f17a449249a18390c46594f03cfb",
+  "name": "NAZE32飞控",
+  "kind": "标准版",
+  "path": "caisheng/naze32-fei-kong"
+ },
+ {
+  "uuid": "71b170061c5742b0b3f207157c074414",
+  "name": "P1自动驾驶仪(飞控)",
+  "kind": "专业版",
+  "path": "shuyedeye/p1-flight-control"
+ },
+ {
+  "uuid": "27a180102e9348889b15b23f8b85c532",
+  "name": "3D打印机械臂",
+  "kind": "专业版",
+  "path": "qinzr/robot"
+ },
+ {
+  "uuid": "19df4530c826476a90ebaac941abc0cc",
+  "name": "小智Moon带氛围灯的圆屏Ai聊天机器人",
+  "kind": "专业版",
+  "path": "anbin/xiao-zhi-moon"
+ },
+ {
+  "uuid": "ea57b4e1905a443dadc3c4c9bc7a2452",
+  "name": "小智AI聊天机器人",
+  "kind": "专业版",
+  "path": "wsp666/mag_ai"
+ },
+ {
+  "uuid": "731b2c3baf114567bd1d78818ea8ec04",
+  "name": "自平衡的莱洛三角形",
+  "kind": "标准版",
+  "path": "z13660/dong-liang-ping-heng"
+ },
+ {
+  "uuid": "a609489062c54eb79652f47cfa82b0cb",
+  "name": "ESP32微型麦轮车底盘V3_驭风",
+  "kind": "标准版",
+  "path": "Satun/esp32-kuo-zhan-banv3"
+ },
+ {
+  "uuid": "dde1f2a4f2534b35b0f79e2191990e20",
+  "name": "NN机器人--微型视觉控制振动机器人",
+  "kind": "标准版",
+  "path": "shukkkk/zhen-dong-ji-qi-ren_copy_copy_copy"
+ },
+ {
+  "uuid": "811994053fd64c5487901cb989ae49a4",
+  "name": "Roboto全开源人形机器人",
+  "kind": "no-path",
+  "path": ""
+ },
+ {
+  "uuid": "3cafae407f734a91aa1cf81881470414",
+  "name": "四舵轮小车Mini UGV",
+  "kind": "专业版",
+  "path": "zhang_sai/four-wheel-trolley-miniugv"
+ },
+ {
+  "uuid": "ef948c1e69a640d8bd1e61c15656e93e",
+  "name": "平衡自行车+独轮车",
+  "kind": "标准版",
+  "path": "hvan/canmotordrive_copy"
+ },
+ {
+  "uuid": "0e56adcb7ada4ce0bc3ed6ff1532a976",
+  "name": "小白机器人Newbot开源ROS机器人",
+  "kind": "专业版",
+  "path": "lw95/newbot"
+ },
+ {
+  "uuid": "92c7186b51b1455d9ae3813d405c935f",
+  "name": "基于stm32全向轮步兵机器人",
+  "kind": "专业版",
+  "path": "reform_a/project_hwqsinca"
+ },
+ {
+  "uuid": "6625cbb0a1fe46dda75500fd781193e0",
+  "name": "GLDrone_PX4",
+  "kind": "标准版",
+  "path": "guanglun/gldrone_px4"
+ },
+ {
+  "uuid": "948f377a08b1469191016bc398ddcc5f",
+  "name": "适用于比赛的一种通用小车控制器",
+  "kind": "专业版",
+  "path": "jackt/tong-yong-xiao-che-kong-zhi-qi-zhuan-li"
+ },
+ {
+  "uuid": "790fc80a67704294b015162b3adb5583",
+  "name": "【电子竞赛】21年电赛F题-智能送药小车",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/21-dian-sai-f-ti-zhi-neng-song-yao-xiao-che"
+ },
+ {
+  "uuid": "55f16f5261ec46be9fb826a65b8dcd16",
+  "name": "STM32无人机飞控·立创地阔星支持BF、INAV、YMFC固件",
+  "kind": "专业版",
+  "path": "malagis/cyberbee-fc"
+ },
+ {
+  "uuid": "b90dbd56d48e477c988195f9a5285532",
+  "name": "激光雕刻机",
+  "kind": "专业版",
+  "path": "ljb110/laser-engraving-machine"
+ },
+ {
+  "uuid": "bc54fe4fba5f4991b7d7af17efcc9d3c",
+  "name": "穿越机分电板2-6s(已测试)",
+  "kind": "专业版",
+  "path": "jhx275816/chuan-yue-ji-fen-dian-ban-2-6s-yi-jing-ce-shi"
+ },
+ {
+  "uuid": "df5a43c03a9c4de980f3f4fe2acbadba",
+  "name": "2021年I题-具有发电功能的储能小车2223",
+  "kind": "标准版",
+  "path": "na-jing-gong-ye-zhi-ye-ji-shu-ta/ju-you-fa-dian-gong-neng-di-xiao-ju"
+ },
+ {
+  "uuid": "94c4242f67484bdfaa265cb61293db8f",
+  "name": "改装小米无人机遥控器",
+  "kind": "专业版",
+  "path": "daqolee/xiao-mi-wu-ren-ji-yao-kong-qi"
+ },
+ {
+  "uuid": "184c3c43fcdc4315ab8a40c55f44bd7f",
+  "name": "离线语音机器人",
+  "kind": "专业版",
+  "path": "northerntree/new-project"
+ },
+ {
+  "uuid": "9c275e3f9a2f4f69bff5e60d9e713221",
+  "name": "8bit街机_桌面机器人",
+  "kind": "专业版",
+  "path": "liu_97/8bit-arcade-desktop-robot"
+ },
+ {
+  "uuid": "3a426c420c71425aa8f28de1b3361b39",
+  "name": "球员训练机器人“逐日”1.0",
+  "kind": "专业版",
+  "path": "eda_zbyucrfj/qiu-yun-xun-lian-ji-qi-ren-1.0"
+ },
+ {
+  "uuid": "7460b7f20578488c8a16fd8e95d66503",
+  "name": "四轮独立转向小车",
+  "kind": "专业版",
+  "path": "bliysfyt/smart-inspection-vehicle"
+ },
+ {
+  "uuid": "fa0c31f7b6ba4bc0a78faf8a6b795125",
+  "name": "球形六足双形态机器人",
+  "kind": "专业版",
+  "path": "zgps/spherical-hexapod-biped-robot"
+ },
+ {
+  "uuid": "2ddb01c25607495b951ffdd04fe7d176",
+  "name": "智能电脑鼠高级迷宫小车",
+  "kind": "专业版",
+  "path": "dnoo2/zhi-neng-dian-nao-shu-gao-ji-mi-"
+ },
+ {
+  "uuid": "21adf3d907834524b63ffe1a2338e57b",
+  "name": "泰山派ROS小车",
+  "kind": "专业版",
+  "path": "32_haozi/taishan-pie-ros-trolley"
+ },
+ {
+  "uuid": "bddfe608e1834c1f9112c52387ebf6ad",
+  "name": "听话的狗子",
+  "kind": "标准版",
+  "path": "eda_osovkkmfb/fang-sheng-ji-qi-gou"
+ },
+ {
+  "uuid": "e493517f2f994bc0be77778b3e0f6a93",
+  "name": "平衡步兵机器人",
+  "kind": "专业版",
+  "path": "ysl050811/infantry-robot"
+ },
+ {
+  "uuid": "ffa471b3df9f480f956e2ae92028aeb2",
+  "name": "2022电子设计竞赛省赛F题跟随小车设计",
+  "kind": "标准版",
+  "path": "yanzhen6455225/2022dian-zi-she-ji-jing-sai-xing"
+ },
+ {
+  "uuid": "9feb90ca4cc240cbbfb7a8fb8ee11584",
+  "name": "ottoRobot_NINJA",
+  "kind": "专业版",
+  "path": "robben.wang/ottorobot_ninja"
+ },
+ {
+  "uuid": "e1523c8f4ef448db9bc3ca23583a951c",
+  "name": "#第七届立创电赛#基于状态空间的平衡单车",
+  "kind": "标准版",
+  "path": "ai-you/ai-you"
+ },
+ {
+  "uuid": "283b892e22b34e628982ac65e5cd5f3a",
+  "name": "DooiRobot AI桌面小机器人",
+  "kind": "专业版",
+  "path": "huochaigun/dooirobot"
+ },
+ {
+  "uuid": "265fd198691d4c8ea9848ec1ebe32927",
+  "name": "小智平衡车",
+  "kind": "专业版",
+  "path": "zzy_8911/ping-heng-ai-ji-qi-ren"
+ },
+ {
+  "uuid": "f81350c6331a45598d154e08a6290a90",
+  "name": "简易双轮足平衡“机器人”",
+  "kind": "专业版",
+  "path": "zhoukaif/wheel-legged-robot"
+ },
+ {
+  "uuid": "a1a3604ad84c4f5b9bb0be7418923466",
+  "name": "平衡三棱柱V01",
+  "kind": "标准版",
+  "path": "Bonus/ping-heng-san-ling-zhu_copy"
+ },
+ {
+  "uuid": "0ef0c130ce1d4643859f4928e8cb9067",
+  "name": "全球首发！瑞克和莫蒂 专属定制黄油机器人！",
+  "kind": "专业版",
+  "path": "nhwjxzxz/huang-you-ji-qi-ren"
+ },
+ {
+  "uuid": "11ab7936562043dab68ef71e9b17a6e6",
+  "name": "AI夜视相机",
+  "kind": "专业版",
+  "path": "twoplayer/spark-vision-camera"
+ },
+ {
+  "uuid": "2798e1872c73430ebc9761368b159930",
+  "name": "【训练营】hidog 12自由度四足机器人 - 暗夜小精灵",
+  "kind": "专业版",
+  "path": "xianling/hidog"
+ },
+ {
+  "uuid": "61b277ac666345cb9e1b2a45a9bd6f3d",
+  "name": "XM_POWER_KIT 数控电源+示波器+万用表+信号源四合一",
+  "kind": "unknown",
+  "path": "cyxsnbb666/xm_power_kit_v7"
+ },
+ {
+  "uuid": "fd2d7a770aa441af9e61ee2ff1f23209",
+  "name": "便携式示波器-主体部分",
+  "kind": "专业版",
+  "path": "Alpha-go/a5IITjkVGF1cA9kyTV2V9sIHra7GcIg2"
+ },
+ {
+  "uuid": "c19a4fc2119f4a44860ccb55ed171e8e",
+  "name": "P150C Pro-D数控电子负载 电池容量测试仪",
+  "kind": "标准版",
+  "path": "youi/P150C-Pro-D-shu-kong-dian-zi-fu-zai"
+ },
+ {
+  "uuid": "43d5423e75164c9ca7365947b4a11016",
+  "name": "【训练营官方案例】USB电流表",
+  "kind": "专业版",
+  "path": "limengmeng12345/ji-chu-ying-usb-dian-ya-biao"
+ },
+ {
+  "uuid": "4ab3407a7fa24d8daab2fddd9e7355f4",
+  "name": "M644晶体管测试仪G01",
+  "kind": "标准版",
+  "path": "zhqsoft/M644-TransistorTester"
+ },
+ {
+  "uuid": "7052f88c157047c1a5e06e812eb95b53",
+  "name": "低成本带双路电子电位器的电压电流表",
+  "kind": "标准版",
+  "path": "taoyuanke/di-cheng-ben-dai-shuang-lu-dian-"
+ },
+ {
+  "uuid": "14c10ccf2d8c4c7e8a9f3875122ad282",
+  "name": "Cube-443_示波镊子",
+  "kind": "专业版",
+  "path": "an_ye/cube-443_-shi-bo-nie-zi"
+ },
+ {
+  "uuid": "b64a11414ebd4f9c96698134a698f966",
+  "name": "35M带宽200M采样率14位任意波发生器:TinyAWG",
+  "kind": "专业版",
+  "path": "greentor/tinyawg-signal-source"
+ },
+ {
+  "uuid": "1841aba850764cf98d8210b63875fc93",
+  "name": "升级版M328电子负载G01",
+  "kind": "标准版",
+  "path": "zhqsoft/m328-dian-zi-fu-zaig01"
+ },
+ {
+  "uuid": "4f585066781b47c4bdee77b0cbd68776",
+  "name": "YQ-PCS低功耗分析仪",
+  "kind": "专业版",
+  "path": "yq-qvq/yq-pcsmini-micro-ammeter"
+ },
+ {
+  "uuid": "df9449c0c86e41fb94f518d9aa52a22a",
+  "name": "ThunderScope开源复刻",
+  "kind": "专业版",
+  "path": "hiragi_haru/thunderscope-open-source-re-engr"
+ },
+ {
+  "uuid": "1010dafb67394a6bbfbad793b35c75dd",
+  "name": "USB示波器+信号发生器+USB存储 三合一",
+  "kind": "标准版",
+  "path": "xiaowuzxc/xin-hao-fa-sheng-qi-stc15"
+ },
+ {
+  "uuid": "6411adbcfefe4123b2778bcafdcd9687",
+  "name": "LogicPi双通道示波器V2",
+  "kind": "专业版",
+  "path": "greentor/logicpi-shi-bo-qi-v2"
+ },
+ {
+  "uuid": "6a3e586356124231bf22bb74c3c21a8d",
+  "name": "可编程电流表",
+  "kind": "专业版",
+  "path": "gnosis/ammeter"
+ },
+ {
+  "uuid": "1036929fdd1848d3b8b4049860539931",
+  "name": "电子负载仪V1.2",
+  "kind": "标准版",
+  "path": "oliverluo/dian-zi-fu-zai-yiv1-0_copy"
+ },
+ {
+  "uuid": "820b1a2ee5f94d4b876b769dedfaacbc",
+  "name": "便携式示波器-显示模块",
+  "kind": "专业版",
+  "path": "Alpha-go/OSC-panel"
+ },
+ {
+  "uuid": "e0f682da171e4e92a08be36ee8d5c7bb",
+  "name": "立创·梁山派-示波器扩展板",
+  "kind": "专业版",
+  "path": "tangchengming/li-chuang-liang-shan-pai-shi-bo-qi-kuo-zhan-ban"
+ },
+ {
+  "uuid": "52c7c61c6f9245c7b58bd2b55911d5ae",
+  "name": "立创·地文星CW32数字电压电流表扩展板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/cw32-shu-zi-dian-ya-dian-liu-biao-kai-fa-ban-tao-jian"
+ },
+ {
+  "uuid": "c55d7464f67640bf92bccefcc0ec88ef",
+  "name": "耐压仪/高压兆欧表/晶体管耐压测试仪",
+  "kind": "标准版",
+  "path": "Chinaghost/nai-ya-ce-shi-yi-mian-ban-zhong-zhi-ban1"
+ },
+ {
+  "uuid": "897df15b1d18422ebb486f3381c92085",
+  "name": "MicroPython 电子负载",
+  "kind": "标准版",
+  "path": "xiao5333/esp32_eld_python_v1"
+ },
+ {
+  "uuid": "3dbe563c129746fb8115ed1ebfbfbbf0",
+  "name": "基于AD620的程控仪表放大电路设计",
+  "kind": "专业版",
+  "path": "qingchin/ji-yu-AD620de-cheng-kong-yi-biao"
+ },
+ {
+  "uuid": "ab1d1fbbb123436c8e67330577392f61",
+  "name": "基于CW32F030的电压电流表",
+  "kind": "专业版",
+  "path": "rushairer/cw32-voltage-ammeter-training-ca"
+ },
+ {
+  "uuid": "875bca407e96436589d15f579808d02d",
+  "name": "100个LED组成不需要编程的示波器",
+  "kind": "专业版",
+  "path": "eda_vpwvdihxt/a9af4bd8f25c49e3871eef23cfdf59e9_transfer"
+ },
+ {
+  "uuid": "1e88da6105d34028a3244cf0defcd3b9",
+  "name": "立创·地奇星RA6E2数字电压电流表扩展板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-di-qi-xing-ra6e2-dian-ya-dian-liu-biao-kuo-zhan-ban"
+ },
+ {
+  "uuid": "126f1a61e36a4e859cd7a0c15ddcefe5",
+  "name": "[LiThermal] 热成像相机",
+  "kind": "专业版",
+  "path": "lxu0423/lithermal-thermal-imaging-camera"
+ },
+ {
+  "uuid": "8ec8d5ac0ed543fe9a7539681ab31797",
+  "name": "MLX90640热成像仪",
+  "kind": "标准版",
+  "path": "sjj12345/mlx90640-re-cheng-xiang-yi"
+ },
+ {
+  "uuid": "1b09581d66d34438a1e6513e457e0532",
+  "name": "手持红外热成像",
+  "kind": "标准版",
+  "path": "wesd/h7b0-re-cheng-xiang"
+ },
+ {
+  "uuid": "fed5ce6f611c42799a4523ce50c1c5ec",
+  "name": "QF-HEYE迷你热成像仪",
+  "kind": "标准版",
+  "path": "dhx233/gai-ban-re-cheng-xiang"
+ },
+ {
+  "uuid": "d9c7bded54d1486a8fb8779223cbd7e4",
+  "name": "泰山派通话智能手机设计",
+  "kind": "专业版",
+  "path": "eda_wxjjlyzzb/based-on-rk3566-taishan-pie-dolp"
+ },
+ {
+  "uuid": "b80d574908d04f438b9cb7626e7ee504",
+  "name": "基于CH334H与AT32F403A的电流检测USB HUB",
+  "kind": "专业版",
+  "path": "eda_kwazdnpkc/ch334h_dev"
+ },
+ {
+  "uuid": "6ab25b651fd44493855ecba78a771be4",
+  "name": "鸭式布局制导探空火箭",
+  "kind": "专业版",
+  "path": "seg.tech/duck-layout-guided-sounding-rock"
+ },
+ {
+  "uuid": "79f98eaa13a5427995ba4ab8e5cd900b",
+  "name": "仿生蝴蝶",
+  "kind": "专业版",
+  "path": "ni_hao_a/zh_fangshenghudie_1"
+ },
+ {
+  "uuid": "8c49009f50224076bc0824cff141d479",
+  "name": "毫米波人体存在传感器_ESP32C3+LD2410",
+  "kind": "专业版",
+  "path": "rez-ti/millimeter-wave-human-presence-s"
+ },
+ {
+  "uuid": "af2cf507508644f8806f2e4a96e1314b",
+  "name": "智能夜灯 人体存在传感器 esp32",
+  "kind": "专业版",
+  "path": "bliysfyt/night-light"
+ },
+ {
+  "uuid": "9cb0d4f62a304969bddde4cd76a09c0d",
+  "name": "#第七届立创电赛#基于N32/STM32物联网终端设备",
+  "kind": "专业版",
+  "path": "gbn2333/ji-yustm32"
+ },
+ {
+  "uuid": "c85d1548a5064f9c83d6a146799aadca",
+  "name": "Homekit 多合一传感器",
+  "kind": "专业版",
+  "path": "gbigcousin/Homekit-ren-zai-wen-shi-du-zhuan"
+ },
+ {
+  "uuid": "b7a45d5ee9ea4488b23d7c74ad63c223",
+  "name": "热成像相机",
+  "kind": "标准版",
+  "path": "PCBxgy/re-cheng-xiang-jing-tou"
+ },
+ {
+  "uuid": "399bc8175e8445aeb6dbf930d3596909",
+  "name": "梁山派扩展板-热成像",
+  "kind": "专业版",
+  "path": "l1009184289/gui-hua-zhong"
+ },
+ {
+  "uuid": "63658354a1d34f5b8f5b2a4768569db2",
+  "name": "3D打印机PID恒温热风干燥箱",
+  "kind": "专业版",
+  "path": "lvyiwuhen/3d-printer-pid-constant-temperat"
+ },
+ {
+  "uuid": "028e89e29c274b31af28e36647fe0c34",
+  "name": "基于华为LiteOS的智慧楼宇消防系统",
+  "kind": "标准版",
+  "path": "zefff/wan-zheng-dian-lu"
+ },
+ {
+  "uuid": "15042c93e80241ffb48765f609beba15",
+  "name": "并联臂四足机器狗",
+  "kind": "专业版",
+  "path": "cdm0302/parallel-arm-quadruped-robot-dog"
+ },
+ {
+  "uuid": "9f645a40b47a47b9a87eb08b11ddf62c",
+  "name": "HomeAssistant 智能红外遥控器",
+  "kind": "专业版",
+  "path": "seahi/homeassistant-intelligent-air-re"
+ },
+ {
+  "uuid": "40a60959fb744621bb078c690b666ad5",
+  "name": "环境气象监测仪2",
+  "kind": "专业版",
+  "path": "yifan0131/huan-jing-qi-xiang-jian-ce-yi-2"
+ },
+ {
+  "uuid": "9a96f73722ab48589d5e8dbe4648d4e9",
+  "name": "【星火计划-悬赏赛道】手持热成像仪-HeatViewer",
+  "kind": "专业版",
+  "path": "dter/heatviewer"
+ },
+ {
+  "uuid": "5089e537f97d4be1a13252fb120f9962",
+  "name": "2021年G题-植保飞行器+380844A",
+  "kind": "标准版",
+  "path": "ni-kan-wo-shuo-di-dui-fou-dui/2021-niang-ti-zhi-bao-fei-xing-qi"
+ },
+ {
+  "uuid": "aa5351807e654cf3ae4bea0f4a5f125d",
+  "name": "【毕设】二维激光雷达",
+  "kind": "标准版",
+  "path": "zhangbowen/er-wei-ji-guang-lei-da"
+ },
+ {
+  "uuid": "6f68256839384e7fa63f7990d5507ca3",
+  "name": "基于泰山派的简易热成像",
+  "kind": "专业版",
+  "path": "o0v0o/embedded-linux-learning"
+ },
+ {
+  "uuid": "7f7a6c5c8b114b07be4c50fdb3f2bee3",
+  "name": "双光融合热成像仪",
+  "kind": "专业版",
+  "path": "colourfate/dual_light_fusion_thermal_imager"
+ },
+ {
+  "uuid": "0535d7dc2545451fac97e2748c5a8f28",
+  "name": "【星火计划】ProtoBlade调试终端",
+  "kind": "专业版",
+  "path": "lmy0312/spark-plan-protoblade-debugging-"
+ },
+ {
+  "uuid": "8069457b208a47349731ac08cf8f7e6b",
+  "name": "带重力感应的桥式压感智能秤基于立创·地奇星RA6E2",
+  "kind": "专业版",
+  "path": "aknice/lichuang-dixixing-ra6e2"
+ },
+ {
+  "uuid": "ceca912a62c24433a909da87723917bb",
+  "name": "CH571K紫外线监测钥匙扣",
+  "kind": "专业版",
+  "path": "course-examples/project_szdqixzw"
+ },
+ {
+  "uuid": "c787f12a73f04790a37deb3acc1ad682",
+  "name": "吸顶式可调角度多功能人体传感器",
+  "kind": "专业版",
+  "path": "yj131425/ceiling-type-adjustable-angle-mu"
+ },
+ {
+  "uuid": "7c227fd50bcd410fbfec06823bc17bd7",
+  "name": "M8030_GPS模块30孔",
+  "kind": "标准版",
+  "path": "humphreylin/gps-mu-kuai-30-kong"
+ },
+ {
+  "uuid": "44b5c59829c74992ac3235e0b6d533cc",
+  "name": "SlimeVR_BMI270",
+  "kind": "专业版",
+  "path": "sanksu/slimevr_bmi270"
+ },
+ {
+  "uuid": "ad53060467a8437da085ef959e83726a",
+  "name": "显示器频闪检测传感器",
+  "kind": "标准版",
+  "path": "PuzzleKid/xian-shi-qi-pin-shan-ce-shi-yi"
+ },
+ {
+  "uuid": "aeef78a5e9b34a7ea39871f2ea3996db",
+  "name": "ESP-SensairShuttle：可更换传感模块的开发套件",
+  "kind": "专业版",
+  "path": "esp-college/project_bkymsryt"
+ },
+ {
+  "uuid": "1e8ad86ad43348f1bbb3ba50f6f81ad1",
+  "name": "触摸屏电子气动量仪",
+  "kind": "标准版",
+  "path": "sync/chu-mo-ping-dian-zi-qi-dong-liang-yi"
+ },
+ {
+  "uuid": "828b94fab2844938b01a2134a9051bff",
+  "name": "航模高度（气压）计",
+  "kind": "标准版",
+  "path": "umeny/hang-mu-gao-du-qi-ya-ji"
+ },
+ {
+  "uuid": "7fdfd37006b041faa13fe5e46cf9d180",
+  "name": "基于昇腾310的卫星在线状态监测平台",
+  "kind": "专业版",
+  "path": "cuikunyu/water-quality-monitoring-platfor"
+ },
+ {
+  "uuid": "ba398651a977481da15f90c668d3f157",
+  "name": "【训练营】鸿蒙+TinyML四足平台控制器",
+  "kind": "专业版",
+  "path": "mihuqianqian/si-zu-ping-tai-tong-yong-duo-ji-kong-zhi-ban"
+ },
+ {
+  "uuid": "d865cb8992f1437ca728ed11b9ec9421",
+  "name": "STM32智能桌面宠物",
+  "kind": "专业版",
+  "path": "sngelswyh/stm32-smart-desktop-pet"
+ },
+ {
+  "uuid": "5e03b6545745463bb8b64813209ffb8c",
+  "name": "GD&STM32数字示波器项目（入门版）",
+  "kind": "专业版",
+  "path": "course-examples/yi-qi-yi-biao-jian-yi-shu-zi-shi-bo-qi-she-ji-cha-jian-ban"
+ },
+ {
+  "uuid": "298873b7fdbe44f8ba0e7351e023bc2c",
+  "name": "自制ST-LINK V2-1（开源版本）",
+  "kind": "标准版",
+  "path": "CYIIOT/ST_LINK-V2_1"
+ },
+ {
+  "uuid": "892dbc4ebca74227ac6269a1693380d8",
+  "name": "QF ZERO V2 智能手表终端V1.0.9-24-6-29",
+  "kind": "标准版",
+  "path": "dhx233/esp32_s3_watch"
+ },
+ {
+  "uuid": "a670e60acee54566a9f3e841bb634274",
+  "name": "【嵌入式】逐梦壹号-基于STC32的智能小车设计",
+  "kind": "专业版",
+  "path": "wei-lai-dian-zi-gong-zuo-shi/qian-ru-shi-ji-yu-stc32-de-zhi-nen-xiao-che-she-ji"
+ },
+ {
+  "uuid": "72312817efb6449ca520216c820c432c",
+  "name": "全志H6开发板-从零入门ARM高速电路设计",
+  "kind": "专业版",
+  "path": "logicworld/h6_board"
+ },
+ {
+  "uuid": "8624bf3d43ba4732bb256c08aafe186b",
+  "name": "【ESP32-S3】1.69寸触摸屏迷你控制器~",
+  "kind": "专业版",
+  "path": "eda_rgprdhwej/chappie_oshw"
+ },
+ {
+  "uuid": "53e6c236b9d14e74944e460ac11c7c1d",
+  "name": "ESP32S3 86盒开发板 带触摸",
+  "kind": "专业版",
+  "path": "myzhazha/esp32s3_86-kai-fa-ban"
+ },
+ {
+  "uuid": "2f01fdb9fbaf499f8b537081ce3e4a66",
+  "name": "ZYNQ7020核心板及各种射频模块",
+  "kind": "专业版",
+  "path": "z_star/zynq7020-core-board-and-various-rf-modules"
+ },
+ {
+  "uuid": "81e13f4b2c8942dca536bfe23e2bf1dc",
+  "name": "#星火计划#ESP32墨水屏MP3收音机阅读器",
+  "kind": "专业版",
+  "path": "jie326513988/ESP32mi-ni-mo-shui-ping-MP3shou-"
+ },
+ {
+  "uuid": "7360e73de5dd428e9f29e10573f2d8ac",
+  "name": "立创·泰山派RK3566开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-tai-shan-pai-kai-fa-ban"
+ },
+ {
+  "uuid": "75e1b8e3713a4f9384a51878bc493c86",
+  "name": "Echo: AI桌面机器人 / RV1106开发板",
+  "kind": "专业版",
+  "path": "no_chicken/ai-desktop-robot-echo"
+ },
+ {
+  "uuid": "0c46759837334318aa4882d6d37f96fa",
+  "name": "立创·梁山派开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/liang-shan"
+ },
+ {
+  "uuid": "27b7b1bb16bb4f79aac31f3b1191300a",
+  "name": "【 Monica】DIY手表~",
+  "kind": "专业版",
+  "path": "eda_rgprdhwej/monica"
+ },
+ {
+  "uuid": "3ef69f98a8ff40d09cfb718a35a63ddd",
+  "name": "ESP-Hi：ESP32-C3 超低成本 AI 对话机器狗",
+  "kind": "专业版",
+  "path": "esp-college/esp-hi"
+ },
+ {
+  "uuid": "3aa2b09fd5e64f66b956112a711f6456",
+  "name": "多功能无线下载器",
+  "kind": "专业版",
+  "path": "q837877663/duo-gong-neng-wu-xian-xia-zai-qi"
+ },
+ {
+  "uuid": "e246223592d64efebee675749387561e",
+  "name": "简易小手表~",
+  "kind": "专业版",
+  "path": "eda_rgprdhwej/chappie2"
+ },
+ {
+  "uuid": "20f79536eaf842a1b50a0fbfbd8d66d9",
+  "name": "律动灯条",
+  "kind": "标准版",
+  "path": "shukkkk/lv-dong-deng-tiao"
+ },
+ {
+  "uuid": "c742ef3f5e014e409a924605f5b32752",
+  "name": "EDA-RobotPro AI智能机器狗",
+  "kind": "专业版",
+  "path": "course-examples/eda-robotpro"
+ },
+ {
+  "uuid": "6e8db410b8ab4bbe8e5bc259859b4304",
+  "name": "EDA-Camera照相机",
+  "kind": "专业版",
+  "path": "course-examples/camera"
+ },
+ {
+  "uuid": "e1510c97615d440eb2828f023ac6e88b",
+  "name": "迷你四足机器人ESP32",
+  "kind": "专业版",
+  "path": "shukkkk/xin-xiao-si-zu-_esp32c3-ban"
+ },
+ {
+  "uuid": "2c69630ef8e0496d822cb85410853897",
+  "name": "适合初学者系列之ESP-全波段收音机",
+  "kind": "专业版",
+  "path": "chimchim4482/GNR001"
+ },
+ {
+  "uuid": "bb41a0f99e6446868dc673ab4e213323",
+  "name": "#第十届立创电赛#流浪地球 550W（MOSS）小智AI生态中枢",
+  "kind": "专业版",
+  "path": "zk272761180/wandering-earth-550w"
+ },
+ {
+  "uuid": "2d794da91cf04ae38c9aa1944c8c6003",
+  "name": "基于ESP32和STM32的智能鱼缸系统控制板",
+  "kind": "专业版",
+  "path": "eda_pzlyhdkiv/ji-yu-ESP32-STM32de-zhi-neng-yu-"
+ },
+ {
+  "uuid": "5e7af8aeffd444b6a154e6e68ca1f112",
+  "name": "【立创开发板】梁山派•瓦力机器人",
+  "kind": "专业版",
+  "path": "gshaoburuchuan/li-chuang-kai-fa-ban-liang-shan-pai-wa-li-ji-qi-ren"
+ },
+ {
+  "uuid": "a76c7d50a6c345628eae36dfa7d40541",
+  "name": "电赛神器：FPGA+STM32开发板",
+  "kind": "标准版",
+  "path": "Kirito/dian-sai-shen-qi-FPGA-STM32kai-f"
+ },
+ {
+  "uuid": "3a61be0cc8324f3db1bcb5a6674d165d",
+  "name": "【全网首发】ZYNQ7035核心板及高速ADC",
+  "kind": "专业版",
+  "path": "z_star/zynq7035-core-board-and-high-speed-adc"
+ },
+ {
+  "uuid": "6780d69e8ae24f2e9b5ada4a5a2dff49",
+  "name": "心电监护（含12导联功能）",
+  "kind": "专业版",
+  "path": "lmppbba/ecg-monitoring-defibrillator-with-12-leads"
+ },
+ {
+  "uuid": "192ba5bfbbde4fcd89f5ed5f009fe69a",
+  "name": "立创·地阔星STM32F103C8T6开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/lichuang-gekuo-star-stm32f103c8t6-development-board"
+ },
+ {
+  "uuid": "f4f51926f88c4ff3b1ad4331fa3631f0",
+  "name": "USB3.0逻辑分析仪-16通道200MHz-CH32H417版",
+  "kind": "专业版",
+  "path": "q2h2/project_bszkxrnf"
+ },
+ {
+  "uuid": "5eb926716dce4e8a896034c88f824180",
+  "name": "万能卡片OV-Card",
+  "kind": "专业版",
+  "path": "no_chicken/mo-neng-ka-pian-OV-Card"
+ },
+ {
+  "uuid": "8ebc3fd774ce4b94b6cdea2ca512a4ab",
+  "name": "立创·实战派ESP32-S3开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-shi-zhan-pai-esp32-s3-kai-fa-ban"
+ },
+ {
+  "uuid": "d9a5c573391f4651ae6557e602f5afff",
+  "name": "LogicPi双通道FPGA数字示波器(基于立创逻辑派开发板)",
+  "kind": "专业版",
+  "path": "greentor/logicpi-dual-channel-digital-osc"
+ },
+ {
+  "uuid": "16252c97e5b14635931de8ce7e3af8dc",
+  "name": "ottoRobot",
+  "kind": "专业版",
+  "path": "txp666/ottorobot"
+ },
+ {
+  "uuid": "e30c34e429f44449a88e353893f96027",
+  "name": "基于全志A133的一款平板",
+  "kind": "专业版",
+  "path": "flyn/flPad"
+ },
+ {
+  "uuid": "39906ecb3a6b4066983ab99908ecde59",
+  "name": "MSP430 2.13寸墨水屏时钟",
+  "kind": "标准版",
+  "path": "sakading/msp430-e-epaper-clock"
+ },
+ {
+  "uuid": "c8b1665068c348d7bd94eaf5f9d953dd",
+  "name": "【STM32开发板】 FryPi炸鸡派",
+  "kind": "专业版",
+  "path": "no_chicken/frypi"
+ },
+ {
+  "uuid": "4b7af4f7035e47a1bd212638da50ea76",
+  "name": "【复刻Nokia】使用ESP32复刻Nokia1110",
+  "kind": "专业版",
+  "path": "dr.zhang/Nokia1110-ESP32"
+ },
+ {
+  "uuid": "cb10375b0d69471d84e3fddf1a950a81",
+  "name": "立创·ESP32S3R8N8开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-esp32s3r8n8-kai-fa-ban"
+ },
+ {
+  "uuid": "9ebff59c6cd74fd58f7f6cceded861c1",
+  "name": "神之眼Plus",
+  "kind": "专业版",
+  "path": "myzhazha/shen-zhi-yan-plus"
+ },
+ {
+  "uuid": "4a42e2ca8844486fbf87292d44aafc4b",
+  "name": "STM32数字万用表",
+  "kind": "专业版",
+  "path": "geekmwb/wan-yong-biao-_-kai-yuan"
+ },
+ {
+  "uuid": "82ed61c52d99418aac4035909a4b55c2",
+  "name": "ESPMonitor_Plus",
+  "kind": "专业版",
+  "path": "xmz0916/ESPMonitor_Plus"
+ },
+ {
+  "uuid": "b9e1392c1a524007a64badf26f80c299",
+  "name": "ESP32麦克纳姆轮图传小车 | ESP32CAM",
+  "kind": "专业版",
+  "path": "leesophia_bilibili/ESP32CAMRoverLite"
+ },
+ {
+  "uuid": "fe09209bdb624880a25e9a07b74bbb60",
+  "name": "STC8G-51单片机开发板",
+  "kind": "标准版",
+  "path": "ration/51-xue-xi-ji_transfer"
+ },
+ {
+  "uuid": "f07efe650d0f42229ef17a07f91d2243",
+  "name": "STC32G12K128核心板-串口下载",
+  "kind": "专业版",
+  "path": "wei-lai-dian-zi-gong-zuo-shi/zui-xiao-xi-tong-stc32g12k128"
+ },
+ {
+  "uuid": "c2f62592fd9b4c1aab8bba3983572306",
+  "name": "【立创·泰山派】智能投影机-Sony CXN0102",
+  "kind": "专业版",
+  "path": "fengmoxi/taspi-smart-projector"
+ },
+ {
+  "uuid": "059701c9a1c348608a0adf48093da7d1",
+  "name": "ESP32便携点焊机 2.0",
+  "kind": "标准版",
+  "path": "fj956391150/esp32-pian-xie-dian-han-ji_copy"
+ },
+ {
+  "uuid": "91bf72130175410482cf0b858e59a89b",
+  "name": "基于D133的智能手机",
+  "kind": "专业版",
+  "path": "lovelessing/d133-mobile-phone-development-bo"
+ },
+ {
+  "uuid": "38e7c4f6af4b490c97481ea1e3335f29",
+  "name": "ESP32-PICO-D4智能手表",
+  "kind": "标准版",
+  "path": "dhx233/esp32-pico-d4-zhi-neng-shou-biao"
+ },
+ {
+  "uuid": "357b6c802ac74cd8883da518f21a60fb",
+  "name": "示波器+音乐+视频stm32手表",
+  "kind": "专业版",
+  "path": "sgxn/zhao-watch-pro"
+ },
+ {
+  "uuid": "e1a4f6ff0d6c404090b5c751d392dec9",
+  "name": "立创·庐山派K230-CanMV开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-lu-shan-pai-k230-canmv-kai-fa-ban"
+ },
+ {
+  "uuid": "ac55f5c253d44bad946b1e8647b2ef23",
+  "name": "赛博魔杖_STM32卷积神经网络",
+  "kind": "专业版",
+  "path": "lyg0927/cyberwand-stm32-convolutional-ne"
+ },
+ {
+  "uuid": "e168fcd5b8ac4997a5442f25a27c9690",
+  "name": "驭风ESP_Mini遥控器",
+  "kind": "标准版",
+  "path": "Satun/esp32_joystick_copy_copy"
+ },
+ {
+  "uuid": "d11afadc9f7b4c5d876a8d609849ef82",
+  "name": "附开发全流程#100米±2mm高精度激光测距仪",
+  "kind": "专业版",
+  "path": "aknice/100-mi-ji-guang-ce-ju-yi"
+ },
+ {
+  "uuid": "a9253f8e80434db3a65cafabb479e602",
+  "name": "2.8寸Miyoo横板掌机",
+  "kind": "专业版",
+  "path": "sunnygold/miyoogame_2022-12-25_17-58-30"
+ },
+ {
+  "uuid": "c5a7e470ff1f418ba0d9b143cab726b9",
+  "name": "51单片机DIY开发板（97%直插件）",
+  "kind": "专业版",
+  "path": "xiezhaoyan/51-dan-pian-ji-diy-kai-fa-ban-97-zhi-cha-jian"
+ },
+ {
+  "uuid": "a51479d39b404f9996266105c0263da0",
+  "name": "SnailCard_v3s",
+  "kind": "标准版",
+  "path": "ftwtwzy/snaillpi_copy"
+ },
+ {
+  "uuid": "3a2473d52c254d7b8f0275672cd6ce03",
+  "name": "基于STM32+移远EC20的CAN网络车载终端",
+  "kind": "专业版",
+  "path": "sxy2020/vehicle_4g_device"
+ },
+ {
+  "uuid": "59581fa30e904ce099a5dff0b4ed2e6f",
+  "name": "STC示波器笔",
+  "kind": "标准版",
+  "path": "Eltecz/stc-shi-bo-qi2-0_copy"
+ },
+ {
+  "uuid": "d845050d4c354e00aac6a3aacddee247",
+  "name": "立创·实战派ESP32-C3开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/xd-esp32c3-aiot-v1_3_2"
+ },
+ {
+  "uuid": "2ac66d6c2cbd4b6a880a317ff14e1ede",
+  "name": "ESP-Spot 乐小方：AI 对话、动作识别、家居联动",
+  "kind": "专业版",
+  "path": "esp-college/esp-spot"
+ },
+ {
+  "uuid": "6f96e33e76244d95b09c643e11e455ba",
+  "name": "立创·黄山派SF32LB52开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2"
+ },
+ {
+  "uuid": "8a9541b6578c4a24811710580e4d1147",
+  "name": "永不断电的ESP32门禁系统",
+  "kind": "标准版",
+  "path": "Aknice/ji-yuesp32-di-men-jin-ji-tong"
+ },
+ {
+  "uuid": "5530a46f227f4ee8b5c3b5db92210086",
+  "name": "开源！自制一瓶电子海洋！",
+  "kind": "专业版",
+  "path": "hei_mao35/bottle_of_ocean"
+ },
+ {
+  "uuid": "5049a72caabd48478a4d803c7e95ab95",
+  "name": "【Peak-T2.0】基于ESP32的2.0英寸触摸屏小终端",
+  "kind": "专业版",
+  "path": "eda_rgprdhwej/fed36bbc19da4527b237982f9cd09f99"
+ },
+ {
+  "uuid": "c8f0b766b06142d3adfecc5164f9483c",
+  "name": "入门级八通道航模套件,基于国产乐鑫ESP32/8266芯片",
+  "kind": "专业版",
+  "path": "8bitgame/gu-ding-yi-fei-xing-qi-dong-li-b"
+ },
+ {
+  "uuid": "2507dcb6e20646e29377e4abd4922bfa",
+  "name": "立创·泰山派3M（RK3576)开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/project_gzzvrwqn"
+ },
+ {
+  "uuid": "2e07c2fa32384ef393686dfa7c7222f6",
+  "name": "ESP32遥控",
+  "kind": "标准版",
+  "path": "bhwj/esp32-yao-kong"
+ },
+ {
+  "uuid": "067665346a7f4fbc97f7ee6340b066a9",
+  "name": "Muse Cube : STM32掌上终端/mp3",
+  "kind": "专业版",
+  "path": "dydcyy/mp3-based-on-stm32"
+ },
+ {
+  "uuid": "d78fc9b0c1ac441395ac6d3467307c26",
+  "name": "高性能异构边缘AI视觉开发板 Porject Yosemite",
+  "kind": "专业版",
+  "path": "100askteam/porject-yosemite"
+ },
+ {
+  "uuid": "ac67228bed2a4917a9db75c746834a6a",
+  "name": "征集令 |智能全彩时钟",
+  "kind": "专业版",
+  "path": "90i0/quan-cai-shi-zhong"
+ },
+ {
+  "uuid": "35f9985a54984939be97967073eafd94",
+  "name": "超高性能十核Linux开发板",
+  "kind": "标准版",
+  "path": "an_ye/quan-zhih3-kai-fa-ban"
+ },
+ {
+  "uuid": "22cbdc9a04834b82af16b5677be631dd",
+  "name": "AI-Box离线DeepSeekR1助手",
+  "kind": "专业版",
+  "path": "course-examples/ai-rk3566"
+ },
+ {
+  "uuid": "3bd06176f4014314a9bce406d3f0ab63",
+  "name": "热敏打印机V3.0",
+  "kind": "标准版",
+  "path": "blueskyer/re-min-da-yin-jiv3-0"
+ },
+ {
+  "uuid": "710f33dd348b4911958bfc3c4a82d2a9",
+  "name": "合宙luat 昆仑镜开发板Air724",
+  "kind": "标准版",
+  "path": "luat/air724ug_air530_rtk"
+ },
+ {
+  "uuid": "d6f7528f939246efa27ed7e0ba022c6f",
+  "name": "EDA-Pager寻呼机",
+  "kind": "专业版",
+  "path": "course-examples/eda-pager"
+ },
+ {
+  "uuid": "ff9c26ce560a4f0f8f75714d47dcc71c",
+  "name": "Yuzukilizard 柚木PI 迷你 AIoT 开发板",
+  "kind": "专业版",
+  "path": "100askteam/Yuzukilizard_transfer"
+ },
+ {
+  "uuid": "0700077999094f5ba0b49e33a3c481d9",
+  "name": "物联网智能家居监测控制系统",
+  "kind": "专业版",
+  "path": "edcullen/SMART_HOME"
+ },
+ {
+  "uuid": "61327d881e5f4f0c834908cf28c3eb08",
+  "name": "立创·逻辑派FPGA-G1开发板",
+  "kind": "专业版",
+  "path": "li-chuang-kai-fa-ban/li-chuang-luo-ji-pai-g1-kai-fa-ban"
+ },
+ {
+  "uuid": "f449f751639d4c72b9f6e0af7d5cbc34",
+  "name": "【单片机】电子琴电路设计",
+  "kind": "标准版",
+  "path": "course-examples/dan-pian-ji-dian-zi-qin-dian-lu-she-ji"
+ },
+ {
+  "uuid": "b4a490405bbd43b8a7577a8faf4b35c2",
+  "name": "墨水屏阅读器-持续添加更多尺寸",
+  "kind": "标准版",
+  "path": "jie326513988/SDka-mo-shui-ping-yue-du-qi"
+ },
+ {
+  "uuid": "c610a9bc18ac4a17a88ab6e427a25d6f",
+  "name": "T12焊笔v6.1",
+  "kind": "专业版",
+  "path": "buerchen/t12-han-bi-v6-1"
+ },
+ {
+  "uuid": "e22ef8688bb746948b318d984c3fb358",
+  "name": "YuToo墨水屏时钟",
+  "kind": "专业版",
+  "path": "gnosis/4c3ff2faabb04861b6b0c41d1a7df3da"
+ },
+ {
+  "uuid": "ee6cd8fde8bf43eb8b56a72da39b512e",
+  "name": "1.54寸多功能墨水屏",
+  "kind": "专业版",
+  "path": "jie326513988/mo-shui-ping-1-54v1-1"
+ },
+ {
+  "uuid": "f91e634b70c24b61986a8d072188a2ae",
+  "name": "GSM-Weather-S3",
+  "kind": "专业版",
+  "path": "yeshengchengxuyuan/b4b67ab1e8234aeebea054b4eda6f549"
+ },
+ {
+  "uuid": "bf73c8b8d9154fbe9a5e9ffcd6dd26c2",
+  "name": "便携式USB Hi-Fi耳放",
+  "kind": "专业版",
+  "path": "xyzdiy/ct7601-usb-dac"
+ },
+ {
+  "uuid": "fba0dfe9322949c880ec898d37ff7533",
+  "name": "FAKE_POD_NANO无损音频播放器",
+  "kind": "专业版",
+  "path": "planevina/fakepodnano-lossless-audioplayer"
+ },
+ {
+  "uuid": "bbc1b23422244dc0be4a1a1238a1faf0",
+  "name": "300W桌面级数字功放(持续更新)",
+  "kind": "标准版",
+  "path": "XACT/tpa3251-gao-gong-shuai-mi-du2-1-gong-fang_copy"
+ },
+ {
+  "uuid": "67f0febc2a0d428b9470c71762c3ddac",
+  "name": "2.9寸/1.54寸桌面墨水屏摆件",
+  "kind": "专业版",
+  "path": "small_da/2.9cun-zhuo-mian-mo-shui-ping-ba"
+ },
+ {
+  "uuid": "2c1e8d23b7414d03a7f9b3dee330d90f",
+  "name": "比掌上电子书更小的，是指尖阅读器！",
+  "kind": "专业版",
+  "path": "linkf/uink-u"
+ },
+ {
+  "uuid": "dfa8fea4e6d14778b2407abc425367f7",
+  "name": "智能高速隔离USB Hub",
+  "kind": "专业版",
+  "path": "vrxiaojie/multi-function-high-speed-isolat"
+ },
+ {
+  "uuid": "41843848080744febd250d296aacd560",
+  "name": "【单片机】简易数码管电子时钟",
+  "kind": "专业版",
+  "path": "course-examples/dan-pian-ji-jian-yi-shu-ma-guan-dian-zi-shi-zhong"
+ },
+ {
+  "uuid": "0cc391cfbf184d55b8836fb13224e944",
+  "name": "【新手向】ESP小智同学AI智能音箱",
+  "kind": "专业版",
+  "path": "zk272761180/learn-from-espai-xiao-zhi-classm"
+ },
+ {
+  "uuid": "5387c62d8e3f47b186051b78661fb9f0",
+  "name": "基于ESP32制作的多功能LED点阵屏幕，可以显示歌词",
+  "kind": "专业版",
+  "path": "cyaroge/dz_16-n_control"
+ },
+ {
+  "uuid": "b4db54dab6bf48c4bf195f40e793c31c",
+  "name": "LM_R2 测光表",
+  "kind": "标准版",
+  "path": "vegetableswim/lm_oled_copy"
+ },
+ {
+  "uuid": "b30fab9f1cb346cfab2cb6b2741778f3",
+  "name": "UINK墨水屏U盘+电子书（基于esp32）",
+  "kind": "专业版",
+  "path": "linkf/uink-esp32"
+ },
+ {
+  "uuid": "900a778942664daaaa91f49eaf03793e",
+  "name": "RK3568 AMOLED屏幕 小平板",
+  "kind": "专业版",
+  "path": "oglggc/rui-xin-wei-rk3568-si-ceng-jia-li-chuang-mian-fei-gong-yi"
+ },
+ {
+  "uuid": "6a1f2f2404ce496295b6c3fe9830f264",
+  "name": "box-keychain",
+  "kind": "标准版",
+  "path": "guozhaowen/box-keychain"
+ },
+ {
+  "uuid": "a7332aa65e164e4a81fb83fb251cf2d5",
+  "name": "征集令 |物联网8x8炫彩随心屏",
+  "kind": "专业版",
+  "path": "dwcvwcv/8x8-xuan-cai-pin-pu-deng"
+ },
+ {
+  "uuid": "bbe82d4a479248a3857aab6c6b7a3286",
+  "name": "带TF卡双卡双读功能的3.8寸HDMI屏",
+  "kind": "专业版",
+  "path": "zhuyshuang/3-8-cun-hdmi-xian-shi-qi"
+ },
+ {
+  "uuid": "c4aad9461c3941228a784944eb500757",
+  "name": "【瀚文】HelloWord-Keyboard",
+  "kind": "专业版",
+  "path": "pengzhihui/b11afae464c54a3e8d0f77e1f92dc7b7"
+ },
+ {
+  "uuid": "6f0c151b366d46fe90126093dd604afe",
+  "name": "承载我所有幻想的键盘",
+  "kind": "专业版",
+  "path": "ran-pang/multifunctional-keyboard"
+ },
+ {
+  "uuid": "3e3c7725251c4456ad91cd88308944ff",
+  "name": "最丐17+4TPRO机械键盘",
+  "kind": "专业版",
+  "path": "yangzen/xing-huo-ji-hua-zui-gai-17-4-chu-mo-ji-xie-jian-pan-pro"
+ },
+ {
+  "uuid": "45a9068ddc084e5296e685734e5381b8",
+  "name": "【MultiPad】stm32f103vet6 效率桌面控制键盘",
+  "kind": "专业版",
+  "path": "ilx1/multi-pad"
+ },
+ {
+  "uuid": "724458b9cc224045b6f18e5192a352ba",
+  "name": "[iKun请进] 蒸汽朋克小键盘-基于at32f413",
+  "kind": "专业版",
+  "path": "jinjunan/afpad-at"
+ },
+ {
+  "uuid": "c461761e59654b8e8541df73b044c67b",
+  "name": "多功能宏键盘 3Plus",
+  "kind": "专业版",
+  "path": "kakaka/3Plus"
+ },
+ {
+  "uuid": "e9b800b25666423da8a4b87f4755e313",
+  "name": "EDA-Keypad小键盘",
+  "kind": "专业版",
+  "path": "course-examples/keyboard"
+ },
+ {
+  "uuid": "7e2bf2dbc15240308afde59948f614ce",
+  "name": "神奇按钮2.0  MagiClick   可编程键盘[1]",
+  "kind": "专业版",
+  "path": "kakaka/lao-ban-jian-yi-wei-ke-bian-chen"
+ },
+ {
+  "uuid": "8a3695ad49774bf688fc4d1e4d9b897e",
+  "name": "最丐17PRO机械数字键盘",
+  "kind": "标准版",
+  "path": "hivisme/17jian-shuo-zi-xiao-jian-pan"
+ },
+ {
+  "uuid": "fc9aec8afb1248ca8e7826e1fb3d4af3",
+  "name": "HTXStudio单手键盘",
+  "kind": "专业版",
+  "path": "htx-studio/One-Handed_Keyboard"
+ },
+ {
+  "uuid": "0a98d70f889a476ba96df4b4d58a3f45",
+  "name": "RGBWW 全彩补光灯V2.0",
+  "kind": "专业版",
+  "path": "47415y/rgbww-bu-guang-deng-v2-0"
+ },
+ {
+  "uuid": "7bbba20611a647618dbb595d6ce1a974",
+  "name": "CH9329鼠标键盘模拟器",
+  "kind": "标准版",
+  "path": "zhqsoft/CH9329-M01"
+ },
+ {
+  "uuid": "3437118112844948aaa91986df8101de",
+  "name": "kb84 QMK 键盘",
+  "kind": "专业版",
+  "path": "lipk/keyboard_1"
+ },
+ {
+  "uuid": "4451227a252a422e82caf09ef33a8860",
+  "name": "电动升降桌",
+  "kind": "专业版",
+  "path": "zhaoyiyi1/dian-dong-sheng-xiang-zhuo"
+ },
+ {
+  "uuid": "b38397334822463480a016dff6be49e3",
+  "name": "手机用usb手柄",
+  "kind": "标准版",
+  "path": "curtainzero/shou-ji-yong-usb-shou-bing-han-pd-chong-dian"
+ },
+ {
+  "uuid": "3b6d07a40a824f87941a5aab85763ba1",
+  "name": "一把带rgb的Alice键盘",
+  "kind": "标准版",
+  "path": "shuiguohuooo/bear65_103"
+ },
+ {
+  "uuid": "f442835ac92e4dd49dd50e5edbddb6c4",
+  "name": "专业级全键盘电子钢琴",
+  "kind": "专业版",
+  "path": "lovelessing/professional-grade-full-keyboard"
+ },
+ {
+  "uuid": "5970ce6097604ee69e35830156952331",
+  "name": "32U4键盘-Kawvin_KB1002_V1.2",
+  "kind": "标准版",
+  "path": "kawvin/kawvin_k87e2_v3_copy_copy_copy_copy"
+ },
+ {
+  "uuid": "e726bb3a2b9245a6952042dc561e2d02",
+  "name": "PLC按键测试、调试一体板",
+  "kind": "标准版",
+  "path": "eda_kkxnnjebk/PLCan-jian-ce-shi-diao-shi-yi-ti"
+ },
+ {
+  "uuid": "2040c2fd4a6944b0969572e6674fb005",
+  "name": "FolderShell便携折叠模块化键盘",
+  "kind": "专业版",
+  "path": "Sheepshellll/d31fc2bbbe6c47f293a4c3528e7be174"
+ },
+ {
+  "uuid": "7b6a398811f14eba9a952b8d2ddd7ace",
+  "name": "加热台量产计划",
+  "kind": "标准版",
+  "path": "sheep_finder/pcb-heng-wen-jia-re-tai"
+ },
+ {
+  "uuid": "d3606e81d3084d34890e2fa4198d9b7a",
+  "name": "QF-HP物联网加热台",
+  "kind": "标准版",
+  "path": "dhx233/pcb-heng-wen-jia-re-tai"
+ },
+ {
+  "uuid": "3e2f893d74664e01b755ccf2582792de",
+  "name": "t12-858d烙铁热风枪通用焊台二合一",
+  "kind": "标准版",
+  "path": "mojinyinhu/t12858-tong-yong-han-tai"
+ },
+ {
+  "uuid": "d3b010ef90dc406b810d1ac5357d7daf",
+  "name": "直流低压加热台 DC/Mini",
+  "kind": "标准版",
+  "path": "oritech/zhi-liu-di-ya-jia-re-tai-v1_transfer"
+ },
+ {
+  "uuid": "0afe3717d1fd48cca9a7837226c9cc37",
+  "name": "多功能恒温加热台-新方案新材料",
+  "kind": "专业版",
+  "path": "eda_uahyxtbgs/adjustable-timing-constant-temperature-heating-table"
+ },
+ {
+  "uuid": "ced64945d5884d60a06aa4ff84e930c0",
+  "name": "【MiniT12】彩屏便携式电烙铁",
+  "kind": "专业版",
+  "path": "la-xian-xiao-dui-v1.0/t12_mini-rev2-1"
+ },
+ {
+  "uuid": "1234500424d040e1859401e9e6011120",
+  "name": "便携迷你加热台V2.0",
+  "kind": "专业版",
+  "path": "z_star/pian-xie-mi-ni-jia-re-tai-V2.0"
+ },
+ {
+  "uuid": "93637672cc284419b8bbcdad24d6241d",
+  "name": "多功能触屏焊台",
+  "kind": "专业版",
+  "path": "flyn/all-in-one-welding-station-oscil"
+ },
+ {
+  "uuid": "b00a15113589422c8229cfb20a3ec9da",
+  "name": "超迷你T12焊台",
+  "kind": "专业版",
+  "path": "flyn/yBNBlBA87v2Q7eBf5Prj3rSULd3uFKcu"
+ },
+ {
+  "uuid": "24a201e41413451187df3e8322e3de01",
+  "name": "红龙加热台 - 支持恒温、回流焊",
+  "kind": "专业版",
+  "path": "elisaday/high-color-value-low-cost-reflow"
+ },
+ {
+  "uuid": "47e9b3ee13d04fb88df7a88c3d7b4425",
+  "name": "多功能控制台",
+  "kind": "专业版",
+  "path": "flyn/mutifuncontrol"
+ },
+ {
+  "uuid": "393063b10adb40da9d30fdedbf3abfba",
+  "name": "烙铁风枪二合一焊台",
+  "kind": "专业版",
+  "path": "ikalyes/tong-yong-han-tai"
+ },
+ {
+  "uuid": "3829ba0578bf4ad0a4d8d663b11e6130",
+  "name": "朱雀T12焊台（改）",
+  "kind": "专业版",
+  "path": "zanfi1010/2375dc0033704542b2cde9e298ab9e2a"
+ },
+ {
+  "uuid": "ed55afea1d1341f89769a240ac92bdce",
+  "name": "多功能旋转焊台",
+  "kind": "专业版",
+  "path": "12344321a/duo-gong-nen-xuan-zhuan-han-tai-1"
+ },
+ {
+  "uuid": "4c576382b3524911a807e0ccf6db248c",
+  "name": "LW焊台",
+  "kind": "专业版",
+  "path": "lonerwolf/lw-han-tai"
+ },
+ {
+  "uuid": "1de886828f3340dd977a5d9951958363",
+  "name": "恒温加热台",
+  "kind": "专业版",
+  "path": "flyn/f510d17eff644b61bf8bef6b2d68bd59"
+ },
+ {
+  "uuid": "2e2a5518efed4e8dbb223f935fa72075",
+  "name": "便携T12 -主板616",
+  "kind": "标准版",
+  "path": "EDAcjp/pian-xie-t12-zhu-ban-616"
+ },
+ {
+  "uuid": "6e898d330af541ec9ca889eba913225f",
+  "name": "交流电桌面加热台",
+  "kind": "专业版",
+  "path": "ikalyes/tie-ban-shao-a-en"
+ },
+ {
+  "uuid": "18d55d3c68474b3187e979939ae1142d",
+  "name": "三合一焊台",
+  "kind": "专业版",
+  "path": "xiaotu123/three-in-one-welding-station"
+ },
+ {
+  "uuid": "5dbbf18a91b9440b9e27fe19de37ff9d",
+  "name": "【星火计划-悬赏赛道】MINI加热台-AtomHeat",
+  "kind": "专业版",
+  "path": "dter/atomheat"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "uuid": "f81350c6331a45598d154e08a6290a90",
+  "name": "简易双轮足平衡“机器人”",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "7360e73de5dd428e9f29e10573f2d8ac",
+  "name": "立创·泰山派RK3566开发板",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "4a42e2ca8844486fbf87292d44aafc4b",
+  "name": "STM32数字万用表",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "d78fc9b0c1ac441395ac6d3467307c26",
+  "name": "高性能异构边缘AI视觉开发板 Porject Yosemite",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "uuid": "93637672cc284419b8bbcdad24d6241d",
+  "name": "多功能触屏焊台",
+  "stage": "no_pcb_no_net",
+  "err": "SyntaxError: Unexpected end of JSON input"
+ }
+]
