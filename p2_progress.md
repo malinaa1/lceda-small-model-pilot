@@ -935,3 +935,19 @@ C. 把压在挖槽上的 5 处器件挪开（J1/U1/D1/R7 周边），再重布�
 - 失败 5 条：均为 `no_pcb_no_net`（`getNetlist` 返回空 JSON，疑无原理图页/纯 PCB 工程），uuid 见 failed_queue_v4_pro.json，后续可单独补或改抓 PCB。
 - 当前数据集汇总（fingerprints_v4.jsonl）：records 380 / ok 375 / sch_only 2 / 有走线 PCB 366；层数分布 2层 247、4层 107、6层 10、8层 1、10层 1（4 层及以上 119 块）；走线中位 504.5、过孔中位 156.5；带网表 369；铺铜全填 328。
 - 待办：标准版 150 条仍需走 10.17 的“fork→迁移标准版→专业版→剖解”链路（批量方案待做）；用户工作区里 8 克隆+8 迁移副本待清理。
+
+## 10.19 v4 数据清洗 + 补资产（2026-12-31 11:30-12:00）
+
+**异常复验与隔离**（`scratch/reverify_v4.py`、`scratch/reverify_fails_v4.py`，备份 fingerprints_v4.jsonl.bak_before_reverify）
+- 低 45° 合规 3 块 + 1 块疑点复验后仍异常 → 移入 `data/oshwhub/quarantine_v4.jsonl` 并从主数据集删除：全波段收音机(0.043)、HTXStudio单手键盘(0.668)、电子海洋(0.813)、泰山派ROS小车(8层 vias=0)。
+- 泰山派3M(10层) 复验 pours=51/poured=50 正常（此前误读为全未填）→ 保留。
+- 5 条 `no_pcb_no_net` 失败样本复验：**泰山派RK3566开发板(9632走线/497网表件)**、多功能触屏焊台 2 条其实是可读的（首次偶发空网表），已修复入库；其余 3 条仍失败 → `data/oshwhub/quarantine_fail_v4.jsonl` 移出。
+- 主数据集现状：**373 条，全部 ok，无重复 uuid**；隔离 7 条（quarantine_v4 4 + quarantine_fail_v4 3）。
+
+**补资产**（新脚本 `scratch/export_assets.js` + `scratch/batch_assets_v4.py`）
+- 铜层截图：打开 PCB → `eda.pcb_Document.zoomToBoardOutline()` → 逐层 `eda.pcb_Layer.setLayerVisible(id, true)` 只显该层 → `eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab)` 取 PNG Blob → `eda.sys_FileSystem.saveFileToFileSystem()` 落盘 `data/oshwhub/assets/<uuid>/L<id>_<层名>.png`。
+  - 内层坑：内层名可被改（GND2/SIG3/VCC4…），不能按 `Inner\d+` 匹配；正确做法是用 `getTheNumberOfCopperLayers()` 得 N，按 id 取 [1,2] + [15..15+N-3]（实测 10 层板 10 张全拿到）。
+  - 截图实测：Top=红铜+丝印全图；Bottom=蓝底+底走线；Inner1 为电源平面/内层走线，清晰可读。
+- 网表实体：`eda.sch_Netlist.getNetlist()`（默认 JLCEDA：components[props/pins] JSON）存 `netlist_jlceda.json`；再 `getNetlist("Protel2")` 存 `netlist_protel2.txt`（带网络分组文本）。
+- 批处理已启动后台跑全量 372 块（已补齐 1、脚本先跑完 1 块 8 层 RK3566 70.5s 成功），索引 `data/oshwhub/assets_index.jsonl`、进度页 `reports/progress_assets_v4.html`、日志 `scratch/batch_assets_v4.log`。约 50-60s/块，预计 5 小时左右。
+- 早前 `reverify_v4.py` 只把坏行写进 quarantine 未从主表删除（bug），已用脚本补删并把 4 条从资产索引里清掉。
