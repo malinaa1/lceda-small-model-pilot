@@ -1,4 +1,7 @@
-# PLAN_V3 — LCEDA-PILOT 当前唯一权威规划
+# PLAN_V3（历史存档，已被取代）
+
+> ⚠️ 本文自 2026-12-31 起仅作历史存档。当前唯一权威执行路线见根目录 [`PLAN_CURRENT.md`](PLAN_CURRENT.md)。
+ — LCEDA-PILOT 当前唯一权威规划
 
 > 本文件替代 `archive/PLAN.md` 与 `archive/PLAN_V2.md`。前端规划已过时，不再引用。
 > 依据：2026-12-29 实测硬件数据 + 4B 模型调研 + 用户明确约束（豆包不可关）。
@@ -256,3 +259,4 @@ A 组 fwd 2.9s/bwd 8.1s，B 组 fwd 1.1s/bwd 9.4s，C 组 fwd 0.7s/bwd 2.1s。�
 6. 跑显存实测三组配置（A/B/C），写 `docs/vram_profile.md`。
 
 **这一步全部只跑推理，不占满内存，不需清场。**
+
