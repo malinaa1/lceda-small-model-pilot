@@ -1,0 +1,59 @@
+# P0 逐步截图检查复盘日志（2026-12-31）
+
+## 工作铁律更新（用户明确要求）
+> “你没做一步截图一次检查复盘。”
+> 此后所有 EDA 画布任务执行硬流程：**一个小步骤 → 原生导出 PNG / 全屏截图 → 肉眼 Read 检查 + API 回读核对 → 确认本步无误才进入下一步；本步有问题当场停在这一步修，不带病往下跑。**
+
+## 第 0 步：清理 A3 残留框与文字
+- 操作：按原生图元类型清理原理图上的 `sch_PrimitiveRectangle` 与 `sch_PrimitiveText`。
+- 回读：`delR=3, delT=6`，删后 `rectsAfter=0, txtsAfter=0`。
+- 截图：`reports/screenshots/step0_clean_schematic.png`（原生导出 PNG）。
+- 复盘：残留的正是 A3 画错的 3 个虚线框和 6 段文字；电路本体干净，C1/U1/C2/R1/D1/C5/C6 共 7 个 part 完好。
+
+## 第 1 步：单框坐标标定测试（只画 U1 一个框）
+- 标定前根因：A3 混用了“y 向下为正”的错误假设，写了 `topLeftY = min(ys) - pad`，导致矩形往 y 负方向画到图底部。
+- 标定实测：`sch_PrimitiveRectangle` 的 `topLeftY` 是**框顶 y**，坐标系 **y 向上为正**；`sch_PrimitiveText` `alignMode=1` 的 `(x,y)` 是文字左上角。
+- 操作：给 U1(600,500) 画 `x0=525, topLeftY=582, w=150, h=137` 测试框。
+- 截图：`reports/screenshots/step1_test_u1_box.png`。
+- 复盘：测试框严丝合缝包住 U1 含型号文字，标题在框内左上角不压线，参数在框正下方清晰可读。坐标公式验证通过。
+
+## 第 1.5 步：全量器件清点（不凭肉眼猜电容数量）
+- 发现：之前过滤 `if (d)` 以为只有 7 个器件、上面还有 2 个电容；拉全部 `getAll()`（共 19 项）后发现 `type: part` 真实器件就是 7 个（16 引脚，与网表 16/16 对应），另外 12 个是 `type: netflag` 的电源/地旗子（V3V3/VIN5V/GND）。
+- 同时拉取 14 根导线的 `getState_Line` 真实顶点，发现 U1 下方有一条回环导线（`x=460→760, y=380`）。框边界必须同时避开旗子占位和这条回环导线。
+
+## 第 2 步：四分区框初画
+- 离线预检：4 框两两矩形不相交（assert 通过）。
+- 截图：`reports/screenshots/step2_four_boxes_sch.png`。
+- 复盘（肉眼逐项检查）：
+  - 通过项：4 框均正确套住对应器件与旗子，上沿水平对齐（y=606），互不重叠，ERC=0。
+  - 瑕疵 1：② 框左沿 `x0=470` 距左侧回环绿竖线 `x=460` 只有 10 单位，屏幕上几乎与绿线贴在一起。
+  - 瑕疵 2：③ 框底部参数文字 `LED 限流电阻按 Vf 计算` 下方离 `y=380` 回环横绿线太近。
+
+## 第 3 步：微调后最终确认（通过）
+- 修改：② 框左沿改 `x0=476`（拉开与绿竖线间距），③ 参数文字改放框内右下角空白处（`x=918, y=438`），② 参数文字居中在框内底部（`x=552, y=438`）。
+- 回读：ERC `count=0`，`read_schematic_netlist` ok=True。
+- 最终截图：`reports/screenshots/final_sch_style_single_ldo.png`。
+- 复盘结论：A3 原理图美学分区样板闭环通过；坐标公式与防重叠/避线规则固化至 `sch/decorate.py`。
+
+## 附：PCB 第一轮 A2 失真根因复盘（结果作废）
+1. 混用两套不同板框的坐标：器件取 `v6b` 大板坐标（原框 4100×2900，BT1 通孔 y 到 -2645），板框却画成 `floorplan` 小板框（3300×2400，底边 -2400），导致电池座通孔出框、铺铜区域观感异常。
+2. 手工 `lib_Device` 放封装 + 按容差 12mil 猜焊盘挂 `setState_Net`：80 焊盘漏挂 15 个网络，且手动改 net 未必同步原生布线器内部网络关系，导致原生 `startAutoRouting` 3.2s completed 却 0 走线。
+3. DRC 传 `strict=false` 漏检间距违规，A/B 都返回一样的 3 条非走线错误，失去区分度。
+4. 截图用全屏屏幕抓取且未缩放视图，EDA 窗口右半边被豆包遮挡、器件挤在下边缘，无法据此判断布局质量。
+5. 后续正确做法：PCB 一律用原生 `eda.pcb_ManufactureData.getPngFile({resolution:{width:2400}})` 导出无遮挡整板 PNG 逐步检查；器件与网络通过原理图官方 `import_netlist`（`importChanges`）原生导入；板框与器件布局配套自洽；DRC 用 `strict=true`。
+
+## 第 5 步：Track B GND 铺铜直连闭环 + 盘中孔清零整改（2026-12-31 深夜，已亲眼截图复核）
+- **GND 铺铜直连 API 突破**：铺铜焊盘连接方式在器件焊盘的 `heatWelding` 上，不在 `pour.create` 参数中。实测有效写法 `const ap = p.toAsync(); ap.setState_HeatWelding({connectionMethod: 'Direct-connected'}); await ap.done();`（21 个 GND 焊盘全部成功）。枚举值必须 `'Direct-connected'`，传 `'DIRECT'` 无效会反弹回 GND 未连 21。
+  - 客户端坑：`getState_HeatWelding()` 回读因客户端取值映射笔误返回空对象 `{}`，验证直连只能看铺铜渲染与 `checkDetailed` 的 GND 未连数。
+  - 铺铜对象：`GND_TOP`（layer 1）、`GND_BOT`（layer 2），`'solid'` 实心、`preserveSilos=false`、轮廓取 11 层板框 Polygon，`rebuildAllCopperRegions()` 重建。
+- **Track B + 铺铜中期验收**：`reports/trackB_v6_final_drc.json`（213 段/24 孔/17887mil，45° 比 0.9812）——GND 未连 0（21→0），非 GND 未连 5（VBAT 3：U1_5/BT1_3/S1_1；CHRG 2：U1_7/D3_2），间距违规仅 2 条 J1 封装固有槽孔临界项（自写新增 0）。截图 `reports/screenshots/final_trackB_v6_gnd_pour.png` 已 Read。
+- **盘中孔整改（用户指出“过孔怎么挖到焊盘上了”）**：
+  - 全量扫描 24 个过孔，查出有且仅有 2 个 GND 过孔落在贴片焊盘铜面内：`(547.5,675)`（C1_1 中心）和 `(488,801)`（J1_A1B12 内）。其余 22 个信号过孔无压盘。
+  - 另一次底层桥接试验（把起点孔放 U1_5/U1_7 焊盘中心且离线误用 10mil 间距）虽让非 GND 未连一度归零，但带来 9 条间距违规（本板真实铜间距规则为 `0.59843mm` ≈ 23.56mil，非 10mil）。已按写入前 ID 快照精确回滚 35 线 + 4 孔，DRC 恢复干净基线。
+  - 正式整改：删除 C1_1 中心盘中孔，改为焊盘外狗骨过孔 `(545.4, 635.1)` + 16mil 短颈引线 `(547.5,675)->(545.4,635.1)`；删除 J1_A1B12 内 `(488,801)` 多余盘中孔（rebuild 铺铜后该焊盘直接通过顶层 GND 铺铜自然连通，无需补孔）。
+- **当前画布最终干净状态（已 save）**：
+  - **盘中孔 = 0**；GND 未连 = 0；非 GND 未连 = 5（VBAT 3 + CHRG 2）；间距违规仅 J1 封装固有 2 条，自写新增 0。UI DRC 面板总计 7 条与 API 完全一致。
+  - 几何快照：`runs/trackB_v6_dogbone_pour_clean.json`（214 线/23 过孔/2 铺铜）；最终截图：`reports/screenshots/dogbone_fix_full.png`（已 Read 亲眼确认 C1_1 与 J1_A1B12 焊盘中心无孔，板面 DRC 共 7 条）。
+- **剩余 5 个非 GND 未连的工艺约束与下一步路线**：
+  - `U1_5/U1_7` 在顶层被既有自写 VBUS 走廊（铜间距 23.56mil 规则）围死，不动原线则焊盘外狗骨引线无合法路径；绝不再用盘中孔或违规挤线凑 0。
+  - 候选干净路线：A（首选，不动原线语义、升级自写算法本身）在 `pcb/route.py` 中提高 VBAT/CHRG 布线优先级并强制最小 24mil 铜净距、禁压槽孔与禁盘中孔，重出全板 Track B 再接本套已验证 GND 铺铜直连；B 仅局部让位 2~3 段自写 VBUS 走廊做狗骨桥（需用户认可局部让位）。

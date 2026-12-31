@@ -117,7 +117,7 @@ def build_obstacles(grid: Grid, comps: list[dict], nets_map: dict[str, int]) -> 
             pw = p.get("w") or 2 * PAD_HALF
             ph = p.get("h") or 2 * PAD_HALF
             # 焊盘自身也随器件旋转，取旋转后的外接矩形（保守：用长边当边长）
-            a = _m.radians((c.get("rotation") or 0) + (p.get("rot") or 0))
+            a = _m.radians((p.get("rot") if p.get("rot") is not None else (c.get("rotation") or 0)))
             ex = abs(pw * _m.cos(a)) + abs(ph * _m.sin(a))
             ey = abs(pw * _m.sin(a)) + abs(ph * _m.cos(a))
             hx, hy = ex / 2 + PAD_CLEAR, ey / 2 + PAD_CLEAR
@@ -379,7 +379,80 @@ def mst_edges(points: list[tuple[float, float]]) -> list[tuple[int, int]]:
     return edges
 
 
-def path_to_segments(grid: Grid, path, net: str, start_xy=None, end_xy=None) -> tuple[list[tuple], list[tuple]]:
+def _seg_clear_on_grid(grid: Grid, net_id: int, layer: int, x1: float, y1: float, x2: float, y2: float) -> bool:
+    """检查一条线段采样点是否压到异网占用格（用于 45° 入盘折点合法性检查）。"""
+    L = layer - 1
+    dist = math.hypot(x2 - x1, y2 - y1)
+    steps = max(2, int(dist / (GRID * 0.5)) + 1)
+    for k in range(steps + 1):
+        t = k / steps
+        i, j = grid.cell(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t)
+        if 0 <= i < grid.nx and 0 <= j < grid.ny:
+            if grid.blocked[L][i][j] and grid.owner[L][i][j] != net_id:
+                return False
+    return True
+
+
+def _is_std_angle(x1: float, y1: float, x2: float, y2: float) -> bool:
+    dx, dy = abs(x2 - x1), abs(y2 - y1)
+    return dx < 0.5 or dy < 0.5 or abs(dx - dy) < 0.8
+
+
+def _attach_pad_endpoint(grid: Grid, net: str, net_id: int, segs: list[tuple], seg_idx: int, is_first: bool, pad_xy: tuple[float, float]) -> None:
+    """把线段靠外一端吸附到焊盘中心 pad_xy，同时尽量保持 0/90/45° 标准角度。
+
+    旧做法直接把端点改成 pad_xy，会把原本 0/90/45° 的线段掰成任意角度斜线；
+    新做法：若直接替换非标角度，则插入一个正交折点（先横后竖或先竖后横），使两段都严格正交，
+    并采样检查折点路径不压异网；全部不通才退回直接替换（保证连通优先）。
+    """
+    px, py = float(pad_xy[0]), float(pad_xy[1])
+    n0, l0, a1, b1, a2, b2 = segs[seg_idx]
+    ox, oy = (a1, b1) if is_first else (a2, b2)   # 线段靠焊盘一侧的原栅格端点 G
+    ix, iy = (a2, b2) if is_first else (a1, b1)   # 线段另一侧端点（原路径往里的方向）
+    if math.hypot(px - ox, py - oy) < 1e-6:
+        return
+    # 若直接把 G 换成 P 仍满足 0/90/45°，直接改端点最干净
+    if _is_std_angle(px, py, ix, iy):
+        segs[seg_idx] = (n0, l0, px, py, a2, b2) if is_first else (n0, l0, a1, b1, px, py)
+        return
+    # 候选正交折点 K1=(px, oy)（先竖后横）、K2=(ox, py)（先横后竖）
+    best = None
+    for kx, ky in ((px, oy), (ox, py)):
+        # 退化情况（某一段长度为 0）视为天然满足标准角度
+        ok1 = math.hypot(px - kx, py - ky) < 1e-6 or _is_std_angle(px, py, kx, ky)
+        ok2 = math.hypot(kx - ox, ky - oy) < 1e-6 or _is_std_angle(kx, ky, ox, oy)
+        if not (ok1 and ok2):
+            continue
+        c1 = _seg_clear_on_grid(grid, net_id, l0, px, py, kx, ky)
+        c2 = _seg_clear_on_grid(grid, net_id, l0, kx, ky, ox, oy)
+        if not (c1 and c2):
+            continue
+        # 惩罚 180° 立即折返，避免画个尖刺
+        back1 = (kx - px) * (ix - kx) + (ky - py) * (iy - ky)
+        back_pen = 200.0 if back1 < -1.0 else 0.0
+        cost = math.hypot(px - kx, py - ky) + math.hypot(kx - ox, ky - oy) + back_pen
+        if best is None or cost < best[0]:
+            best = (cost, kx, ky)
+    if best is not None:
+        _, kx, ky = best
+        if is_first:
+            new_parts = []
+            if math.hypot(px - kx, py - ky) >= 1e-6:
+                new_parts.append((n0, l0, px, py, kx, ky))
+            new_parts.append((n0, l0, kx, ky, ix, iy))
+            segs[0:1] = new_parts
+        else:
+            new_parts = []
+            new_parts.append((n0, l0, ix, iy, kx, ky))
+            if math.hypot(px - kx, py - ky) >= 1e-6:
+                new_parts.append((n0, l0, kx, ky, px, py))
+            segs[-1:] = new_parts
+        return
+    # 实在找不到合法折点：退回直接改端点，保证电气连通优先
+    segs[seg_idx] = (n0, l0, px, py, a2, b2) if is_first else (n0, l0, a1, b1, px, py)
+
+
+def path_to_segments(grid: Grid, path, net: str, start_xy=None, end_xy=None, net_id: int = 1) -> tuple[list[tuple], list[tuple]]:
     """把栅格路径压成直线段（同方向连续步合并）；换层处记一个过孔。
 
     start_xy / end_xy：起终点焊盘中心。路径末端落在栅格点上，和焊盘中心差几 mil 时
@@ -418,14 +491,22 @@ def path_to_segments(grid: Grid, path, net: str, start_xy=None, end_xy=None) -> 
         x1, y1 = grid.xy(run_start[1], run_start[2])
         x2, y2 = grid.xy(prev[1], prev[2])
         segs.append((net, prev[0], x1, y1, x2, y2))
+    net_id_local = net_id
     if segs and start_xy:
-        n0, l0, a1, b1, a2, b2 = segs[0]
-        if math.hypot(start_xy[0] - a1, start_xy[1] - b1) <= 90:
-            segs[0] = (n0, l0, start_xy[0], start_xy[1], a2, b2)
+        if math.hypot(start_xy[0] - segs[0][2], start_xy[1] - segs[0][3]) <= 90:
+            if os.getenv("LCEDA_PAD45", "1") == "1":
+                _attach_pad_endpoint(grid, net, net_id_local, segs, 0, True, start_xy)
+            else:
+                n0, l0, a1, b1, a2, b2 = segs[0]
+                segs[0] = (n0, l0, start_xy[0], start_xy[1], a2, b2)
     if segs and end_xy:
-        n0, l0, a1, b1, a2, b2 = segs[-1]
-        if math.hypot(end_xy[0] - a2, end_xy[1] - b2) <= 90:
-            segs[-1] = (n0, l0, a1, b1, end_xy[0], end_xy[1])
+        last = segs[-1]
+        if math.hypot(end_xy[0] - last[4], end_xy[1] - last[5]) <= 90:
+            if os.getenv("LCEDA_PAD45", "1") == "1":
+                _attach_pad_endpoint(grid, net, net_id_local, segs, len(segs) - 1, False, end_xy)
+            else:
+                n0, l0, a1, b1, a2, b2 = segs[-1]
+                segs[-1] = (n0, l0, a1, b1, end_xy[0], end_xy[1])
     return segs, vias
 
 
@@ -620,8 +701,10 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
         terminals = [terminal_cells(grid, p, nets_map) for p in pads]
         edges = mst_edges(pts)
         edges.sort(key=lambda e: (pts[e[0]][0] - pts[e[1]][0]) ** 2 + (pts[e[0]][1] - pts[e[1]][1]) ** 2)
+        max_exp = int(os.getenv("LCEDA_ASTAR_MAX_EXPAND", "120000"))
+        alt_tries_max = int(os.getenv("LCEDA_ALT_MAX_TRIES", "4"))
         for a, b in edges:
-            path, cost = astar(grid, net_id, terminals[a], terminals[b])
+            path, cost = astar(grid, net_id, terminals[a], terminals[b], max_expand=max_exp)
             tech = "strict"
             if path is not None and not _path_ok(grid, path, net, segs_all, all_pads):
                 # 严格路径的几何复核没过：不丢连接（断网比 1~2mil 余量严重得多），
@@ -629,7 +712,7 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
                 risky.append({"net": net, "from": pts[a], "to": pts[b]})
             if path is None:
                 # 放宽一次：允许焊盘附近斜切出线，但出来之后必须几何复核
-                path2, _c2 = astar(grid, net_id, terminals[a], terminals[b], allow_escape=True)
+                path2, _c2 = astar(grid, net_id, terminals[a], terminals[b], max_expand=max_exp, allow_escape=True)
                 if path2 is not None and _path_ok(grid, path2, net, segs_all, all_pads):
                     path, tech = path2, "escape"
             if path is None:
@@ -643,12 +726,13 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
                     mark_seg(grid, net_id, pads[a]["x"], pads[a]["y"], pads[b]["x"], pads[b]["y"])
                     continue
                 # 最后兜底：MST 的那条边布不通，就换一个同网焊盘当终点（连通性第一，
-                # 树形结构可以换边）。实测 U3.2↔U4.2 布不通，但它到 R1.2 是通的。
+                # 树形结构可以换边）。按距离从近到远最多尝试 alt_tries_max 个同网焊盘，
+                # 避免多脚网络在死局里对每个焊盘各跑一次 A* 导致超时卡死。
                 alt = None
-                for c in range(len(pads)):
-                    if c in (a, b):
-                        continue
-                    p2, _ = astar(grid, net_id, terminals[a], terminals[c])
+                cand_cs = sorted((c for c in range(len(pads)) if c not in (a, b)),
+                                 key=lambda c: (pts[c][0] - pts[a][0]) ** 2 + (pts[c][1] - pts[a][1]) ** 2)
+                for c in cand_cs[:alt_tries_max]:
+                    p2, _ = astar(grid, net_id, terminals[a], terminals[c], max_expand=max_exp)
                     if p2 is not None:
                         alt = (c, p2)
                         break
@@ -662,7 +746,7 @@ def route(state: dict, box: tuple[float, float, float, float], order_override: d
                     failed.append({"net": net, "from": pts[a], "to": pts[b]})
                     continue
             s, v = path_to_segments(grid, path, net, (pads[a]["x"], pads[a]["y"]),
-                                    (pads[b]["x"], pads[b]["y"]))
+                                    (pads[b]["x"], pads[b]["y"]), net_id=net_id)
             segs_all.extend(s)
             vias_all.extend(v)
             used_tech[tech] = used_tech.get(tech, 0) + 1

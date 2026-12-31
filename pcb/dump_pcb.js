@@ -23,6 +23,8 @@ for (const c of comps) {
         pshape = sp[0];
         pw = sp[1];
         ph = sp[2];
+        // 多层通孔焊盘 w 偶发以 mm 返回（如 2.4mm=94.5mil、1.524mm=60mil），统一归一为 mil
+        if (typeof pw === 'number' && pw > 0 && pw < 5) pw = +(pw * 39.37007874).toFixed(2);
       }
     } catch (e) { /* ignore */ }
     pads.push({

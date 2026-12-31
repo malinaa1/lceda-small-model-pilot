@@ -1,0 +1,60 @@
+{
+  "drcState": "failed",
+  "drcError": null,
+  "totalViolations": 7,
+  "noConnGnd": 0,
+  "noConnNonGnd": 5,
+  "nonGndUnconnByNet": {
+    "VBAT": 3,
+    "CHRG": 2
+  },
+  "noConnUnknownSamples": [],
+  "spacingCount": 2,
+  "spacingList": [
+    {
+      "errType": "Safe Spacing",
+      "rule": "copperThickness1oz",
+      "obj1": "J1_B1A12(GND)",
+      "obj2": "Slot Region",
+      "net": "GND",
+      "pos": {
+        "x": 453.00465741792254,
+        "y": 560.8894890500674
+      },
+      "minDistance": 0.5925839870454619,
+      "clearance": 0.6,
+      "sameNet": false
+    },
+    {
+      "errType": "Safe Spacing",
+      "rule": "copperThickness1oz",
+      "obj1": "J1_A1B12(GND)",
+      "obj2": "Slot Region",
+      "net": "GND",
+      "pos": {
+        "x": 453.009656054394,
+        "y": 789.1105799921368
+      },
+      "minDistance": 0.5915841820039073,
+      "clearance": 0.6,
+      "sameNet": false
+    }
+  ],
+  "segCount": 213,
+  "viaCount": 24,
+  "totalLenMil": 17887,
+  "angle45Ratio": 0.9812,
+  "byNet": {
+    "VBATS": 40,
+    "VBUS": 29,
+    "V3V3": 19,
+    "VBAT": 9,
+    "TAP": 23,
+    "VREF": 15,
+    "PROG": 6,
+    "LBO": 41,
+    "LEDC_A": 6,
+    "LEDG_A": 12,
+    "LEDR_A": 13
+  }
+}

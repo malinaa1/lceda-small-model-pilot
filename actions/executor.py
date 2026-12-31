@@ -248,8 +248,11 @@ def execute_action(action: str, arguments: dict, session_id: str | None = None) 
         _SCH_ACTIVE.discard(session_id)
     # 若走了“缓存认为已激活”的快速路径但动作失败（文档可能被外部切换或失活），重开原理图并重试一次
     if (not res.get("ok")) and action in sch_actions and arguments.get("_retried") is not True:
-        if action in {"place_symbol", "add_wire", "add_power_port"}:
-            # 仅对幂等安全/参数类之外的错误重开激活重试：place_symbol/add_power_port 失败表示未创建；add_wire 失败表示未创建
+        if action in {"place_symbol", "add_wire", "add_power_port",
+                      "get_schematic_components", "get_schematic_component_pins",
+                      "get_schematic_wires", "read_schematic_netlist"}:
+            # 写动作仅在确认未创建时重开；只读查询幂等，失活重开后重读最安全。
+            # 此前漏了只读查询，导致画布标签被切后 get_schematic_components 直接抛错中断批采集。
             _SCH_ACTIVE.discard(session_id)
             open_retry = execute_action("open_schematic", {}, session_id)
             if open_retry.get("ok"):
