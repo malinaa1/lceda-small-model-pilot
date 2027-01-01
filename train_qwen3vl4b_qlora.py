@@ -371,7 +371,7 @@ def main():
         },
         "wallMinutesTotal": round((time.time() - t0) / 60, 2),
     }
-    rep_path = ROOT / "runs" / ("4b_mix_v1_smoke_report.json" if args.smoke else "4b_mix_v1_train_report.json")
+    rep_path = ROOT / "runs" / ("4b_mix_v1_smoke_report.json" if args.smoke else f"{Path(args.out).name}_train_report.json")
     rep_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[done] report={rep_path} base_json_ok={base_hit}/{gt_json_cnt} after_json_ok={after_hit}/{gt_json_cnt} "
           f"peak_reserved={report['gpuMemory']['peakReservedMB']}MB", flush=True)

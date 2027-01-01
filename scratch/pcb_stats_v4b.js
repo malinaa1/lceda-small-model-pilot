@@ -13,10 +13,26 @@ if (!boards.length) {
   return { stage: "no_pcb", boards: (info.data || []).length, sch_only: (info.data || []).length > 0 };
 }
 
-// 优先选「同时有原理图」的板，其次板数最多页面的
+// 优先选「同时有原理图」的板；多 PCB 工程额外快速探测前 4 块板铜层数，优先剖铜层最多的板（限时防卡死）
 let target = boards[0];
 for (const b of boards) {
   if (!target.schematic && b.schematic) target = b;
+}
+if (boards.length > 1) {
+  let bestCopper = -1, bestBoard = target;
+  const probeList = boards.slice(0, 4);
+  const tProbeStart = Date.now();
+  for (const pb of probeList) {
+    if (Date.now() - tProbeStart > 20000) break;
+    try {
+      const tb = await withTimeout(eda.dmt_EditorControl.openDocument(pb.pcb.uuid), 4500, "probeOpen");
+      if (tb) { try { await withTimeout(eda.dmt_EditorControl.activateDocument(tb), 3000, "probeAct"); } catch (e) {} }
+      const clb = await withTimeout(eda.pcb_Layer.getTheNumberOfCopperLayers(), 3500, "probeCopper");
+      const cb = (typeof clb === "number") ? clb : (clb && clb.value !== undefined ? clb.value : (clb && clb.data !== undefined ? clb.data : -1));
+      if (typeof cb === "number" && cb > bestCopper) { bestCopper = cb; bestBoard = pb; }
+    } catch (e) {}
+  }
+  target = bestBoard;
 }
 
 const pcbU = target.pcb.uuid;

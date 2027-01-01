@@ -1,0 +1,65 @@
+{
+  "ts": "2027-01-01 12:07:01",
+  "count": 10,
+  "urlCount": 7,
+  "localCount": 3,
+  "items": [
+    {
+      "uuid": "192f42907b6b4eea81d2ca5861447e5f",
+      "name": "全志H2/H3/H5-Mini-PC-V2.0",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "177dd59283a74ee38f01c28f61c194e1",
+      "name": "STM32F429IGT6-RGB565-LVGL核心板",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "9c8adf33af5f425db62fd6547acc7a8f",
+      "name": "STM32F429IGT6-RGB屏幕-LVGL核心扩展板",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "61b277ac666345cb9e1b2a45a9bd6f3d",
+      "name": "XM_POWER_KIT 数控电源+示波器+万用表+信号源四合一",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "00d3bdf2c330473bbfdccd709c9f55d2",
+      "name": "RK3566的安卓手机_一期",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "2c39c8ecea8a425583e5338da91590a9",
+      "name": "基于BLHeli_S固件的四合一电调（ESC）30.5mm版本",
+      "kind": "high6_seed_url",
+      "strong6": true
+    },
+    {
+      "uuid": "8eba7de5513441ab9f13a4a1e533cb22",
+      "name": "立创·庐山派Lite-K230D-CanMV开发板",
+      "kind": "high6_seed_url",
+      "strong6": false
+    },
+    {
+      "uuid": "d98244b81754446d815cf989fe8bcc26",
+      "name": "H618的lpddr4的linux小电脑（仅参考）",
+      "kind": "high6_local_soc"
+    },
+    {
+      "uuid": "a2c48c8393144f75b5441f17a297f719",
+      "name": "6层沉金！STM32F103C8T6 最小系统板",
+      "kind": "high6_local_soc"
+    },
+    {
+      "uuid": "a50871e84a554d229aaf761cffeb3697",
+      "name": "【胖妞手机】泰山派RK3566开发板",
+      "kind": "high6_local_soc"
+    }
+  ]
+}
