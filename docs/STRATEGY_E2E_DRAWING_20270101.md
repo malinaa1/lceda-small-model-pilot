@@ -136,23 +136,24 @@
 - **处置**：`eval/harness_pack_v3/runs/base` 与 `runs/mix_v3` 首轮输出移入 `runs_bug_active_adapter/` 作废；`runs/mix_v2` 是真身保留；`reports/eval_harness_v3_4b.json` 去掉 bug base 条目并加 `bug_note`。修复后 17:30 重跑 base+mix_v3，W01 二者输出已确认不同（base 输出未训练口径 `tool: connect`，mix_v2 输出 `footprint/netlist` 口径）。
 - **教训**：以后任何多 adapter 对照，先做「base vs adapter 同题输出必须不同」的 sanity check，再信分数。
 
-### 6.7 真实起跑线（mix_v2 真身，W01–W40，`report_layered_grading.py`）
+### 6.7 真实起跑线（三模型真身，W01–W40，`report_layered_grading.py`，2027-01-01 18:40）
 
-| 层 | mix_v2 |
-|---|---|
-| 已提交 | 40/40 |
-| L0 解析 | 19/40 (47.5%) |
-| L1 行为 | 18/40 (45.0%) |
-| L2 网表 rubric | **0/36** (0.0%, Wilson CI [0–10%]) |
-| L3/L4 真机 | 未评（待 EDA 空档） |
+| 层 | base | mix_v2 | mix_v3 |
+|---|---|---|---|
+| 已提交 | 40/40 | 40/40 | 40/40 |
+| L0 解析 | 37/40 (92.5%) | 19/40 (47.5%) | 19/40 (47.5%) |
+| L1 行为 | 36/40 (90.0%) | 18/40 (45.0%) | 18/40 (45.0%) |
+| L2 网表 rubric | **0/36** (CI [0–10%]) | **0/36** (CI [0–10%]) | **0/36** (CI [0–10%]) |
+| L3/L4 真机 | 未评 | 未评 | 未评 |
 
-- 按层 L1：2 层 9/12 (75%)、4 层 6/12 (50%)、6 层 **1/12 (8.3%)**、edge 2/4 (50%)。
-- 网表 rubric 失败原因：`parse_failed` 20、连接关系不符 15、缺器件 1。
-- 结论：**"需求→网表"对当前 4B 几乎是零**——一半题连 JSON 都解析不出（输出长度/格式问题），能解析的也连接关系错。这正是 P0-1 换尺子要抓出来的真相；接下来先修解析率（输出格式/推理模板），再谈真机。
+- 按层 L1（2 层 / 4 层 / 6 层）：base 12/12、11/12、12/12；mix_v2 9/12、6/12、1/12；mix_v3 9/12、4/12、5/12。edge 4 题：base 1/4、mix_v2 2/4、mix_v3 0/4。
+- 网表 rubric 失败原因：base 连接关系不符 35 + parse_failed 1；mix_v2 parse_failed 20 + 连接关系不符 15 + 缺器件 1；mix_v3 连接关系不符 18 + parse_failed 18。
+- 读法：**base 能吐合法 JSON 但连接关系几乎全错（0/36）；mix_v2/mix_v3 反过来把解析率掉到约一半（输出跑偏成 `footprint`/`generate` 之类的动作+网表长输出，撞 max_new 被截断或格式不合题面 `{"id","behavior","actions","netlist"}` 契约）**；三者"需求→网表"都是零。mix_v3 与 mix_v2 逐题 40/40 不同（adapter 确实切换），但汇总分一模一样。
+- 下一步含义：① 先修输出契约（题面要求"只输出一个 JSON 对象"、动作 schema 要在 DRAW 训练里教对）；② 真机 L3/L4 仍待 EDA 空档。
 
 ### 6.8 下一窗口动作（按优先级）
 
-1. 等 base/mix_v3 重跑完 → `python scratch/report_layered_grading.py` 重生成正式分层报告，记 base / mix_v2 / mix_v3 三方真身基线。
+1. ✅ base/mix_v3 重跑完（mix_v3 40/40 18:36）→ `python scratch/report_layered_grading.py` 已重生成正式分层报告 `reports/layered_grading_report.{json,md}`，base / mix_v2 / mix_v3 三方真身基线见 6.7。
 2. EDA 空档（worker 停）→ ① 补 `actions/pin_table.py` 的 9 个缺 LCSC（或验证 attach_port 不依赖它）；② 跑 `eval_harness_v3_stage2.py --tag mix_v2 --sid …` 拿 L3/L4（预计几乎全 0，但这是端到端尺子的零点）；③ 跑 `build_draw_traj.py --sid …` 录第一批 DRAW。
 3. 扩 pin_table（抄画候选 813 LCSC 只有 21 板命中）→ 做「网表→动作序列」抄画回放 builder，冲 DRAW 1500–2000 条。
 4. 录到第一批 DRAW 后 `python scratch/prep_4b_mix_v4.py --plan-only` → 真跑（非 plan-only）生成 `data/pcb_mix_4b_v4/{train,val}.jsonl` → 训 mix_v4 → 三把尺子门禁复测。

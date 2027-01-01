@@ -107,7 +107,7 @@
 5. 已跑出的四模型对照（2027-01-01）：外部总正确率 base 74.52% / mix_v1 73.97% / mix_v2 75.62% / mix_v3 74.25%；PCB-Bench：85.33 / 84.0 / 85.33 / **86.0**；内部 48 全量：45.83 / 35.42 / 62.5 / 58.33。
 6. 历史遗留教训：自出题曾自带矛盾断言（v2 修 rubric 后 deepseek 从 3/14 → 9/14）；旧 `traj_smoke` 72 条 `verified=False` 全部拦截；harness v2 判卷要允许 R/C/D/LED 二端件 1↔2 换向。
 7. **⚠️ PEFT adapter 未激活教训（2027-01-01 17:00 发现）**：peft 0.18.0 的 `load_adapter()` **不会自动切 active adapter**；只 `from_pretrained(base, v2, adapter_name="mix_v2")` + `load_adapter(v3, adapter_name="mix_v3")` 不 `set_adapter` 的话，全部 tag 都是 mix_v2 在出答案。**纪律：任何多 adapter 对照，先做「base 与 adapter 同题输出必须不同」的 sanity check，再信分数。** 修复后的 `eval_harness_v3_4b.py`：base → `disable_adapter()`，mix_v2/mix_v3 → `set_adapter(tag)`，日志打印 `adapter active = …`。首轮作废输出隔离在 `eval/harness_pack_v3/runs_bug_active_adapter/`。
-8. **W01–W40 第一段真身起跑线（mix_v2，2027-01-01 17:34）**：L0 解析 19/40 (47.5%)、L1 行为 18/40 (45%)、L2 网表 rubric **0/36**（CI [0–10%]）；按层 L1：2 层 9/12、4 层 6/12、6 层 1/12、edge 2/4；rubric 失败原因 parse_failed 20 / 连接关系不符 15 / 缺器件 1。**"需求→网表"目前≈零，解析率与连接正确率都要靠 DRAW 训练拉起来。**
+8. **W01–W40 第一段真身起跑线（2027-01-01 18:40，三模型）**：L0 解析 base 37/40、mix_v2 19/40、mix_v3 19/40；L1 行为 36/40、18/40、18/40；L2 网表 rubric **三者均 0/36**。读法：base 能吐合法 JSON 但连接关系几乎全错；mix_v2/mix_v3 输出跑偏（footprint/generate 之类长输出）解析率掉到约一半。**"需求→网表"目前三者皆零，解析/输出契约与连接正确率都要靠 DRAW 训练拉起来。**
 
 ---
 

@@ -1,0 +1,18 @@
+{
+  "results": {
+    "mix_v2": {
+      "finishedAt": "2027-01-01 17:05:47",
+      "adapter": "mix_v2",
+      "note": "genuine mix_v2: it was the active adapter during the bugged multi-tag run; kept"
+    },
+    "base": {
+      "finishedAt": "2027-01-01 17:44:58",
+      "adapter": "none(base)"
+    },
+    "mix_v3": {
+      "finishedAt": "2027-01-01 18:19:55",
+      "adapter": "mix_v3"
+    }
+  },
+  "bug_note": "2027-01-01: old runs/base & runs/mix_v3 were actually mix_v2 answers (peft active adapter never switched); moved to runs_bug_active_adapter/; base+mix_v3 rerun with per-tag set_adapter/disable_adapter"
+}
