@@ -121,3 +121,10 @@
 - 换回来的方案：复用桌面已登录会话跑 `openProject` + `pcb_stats_v4b.js` 只读剖解，跑完自动关闭外来标签页并切回 PCB2，外来工程绝不 save。
 - 排障与优化：① 补上单块最多 3 次重试救回加载慢导致的瞬时失败（如 `USB充电器5V2A` 重试后 165 线成功）；② 修复 `pcb_stats_v4b.js` 中 `getNetlist()` 返回空字符串导致 `JSON.parse("")` 抛 SyntaxError 的 bug（改为 `JSON.parse((raw||"").trim() || "{}")`）；③ 加全局去重成功数达 **1020** 自动达标停机制。
 - 当前进度：全局去重成功工程数从 723 升至 729（目标 1000+），后台 worker（relogin_dissect_worker.py）持续运行，实时状态见 `reports/relogin_worker_status.json`，每满 100 块自动落盘统计快照至 `reports/dissect_100_snapshots.md`。
+
+## 第 11 步（2027-01-01 09:10-09:42）：采集空闲时段三线并行推进
+- **线1 采集提速与多层板纠偏**：离线解析本地 13 个 `.epro2` 工程真实层叠（庐山派K230=6层、泰山派3M=10层、X86主板/黄山派=4层），落盘 `fingerprints_local_epro2.jsonl`；把 `night_pro_queue` 从未剖解的 378 块并入补跑队列，56 块高多层候选置顶。
+- **根治批跑卡死（关键复盘）**：09:31 发现 worker 卡死在 4 层板 `T113` 超过 6 分钟、CPU 仅 0.98s。PrintWindow 截图 + 读源码确认根因：① `pcb_stats_v4b.js` 读完 PCB 几何后循环打开最多 12 页原理图并导出网表，在只读多页 GPL 工程上 Promise 挂起；② `executor.invoke` 底层 `subprocess.run(timeout=...)` 超时杀外层 CLI 后因子进程继承 stdout 管道句柄，`communicate()` 永久阻塞。
+- **修复**：重写 `pcb_stats_v4b.js` 为纯 PCB 只读（不逐页开原理图、所有 await 包 `Promise.race` 硬超时，保留原版 tracks/vias/pads/pours/45°/线宽/copper_layers 全口径，并取消 `stackup` 260 字符截断）；worker 新增 `safe_invoke`（stdout/stderr 重定向文件 + Popen.poll 超时 `taskkill /F /T` 杀整棵 CLI 树）。
+- **实测效果**：重启后 4/4 成功，4 层板 `Duet3` 12.3s 剖出 2435 线/1580 孔，8 层板 `Avaota A1`（10477 线）超时自动重试后成功，不再卡死。
+- **线2 下一轮 4B 训练包 v2 与 48 题分层评测集**：新增 `actions/template_prompt_compact.py`（紧凑模板 system 884 tokens，训推共用，把 v1 全跳过的模板 67 条救回）；v2 数据 `data/pcb_mix_4b_v2` 共 1566 train + 23 val，CPU `encode_sample` 1589 条候选 **0 跳过**（含模板 66、夜间真机策略 66、新增铺铜缝合孔自净/狗骨过孔/槽孔避让/真实多层板层叠闭环 33 条）；48 题分层评测集 `eval/holdout_layered_48.json`（L2/L4/L6+ 严格 16/16/16，35 道干净未训板题 + 13 道多层板层叠/规则题），47 个 holdout uuid 锁入训练黑名单。

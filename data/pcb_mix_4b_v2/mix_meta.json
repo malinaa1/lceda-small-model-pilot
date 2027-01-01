@@ -1,0 +1,35 @@
+{
+  "trainCount": 1566,
+  "valCount": 23,
+  "skippedBySource": {},
+  "sources": {
+    "osh_board_qa": 545,
+    "p0_action": 398,
+    "p0_know": 256,
+    "v5_know": 138,
+    "tpl_v4": 66,
+    "overnight_pcb_route": 66,
+    "v5_edge_tpl": 69,
+    "pcb_pour_stitch": 5,
+    "pcb_stackup_plan": 15,
+    "pcb_dogbone": 5,
+    "pcb_slot_avoid": 3
+  },
+  "valSources": {
+    "p0_action": 5,
+    "v5_know": 2,
+    "osh_board_qa": 5,
+    "p0_know": 4,
+    "tpl_v4": 1,
+    "overnight_pcb_route": 1,
+    "v5_edge_tpl": 1,
+    "pcb_pour_stitch": 1,
+    "pcb_slot_avoid": 1,
+    "pcb_stackup_plan": 1,
+    "pcb_dogbone": 1
+  },
+  "tokenLenMedian": 329,
+  "tokenLenP90": 933,
+  "holdoutLockedUuidsCount": 47,
+  "eval48Path": "eval/holdout_layered_48.json"
+}

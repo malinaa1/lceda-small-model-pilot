@@ -12,6 +12,8 @@
 import ctypes
 import glob
 import json
+import subprocess
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
@@ -47,9 +49,13 @@ for p in glob.glob(str(ROOT / "data/oshwhub/fingerprints*.jsonl")):
             pass
 
 raw_q = json.loads((ROOT / "data/oshwhub/overnight_failed_queue.json").read_text(encoding="utf-8"))
+# 线1新增：优先跑从未剖解的专业版工程（56块高多层/开发板候选置顶），再接原失败队列
+prio_p = ROOT / "data/oshwhub/priority_pro_untried_queue.json"
+prio_q = json.loads(prio_p.read_text(encoding="utf-8")) if prio_p.exists() else []
+merged_raw = prio_q + raw_q
 seen_q = set()
 queue = []
-for x in raw_q:
+for x in merged_raw:
     u = x.get("uuid")
     if u and u not in seen_q and u not in ok_uuids:
         seen_q.add(u)
@@ -95,13 +101,44 @@ return closed;
 """
 
 
+def safe_invoke(sid, code, args=None, timeout_ms=60000):
+    """用 Popen 文件重定向 + 超时 taskkill /F /T 杀整棵 CLI 树执行 invoke，杜绝 subprocess.run 超时管道 EOF 永久阻塞。"""
+    with tempfile.TemporaryDirectory(prefix="safe_inv_") as tmp:
+        cf = Path(tmp) / "code.js"
+        out_p = Path(tmp) / "out.txt"
+        err_p = Path(tmp) / "err.txt"
+        cf.write_text(code, encoding="utf-8")
+        cmd = [executor._exe(), "invoke", "--session", sid, "--code-file", str(cf), "--timeout", str(timeout_ms)]
+        if args:
+            cmd += ["--args", json.dumps(args, ensure_ascii=False)]
+        with open(out_p, "w", encoding="utf-8") as fo, open(err_p, "w", encoding="utf-8") as fe:
+            p = subprocess.Popen(cmd, stdout=fo, stderr=fe, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+            deadline = time.time() + timeout_ms / 1000.0 + 8.0
+            while time.time() < deadline:
+                rc = p.poll()
+                if rc is not None:
+                    break
+                time.sleep(0.4)
+            if p.poll() is None:
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, timeout=15)
+                return {"ok": False, "error": {"code": "TIMEOUT_KILLED_TREE", "message": f"safe_invoke killed tree after {timeout_ms}ms"}}
+        out_txt = out_p.read_text(encoding="utf-8", errors="replace").strip()
+        try:
+            d = json.loads(out_txt)
+            if not d.get("ok") and "error" not in d:
+                d["error"] = {"code": "CLI_ERR", "message": err_p.read_text(encoding="utf-8", errors="replace")[:200]}
+            return d
+        except Exception:
+            return {"ok": False, "error": {"code": "PARSE_FAIL", "message": out_txt[:180]}}
+
+
 def cleanup_tabs():
     try:
-        executor.invoke(SID, CLOSE_OTHERS_JS, timeout_ms=20000)
+        safe_invoke(SID, CLOSE_OTHERS_JS, timeout_ms=15000)
     except Exception:
         pass
     try:
-        executor.invoke(SID, f"try {{ await eda.dmt_EditorControl.activateDocument('{PCB2_UUID}'); }} catch(e) {{}} return 1;", timeout_ms=15000)
+        safe_invoke(SID, f"try {{ await eda.dmt_EditorControl.activateDocument('{PCB2_UUID}'); }} catch(e) {{}} return 1;", timeout_ms=10000)
     except Exception:
         pass
 
@@ -179,13 +216,13 @@ for item in queue:
     def attempt_once():
         rec = {"uuid": u, "name": item.get("name"), "cat": "relogin_retry"}
         try:
-            r1 = executor.invoke(SID, OPEN_JS, {"project_uuid": u}, timeout_ms=90000)
-            time.sleep(3.0)
+            r1 = safe_invoke(SID, OPEN_JS, {"project_uuid": u}, timeout_ms=75000)
+            time.sleep(2.5)
             if not r1.get("ok"):
                 rec.update({"ok": False, "stage": "open", "err": str(r1.get("error"))[:140]})
             else:
                 stats_js_now = (ROOT / "scratch/pcb_stats_v4b.js").read_text(encoding="utf-8")
-                r2 = executor.invoke(SID, stats_js_now, None, timeout_ms=120000)
+                r2 = safe_invoke(SID, stats_js_now, None, timeout_ms=60000)
                 val = r2.get("value") or {}
                 s = val.get("stats")
                 nt = val.get("net") or {}
@@ -212,7 +249,7 @@ for item in queue:
             cleanup_tabs()
         return rec
 
-    for attempt in range(3):
+    for attempt in range(2):
         rec = attempt_once()
         if rec.get("ok") or "尚未登录" in str(rec.get("err", "")):
             break

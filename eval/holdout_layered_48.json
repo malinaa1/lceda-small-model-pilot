@@ -1,0 +1,643 @@
+{
+  "created": "2027-01-01",
+  "total": 48,
+  "quota": {
+    "L2": 16,
+    "L4": 16,
+    "L6+": 16
+  },
+  "cleanHoldoutCount": 35,
+  "note": "cleanHoldout=true 的板子 uuid 均未在 sft_v4/p0/v5 出现过且已加入训练黑名单；cleanHoldout=false 为多层板层叠解析/规范题（非未见板几何泛化）。",
+  "items": [
+    {
+      "id": "L2_01",
+      "group": "L2",
+      "uuid": "dd8e4f5fb22a43fb855d5afd8756a4d6",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线233段、过孔0个、焊盘162个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.0,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_02",
+      "group": "L2",
+      "uuid": "decca7824630432ab1ae2c6428611e52",
+      "cleanHoldout": true,
+      "question": "该双层板（走线532段，45°合规走线比例1.0，铺铜区域数20）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_03",
+      "group": "L2",
+      "uuid": "7b935455afdf40cda24e45d2f306ca05",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线280段、过孔3个、焊盘191个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.011,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_04",
+      "group": "L2",
+      "uuid": "4e2e89f4799a435597349dd442627996",
+      "cleanHoldout": true,
+      "question": "该双层板（走线580段，45°合规走线比例1.0，铺铜区域数2）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_05",
+      "group": "L2",
+      "uuid": "6d66627904be4536968f59ad118f4213",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线351段、过孔147个、焊盘293个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.419,
+        "viaDensityLevel": "mid"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_06",
+      "group": "L2",
+      "uuid": "65ee4d1a19544db2978cc6a3e88ad3d8",
+      "cleanHoldout": true,
+      "question": "该双层板（走线273段，45°合规走线比例1.0，铺铜区域数2）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_07",
+      "group": "L2",
+      "uuid": "c1b54cf5a0dd44c4a34d3bb535a1a2f0",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线120段、过孔68个、焊盘112个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.567,
+        "viaDensityLevel": "high"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_08",
+      "group": "L2",
+      "uuid": "17821b3910854d7d868508c5bbd8ce80",
+      "cleanHoldout": true,
+      "question": "该双层板（走线149段，45°合规走线比例1.0，铺铜区域数2）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_09",
+      "group": "L2",
+      "uuid": "1701d613e2a9418c81ead06851296d9b",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线776段、过孔140个、焊盘412个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.18,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_10",
+      "group": "L2",
+      "uuid": "21d8c1c17cf04873af12da4057aad74e",
+      "cleanHoldout": true,
+      "question": "该双层板（走线272段，45°合规走线比例1.0，铺铜区域数11）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_11",
+      "group": "L2",
+      "uuid": "7e5f40c81e044ad5bd8ff7375098464c",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线486段、过孔27个、焊盘170个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.056,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_12",
+      "group": "L2",
+      "uuid": "a88af2b8e7de488fbb43202689febfac",
+      "cleanHoldout": true,
+      "question": "该双层板（走线403段，45°合规走线比例1.0，铺铜区域数2）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_13",
+      "group": "L2",
+      "uuid": "fb142b5f4820406c911238219cc6b9b8",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线483段、过孔75个、焊盘200个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.155,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_14",
+      "group": "L2",
+      "uuid": "fe5496398f0d4bfb9e8157edeeb79715",
+      "cleanHoldout": true,
+      "question": "该双层板（走线166段，45°合规走线比例1.0，铺铜区域数4）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_15",
+      "group": "L2",
+      "uuid": "da0cf8c4549c4a5f830b6a22b5e3c06a",
+      "cleanHoldout": true,
+      "question": "某双层板实测走线438段、过孔42个、焊盘193个，铺铜方式为正反面GND直连。计算过孔/走线比viasPerTrack（保留3位小数），并判定viaDensityLevel（比值>=0.5为high，>=0.25为mid，否则low）。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.096,
+        "viaDensityLevel": "low"
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L2_16",
+      "group": "L2",
+      "uuid": "6987028769ed4d768131ff324fd6361b",
+      "cleanHoldout": true,
+      "question": "该双层板（走线683段，45°合规走线比例1.0，铺铜区域数2）准备做GND铺铜与缝合孔验收。要求铺铜焊盘直连且板框同大。请给出铺铜与验收策略JSON：含connectionMethod、stitchingRequired(布尔)、mustAvoidSmdPad(布尔)、maxAllowedNewSpacingDrc(整数0)。只输出JSON。",
+      "answer": {
+        "connectionMethod": "Direct-connected",
+        "stitchingRequired": true,
+        "mustAvoidSmdPad": true,
+        "maxAllowedNewSpacingDrc": 0
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_01",
+      "group": "L4",
+      "uuid": "d96e642467bc4c8c9c175f1bba3fbafe",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线687段、过孔119个、中位线宽6.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.173,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_02",
+      "group": "L4",
+      "uuid": "c43f4e7cb2c447d6992aa7f24667bfaf",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线280段、过孔303个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 1.082,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_03",
+      "group": "L4",
+      "uuid": "3e1ce0fac66e4bd391d199d197c3181f",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线725段、过孔315个、中位线宽6.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.434,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_04",
+      "group": "L4",
+      "uuid": "2a2133c4806e46c6a7f17112aecd2ef1",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线1075段、过孔144个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.134,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_05",
+      "group": "L4",
+      "uuid": "10f12e0ee8fa4a5db7b3dd5857ed5af8",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线1321段、过孔281个、中位线宽5.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.213,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_06",
+      "group": "L4",
+      "uuid": "4a8f0f96900c442cac1e35dc8d129a6e",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线2227段、过孔463个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.208,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_07",
+      "group": "L4",
+      "uuid": "3ac5d8bebb63462eba3780b861476298",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线668段、过孔162个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.243,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_08",
+      "group": "L4",
+      "uuid": "fc9aec8afb1248ca8e7826e1fb3d4af3",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线1068段、过孔1168个、中位线宽12.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 1.094,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_09",
+      "group": "L4",
+      "uuid": "abeef3ccc7e2484e848f6aec7c5c4528",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线168段、过孔8个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.048,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_10",
+      "group": "L4",
+      "uuid": "019e7b9b5c6b42f18afdfe2e5d672238",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线540段、过孔221个、中位线宽7.9mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.409,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_11",
+      "group": "L4",
+      "uuid": "493e0d9667a644e6830c69228ffc57bf",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线736段、过孔160个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.217,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_12",
+      "group": "L4",
+      "uuid": "bd9592a0a62049408b92e9a58b418d91",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线756段、过孔267个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.353,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_13",
+      "group": "L4",
+      "uuid": "599c1c51b9b648c8a64a4e809a926d25",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线597段、过孔76个、中位线宽11.8mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.127,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_14",
+      "group": "L4",
+      "uuid": "908b951dd54a4c0fa1ae73a426094e7c",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线791段、过孔410个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.518,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_15",
+      "group": "L4",
+      "uuid": "6b32e3ef3da743caa5a9780024fd39d5",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线313段、过孔478个、中位线宽10.0mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 1.527,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L4_16",
+      "group": "L4",
+      "uuid": "b77840665e2e48148c1b04ce84b5f7e7",
+      "cleanHoldout": true,
+      "question": "4层板实测：走线37303段、过孔4542个、中位线宽4.5mil、铜层数4。输出JSON：viasPerTrack(比值保留3位小数)、isFourLayer(布尔true)、recommendedStitchingPitchMil(推荐缝合孔间距整数mil，建议200)。只输出JSON。",
+      "answer": {
+        "viasPerTrack": 0.122,
+        "isFourLayer": true,
+        "recommendedStitchingPitchMil": 200
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_01",
+      "group": "L6+",
+      "uuid": "50f3dc9eb6e5404485e5f6930bf3de23",
+      "cleanHoldout": true,
+      "question": "某6层板实测：走线6079段、过孔1289个、焊盘1317个。请计算过孔/焊盘比viasPerPad(保留3位小数)，并判断是否必须做正反/多层GND缝合孔规划stitchingRequired(层数>=4即为true)。只输出JSON。",
+      "answer": {
+        "viasPerPad": 0.979,
+        "stitchingRequired": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_02",
+      "group": "L6+",
+      "uuid": "1f4b4cc634164ce7953eb1b50a55f064",
+      "cleanHoldout": true,
+      "question": "某6层板实测：走线2049段、过孔231个、焊盘500个。请计算过孔/焊盘比viasPerPad(保留3位小数)，并判断是否必须做正反/多层GND缝合孔规划stitchingRequired(层数>=4即为true)。只输出JSON。",
+      "answer": {
+        "viasPerPad": 0.462,
+        "stitchingRequired": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_03",
+      "group": "L6+",
+      "uuid": "748d2c919dde4b5ba7b32bb27a0a6497",
+      "cleanHoldout": true,
+      "question": "某8层板实测：走线12720段、过孔1087个、焊盘1963个。请计算过孔/焊盘比viasPerPad(保留3位小数)，并判断是否必须做正反/多层GND缝合孔规划stitchingRequired(层数>=4即为true)。只输出JSON。",
+      "answer": {
+        "viasPerPad": 0.554,
+        "stitchingRequired": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_04",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块6层真实板（立创·庐山派K230-CanMV开发板）的已启用铜层/平面为：[\"BOTTOM:Bottom Layer\", \"PLANE:GND2\", \"PLANE:GND5\", \"SIGNAL:POWER4\", \"SIGNAL:SIG3\", \"TOP:Top Layer\"]。请数出层名标注含GND或VSS的平面层个数gndNamedLayerCount（整数），并给出铺铜直连模式pourMethod('Direct-connected')与是否放缝合孔stitchingRequired(true)。只输出JSON。",
+      "answer": {
+        "gndNamedLayerCount": 2,
+        "pourMethod": "Direct-connected",
+        "stitchingRequired": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_05",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块4层真实板（【全网首发】X86电脑主板）的已启用铜层/平面为：[\"BOTTOM:Bottom Layer\", \"SIGNAL:GND\", \"SIGNAL:VCC\", \"TOP:Top Layer\"]。请输出JSON：copperLayerCount(整数)、hasDedicatedOrLabeledGroundPlane(布尔，层名含GND/VSS即为true)、mustStitchGroundAfterPour(布尔恒为true)。只输出JSON。",
+      "answer": {
+        "copperLayerCount": 4,
+        "hasDedicatedOrLabeledGroundPlane": true,
+        "mustStitchGroundAfterPour": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_06",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块4层真实板（立创·黄山派SF32LB52开发板）的已启用铜层/平面为：[\"BOTTOM:Bottom Layer\", \"SIGNAL:GND2\", \"SIGNAL:SIG3\", \"TOP:Top Layer\"]。请数出层名标注含GND或VSS的平面层个数gndNamedLayerCount（整数），并给出铺铜直连模式pourMethod('Direct-connected')与是否放缝合孔stitchingRequired(true)。只输出JSON。",
+      "answer": {
+        "gndNamedLayerCount": 1,
+        "pourMethod": "Direct-connected",
+        "stitchingRequired": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_07",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块10层真实板（立创·泰山派3M（RK3576)开发板）的已启用铜层/平面为：[\"BOTTOM:Bottom Layer\", \"SIGNAL:GND02\", \"SIGNAL:GND09\", \"SIGNAL:POWER06\", \"SIGNAL:PWR05\", \"SIGNAL:S03\", \"SIGNAL:S04\", \"SIGNAL:S07\", \"SIGNAL:S08\", \"TOP:Top Layer\"]。请输出JSON：copperLayerCount(整数)、hasDedicatedOrLabeledGroundPlane(布尔，层名含GND/VSS即为true)、mustStitchGroundAfterPour(布尔恒为true)。只输出JSON。",
+      "answer": {
+        "copperLayerCount": 10,
+        "hasDedicatedOrLabeledGroundPlane": true,
+        "mustStitchGroundAfterPour": true
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_08",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块6层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径24mil/孔径12mil、间距150mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 6,
+        "stitchingPitchMil": 150,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_09",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块8层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径28mil/孔径14mil、间距160mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 8,
+        "stitchingPitchMil": 160,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_10",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块6层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径30mil/孔径15mil、间距180mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 6,
+        "stitchingPitchMil": 180,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_11",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块10层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径36mil/孔径18mil、间距200mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 10,
+        "stitchingPitchMil": 200,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_12",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块6层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径32mil/孔径16mil、间距200mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 6,
+        "stitchingPitchMil": 200,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_13",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块8层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径30mil/孔径15mil、间距180mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 8,
+        "stitchingPitchMil": 180,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_14",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块12层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径40mil/孔径20mil、间距220mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 12,
+        "stitchingPitchMil": 220,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_15",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块6层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径26mil/孔径13mil、间距170mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 6,
+        "stitchingPitchMil": 170,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    },
+    {
+      "id": "L6_16",
+      "group": "L6+",
+      "uuid": null,
+      "cleanHoldout": false,
+      "question": "一块4层板做地平面缝合设计：要求相邻信号层参考平面导通、缝合孔外径22mil/孔径11mil、间距140mil，铺铜用焊盘直连。输出JSON：copperLayers(整数)、stitchingPitchMil(整数)、connectionMethod('Direct-connected')、avoidSlotRadiusMil(整数，固定85)。只输出JSON。",
+      "answer": {
+        "copperLayers": 4,
+        "stitchingPitchMil": 140,
+        "connectionMethod": "Direct-connected",
+        "avoidSlotRadiusMil": 85
+      },
+      "scoreType": "exact_json"
+    }
+  ]
+}

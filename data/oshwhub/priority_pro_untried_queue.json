@@ -1,0 +1,1892 @@
+[
+  {
+    "uuid": "c9d5d88227dc4815b5b86a628c49c653",
+    "name": "esp32wifi开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "841078b7620444d89f39856ae8bb3e33",
+    "name": "T113-WIFI-ETH-EMMC-BTB-核心板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c264d0747d1549b3a457141e2b60ff5e",
+    "name": "带Wifi和OLED显示的服务器电源转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fa752565d0694c14b9aa5c80d1e4b70c",
+    "name": "Duet3_Mini5+_Wifi 3D打印机主板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "334282a2564344558c02fd113dfd2c2d",
+    "name": "Avaota A1 八核 AIoT 开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "aa69ab9fbff342d78a8a2bdcc3234adf",
+    "name": "虾哥&小智Ai聊天机器人（凡诚）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "07c02706f6f14636b7e3afcc16323bf6",
+    "name": "【学习向】ESP CyberDog - AI小智图传机器狗",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ed06f6c363aa49228efecf94e1e223d3",
+    "name": "首款开源Zynq MPSoC硬件，迷你FPGA视频编解码板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "58630d6658314704912fd37d78c51453",
+    "name": "RK3576_Free_Revision",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "61223e29c5ee4185b1cec37d6f0871aa",
+    "name": "基于全志V3S的Linux开发板：DuckPi-Zero",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1367b48cd9594171a2943af73dfe0376",
+    "name": "AiPi-Eyes-S1",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1a6cfe8e527643f1a104116acd45ef33",
+    "name": "AiPi-Eyes-S2",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cafacb49309d43b2acd41c45614de6b8",
+    "name": "ESP32智能电子画板-可能是最简单的RGB屏幕开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0ea439072ff54005be0b90867cb62875",
+    "name": "定位器-Air780EG",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d624902ac61643328c0295d896557d3a",
+    "name": "AI对话支持小智双目可无线充电（骷髅）手办",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9423fd135976424d9f0d4a8e5d0f4952",
+    "name": "基于合宙Air700E的4G环境监测节点（温湿度、气压等数据）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b5ed97641b37467083f91bb16167b4a5",
+    "name": "立创 · GD32VW553开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5d0c7543216d4b1f856310e8b76dfc1d",
+    "name": "RK3528智能家庭网关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ddca36e66ef04486be28caef8baf615c",
+    "name": "蓝牙音箱+网络电台+ai对话三合一",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "03c97805f45742fa98d6afdf9799beca",
+    "name": "【立创开发板】爱山派",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8ba94afb187c4b06a59ff10f35ed29c0",
+    "name": "Ai8051U双核兼容实验板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ac97d8b413354b33ba9a7c63cb78f259",
+    "name": "基于AI8051U单片机的多功能智能手环",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5731d166192e4a888b8d3c39b807119f",
+    "name": "全志H5ARM-Linux开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fa65cc7671704236ba8e01a96ba66c92",
+    "name": "30元制作4G远程车主板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ea9bd9f980824fd2a09e51a63aecb198",
+    "name": "小智智能语音对话AI",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "eef2d976fee14885a227009f19245fa9",
+    "name": "低成本klipper主板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3cd0c138c9884a9685d148aff11b98ad",
+    "name": "RK3328的低功耗存储服务器/网心云盒子",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ccdba9043cab4f77916c38905c93dc9f",
+    "name": "物联网串口服务器-Modbus网关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3ebda1aa9ee5438ebfcf56e0398f6a19",
+    "name": "ESP32S3  开发板 (已验证)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e1ce63b16219422e91f9f15ff548af29",
+    "name": "开发板系列-ESP32开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5cab0d0b6ef04ab1a5bbeb969b34a3fb",
+    "name": "ESP32P4+C61口袋开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9cc341bbb7914f5598e864414a5ea663",
+    "name": "基于实战派ESP32-S3开发板添加锂电池+4G模块+电源开关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a60bc69af8424082a8ef162b1c24e94d",
+    "name": "esp32c5 canfd 开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "eeb48a4f9f964e30a5bd35d18a1d58b6",
+    "name": "ESP32S3-声源定位+音色识别开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8a10e8f4f3c94b5c8a1750c5e138d9ea",
+    "name": "[开源] 一线通瑞芯微RV1106G视觉派",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0bcc56f02cd34e2399619382049a16eb",
+    "name": "CW32L012屏幕开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5a0690859ce848c7b48e989a7a0dcffc",
+    "name": "ESP32-S31-PI 开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3b3039145e944931bc9e33c0e9fd9d66",
+    "name": "ESP32_星光4主板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3ecb2aa55aee4547b71ba455de532fdf",
+    "name": "小智AI x DeepTalk聊天机器人主板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "42585de7e807433ebf36fe689da0e94f",
+    "name": "ESP32开发板(彩印，原作者已同意)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6d8f8222b2b7455999565a5cc16694c8",
+    "name": "华为服务器_CSPS电源_esp8266智能取电板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fcb20a6b14aa4958bc4578ce28b75e21",
+    "name": "ESP32S3_开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3c38ae67c06146ab92ef8cdeb7c3ae71",
+    "name": "ESP32C5口袋开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "abcd885d453344968d94f805cebe83df",
+    "name": "n51822qfac 开发板 基于Arduino",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f4c93e89d4124bc29e17eb1fc6892fc6",
+    "name": "ESP32S3MINI开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d3f8ae6dbf374a0e87ae0a6d735e8d01",
+    "name": "【容易复刻】自制F1C200S电子相册开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "20207cf714804c598ad985e32b229b8c",
+    "name": "【立创开发板】基于梁山派的多功能语音播报车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "bf22c040b054480f90dd05c9bf1f504d",
+    "name": "【RA】R7FA2E1A72DFL开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d36c1c182310416e8dc55c25ab762d02",
+    "name": "STM32ZGT6开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2c9bdce26b2045b3ada3e7a308f0ad6a",
+    "name": "esp32c3_0603 开发板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3bc73d25f2aa44349c9251cf5febe4ba",
+    "name": "基于【立创-泰山派开发板】 智能手机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0f6b8e9133034ff58ca909bf21e5a833",
+    "name": "【立创开发板】智能电子狗",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5610519869574b73a8ce041d25321998",
+    "name": "基于树莓派CM0的5G/4G 网关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6a9d97538d4941a6a8a3739cf64d57c3",
+    "name": "SX1302 LoRaWAN网关拓展版 香橙派zero 2",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5d5d9a441a3e4a3e86f6f19b03abcb50",
+    "name": "我用树莓派CM0搭建一个超级小巧的个人web站点！",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c5645c2e69ad424796fe29650f263653",
+    "name": "基于立创·瑞萨RA6E2开发板的简易可调智能电源系统",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "90593b237d9a4b1d85066305cff1941f",
+    "name": "BW16 WIFI杀手",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "eea15134ac154b5d998825db69c55856",
+    "name": "HomeAssistant WiFi通断器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9713eb6ef2ae4bb790e20125d436687c",
+    "name": "WIFI远程电脑开机卡",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "12e249d08a9c43738546f38d40461e52",
+    "name": "PCB WIFI定向天线",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e5ed58a5fb374f52a299d644d6f95cef",
+    "name": "随身WiFi拓展坞Pro版本",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e2a3f561673446439b2d4b6a7ae47cc1",
+    "name": "BrunTools（WiFi模组烧录架）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8276219ba81942999ff820351375c6db",
+    "name": "WIFI自动浇水机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "da57dbae2d8c47d99d2be6c23dc6a944",
+    "name": "WiFi_CAN_OBD",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "862df5c255da417f87481a070f360e5d",
+    "name": "戴森球RGB WiFi小灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3fabf1b4e8e04cba896bcdc5eb2f2513",
+    "name": "可探测Wifi的氛围灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "145349ac67c142adb1887be389eb6715",
+    "name": "VFD 7-BT-317NK WIFI时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3434afd4b61f4ebcb496943cba5d765f",
+    "name": "易微联WIFI远程控制板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6dfaa81c1f8347fe9ba760368afe3662",
+    "name": "4G/WIFI远程数据采集控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "41cf9524617842cdacbebec74449d617",
+    "name": "WIFI计量插座 - ESP8266 HLW8110",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9df0a7996f7347c78c20c8d5388442c6",
+    "name": "ESPCAL：基于ESP32阵列的WIFI CSI感知定位平台",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a43b69b9c69245fc834fe2ec8da8f866",
+    "name": "基于ESP32 蓝牙/wifi的天气和时间小键盘",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "72970954c1a94ee09d16e5445ae6925e",
+    "name": "66元5.5寸1080P触摸HDMI蓝牙WIFI的多功能电脑副屏",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8a11158b334246399c199fea2d3730b9",
+    "name": "随身WIFI的USB拓展",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fcafa22834224fd09fc69c6bfec5ecbd",
+    "name": "V2版 VFD 7-BT-317NK WIFI时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "041a5cb1434e452792034e4b2e543130",
+    "name": "老旧门锁加装wifi和指纹识别模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4799b5ff0d0243c6b7c581af5134fa46",
+    "name": "esp8266wifi联网点阵时钟（version 1.0）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6d3b705051274133b6f0b84159da67e3",
+    "name": "wifi控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "67a1e75ddd2f4922a440b676d815eb73",
+    "name": "口红款随身wifi 改type-c接口 ip5306 电源板子",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "62687e361551469489ac5eaacef7b354",
+    "name": "我 DIY 了一个能看见 WiFi 信号的氛围灯！",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2669af138320456e8d65005f3a9655f8",
+    "name": "WIFI继电器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c351a2067bd44e3fb9fadc3ef4d174d3",
+    "name": "基于esp8266和巴法云的wifi智能插排改装",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e0ffc59657a84017a7ccea58f973f16e",
+    "name": "WIFI电子日历",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1ddc96f63b53462498f01bc7c0ca7fb0",
+    "name": "OpenMv-WiFi模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3751333327704e17880ba06fc50abdaf",
+    "name": "XT60功率计：90V/75A，24bit，触控彩屏，WiFi",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ab8e0539437246deaf6cb7776a949383",
+    "name": "wifi远程开机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a6ec71dfb43641f1b982ed4938053ecd",
+    "name": "【3合1】F722飞控 飞控+接收机+WiFi 25*25MM",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a17d8abd2e0b414c948827f987db8b5d",
+    "name": "WIFI继电器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c8f1b8549e4648f291667f4814d29f13",
+    "name": "随身WiFi的USB扩展",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1f4a6e9085594631872174e49ffa953e",
+    "name": "OpenMV WiFi Shield",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2348834338314bdba5456fc6160ce1cc",
+    "name": "天空星WIFI小车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "659afee5756a43c78aca09c76955f566",
+    "name": "WIFI远程遥控接收模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0b38afd46f0f41e09e04f3ad0967ba59",
+    "name": "WiFi杀手-淘金猫",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "653838b295e24d4994a5b0d70547515e",
+    "name": "超低成本多功能1080P带触摸HDMI蓝牙WIFI的电脑副屏",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6b526c07b7ce458d9b82691ad2913c89",
+    "name": "功耗只有16uA的WiFi温湿度计直连HomeAssistant",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f48d9eb28e2b4728a36c83a63368fe67",
+    "name": "ESP8266 WIFI KILLER",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3de312f308974bd4b7fa2df36133acf5",
+    "name": "wifi电动遮阳",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e03ffe32d4644da5b3ccb66dcdeb7179",
+    "name": "WIFI灯光控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c8f1b973d8124b5dad618de1f76cbfff",
+    "name": "ty_433_wifi_ble",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4ed3d43109b640f68971987a94a66853",
+    "name": "wifi模块转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "19c9f9b3a7e54786a48e2a0905fb9e72",
+    "name": "WIFI_USB_HUB",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1f13993532fd4385aabb1cfa6e1c977b",
+    "name": "磁保持WIFI计量插座(220V10A)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f82dc717c4b046b481e8a68e743df9e8",
+    "name": "低成本WIFI对讲机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "77fadd7f36864cc2b64d7aa2d0f331cd",
+    "name": "wifi_killer_modify",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "babbf268dea042619f22ca4292c61c07",
+    "name": "移动音箱_WIFI控制",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3e7cae3b53ed4685a58bd78dc593e738",
+    "name": "WIFI测温模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "56638b5b05604c329a29460da4ecd661",
+    "name": "wifi控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d3aa75c8156d42e288cfe4ed9c94b5bd",
+    "name": "易微联WIFI关灯神器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "aee4f353c3ee48988f4b7d4362c6aee9",
+    "name": "wifi图传",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ccb243ff5a704483afa3454ab722272d",
+    "name": "ESP32S3 WIFI BT 433M 2.4G多方式遥控器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "31e543ef85074defa99ede661f575658",
+    "name": "随身WiFi扩展坞双网口",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "704bb6e4ae2140099b998220f270ab21",
+    "name": "WiFi循迹平衡车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "57d7d64df0514bab9e17cdcb8545900a",
+    "name": "SDS804X_示波器Wifi模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c67c5f290c8046aab19302827ab17da2",
+    "name": "wifi开关盒",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a03bf10d35e847188d6f6c06a6ea3cea",
+    "name": "扑翼飞控WiFi-ESP8285",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9a3859f16c344314a63f2e80ab02e8df",
+    "name": "迷你暴力风扇+wifi天气时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "aabc87a0b19645c0b08648498548e2f4",
+    "name": "ESP32-S3-Dongle | USB WiFi 网卡",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b08bc12a5be2418d87907320549ef1df",
+    "name": "WiFi智能通断器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "bb635b1024ab4753b8c45a0c0c605fc9",
+    "name": "WIFI遥控灯灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e19facfbb49346f3ab8b5c3c5d20053e",
+    "name": "WiFi继电器（单路）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3832bdd7fc474061a032e809948eb6ef",
+    "name": "wifi转RS232",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "75986367e3f44da1bd6858f10ea55286",
+    "name": "5G-WIFI KILL攻击",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "09c37c3f5d7f4580beafcbfc3aa4c40f",
+    "name": "WIFI幻彩时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ebca55dc37b242fc9a347cff0100a599",
+    "name": "带GPIO/I²C/SPI的随身WiFi扩展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0fd937c9388d4669af8ba98691a38e55",
+    "name": "5G 双频WIFI 7628 路由器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8f3c0ef1fc5944f98933bfcda5687926",
+    "name": "esp01f最小wifi",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "af78d7d80aa740e8be43bc5191a28fea",
+    "name": "WIFI远程遥控发射模块(8266采集PPM)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fe4f8102aa79495c9df354d4f34d3085",
+    "name": "基于手机WiFi控制的智能灯具",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2dab1e1d82f74da498c879d7e94f3158",
+    "name": "WIFI多路电量表（bl0906+esp8266）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e36dae470d7b4108910a6c6b66a7047f",
+    "name": "mini小巧-WIFI-温湿度检测",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e2668bea8e044ddbacc3c3f5a796c26f",
+    "name": "BGA291 NVMe SSD转WiFi位转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "23b1e2554a9043d1b714b7123af37567",
+    "name": "基于esp8266的WiFi桌面摆件",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a7f989d13342450b8d6aa64e60420104",
+    "name": "WIFI插座esp8266模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8cf0533a80de467c83f4a00ab02bd192",
+    "name": "基于ESP8266的WIFI数传",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9e4cc16438484c89be3972030cbe6145",
+    "name": "HaLow WiFi多跳Mesh无线DTU",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a163534b909740df81267eea6fe34588",
+    "name": "随身WiFi吃灰三件套",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "aee4cac896934e539425dd54ae2917e2",
+    "name": "wifi隔离串口助手",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c1b64c039ec049b480d23025b1c5f325",
+    "name": "物联网WIFI控制开关DC_IOT",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8851563a52414ed7892137d90a0ef35d",
+    "name": "ESP32-CAN-WIFI",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "dcdd01174dc042b79b3c477f610d2405",
+    "name": "wifi版usb切换器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "61c3760e5dea4855bb4443c011b17e27",
+    "name": "NVMe转WiFi，ngff-mkey转 ngff-a&ekey",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "18bbfd8d27e64c8685a8a81d8e281a4a",
+    "name": "【板载天线】5G天线 & WiFi双频天线模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "66ebfc9a6ac147e7a81ad05c45b6eb7d",
+    "name": "VESC EXPRESS 蓝牙wifi一体模组",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7ebb9220579a4caabb9528918d560bed",
+    "name": "彩色丝印NFC---家庭wifi自动连接",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "53f67b54df0c4b999bbed25ba8c3a813",
+    "name": "征集令 |物联网WIFI双路继电器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1416c0a2a5b242a1895d62c7d5408ff3",
+    "name": "征集令 |智能语音WIFI云端控制终端",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6356900af6fa4bc0a90e5b6afbb0657e",
+    "name": "【ESP32遥控器】WIFI+MQTT+ESPNOW通讯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ac6ce0c20496470eb0e7a7109d493720",
+    "name": "二土电子WIFI天气时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2b805fe3567d445193c7c6534fa87c4a",
+    "name": "csps电源驱动板 CSPS_TO_USB_AND_WIFI",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0c49b4ea70cb44d88b93bd72d5f8f04f",
+    "name": "BW16双频WiFi杀手killer菜鸟版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1783e9c62be0490881b2a45880e63dd1",
+    "name": "Esp32无限制距离WIFI履带小车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9b0f0aae16db46a4a7e9a573214eae22",
+    "name": "M.2 WIFI(A+E Key) to M.2 NVME转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "45e1293d50f345fabb5f4e32bc687c86",
+    "name": "bw16wifi测试仪mini版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1f2ab5bb59e04305a3c262405f1b0ee0",
+    "name": "【MT7628】便携式无线WIFI放大器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2fdb2f92856147c2836c6eb760aefb66",
+    "name": "ESP32的WiFi温湿度摆件",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "423458b591c44ebaa2cb65f3502f333c",
+    "name": "milkv-duo迷你单片机USB+网卡+WIFI扩展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "965cab5fadc74fe89a2afb00a4deaf75",
+    "name": "雷士吸智能LED吸顶灯wifi调光模块验证板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4617b300e73f478fb3616b7a32b0a8a6",
+    "name": "pico_link_II：UART/SPI WiFi 透传模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b1cd06ad823141b9a26c47e1224e7e63",
+    "name": "esp32_UART_WIFI_UNIAPP",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "183e91da61c147448a47945e5d988cbd",
+    "name": "基于BK7528的wifi监控：代码开源",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "44894e46cb474eb8a16c4f18fe2112a2",
+    "name": "掌控小程序ESP8266天气时钟WiFi小电视相册完美支持",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d4db943d5ee3473990ff856dea3fd84e",
+    "name": "米家一路干接点/有源模块（WiFi插座模组）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8bb8d9828a474a4e89c55f0d81bef38a",
+    "name": "两路wifi继电器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8738365f195b41828c934813526cdb69",
+    "name": "2.4G WIFI 功放＋低噪放(FEM)模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b1921d08ba7e4324955123885a876f5c",
+    "name": "Cudy-TR3000 USB2.0随身WIFI转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4a38ec845ca443fa897286764b037284",
+    "name": "将OPPLE欧普LED灯接入米家的WiFi模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4e2cb56a47be4c30b925e7b43d9c864d",
+    "name": "T113-Funkey_一体板_wifi",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e2bbad64926a4f21822a52230b351ef6",
+    "name": "联发科 超小型 5GHZ 双频WIFI路由器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "214a280544d543f48b04eaf45766b031",
+    "name": "基于eta9742的随身WiFi充电仓电源板（已验证）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "581232cab7a6464aa83ee7db4334bba9",
+    "name": "适用于随身wifi的直供电电池模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "53c757c22efa4892a8538673bf735da3",
+    "name": "RTL8125B-M2Wifi接口转2.5G网卡",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7635509e13f54c50914ba3c1011ae2ba",
+    "name": "ESP8266 2.4G WiFi杀手_2024-02-29_07-25-02",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "057e998c4213454e95f955981bf1461f",
+    "name": "WIFI多路电量表（bl0906+esp8266）一体版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3bc97e330c884f52a785fb0cdbd27fff",
+    "name": "天选5pro wifi移位pcb板（PCIE）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "00e465ab33bb481a9c3d69707d8de243",
+    "name": "V3版 VFD 7-BT-317NK WIFI时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "781f09a3750e4aaa9224029adad731cf",
+    "name": "海思H105 WiFi转接卡(SDIO转TF)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "31223a96e8df4af6bd5cdeb40fcfef88",
+    "name": "基于ESP32 WiFi Mesh 场景照明与控制",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c05ad348a9904cd7989005087b360e58",
+    "name": "WLED炫彩RGB灯ESP32-WIFI",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1634e7b3d0ad4942b3263c1339d5c442",
+    "name": "USB无线网卡(USB3.0 WIFI6)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4457c85afc014b8e84f2b6c979e3a55d",
+    "name": "随身wifi扩展板 usbhub 1206 大尺寸版本",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cee4653b0eae4f4a858a6d659b4df8a6",
+    "name": "东山派A1 M2 E转USB WIFI+NVME SSD",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "12eb0d8989ec49b48f076c1a5fc7043e",
+    "name": "ESP01S-WIFI无线温湿度采集传输模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c06fa6b6362c44db927a541ea526488a",
+    "name": "ESP32C3蓝牙/WiFi手柄（附代码，马上完成）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "653a3f58527e4a9c9cca7f260be16905",
+    "name": "基于esp33-wroom-32e的usb 口wifi控制继电器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "39c48ee578864297b811cd6c13bb9929",
+    "name": "基于ESP32的 WIFI渐进式睡眠闹钟系统",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "308d7554f7d24d1b8a4858df58adc168",
+    "name": "esp32-c6-usb简易通断器(WIFI/Thread)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "22348788cde4498eaee6d204b5076124",
+    "name": "#第九届立创电赛#wifi-led-clock-740606A",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "09d89d8dac514fd2b090d0276e563913",
+    "name": "ESP8266制作一个16x40点阵WiFi网络时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "667efb4b67764dd0a897278c70705b41",
+    "name": "国标5孔WIFI物联网插座， 含反激电源模块，一块PCB板全搞定",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "de9a187af0ee49f5b3c0b7773733c776",
+    "name": "STM32F103RET6 板，板载ST-LINK，WIFI模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e34bc72b7c944161854f4e270540f7fb",
+    "name": "易微联WIFI关灯神器单通道【第三代升级版更好用】",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8aebd4742b4c4a73a2d2127d599a959d",
+    "name": "串口实时数据监测和WIFI无线获取日期时间粉丝数",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "32938475f5dc4d5493441e2ae22ee63b",
+    "name": "Yuzuki Chameleon 基于H616的卡片电脑",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3aa970aef4c74ea0b56b03cab5293b07",
+    "name": "ESP32开源无人机,带图传,支持RID广播,软硬件全开源",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "01fef9b62396477da07211857b0e9f9e",
+    "name": "小小光立方",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a26653e42fd24c069d640b52f223d044",
+    "name": "BK7258 WiFi6/BLE5.4 掌上无线调试与功耗监测仪",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e6bb338406f241b58d73204b59fd79fa",
+    "name": "中兴V50随身WIFI的供电+散热+千兆网卡三合一小盒子",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b688da00a40d47c18f7027374a169121",
+    "name": "基于GD32+FreeRTOS+LVGL的智能通用控制器Demo",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "580872babbd34cb8ba7f24c1f8958215",
+    "name": "爱莉希雅NFC卡",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "982eb2e08b864bcda811cdc3ca8b83c1",
+    "name": "基于ESP32C3+PT6315的VFD显示模组",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "98b6737f6d1a46f4947c38fda799d2bd",
+    "name": "帧影(FrameFilm):全彩墨水屏电子相册 冰箱贴 星火版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e0eca714cc6b4ec4b1175f4b66299567",
+    "name": "多功能履带车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9d83f04a5c6b4ede9bbd8639187dc1c1",
+    "name": "ESP32墨水屏温湿度计",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "516e452b64bf440c87a15848f8bf33cd",
+    "name": "智能射频遥控大师",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "dde35a3c9c1341d69772628329e9e01d",
+    "name": "ESP32S3多功能手柄",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "345c49a1b4784cae9fa8cfdef30d749c",
+    "name": "DIY_SmartWatch_S3",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c5b48c7ea478458696db900ccb03fc5e",
+    "name": "【MT7981】便携式5G_CPE_Wi-Fi6路由器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7335a15b2b3a4f1a806a732441755650",
+    "name": "复古桌面辉光钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b9df859ee36745c183fbf6a0610f456b",
+    "name": "BK7258网络转换器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c0d113e20c624a72a357c4fe0a915e0e",
+    "name": "复古桌面辉光管时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0fe78b38363e4d1a943d951852e521d2",
+    "name": "#第八届立创电赛#瑞萨RA-猫咪智能饮水机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "253f7b2e80a9494598ccd44a053090f1",
+    "name": "Voron-Stealthburner 小圆屏 Kirizu-Screen （KNOMI改）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "df72e6eceda440b3a38e21ed064bc3bf",
+    "name": "BROBOT步进电机平衡车（开源项目修改版）驭风版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "693c38d89c8f437e9958ad45454ca10b",
+    "name": "智能排插",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a1b710a516474b00a0d71739d7cc0b34",
+    "name": "PixelTime 电子手表",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "60bbe15523834640b6c33114771b1cf5",
+    "name": "迷你加热台",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c1c96a67a92b409a93e0b81fa2401734",
+    "name": "015_PCIEx1 to m.2 key_e",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4b6f75190b884e85bccb0a4a8874e0e5",
+    "name": "翰灯 - 基于ESP32的智能宫灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3323c623775d473bbcedced0eed24c08",
+    "name": "分体式感应门铃-基于ChirpIoT+ESP32+CW32",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "22b0cfad76a3401b8de7b7b7115781df",
+    "name": "ESP32-S3 双模音箱 / USB DAC / ES8156",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7812038a26e34d60a9b0c6bcd38fda22",
+    "name": "征集令 |自动浇花器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0226cfc1dc374ee89868af6dad86d1d0",
+    "name": "ESP32收官玩具，传感器&太空监测数据集合站--空间环境管理员",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "556b1f67839641ac8a1c5409737c0763",
+    "name": "无线开关功率计Lite",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "213f556ab08c400c8c85540eac4262a4",
+    "name": "基于ESP32-C3的全屋环境质量监测站",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d77fdc6dc63f46da97c2b143aab872a0",
+    "name": "SuperDongle三合一无线U盘",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c2a381566abd4cc183189785bfd7f4fa",
+    "name": "HomeAssistantUSB小夜灯控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "94ae039261e34196b0bb2124a0bd6072",
+    "name": "BLE_SWORD",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6dd8dcc31f40461aa1e0c2626d215e75",
+    "name": "R128 Module 开发套件",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d656249f87324cf1a6759d9cc46d9f44",
+    "name": "赛博吧唧",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b93c07d48ddc440b9eb9bb3656f0713c",
+    "name": "STC智能电箱控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "66f5f24d7797498bb339b5e1c8176946",
+    "name": "基于嘉立创发热膜的暖手宝",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "37905d1d0efa4ef195de4f055ad4f406",
+    "name": "IOT-BOX",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f6b6b04b3499487684c5f69270c26e39",
+    "name": "Blu-Eink3.7寸e6墨水屏",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d1444c4cd9d74e66a1216f3b1d67af3f",
+    "name": "立创·BK7258模组",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8ec8cff9d69b4b40a4beb2e94c869070",
+    "name": "掌上通用PC",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6a71a2cc7cf14f1c8d5d79e3d7bd3062",
+    "name": "智能便携体温计",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "743b48615f7f41d498da89519b494cc6",
+    "name": "电动翻转插座",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4a1e797f1d2c4756acafe6b3dfbbf3dc",
+    "name": "基于ESP32的蓝牙耳放V1.0",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e79f9f6148dc48218841ffb66f0dd5e5",
+    "name": "【支持OpenWRT】迷你软路由-基于W103-20模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "95ad796758fa4142813da002bc56ddf5",
+    "name": "ESP32多媒体远程监控",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cdc950cd81974392a69b84af0659e0eb",
+    "name": "非接触式睡眠监测仪器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8517d312b5d14296a0f3dc9381eab7d3",
+    "name": "微型物联网直流电机&步进电机伺服驱动器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a17bd24805a54f6cb9a6b6beafb689ea",
+    "name": "Pic-o_Link_2x4P",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d7ac84781bc0469eacceb9b16206e9f9",
+    "name": "桩机配电柜远程控制开关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2e1e840cea3249ba89701b2693e557ed",
+    "name": "T113迷你小电脑 桌面全能终端",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a3d3c0a549d649a1b9c4a84170f18f03",
+    "name": "基于ESP32S3的双手遥控",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "96a43737577d42638cc2f1772c3587ba",
+    "name": "RM502-2.5G转接板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "63458270f88f4e5ea841cd1d4ed15e29",
+    "name": "涂鸦Zigbee/BLE多模无线网关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "62ca4707e14740df80084cab7ff808a0",
+    "name": "双光热成像仪",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d2ef1b1b21b9405190dfa16e4286adb7",
+    "name": "自制手持仪表——盖革计数器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d3a3f60632a94fab9880f84eeeac60c1",
+    "name": "智能消毒筷子盒-含python源码",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8014d82e832348b493e3ed5c4b267d92",
+    "name": "【训练营】荧光小贱钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f4a6cc8e23de4d7fa995000dd4002809",
+    "name": "基于ESP32的八向分拣机构",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b05528d5641d47008ba1a673a00debbb",
+    "name": "基于ESP8266的智能桌面烟雾净化器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d8a54f0d92d3424d88e8581bf5e66c85",
+    "name": "stc32七彩氛围灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e94cb3ca8be242578bb3354b4f2912dd",
+    "name": "多功能炫彩时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5a162e6be97e4cd7a3c3d4ec404ea6db",
+    "name": "宿舍电量桌面摆件",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ed91f6d3aef947f0ad649f32cf3c8315",
+    "name": "忆光小夜灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "135c1d8bea574a35aeb7d110a40a1ab9",
+    "name": "ESP8266-12F(diy.wifikeller)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b1fc3e2cfbe04ddc86f637205935ca0e",
+    "name": "远程开关灯装置",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c13d3dc6d146487bbc342eb72ed46d81",
+    "name": "【彩色丝印】NFC标签",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0a97315add8b4d4da37a7ef9a87576b5",
+    "name": "ESP32-S3-USB-Bridge",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6b1a36e535c041d89e7ec58a3b10ea6e",
+    "name": "SD1迷你小电脑(小电视)成熟版本ESP-8266",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "341ca03db7a548399d18540cba170821",
+    "name": "基于ESP32C3+LVGL低功耗墨水屏时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "23b5185afe8741e1a3c02c04a6c90030",
+    "name": "90度M.2 A+Ekey转Mkey",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "e7ebaf8755ff4a0fb8b1a3805a476b2f",
+    "name": "RTL8188无线网卡",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "aa37f18e668d474e8133f90c834365dc",
+    "name": "NGFF_EKEY_CNVio&PCIE",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f4abd6bf848e4b4b993682cf459781b2",
+    "name": "合宙ESP32C3手柄替代WL红外版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0b7e36a53c3e4683943e689bf54c0640",
+    "name": "M.2 E key 转M key 可接固态",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "5607288809d64cc7b0aaac0b021828d0",
+    "name": "AvaotaF1 V821 迷你 Linux 无线视觉模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9444c6135fad405882a76a59746994a9",
+    "name": "H616_4LAYER_4bitx8_public",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8698ddc1750e4d5a892074256b3164f7",
+    "name": "墨水屏2.9新处理版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ab6de170b6dc472f86b4fed7fd497677",
+    "name": "ESP32 墨水屏天气闹钟第二版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6036e0236fc642ae9ddfa285c839c0e4",
+    "name": "具有一键倒计时和闹钟功能的简单语音墨水屏时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7a579a3a780e49dba73e51cfb496367a",
+    "name": "电容鞭炮",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6e6c32331cef41dc9fc390b943e9efd0",
+    "name": "TY-esp8285模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "791d0443dc994ad492a960dc02d42f71",
+    "name": "USB公头转typec母头转换板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "64c34ac640004078abaa904a864cf26a",
+    "name": "基于esp32的视频监控系统",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "32f9e526701f4358a9aa973583a0a579",
+    "name": "基于Esp8285的HX711的体重秤",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b0a70fa0e2ac48a88ade57262c9d332b",
+    "name": "【RubyFPV】Radxa zero 3W拓展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "65a707f0b2174fc28ee78cf67221b99f",
+    "name": "cardemo2.0",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a97d1c006b9b43948f8e004f20ac7794",
+    "name": "超小尺寸 esp-01s底板 控制舵机开关灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4267ca20c49a4fed98622f66ea739aad",
+    "name": "基于ESP32S3的墨水屏时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9a2e20c68cd94e03a6f03ff48467e81d",
+    "name": "Compact N20 Motor Driver Board",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "57d3733fd49e45cda9a5934ce9f93269",
+    "name": "万能红外遥控器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4153016e80b84d17a7bb34e578c8215b",
+    "name": "ESP32C3炫酷时钟灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0245a2c273fc4c8baf8cfa53afb4ef49",
+    "name": "LCD12864 ESP32C3 桌面时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ec357989fe994bd8a5b7399c627b57f3",
+    "name": "RTL8811CU/RTL8821CU低成本USB无线网卡模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "bedad5a0011d42ba8ccd4026ec783639",
+    "name": "光剑和金箍棒等声光玩具模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "da0b169f45f54fc0b4653d7a2413e382",
+    "name": "征集令 |物联网平衡充电器&amp;数控电源",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "bc4f1954d2d943e788a2c0001e95f75a",
+    "name": "（国标86外壳）智能开关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "67d3d1ae75a044c181275ba65d63e183",
+    "name": "IceClock Esp32 S3点阵屏电子时钟 ",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "532abca594904ffc9cd51a012b794846",
+    "name": "m.2 e-key拆分pcie和cnvio",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "288e5dc4c26b48109c4923f57399b1ac",
+    "name": "ESP32-S3飞控板——御风",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "f66844e859c14806a68c57418a9d486b",
+    "name": "智能插座10A",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a33060c70d3146f89c976b9f033070d4",
+    "name": "ESP8285继电器控制器V2.0",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8ae2ffe9728b4012b5c9f5debb396cfb",
+    "name": "彩色爱心流水灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1df98d3a42804f919e39af13cc7a5649",
+    "name": "基于ESP32-WROOM-32E的家电灯光控制系统",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4f224960dbcb41f6a092cc7eafa3888b",
+    "name": "ESP32S3_4G_Router",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2bb8ff5e5be14bcfaa6464ce4ee70f9f",
+    "name": "1.54寸墨水屏手表(上）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a264ed9e36f64365aff42037ec813fba",
+    "name": "梁山派扩展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "faeaa018a36e4c52b7b8752e00cd24b1",
+    "name": "多功能游戏机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "56226821426644acb8f77daf9575957e",
+    "name": "#征集令#立创·梁山派-LoRa通信扩展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3837bda82cc94917ad259eb00ab186db",
+    "name": "基于ESP32S3的小相机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "07f51ef45b134725bd970a97319b8e94",
+    "name": "陶瓷LED时钟（时分秒、日期、温度、湿度）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "93a9cf74687541f7b8c57c6ef954bbd5",
+    "name": "基于esp32的热敏打印机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d98244b81754446d815cf989fe8bcc26",
+    "name": "H618的lpddr4的linux小电脑（仅参考）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9fb0b0c649264b618cd0c0b1c7f1fb7b",
+    "name": "ESP32C3数传电台",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cb5849c87d274b5680893a4139e77460",
+    "name": "基于STM32H750的DSO和DDS",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "11f1f49034fa4002ab97e19794988a44",
+    "name": "esp32-c3无刷风扇",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2eefdebbc9664cbeaafca70598f711dd",
+    "name": "新RTL8811CU/RTL8821CU低成本USB无线网卡模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7e1858538bf64eb3ac93c5959e024b29",
+    "name": "HB_TOUCH_V2.1_0603",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "d591f4815a1d4f1491f040943672783a",
+    "name": "esp8266_Control",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ca9702cf991f495a81623728ecd013de",
+    "name": "有刷小四轴",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "c600431ef55244b0a0bd564ed70562af",
+    "name": "瓦力机器人控制板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7eb8f10b971d4a269737cc5be6a11c5b",
+    "name": "基于HPM6880的LambdaPi2",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "132a861483f540c6826762491335a9a3",
+    "name": "1.54寸tft屏天气时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6311027881254f15a7a9b87166135dd6",
+    "name": "智能垃圾桶毕设2025-04-01_19-03-21",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "95251d173710448a8732186ff3c4f436",
+    "name": "ESP32S3远程遥控车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "eb3c5ffcf6d146a2961c63ffa0a4d736",
+    "name": "基于STM32F103C8T6的智能药盒",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4c7eec409dea4a7aaad7e6f11c25d903",
+    "name": "智能窗户",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "4384df9414fa4f9e9f2aea1e7782abc5",
+    "name": "智慧家居环境监测",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "31430a68c6194bbc96cc3da6f08fb8b9",
+    "name": "桌面mini天气时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0bb415506906415c8fb740b905487339",
+    "name": "无线干接点开关",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "07d2a24b6bf747219453ba7e77773666",
+    "name": "esp32-C3无刷风扇",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3f0dd2cdc40244c988d73cb15b4b4fe1",
+    "name": "esp32c3mini蓝牙测试仪",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fbac9c6e124c47c498da93dfa943486c",
+    "name": "绫地宁宁NFC",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "70821d82deb24f5496208d20e32bacbd",
+    "name": "大夏龙雀wf25_ESP32-C2 MQTT智能开关V3.0",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "73fef7c7ca914bb195f63c52f1b3b4d6",
+    "name": "USB拓展坞",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0d7a2865eaef41e59e6dd188dd781b1d",
+    "name": "天空星扩展板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "052ac85bd682443d9cfe4da0c32a2a42",
+    "name": "bk7258触摸墨水屏阅读器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ab0930acafac4238a97cc9126f483a73",
+    "name": "低成本2.9寸墨水屏 商业级A/B双区boot程序",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "870f3e20d42e4cea99d8df2a9686dfce",
+    "name": "可联网搜歌的MP3播放器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "df97c5efcb574616bba4ab9cf5a0512f",
+    "name": "基于ESP32做的桌面取暖器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "acdec01ab9354550a82c929b4f923faa",
+    "name": "STM32H7B0_MP3 我记得 V1.1(传感器版)",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "19eda9fbc4cf4097950dffce1ca71693",
+    "name": "LED-Pixel",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "0ec45afa2bb541ab84e5d39e9f9cd6ef",
+    "name": "多功能调试器V3.0：离线烧录+协议分析+万用表+示波器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6e64db0546e143938362e5e92810591e",
+    "name": "ESP32S31 无线触摸副屏 使用软件拓展虚拟屏幕s",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cced45bd23a24d1387b11792f38d7d98",
+    "name": "低成本温湿度和人在综合传感器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ce6a187abc5c45e489af48eec21151d7",
+    "name": "3D打印氛围灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "fa9c30af1e8d48d2b127dc68499b9a7d",
+    "name": "ESP32-C3 天气站",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3c18d9756a734578bb7a1edad3bf306a",
+    "name": "#ESP32征集令#ESP32物联网RGB彩灯基座",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "363446c822bf4fb0bed6861b3667242d",
+    "name": "夏日空调遥控器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "61abfc786de54cec97f544e43a6127a1",
+    "name": "基于ESP8266的文字备忘录",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ef89048060f34acf9a243bea3827493e",
+    "name": "全村最亮太阳能灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ccd28366b90e4f70b6ae0cbd3c2ec893",
+    "name": "开源OLED多合一天气时钟MultiHub精简版",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6dee556f717d40a4a368a204d872a8bb",
+    "name": "0.8寸4位数码管网络对时时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "566a07bb4d04435682eabf489f72b5d1",
+    "name": "智能风扇",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a436fb85b5f740dca6e1e229700b8f24",
+    "name": "征集令 |多控智能小车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "cd0e270f68ba48caae972301a9e2dd51",
+    "name": "AT32F437智能物联控制板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "720fd7fe93394ef39e5666c9e926f670",
+    "name": "五轴机械臂",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8c293ed0cfb74cc3b22c85d1949d5143",
+    "name": "ESP32C3_Sensors",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "6870c4b0e4354f5a9f10972da1f5a4cc",
+    "name": "BT-01S模块",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a90d6eb685034642a9346a8fd3813dc2",
+    "name": "双路2A输出同步DCDC转换器评估板【LM26420】",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8d5bfe599f4c4d92be43665d44f7fb76",
+    "name": "智能遮阳帘项目【基于梁山派】",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "407d488832b543ee8f0d98857efb3008",
+    "name": "多功能智能小车",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "68b53638f80f421bbcaa338403a97f79",
+    "name": "ESP8266无线串口调试器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "74cc4766cdf14b6584f5503c5d1230c9",
+    "name": "[ESP32] 邓紫棋荧光棒改装灯板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "bab7dfe150de4701aac49b0e3267a0fd",
+    "name": "智能家居-气体传感器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "ccfe5f63a49a479dac8d790138f80e00",
+    "name": "#第九届立创电赛#物联网灯光智能管理系统",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "7959b9db4e5c488699b34f146a7d68b0",
+    "name": "步进电机网络驱动板",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "04f306b4b7c842798ada2f706430f8e7",
+    "name": "日常桌面时钟",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "1184a004d6ab4d0887d9253c3b41a3a0",
+    "name": "仿哈曼卡顿琉璃4音响",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "33b9377c736d49f1ad8c591e5598abb8",
+    "name": "BeaconOps终端",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "39cead62af5848da952ed03df55f2f53",
+    "name": "ComLink万能控制器",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "3b8fe047a5ac43b386e88c482cafc9ac",
+    "name": "桌面暖风机",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "92c48f2fd6fb445aad341b20181d6396",
+    "name": "双臂双指解魔方机器人",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "2d6f139f0e294386afdc23d658552787",
+    "name": "USB模块（3.0集线器）",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "65e7318f7db74da19f7c429ee4444c1f",
+    "name": "机甲大师",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8a365665f37c4ae5b17cfe60fe92cb50",
+    "name": "OER_Charge 超薄！桌面140W/65W 超级快充",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "8ead0079d5dc4a7384c8f524c97f36aa",
+    "name": "车载4G CANDTU",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "48ce3354237a433f83acda9d825de2a6",
+    "name": "CW32口袋电源@Type-C Easy PD Power",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "b08ccb2f4b8e4cb5818466e4538cc32f",
+    "name": "2024愚人节项目_机械猫爪伴侣氛围灯",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "32bae3e8f80844e78d4bafb11dc57708",
+    "name": "六足机器人",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "35a274ac776348b2aacbfc1f09df727a",
+    "name": "开源AR眼镜",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "62fafe0d5665410bb42cf6e583137eeb",
+    "name": "立创面板打印|(网红灯)仿电气灯桌面摆件",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "9152846bd44a46aab4aef9910a1062d9",
+    "name": "【立创电赛】基于瑞萨的桌面电子时钟设计",
+    "kind": "pro_untried"
+  },
+  {
+    "uuid": "a111d5547b504e348c4d1b6beb54ea93",
+    "name": "星光4S迷你激光雕刻机+星光5L迷你写字机通用板",
+    "kind": "pro_untried"
+  }
+]
