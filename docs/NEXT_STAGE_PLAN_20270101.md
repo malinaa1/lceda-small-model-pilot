@@ -98,3 +98,10 @@
 4. **Stage C（约 28~32 分钟）**：自动停采集、释放 EDA → 跑 `mix_v3` QLoRA 180 步 → 落盘 `artifacts/lceda_4b_mix_v3/` 与 `runs/lceda_4b_mix_v3_train_report.json`（已修复训练器报告文件名硬编码覆盖问题，以后每轮独立命名）。
 5. **Stage D（约 8~10 分钟）**：自动跑 `eval_layered48_v3.py` 输出 `reports/eval_layered48_mix_v3.json`（base / mix_v2 / mix_v3 三方对比）并自动生成 `docs/MIX_V3_TRAIN_EVAL_REPORT.md`。
 6. **Stage E（持续）**：自动重启采集 worker 继续积累样本至 1020 与 6+ 层目标，总控写 `phase="cycle_completed_collector_resumed"`。
+
+---
+
+## 6. 执行后记（2027-01-01 17:45）
+
+- Stage A–E 已全部跑完（mix_v3 训练 + 48 题评测 + 恢复采集，结果见 `docs/MIX_V3_TRAIN_EVAL_REPORT.md` 与 `reports/JOINT_BENCHMARK_REPORT.md`）。
+- 后续方向已转为 `docs/STRATEGY_E2E_DRAWING_20270101.md`（换尺子 / 换数据 / 定分工 / mix_v4），其第六节记录了 2027-01-01 傍晚 A–E 落地实测（stage-2 执行桥、抄画候选、DRAW 录制器与 token 预算、mix_v4 配方骨架、分层判卷、PEFT adapter 未激活 bug 与修复、mix_v2 真身起跑线 L0 19/40 · L1 18/40 · L2 0/36）。

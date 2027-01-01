@@ -2,7 +2,7 @@
 
 > 维护规则：本文件集中沉淀**用户口述的项目方法、硬约束与项目记忆**，任何新会话/新 Agent 开工前先读完本文件，再读 `PLAN_CURRENT.md` 与 `docs/STRATEGY_E2E_DRAWING_20270101.md`。
 > 与本文件冲突时：**用户当场指令 > 本文件 > 其它旧文档**。新增约束请直接追加到对应小节并改「最后更新」行。
-> 最后更新：2027-01-01 15:40（CST）
+> 最后更新：2027-01-01 17:45（CST）
 
 ---
 
@@ -101,10 +101,13 @@
 
 1. **内部 48 题**（`eval/holdout_layered_48.json`，`[TASK:KNOW]` 私有口径；`scratch/eval_layered48_v3.py`）：L2/L4/L6+ 各 16；35 题 cleanHoldout（UUID 锁定未训练）+ 13 规则题。
 2. **外部公开题库 365 题**（`eval/external_benchmarks/external_suite.json`，通用提示词、与自出题零重合）：PCB-Bench SCQ 150（ICLR 2026）、MMLU EE 145（全量）、CMMLU EE 40、BFCL v3 simple 30；评测脚本 `scratch/eval_external_suite.py`（`--models`，断点续跑，检测到总控训练 `STOP_PHASES` 自动让出显存）。
-3. **端到端绘图尺子（2027-01-01 新立，P0）**：`eval/harness_pack_v3`（W01–W36 generate 2/4/6 层各 12 题 + W37–W38 refuse + W39–W40 ask；`holdout_tasks_v3.json`）；判卷 `eval/grade_harness_v3.py --dir …`；评测 `scratch/eval_harness_v3_4b.py`（base/mix_v2/mix_v3 输出 `runs/{tag}/{id}.json`）；第二段真机执行（place_symbol→connect_pins→read_schematic_netlist→DRC）待 EDA 空档。
+3. **端到端绘图尺子（2027-01-01 新立，P0）**：`eval/harness_pack_v3`（W01–W36 generate 2/4/6 层各 12 题 + W37–W38 refuse + W39–W40 ask；`holdout_tasks_v3.json`）；判卷 `eval/grade_harness_v3.py --dir …`；第一段评测 `scratch/eval_harness_v3_4b.py`（base/mix_v2/mix_v3 输出 `runs/{tag}/{id}.json`，**每题带 adapter 字段**）；第二段真机执行桥 `scratch/eval_harness_v3_stage2.py`（`--tag mix_v2 --sid <SID>` 真机、`--dry-run` 不碰 EDA；**跑前必须先停采集 worker**，桌面 EDA 单写进程）；分层判卷 `scratch/report_layered_grading.py`（L0 解析→L1 行为→L2 rubric→L3 realize→L4 e2e，Wilson CI）。
+   - 已发现**题包缺口**：v3 题包 BOM 有 9 个 LCSC 不在 `actions/pin_table.py` PART_PINS（35 项）——`C2049766, C22437, C25137, C277289, C291128, C2935737, C364140, C47315, SWD3`；真机 stage2 前先补或确认 attach_port 不依赖它。
 4. **判卷纪律**：同一题包、同一脚本、同一解码（greedy）；**绝不把"模板选择口径 100%"和"端到端通过率"混减**；分层（2/4/6 层、generate/refuse/ask）报 n 与通过率；oracle 自检必须 100% 才能信 rubric。
 5. 已跑出的四模型对照（2027-01-01）：外部总正确率 base 74.52% / mix_v1 73.97% / mix_v2 75.62% / mix_v3 74.25%；PCB-Bench：85.33 / 84.0 / 85.33 / **86.0**；内部 48 全量：45.83 / 35.42 / 62.5 / 58.33。
 6. 历史遗留教训：自出题曾自带矛盾断言（v2 修 rubric 后 deepseek 从 3/14 → 9/14）；旧 `traj_smoke` 72 条 `verified=False` 全部拦截；harness v2 判卷要允许 R/C/D/LED 二端件 1↔2 换向。
+7. **⚠️ PEFT adapter 未激活教训（2027-01-01 17:00 发现）**：peft 0.18.0 的 `load_adapter()` **不会自动切 active adapter**；只 `from_pretrained(base, v2, adapter_name="mix_v2")` + `load_adapter(v3, adapter_name="mix_v3")` 不 `set_adapter` 的话，全部 tag 都是 mix_v2 在出答案。**纪律：任何多 adapter 对照，先做「base 与 adapter 同题输出必须不同」的 sanity check，再信分数。** 修复后的 `eval_harness_v3_4b.py`：base → `disable_adapter()`，mix_v2/mix_v3 → `set_adapter(tag)`，日志打印 `adapter active = …`。首轮作废输出隔离在 `eval/harness_pack_v3/runs_bug_active_adapter/`。
+8. **W01–W40 第一段真身起跑线（mix_v2，2027-01-01 17:34）**：L0 解析 19/40 (47.5%)、L1 行为 18/40 (45%)、L2 网表 rubric **0/36**（CI [0–10%]）；按层 L1：2 层 9/12、4 层 6/12、6 层 1/12、edge 2/4；rubric 失败原因 parse_failed 20 / 连接关系不符 15 / 缺器件 1。**"需求→网表"目前≈零，解析率与连接正确率都要靠 DRAW 训练拉起来。**
 
 ---
 
@@ -117,6 +120,7 @@
 - **2027-01-01 下午**：mix_v3 训练完成；外部 365 题四模型全跑齐并出 `reports/JOINT_BENCHMARK_REPORT.md`（推送 `7a32125`）；补跑内部 48 题终版（推送 `05016cb`）；结论：**PCB-Bench mix_v3 最高 86.0%，内部 48 mix_v2 62.5% 最高（mix_v3 58.33%，因 TOOL 轨迹稀释 KNOW 直接作答）**。
 - **2027-01-01 15:00 起**：战略文档 `docs/STRATEGY_E2E_DRAWING_20270101.md`：**破局点 = 换尺子（端到端绘图评测）+ 换数据（真机成功绘制轨迹）+ 定分工（4B 决策质检、服务端执行几何）**；启动 harness v3 W01–W40 的 4B 网表评测（`scratch/eval_harness_v3_4b.py`，15:0x 启动，base 进行中）。
 - **2027-01-01 15:40 快照**：采集 worker 累计本轮 43 块/成功 32/失败 11，队列剩 666，均 97s/块；全库唯一指纹 1531，有铜层 **952 块**（2层 720 / 4层 203 / **6层 25** / 8层 3 / 10层 1；6+ 层共 29）；`mix_v3` adapter 已产出；harness v3 评测 base 16/40。
+- **2027-01-01 16:30–17:45（等待采集的真空时段，方案 A–E 落地）**：A) stage-2 真机执行桥 `scratch/eval_harness_v3_stage2.py` + 24 条 mock 单测（`20d54cb`）；B) 抄画候选筛选 `scratch/select_copy_draw_candidates.py`：505 目录 → 48 干净 → 47 候选、813 LCSC 但仅 21 板命中 pin_table（`9234426`）；C) `[TASK:DRAW]` 录制器 `scratch/build_draw_traj.py`（full + segment 双模式、变件事务门禁、真实 tokenizer 预算；dry-run 19 模板 → 3 整板 + 213 分段全部 ≤1280；25 单测）（`ef6b92b`）；D) `scratch/prep_4b_mix_v4.py`（DRAW 校验 17 种拒绝原因 + 配比预算，10 单测 + `--plan-only` → `reports/prep_4b_mix_v4_plan.json`，底座池 know=1014/tool=600/other=561/base_draw=0）与 `scratch/report_layered_grading.py`（L0–L4 分层漏斗，5 单测）；E) 发现并修复 **PEFT 0.18 `load_adapter` 不激活新 adapter** 的评测 bug → base/mix_v3 首轮作废隔离到 `runs_bug_active_adapter/`，17:30 重跑 base+mix_v3；mix_v2 真身基线出：L0 19/40、L1 18/40、L2 rubric 0/36。真机动作（stage2 真机、DRAW 录制）全部等 EDA 空档（worker 仍占桌面）。详见 `docs/STRATEGY_E2E_DRAWING_20270101.md` 第六节。
 
 ---
 
@@ -127,7 +131,8 @@
 | 总控 / 计划 | `PLAN_CURRENT.md`、`docs/NEXT_STAGE_PLAN_20270101.md`、`docs/STRATEGY_E2E_DRAWING_20270101.md`、`scratch/master_pipeline_v3.py` |
 | 训练器 | `train_qwen3vl4b_qlora.py`；数据 `data/pcb_mix_4b_v3/{train,val}.jsonl`（2175/72）+ `mix_meta.json`；配方脚本 `scratch/prep_4b_mix_v3.py` |
 | Adapter | `artifacts/lceda_4b_mix_v1` / `mix_v2` / `mix_v3`；报告 `runs/lceda_4b_mix_v3_train_report.json` |
-| 评测 | `eval/holdout_layered_48.json`、`eval/external_benchmarks/external_suite.json`、`eval/harness_pack_v3/`、`reports/JOINT_BENCHMARK_REPORT.md`、`docs/MIX_V3_TRAIN_EVAL_REPORT.md` |
+| 评测 | `eval/holdout_layered_48.json`、`eval/external_benchmarks/external_suite.json`、`eval/harness_pack_v3/`、`reports/JOINT_BENCHMARK_REPORT.md`、`docs/MIX_V3_TRAIN_EVAL_REPORT.md`；分层判卷 `scratch/report_layered_grading.py` → `reports/layered_grading_report.{json,md}` |
+| P0 换尺子/换数据工具（2027-01-01 傍晚） | `scratch/eval_harness_v3_stage2.py`（+ `test_stage2_unit.py`）、`scratch/select_copy_draw_candidates.py`（+ 单测；产出 `data/oshwhub/copy_draw_candidates.jsonl`、`reports/copy_draw_candidates_summary.json`）、`scratch/build_draw_traj.py`（+ `test_draw_traj_unit.py`；产出 `data/draw_traj.jsonl`）、`scratch/prep_4b_mix_v4.py`（+ 单测；`reports/prep_4b_mix_v4_plan.json`） |
 | 采集 | `scratch/relogin_dissect_worker.py`、`scratch/pcb_stats_v4b.js`、`reports/relogin_worker_status.json`、`data/oshwhub/fingerprints_*.jsonl`、`data/oshwhub/priority_pro_untried_queue.json` |
 | 模板与 KB | `template/library/`（23 个 JSON，verified 网表）、`data/comp_kb/`（35 卡）、`actions/tools.json`（45 工具） |
 | 蓝图/方案历史 | `docs/OVERNIGHT_PLAN_20261231.md`、`docs/IDLE_TIME_PUSH_PLAN.md`、`docs/EXEC_PLAN_P0_20261231.md`、`docs/registration_brief.md`、`docs/official_demo_breakdown.md`、`docs/pcb_design_knowledge.md`、`docs/pcb_rules_measured.md`、`docs/pcb_placement_solution.md`、`docs/lessons_and_innovations.md`、`docs/step_review_log_20261231.md`、`docs/schematic_drc_findings.md`、`docs/oshwhub_dataset.md`、`docs/toolcall_dataset.md` |

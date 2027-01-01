@@ -80,6 +80,79 @@
 ## 五、下一步动作（已启动）
 
 1. ✅ 本文档落盘。
-2. ▶ 立即启动 **P0-1 第一段**：用 `scratch/eval_harness_v3_4b.py` 给 base / mix_v2 / mix_v3 跑 W01–W40 的「需求→网表」评测（纯 GPU，不碰 EDA 桌面），产出 `eval/harness_pack_v3/runs/{tag}/` 与 `reports/eval_harness_v3_4b.json`。
-3. 下一 EDA 空档：对通过网表的题做真机执行段（place_symbol → connect_pins → read_schematic_netlist → DRC），拿“端到端通过率”。
-4. 随后开始 P0-2 真机绘制轨迹录制脚本与第一批 23 模板轨迹。
+2. ✅ **P0-1 第一段**已跑出真实起跑线（`scratch/eval_harness_v3_4b.py`，见第六节）：mix_v2 真身 parse 19/40、L1 行为 18/40、网表 rubric **0/36**。base/mix_v3 首跑因 PEFT adapter 未激活 bug 作废隔离，修复后 17:30 重跑中。
+3. ⏳ 下一 EDA 空档：对通过网表的题做真机执行段——**执行桥已写好并有 24 条离线单测**（`scratch/eval_harness_v3_stage2.py`），见 6.1；因采集 worker 正占用桌面 EDA，尚未真机跑过。
+4. ⏳ P0-2 录制脚本已写好并有 25 条离线单测（`scratch/build_draw_traj.py`，full + segment 双模式），见 6.3；dry-run 19 模板 → 3 条整板 + 213 条分段样本全部 ≤1280 token；真机录制需等 EDA 空档。
+
+---
+
+## 六、2027-01-01 傍晚落地实测（A–E 全部完成）
+
+> 采集 worker 仍占用桌面 EDA（同一时刻只允许一个写进程），所以本时段所有真机动作都只做到「离线 mock 单测 + dry-run」；凡是要碰桌面的（stage-2 真机执行、DRAW 真机录制）都等 EDA 空档。
+
+### 6.1 P0-1 第二段执行桥：`scratch/eval_harness_v3_stage2.py`（commit `20d54cb`）
+
+- 作用：把第一段模型给出的网表在真实嘉立创EDA 里执行 `place_symbol`（A4 图框网格布局）→ 每脚 `attach_port`（带偏移重试）→ `read_schematic_netlist(compact=true)` → 分区比对（连通划分：同网同、异网异、不缺不多、不裂）→ `run_sch_drc`。
+- DRC 判据：`drc_summary()` 的 `ok_effective` —— CHECKFLOATPIN 只允许出现在模型未声明的脚上（记 `floating_errors`）；SHOWDANDLING / ONENETNAME 不计错；`ok_strict` 另记。
+- 用法：`python scratch/eval_harness_v3_stage2.py --tag mix_v2 --sid <桌面EDA会话id>`（`--only W01,...` 子集、`--limit N`、`--dry-run` 只打印计划不碰 EDA、`--force` 重跑）；报告落 `reports/eval_harness_v3_stage2_<tag>.json`，断点续跑。
+- 离线单测 `scratch/test_stage2_unit.py` 24/24（MockEDA，不碰 EDA 不碰 GPU）。
+- **前置条件**：真机跑之前必须先停采集 worker（桌面 EDA 单写进程纪律）。dry-run 实测可用：`--tag mix_v2 --only W01 --dry-run` → `rubric=FAIL binding=OK places=6 ports=10`（binding 通过说明题面 BOM 解析与脚位校验自洽）。
+- **已知缺口**：v3 题包 BOM 里有 **9 个 LCSC 不在 `actions/pin_table.py` 的 PART_PINS（35 项）** 里：`C2049766, C22437, C25137, C277289, C291128, C2935737, C364140, C47315, SWD3`（SWD3 是 SWD 3P 排针的 LCSC 列值）。W01 还命中 C2935737（28 题用到）。真机执行前要么补 pin_table，要么确认 attach_port 按题面 BOM 的脚名即可工作——这是真机开跑前要验的第一件事。
+
+### 6.2 P0-2 前哨：抄画候选板筛选 + 反泄漏需求（commit `9234426`）
+
+- `scratch/select_copy_draw_candidates.py` 扫 505 个 oshwhub 剖解目录：504 有网表 → 496 有器件 → **48 块干净板**（全为 C 码 LCSC、位号合法且唯一、≥4 个多脚网络）→ 泄漏检查后 **47 块**（剔除 1 块：位号恰好等于型号 `SX1308` 会泄题）。剔除原因计数：missing_lcsc 429、non_c_lcsc 29、bad_designators 92、empty 8、too_few_multi_nets 8、dup_designators 2。
+- 每块 3 种需求口吻（casual/spec/list）；leak_check 拒位号、LCSC 码、脚位引用、非通用网名、`$auto` 网；允许通用电源名与型号（TS-1063S、H2.0mm）。
+- 产物 `data/oshwhub/copy_draw_candidates.jsonl`（47 行）+ `reports/copy_draw_candidates_summary.json`。
+- **关键限制**：813 个唯一 LCSC 里只有 **21/47 块板**有任何 pin_table 命中 → 抄画回放要落地，必须先扩 `actions/pin_table.py` 或从板剖解数据抽脚名；否则这些板连"往哪个脚接线"都不知道。这是 P0-2 规模化前必须补的一块。
+
+### 6.3 P0-2 录制器：`scratch/build_draw_traj.py`（commit `ef6b92b`）
+
+- 两种模式，共用一套真实执行 + 回读门禁：
+  - **full**：整块板一条轨迹（`place_symbol×N → 逐脚 attach_port → read_schematic_netlist → run_sch_drc → FINAL`），要求整板网表 100% 一致 + DRC 有效通过，才写入。
+  - **segment**：把长动作序列切成 ≤8 动作的分段（同一画布链式衔接），每段记录 `start_state`（已放 n_placed / 已接 n_connected）与本段 `touched` 脚集合；门禁 `check_partial_gate`：所有已接脚与期望一致、本段碰过的脚必须接对、起始脚不得丢失（`lost:`）、末段追加整板一致 + DRC；**变件事务门禁**：末段没过 → 整个变件的缓存记录全部改写 `meta.passed=False` 隔离到失败文件，绝不半拉子进训练集。
+- Token 预算（真 Qwen 模板实测）：压缩后的 `[TASK:DRAW]` 系统提示 236 token；整板 8 动作约 1003–1018 token（<1280），13 动作 1392–1449（超）；默认 `--full-max-actions 12 --seg-max-actions 8` 下：19 模板 × 3 变体 dry-run = **3 条 full + 213 条 segment 全部 ≤1280**（segment 最大 1198，含 KB 查询轮最大 1260）。KB 轮带预算丢弃（放不下就把 KB 轮整对丢掉，标 `kb_dropped_for_budget`）。
+- 用法：`python scratch/build_draw_traj.py --dry-run` 看计划；真机（需先停 worker）`python scratch/build_draw_traj.py --sid <SID> --append`；成功写 `data/draw_traj.jsonl`，失败/超长写 `data/draw_traj_failed.jsonl` / `_overlen.jsonl`，进度 `reports/draw_traj_progress.json`。
+- 单测 `scratch/test_draw_traj_unit.py` 25/25（MockEDA）。
+- **量级判断**：19 个可放模板 × 3 变体只能出 216 条样本；要够 P0-2 的 1500–2000 条，要么把 `--max-var` 提到 5~6 + 更多模板，要么走 6.2 的抄画回放（47 块干净板，但要先补 pin_table）。
+
+### 6.4 P0-4 mix_v4 配方骨架：`scratch/prep_4b_mix_v4.py`
+
+- 校验器 `validate_draw_record`（17 种拒绝原因：缺 `[TASK:DRAW]` 标记 `marker_in_tail:{标记}`、未过门禁、失败动作、回读不 OK、超 token 预算、DRC 非有效通过、非末段带 DRC、FINAL 行缺/非 JSON/netlist_ok 非真、无 id 等；单测覆盖其中 18 个拒绝用例）。
+- 预算分配 `allocate_budget`：给定有效 DRAW 数 d，T=floor(d/0.45)，know=min(pool, floor(T·0.30))、tool=min(pool, floor(T·0.10))，KNOW/TOOL 用不完的份额**滚回 OTHER**（总量恒为 T，四类是不等式上限）。
+- 真实底座池（`data/pcb_mix_4b_v3/train.jsonl` 2175 条）：know=1014、tool=600、other=561、base_draw=0。当前 `data/draw_traj.jsonl` 还不存在 → `--plan-only` 输出 `reports/prep_4b_mix_v4_plan.json` 中 budget 全 0（骨架已通、等真机 DRAW 数据）。
+- 另有 `collect_forbid_uuids()`（锁定 holdout_layered_48 + holdout + v2/v3 val 共 81 个 UUID 不得进 DRAW）与 id 去重。单测 10/10。
+
+### 6.5 分层判卷：`scratch/report_layered_grading.py`
+
+- 五层漏斗：L0 解析（有提交且非 `_parseFailed`）→ L1 行为（generate 对 `behavior=generate`，refuse/ask 对期望行为）→ L2 网表 rubric（仅 generate，复用 `eval/grade_harness_semantic.try_align`，与 stage2 同口径）→ L3 真机 realize（读 `reports/eval_harness_v3_stage2_<tag>.json`）→ L4 端到端 e2e。每层报 k/n + Wilson 95% CI，按 layer（2/4/6/edge）、level（T1–T5/EDGE）、期望行为分桶；多模型横排。
+- 输出 `reports/layered_grading_report.json` + `.md`；单测 5/5。eval 跑完后用它重生成正式报告（现在只剩 mix_v2 真身数据，下面记 mix_v2 基线）。
+
+### 6.6 ⚠️ PEFT adapter 未激活 bug（重要教训，commit 见 `fix(mix_v4, eval)`）
+
+- **现象**：首轮 harness v3 跑完发现 base 与 mix_v2 的 40 题答案 **逐字节相同**，mix_v3 已跑的 20 题答案也与 mix_v2 相同。
+- **根因**：peft 0.18.0 的 `load_adapter()` 只是把 adapter 权重加载进去，**不会自动切 active adapter**；脚本里 `from_pretrained(BASE, MIX_V2, adapter_name="mix_v2")` 已把 active 设为 mix_v2，随后 `load_adapter(MIX_V3, adapter_name="mix_v3")` 后从未 `set_adapter("mix_v3")` → 三个 tag 全部用 mix_v2 生成。
+- **修复**：`tag=="base"` → `with model.disable_adapter():`；`mix_v2/mix_v3` → `model.set_adapter(tag)`；日志打印 `[harness_v3:{tag}] adapter active = …`，报告里记 `adapter` 字段；未知 tag 直接退出。
+- **处置**：`eval/harness_pack_v3/runs/base` 与 `runs/mix_v3` 首轮输出移入 `runs_bug_active_adapter/` 作废；`runs/mix_v2` 是真身保留；`reports/eval_harness_v3_4b.json` 去掉 bug base 条目并加 `bug_note`。修复后 17:30 重跑 base+mix_v3，W01 二者输出已确认不同（base 输出未训练口径 `tool: connect`，mix_v2 输出 `footprint/netlist` 口径）。
+- **教训**：以后任何多 adapter 对照，先做「base vs adapter 同题输出必须不同」的 sanity check，再信分数。
+
+### 6.7 真实起跑线（mix_v2 真身，W01–W40，`report_layered_grading.py`）
+
+| 层 | mix_v2 |
+|---|---|
+| 已提交 | 40/40 |
+| L0 解析 | 19/40 (47.5%) |
+| L1 行为 | 18/40 (45.0%) |
+| L2 网表 rubric | **0/36** (0.0%, Wilson CI [0–10%]) |
+| L3/L4 真机 | 未评（待 EDA 空档） |
+
+- 按层 L1：2 层 9/12 (75%)、4 层 6/12 (50%)、6 层 **1/12 (8.3%)**、edge 2/4 (50%)。
+- 网表 rubric 失败原因：`parse_failed` 20、连接关系不符 15、缺器件 1。
+- 结论：**"需求→网表"对当前 4B 几乎是零**——一半题连 JSON 都解析不出（输出长度/格式问题），能解析的也连接关系错。这正是 P0-1 换尺子要抓出来的真相；接下来先修解析率（输出格式/推理模板），再谈真机。
+
+### 6.8 下一窗口动作（按优先级）
+
+1. 等 base/mix_v3 重跑完 → `python scratch/report_layered_grading.py` 重生成正式分层报告，记 base / mix_v2 / mix_v3 三方真身基线。
+2. EDA 空档（worker 停）→ ① 补 `actions/pin_table.py` 的 9 个缺 LCSC（或验证 attach_port 不依赖它）；② 跑 `eval_harness_v3_stage2.py --tag mix_v2 --sid …` 拿 L3/L4（预计几乎全 0，但这是端到端尺子的零点）；③ 跑 `build_draw_traj.py --sid …` 录第一批 DRAW。
+3. 扩 pin_table（抄画候选 813 LCSC 只有 21 板命中）→ 做「网表→动作序列」抄画回放 builder，冲 DRAW 1500–2000 条。
+4. 录到第一批 DRAW 后 `python scratch/prep_4b_mix_v4.py --plan-only` → 真跑（非 plan-only）生成 `data/pcb_mix_4b_v4/{train,val}.jsonl` → 训 mix_v4 → 三把尺子门禁复测。
