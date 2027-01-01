@@ -196,13 +196,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "D1",
-        "pin": "1",
-        "net_name": "LED_A",
-        "style": "power",
-        "offset": 0
+        "a_designator": "R1",
+        "a_pin": "2",
+        "b_designator": "D1",
+        "b_pin": "1",
+        "net": "LED_A",
+        "via": "wire"
       }
     },
     {
@@ -221,16 +222,6 @@
         "designator": "R1",
         "pin": "1",
         "net_name": "USB_5V",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "R1",
-        "pin": "2",
-        "net_name": "LED_A",
         "style": "power",
         "offset": 0
       }
@@ -262,7 +253,7 @@
         "pin": "14",
         "net_name": "RTS_N",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -272,7 +263,7 @@
         "pin": "15",
         "net_name": "GND",
         "style": "gnd",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -292,7 +283,7 @@
         "pin": "2",
         "net_name": "TXD",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -302,7 +293,7 @@
         "pin": "3",
         "net_name": "RXD",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -312,7 +303,7 @@
         "pin": "4",
         "net_name": "V3",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -322,7 +313,7 @@
         "pin": "5",
         "net_name": "USB_DP",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -332,7 +323,7 @@
         "pin": "6",
         "net_name": "USB_DM",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {

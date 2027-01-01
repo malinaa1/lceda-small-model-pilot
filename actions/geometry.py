@@ -61,7 +61,7 @@ def ortho_path(a: dict[str, Any], b: dict[str, Any]) -> list[list[int]]:
         # 没有朝向信息：退化成中点拐弯
         if ax == bx or ay == by:
             return [[ax, ay], [bx, by]]
-        mid = (ax + bx) // 2
+        mid = _snap5((ax + bx) / 2.0)
         return [[ax, ay], [mid, ay], [mid, by], [bx, by]]
 
     lx1, ly1 = la
@@ -102,7 +102,9 @@ def path_candidates(a: dict[str, Any], b: dict[str, Any]) -> list[list[list[int]
     la, lb = lead_point(a), lead_point(b)
     # 中途上下绕开，避免与已布线的同 y 段重叠
     for dy in (-60, 60):
-        midy = (la[1] + lb[1]) // 2 + dy
+        # 中点必须先对齐 5 栅格再偏移：两个 on-grid 引脚的和可能为奇数（如 580+565），
+        # 直接 //2 得到 572 这类离格坐标，EDA DRC 会对整条线报 NETOBJECTONGRID。
+        midy = _snap5((la[1] + lb[1]) / 2.0) + dy
         out.append([[ax, ay], la, [la[0], midy], [lb[0], midy], lb, [bx, by]])
     # 绕到两点上方/下方再水平过去
     for dy in (-90, 90):
@@ -268,6 +270,63 @@ PORT_STEM = 40      # 端口从引脚向外的标准引出长度
 GRID_STEP = 5       # 原理图栅格 0.05 inch = 5（单位 10 mil）；端口偏离会报 NETOBJECTONGRID
 GROUND_STYLES = {"gnd", "agnd", "pgnd"}
 
+BODY_HALF = 8       # 水平器件本体在引脚行上下各扩 8
+BODY_DEPTH = 16     # 只有单侧引脚（连接器/三脚管）时本体朝引脚反方向的默认纵深
+SIDE_ALIASES = {
+    "left": "left", "right": "right",
+    "top": "top", "up": "top",
+    "bottom": "bottom", "down": "bottom",
+}
+
+
+def component_body(pins: Iterable[tuple]) -> tuple[float, float, float, float] | None:
+    """由引脚 (x, y, side) 推器件本体矩形 (x1, y1, x2, y2)；不足两脚返回 None。
+
+    规则：引脚端点在本体边缘上，本体在引脚朝向的反侧——
+      左脚 → 本体在其右侧；右脚 → 左侧；顶脚 → 下侧；底脚 → 上侧。
+    左右两侧都有脚（IC/电阻）：本体夹在两列之间；只有单列左脚（排针/Type-C）：
+    本体从引脚列朝右纵深 BODY_DEPTH；左+顶/底脚（SOT23 竖排）：本体从左脚列起、
+    覆盖顶/底脚所在列；纯顶/底脚（电容）：本体夹在上下脚之间、左右各扩 BODY_HALF。
+    无任何朝向信息时退回旧的包围盒启发式（sx>=sy 横、否则竖）。
+    """
+    pts: list[tuple[int, int, str]] = []
+    for p in pins:
+        x, y = p[0], p[1]
+        side = str(p[2] if len(p) > 2 else "").lower()
+        pts.append((int(x), int(y), SIDE_ALIASES.get(side, "")))
+    if len(pts) < 2:
+        return None
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    lefts = [p for p in pts if p[2] == "left"]
+    rights = [p for p in pts if p[2] == "right"]
+    tops = [p for p in pts if p[2] == "top"]
+    bots = [p for p in pts if p[2] == "bottom"]
+    if not (lefts or rights or tops or bots):
+        sx, sy = max(xs) - min(xs), max(ys) - min(ys)
+        if sx >= sy:
+            return (min(xs) + 6, min(ys) - 8, max(xs) - 6, max(ys) + 8)
+        return (min(xs) - 8, min(ys) + 6, max(xs) + 8, max(ys) - 6)
+    if lefts or rights:
+        x1 = float(max(p[0] for p in lefts)) if lefts else float(min(p[0] for p in rights) - BODY_DEPTH)
+        if rights:
+            x2 = float(min(p[0] for p in rights))
+        else:
+            x2 = x1 + BODY_DEPTH
+            tb = tops + bots
+            if tb:
+                x2 = max(x2, float(max(p[0] for p in tb)) + 4.0)
+        y1 = float(max(p[1] for p in bots)) if bots else float(min(ys) - BODY_HALF)
+        y2 = float(min(p[1] for p in tops)) if tops else float(max(ys) + BODY_HALF)
+    else:
+        x1 = float(min(xs) - BODY_HALF)
+        x2 = float(max(xs) + BODY_HALF)
+        y1 = float(max(p[1] for p in bots)) if bots else float(min(ys) - BODY_DEPTH)
+        y2 = float(min(p[1] for p in tops)) if tops else float(max(ys) + BODY_DEPTH)
+    if x2 - x1 < 2 or y2 - y1 < 2:
+        return None
+    return (x1, y1, x2, y2)
+
 
 def _snap5(v: float) -> int:
     return int(round(v / GRID_STEP)) * GRID_STEP
@@ -302,19 +361,18 @@ def attach_port_geometry(x: float, y: float, side: str, style: str, offset=None)
         dy = _signed_shift(offset, default_sign)
         ex = x - PORT_STEM if side == "left" else x + PORT_STEM
         px, py = _snap5(ex), _snap5(y + dy)
-        if dy == 0:
-            pts = [[int(x), int(y)], [px, py]]
-        else:
-            pts = [[int(x), int(y)], [px, int(_snap5(y))], [px, py]]
+        # 先沿引脚朝向水平走到端口列（保持引脚原 y，即使 y 离格），再竖直挪到端口 y：
+        # 保证任意输入下折线都是正交的（EDA 拒绝斜线导线）。
+        pts = [[int(x), int(y)], [px, int(y)]]
+        if py != int(y):
+            pts.append([px, py])
         return px, py, pts
     # top / bottom（未知 side 按 top 处理）
     dx = 0 if offset in (None, 0) else _signed_shift(offset, 1)
-    if offset is None:
-        dx = 0
     ey = y + PORT_STEM if side not in ("bottom", "down") else y - PORT_STEM
     px, py = _snap5(x + dx), _snap5(ey)
-    if dx == 0:
-        pts = [[int(x), int(y)], [px, py]]
-    else:
-        pts = [[int(x), int(y)], [int(_snap5(x)), py], [px, py]]
+    # 先沿引脚朝向竖直走到端口行，再水平挪到端口 x（离格引脚也不产生斜线）。
+    pts = [[int(x), int(y)], [int(x), py]]
+    if px != int(x):
+        pts.append([px, py])
     return px, py, pts

@@ -14,6 +14,25 @@ from actions import executor
 from actions.guard_gate import GateConfig, run_sequence
 
 
+def _clear_decor(session_id: str, removed: dict[str, list[str]]) -> None:
+    """删掉装饰图元（标题/注释文字、虚线分区框）。放在本轮清理最前面做：器件/导线大批删除
+    后编辑器有瞬时重绘，此时 getAll 可能短暂返回空，漏删的框会残留到下一张图（已实锤）。"""
+    for key, api_name, del_type in (
+        ("texts", "sch_PrimitiveText", "text"),
+        ("rects", "sch_PrimitiveRectangle", "rectangle"),
+    ):
+        js = (
+            "const items = await eda.%s.getAll();"
+            "const ids = (items||[]).map(x => x.primitiveId).filter(Boolean);"
+            "return {ids};" % api_name
+        )
+        res = executor.invoke(session_id, js, {}, timeout_ms=15000)
+        ids = ((res.get("value") or {}).get("ids") if res.get("ok") else None) or []
+        if ids:
+            executor.execute_action("delete_schematic_primitives", {"type": del_type, "primitiveIds": ids}, session_id)
+            removed[key] = ids
+
+
 def _clear_board_once(session_id: str) -> dict[str, Any]:
     removed: dict[str, list[str]] = {
         "pcb": [],
@@ -24,6 +43,8 @@ def _clear_board_once(session_id: str) -> dict[str, Any]:
         "texts": [],
         "rects": [],
     }
+
+    _clear_decor(session_id, removed)
 
     pcb = executor.execute_action("get_pcb_components", {}, session_id)
     if pcb.get("ok"):
@@ -67,22 +88,6 @@ def _clear_board_once(session_id: str) -> dict[str, Any]:
         if via_ids:
             executor.execute_action("delete_primitives", {"type": "via", "primitiveIds": via_ids}, session_id)
             removed["vias"] = via_ids
-
-    # 装饰图元（图面标题/说明文字、虚线分区框）：不属于器件/导线，单独清，否则录完一块会残留到下一块
-    for key, api_name, del_type in (
-        ("texts", "sch_PrimitiveText", "text"),
-        ("rects", "sch_PrimitiveRectangle", "rectangle"),
-    ):
-        js = (
-            "const items = await eda.%s.getAll();"
-            "const ids = (items||[]).map(x => x.primitiveId).filter(Boolean);"
-            "return {ids};" % api_name
-        )
-        res = executor.invoke(session_id, js, {}, timeout_ms=15000)
-        ids = ((res.get("value") or {}).get("ids") if res.get("ok") else None) or []
-        if ids:
-            executor.execute_action("delete_schematic_primitives", {"type": del_type, "primitiveIds": ids}, session_id)
-            removed[key] = ids
 
     return removed
 

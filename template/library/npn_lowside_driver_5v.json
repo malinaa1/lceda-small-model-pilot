@@ -96,13 +96,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "D1",
-        "pin": "2",
-        "net_name": "LOAD_SW",
-        "style": "power",
-        "offset": 0
+        "a_designator": "Q1",
+        "a_pin": "3",
+        "b_designator": "D1",
+        "b_pin": "2",
+        "net": "LOAD_SW",
+        "via": "wire"
       }
     },
     {
@@ -122,16 +123,6 @@
         "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "Q1",
-        "pin": "3",
-        "net_name": "LOAD_SW",
-        "style": "power",
         "offset": 0
       }
     },

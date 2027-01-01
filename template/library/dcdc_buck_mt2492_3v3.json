@@ -193,13 +193,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "C3",
-        "pin": "1",
-        "net_name": "BS",
-        "style": "power",
-        "offset": 0
+        "a_designator": "U1",
+        "a_pin": "1",
+        "b_designator": "C3",
+        "b_pin": "1",
+        "net": "BS",
+        "via": "wire"
       }
     },
     {
@@ -283,23 +284,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "REN",
-        "pin": "2",
-        "net_name": "EN",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "U1",
-        "pin": "1",
-        "net_name": "BS",
-        "style": "power",
-        "offset": 10
+        "a_designator": "U1",
+        "a_pin": "4",
+        "b_designator": "REN",
+        "b_pin": "2",
+        "net": "EN",
+        "via": "wire"
       }
     },
     {
@@ -309,7 +301,7 @@
         "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "offset": -10
+        "offset": 0
       }
     },
     {
@@ -326,20 +318,10 @@
       "action": "attach_port",
       "arguments": {
         "designator": "U1",
-        "pin": "4",
-        "net_name": "EN",
-        "style": "power",
-        "offset": -10
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "U1",
         "pin": "5",
         "net_name": "VIN12V",
         "style": "power",
-        "offset": -10
+        "offset": 0
       }
     },
     {

@@ -53,7 +53,10 @@ SHEET_W, SHEET_H = 1170, 825          # A4 图框，单位 0.01inch
 GRID_COLS, GRID_X0, GRID_Y0 = 5, 110, 120
 GRID_DX, GRID_DY = 210, 190
 ATTACH_OFFSETS = (40, -40, 80, -80)
-IGNORED_DRC_RULES = ("SHOWDANDLING", "ONENETNAME")
+# SHOWDANDLING / ONENETNAME：API 建标签/电源符号必带的已知工具链告警。
+# ATTRMATCHCODE：系统库里个别器件记录缺供应商属性（如 C15127 AO3401A 的 otherProperty 只有
+#   Supplier Footprint 等），单放器件就报 warn——纯属性元数据告警，与电气连接无关（实测 2027-01-01）。
+IGNORED_DRC_RULES = ("SHOWDANDLING", "ONENETNAME", "ATTRMATCHCODE")
 GND_WORDS = ("GND", "VSS", "VEE", "0V", "GROUND", "EARTH")
 
 _REF_RE = re.compile(r"^[A-Z][A-Z0-9]*$")

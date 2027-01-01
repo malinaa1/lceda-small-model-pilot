@@ -241,6 +241,14 @@ def test_drc_summary():
     assert not r["ok_effective"], r
 
 
+def test_drc_summary_attr_matchcode_ignored():
+    # C15127(AO3401A) 系统库记录缺供应商属性（otherProperty 只有 Supplier Footprint 等），
+    # 单放器件不接任何线即报 ATTRMATCHCODE (warn) —— 是器件属性元数据告警，与电气连接无关。
+    r = s2.drc_summary({"details": [{"rule": "ATTRMATCHCODE", "primitives": [{"name": "Q1($1I4083)"}]}]}, {"Q1.1"})
+    assert r["ok_effective"] and r["ok_strict"], r
+    assert r["ignored_rules"] == {"ATTRMATCHCODE": 1} and not r["other_rule_counts"], r
+
+
 def test_wilson():
     lo, hi = s2.wilson(8, 10)
     assert abs(lo - 0.490) < 0.01 and abs(hi - 0.943) < 0.01, (lo, hi)

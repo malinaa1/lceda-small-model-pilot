@@ -541,9 +541,8 @@ def _pins_of_component(session_id: str, comp: dict[str, Any], lcsc_map: dict[str
 def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, list]:
     """收集原理图上所有引脚点、已有导线线段、器件本体，作为布线障碍。
 
-    本体范围不能直接用引脚包围盒：引脚端点就在本体边缘上。
-    实测符号几何（与 layout_check 同一套规则）：水平器件本体在引脚之间 x 内缩 6、上下各 8；
-    竖直器件本体在引脚之间 y 内缩 6、左右各 8。
+    本体矩形由 geometry.component_body 按引脚朝向推算（左脚右侧是本体、右脚左侧、
+    顶脚下侧、底脚上侧）；只有拿不到朝向时才退回包围盒启发式。
     """
     from actions.schematic_verifier import _wire_segments
 
@@ -558,21 +557,17 @@ def _sch_obstacles(session_id: str) -> tuple[list[tuple[int, int, str]], list, l
         if not des:
             continue
         raw_pins = _pins_of_component(session_id, c, lcsc_map)
-        pts: list[tuple[float, float]] = []
+        pts: list[tuple[int, int, str]] = []
         for p in raw_pins:
             try:
-                pins.append((int(p["x"]), int(p["y"]), f"{des}.{p.get('pinNumber')}"))
-                pts.append((float(p["x"]), float(p["y"])))
+                x, y = int(p["x"]), int(p["y"])
             except (KeyError, TypeError, ValueError):
                 continue
-        if len(pts) >= 2:
-            xs = [p[0] for p in pts]
-            ys = [p[1] for p in pts]
-            sx, sy = max(xs) - min(xs), max(ys) - min(ys)
-            if sx >= sy:
-                bodies.append((des, (min(xs) + 6, min(ys) - 8, max(xs) - 6, max(ys) + 8)))
-            else:
-                bodies.append((des, (min(xs) - 8, min(ys) + 6, max(xs) + 8, max(ys) - 6)))
+            pins.append((x, y, f"{des}.{p.get('pinNumber')}"))
+            pts.append((x, y, str(p.get("side") or "")))
+        body = geometry.component_body(pts)
+        if body:
+            bodies.append((des, body))
     wires = (execute_action("get_schematic_wires", {}, session_id).get("value") or {})
     return pins, _wire_segments(wires), bodies
 

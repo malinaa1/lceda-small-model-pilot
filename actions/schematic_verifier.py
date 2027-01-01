@@ -347,7 +347,11 @@ def _check_drc(session_id: str) -> list[Finding]:
     details = result.get("details")
     items = details if isinstance(details, list) else []
 
-    real_errors = [d for d in items if str(d.get("rule")) not in {"SHOWDANDLING", "ONENETNAME"}]
+    # ATTRMATCHCODE：个别系统库器件记录缺供应商属性（实测 C15127 AO3401A 单放即报），
+    # 是属性元数据告警而非电气/连接错误，与 SHOWDANDLING/ONENETNAME 同列为忽略项。
+    real_errors = [
+        d for d in items if str(d.get("rule")) not in {"SHOWDANDLING", "ONENETNAME", "ATTRMATCHCODE"}
+    ]
     dangling = [d for d in items if str(d.get("rule")) == "SHOWDANDLING"]
     dup_name = [d for d in items if str(d.get("rule")) == "ONENETNAME"]
 

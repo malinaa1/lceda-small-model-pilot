@@ -121,13 +121,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "D1",
-        "pin": "1",
-        "net_name": "LED_A",
-        "style": "power",
-        "offset": 0
+        "a_designator": "D1",
+        "a_pin": "1",
+        "b_designator": "R2",
+        "b_pin": "2",
+        "net": "LED_A",
+        "via": "wire"
       }
     },
     {
@@ -137,16 +138,6 @@
         "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "Q1",
-        "pin": "1",
-        "net_name": "GATE",
-        "style": "power",
         "offset": 0
       }
     },
@@ -171,13 +162,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "R1",
-        "pin": "1",
-        "net_name": "GATE",
-        "style": "power",
-        "offset": 0
+        "a_designator": "Q1",
+        "a_pin": "1",
+        "b_designator": "R1",
+        "b_pin": "1",
+        "net": "GATE",
+        "via": "wire"
       }
     },
     {
@@ -196,16 +188,6 @@
         "designator": "R2",
         "pin": "1",
         "net_name": "VIN_PROT",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "R2",
-        "pin": "2",
-        "net_name": "LED_A",
         "style": "power",
         "offset": 0
       }

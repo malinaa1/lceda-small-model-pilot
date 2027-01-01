@@ -130,13 +130,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "R1",
-        "pin": "1",
-        "net_name": "AMP_OUT",
-        "style": "power",
-        "offset": 0
+        "a_designator": "U1",
+        "a_pin": "1",
+        "b_designator": "R1",
+        "b_pin": "1",
+        "net": "AMP_OUT",
+        "via": "wire"
       }
     },
     {
@@ -180,23 +181,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "R3",
-        "pin": "2",
-        "net_name": "INP",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "U1",
-        "pin": "1",
-        "net_name": "AMP_OUT",
-        "style": "power",
-        "offset": 5
+        "a_designator": "U1",
+        "a_pin": "3",
+        "b_designator": "R3",
+        "b_pin": "2",
+        "net": "INP",
+        "via": "wire"
       }
     },
     {
@@ -205,16 +197,6 @@
         "designator": "U1",
         "pin": "2",
         "net_name": "FB_AMP",
-        "style": "power",
-        "offset": 5
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "U1",
-        "pin": "3",
-        "net_name": "INP",
         "style": "power",
         "offset": 5
       }
@@ -240,23 +222,14 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "U1",
-        "pin": "6",
-        "net_name": "CH2_FB",
-        "style": "power",
-        "offset": 5
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "U1",
-        "pin": "7",
-        "net_name": "CH2_FB",
-        "style": "power",
-        "offset": 5
+        "a_designator": "U1",
+        "a_pin": "6",
+        "b_designator": "U1",
+        "b_pin": "7",
+        "net": "CH2_FB",
+        "via": "wire"
       }
     },
     {

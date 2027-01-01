@@ -20,7 +20,7 @@ from actions import executor  # noqa: E402
 from eval_harness_v3_stage2 import drc_summary  # noqa: E402
 from template import binder  # noqa: E402
 
-DEFAULT_SID = "ddadad08-66b8-4fd4-baeb-df779ab0c84a"
+DEFAULT_SID = "687c8d19-2cb3-4928-b63e-1cf61959ca6c"
 
 
 def verify_one(tid: str, sid: str) -> dict:
@@ -49,15 +49,27 @@ def verify_one(tid: str, sid: str) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("tids", nargs="+")
+    ap.add_argument("tids", nargs="*")
+    ap.add_argument("--all", action="store_true", help="验证全部 verified.placeable 模板")
     ap.add_argument("--sid", default=DEFAULT_SID)
+    ap.add_argument("--json-out", default="", help="把逐模板结果汇总写到该路径")
     args = ap.parse_args(argv)
+    tids = sorted(bdt.list_placeable_templates(bdt.LIB)) if args.all else args.tids
+    if not tids:
+        ap.error("需要模板 id 列表或 --all")
     n_ok = 0
-    for tid in args.tids:
+    results = []
+    for tid in tids:
         res = verify_one(tid, args.sid)
+        results.append(res)
         n_ok += int(res["passed"])
         print(json.dumps(res, ensure_ascii=False), flush=True)
-    print(f"VERIFY {n_ok}/{len(args.tids)} passed", flush=True)
+    print(f"VERIFY {n_ok}/{len(tids)} passed", flush=True)
+    if args.json_out:
+        Path(args.json_out).write_text(
+            json.dumps({"sid": args.sid, "passed": n_ok, "total": len(tids), "results": results}, ensure_ascii=False, indent=1),
+            encoding="utf-8",
+        )
     return 0
 
 

@@ -102,50 +102,50 @@
   "place": [
     {
       "designator": "Q1",
-      "x": 203,
+      "x": 205,
       "y": 565,
       "rotation": 0
     },
     {
       "designator": "Q2",
-      "x": 458,
+      "x": 460,
       "y": 565,
       "rotation": 0
     },
     {
       "designator": "R1",
-      "x": 713,
-      "y": 565,
+      "x": 205,
+      "y": 335,
       "rotation": 0
     },
     {
       "designator": "R2",
-      "x": 968,
-      "y": 565,
+      "x": 205,
+      "y": 755,
       "rotation": 0
     },
     {
       "designator": "R3",
-      "x": 203,
+      "x": 460,
       "y": 335,
       "rotation": 0
     },
     {
       "designator": "R4",
-      "x": 458,
-      "y": 335,
+      "x": 460,
+      "y": 755,
       "rotation": 0
     },
     {
       "designator": "C1",
-      "x": 713,
-      "y": 335,
+      "x": 715,
+      "y": 565,
       "rotation": 0
     },
     {
       "designator": "C2",
-      "x": 968,
-      "y": 335,
+      "x": 970,
+      "y": 565,
       "rotation": 0
     }
   ],
@@ -201,23 +201,25 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "Q1",
-        "pin": "2",
-        "net_name": "SDA_33",
-        "style": "power",
-        "offset": 0
+        "a_designator": "Q1",
+        "a_pin": "2",
+        "b_designator": "R1",
+        "b_pin": "2",
+        "net": "SDA_33",
+        "via": "wire"
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "Q1",
-        "pin": "3",
-        "net_name": "SDA_5V",
-        "style": "power",
-        "offset": 0
+        "a_designator": "Q1",
+        "a_pin": "3",
+        "b_designator": "R2",
+        "b_pin": "2",
+        "net": "SDA_5V",
+        "via": "wire"
       }
     },
     {
@@ -231,23 +233,25 @@
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "Q2",
-        "pin": "2",
-        "net_name": "SCL_33",
-        "style": "power",
-        "offset": 0
+        "a_designator": "R3",
+        "a_pin": "2",
+        "b_designator": "Q2",
+        "b_pin": "2",
+        "net": "SCL_33",
+        "via": "wire"
       }
     },
     {
-      "action": "attach_port",
+      "action": "connect_pins",
       "arguments": {
-        "designator": "Q2",
-        "pin": "3",
-        "net_name": "SCL_5V",
-        "style": "power",
-        "offset": 0
+        "a_designator": "Q2",
+        "a_pin": "3",
+        "b_designator": "R4",
+        "b_pin": "2",
+        "net": "SCL_5V",
+        "via": "wire"
       }
     },
     {
@@ -256,16 +260,6 @@
         "designator": "R1",
         "pin": "1",
         "net_name": "V3V3_LV",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "R1",
-        "pin": "2",
-        "net_name": "SDA_33",
         "style": "power",
         "offset": 0
       }
@@ -283,16 +277,6 @@
     {
       "action": "attach_port",
       "arguments": {
-        "designator": "R2",
-        "pin": "2",
-        "net_name": "SDA_5V",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
         "designator": "R3",
         "pin": "1",
         "net_name": "V3V3_LV",
@@ -303,29 +287,9 @@
     {
       "action": "attach_port",
       "arguments": {
-        "designator": "R3",
-        "pin": "2",
-        "net_name": "SCL_33",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
         "designator": "R4",
         "pin": "1",
         "net_name": "V5V_HV",
-        "style": "power",
-        "offset": 0
-      }
-    },
-    {
-      "action": "attach_port",
-      "arguments": {
-        "designator": "R4",
-        "pin": "2",
-        "net_name": "SCL_5V",
         "style": "power",
         "offset": 0
       }

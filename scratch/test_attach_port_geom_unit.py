@@ -77,6 +77,46 @@ def test_outputs_snapped_to_5_grid():
     assert (px, py) == (165, 490), (px, py)
 
 
+def _assert_orthogonal(pts):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        assert x1 == x2 or y1 == y2, f"diagonal segment {x1, y1}->{x2, y2} in {pts}"
+
+
+def test_offgrid_left_pin_still_orthogonal():
+    # 真实事故：i2c 模板 Q1/C1 放在 x=203/713（离格），引脚 (713,315) 竖直脚 offset=0
+    # 旧实现给出 [[713,315],[715,275]] 斜线，EDA 直接拒绝创建导线。
+    px, py, pts = geometry.attach_port_geometry(203, 452, "left", "power", None)
+    _assert_orthogonal(pts)
+    px, py, pts = geometry.attach_port_geometry(203, 452, "left", "gnd", 0)
+    assert (px, py) == (165, 450), (px, py)
+    _assert_orthogonal(pts)
+    assert pts[0] == [203, 452] and pts[-1] == [px, py], pts
+
+
+def test_offgrid_bottom_pin_straight_is_orthogonal():
+    px, py, pts = geometry.attach_port_geometry(713, 315, "bottom", "gnd", 0)
+    assert (px, py) == (715, 275), (px, py)
+    _assert_orthogonal(pts)
+    assert pts[0] == [713, 315] and pts[-1] == [715, 275], pts
+
+
+def test_offgrid_top_pin_with_offset_orthogonal():
+    px, py, pts = geometry.attach_port_geometry(713, 355, "top", "power", None)
+    _assert_orthogonal(pts)
+    assert pts[0] == [713, 355] and pts[-1] == [px, py], pts
+
+
+def test_all_sides_orthogonal_grid_and_offgrid():
+    for x, y in ((460, 600), (203, 452), (713, 315)):
+        for side in ("left", "right", "top", "bottom"):
+            for style in ("power", "gnd"):
+                for off in (None, 0, 15, -15):
+                    px, py, pts = geometry.attach_port_geometry(x, y, side, style, off)
+                    _assert_orthogonal(pts)
+                    assert px % 5 == 0 and py % 5 == 0, (side, off, px, py)
+                    assert pts[0] == [x, y] and pts[-1] == [px, py], (side, off, pts)
+
+
 def test_unknown_side_behaves_like_top():
     px, py, pts = geometry.attach_port_geometry(620, 520, "whatever", "power", None)
     assert (px, py) == (620, 560), (px, py)

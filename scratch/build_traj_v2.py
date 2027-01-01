@@ -79,15 +79,36 @@ def read_netlist_compact(sid: str) -> tuple[dict, bool]:
     return (r.get("value") or {}), bool(r.get("ok"))
 
 
+_DECOR_COUNT_JS = (
+    "const t = await eda.sch_PrimitiveText.getAll();"
+    "const r = await eda.sch_PrimitiveRectangle.getAll();"
+    "return {texts: (t || []).length, rects: (r || []).length};"
+)
+
+
+def decor_counts(sid: str) -> dict:
+    """画布上残留的装饰图元数量（标题/注释文字 + 虚线框矩形）。查询失败返回 {}。"""
+    res = executor.invoke(sid, _DECOR_COUNT_JS, {}, timeout_ms=15000)
+    if not res.get("ok"):
+        return {}
+    val = res.get("value")
+    return val if isinstance(val, dict) else {}
+
+
 def is_clean(sid: str) -> bool:
     comps = executor.execute_action("get_schematic_components", {}, sid).get("value") or {}
     wires = executor.execute_action("get_schematic_wires", {}, sid).get("value") or {}
     pins = sv._netlist_pins(sv.snapshot_schematic(sid)["netlist"])
-    return comps.get("count", 99) <= 1 and wires.get("count", 99) == 0 and not any(p.get("net") for p in pins)
+    if not (comps.get("count", 99) <= 1 and wires.get("count", 99) == 0 and not any(p.get("net") for p in pins)):
+        return False
+    # 装饰图元（标题/注释/虚线框）不参与网表，但残留在下一张图上会把画面弄脏（用户截图实锤过）。
+    counts = decor_counts(sid)
+    return not (counts.get("texts", 0) or counts.get("rects", 0))
 
 
 def clean_board(sid: str, tries: int = 4) -> bool:
     for _ in range(tries):
+        executor.execute_action("open_schematic", {}, sid)  # 显式激活目标原理图，防外部切 tab 导致失活
         _clear_board(sid)
         if is_clean(sid):
             return True
