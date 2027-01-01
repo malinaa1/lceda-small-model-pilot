@@ -3,7 +3,7 @@
 纯 GPU 推理，不碰 EDA 桌面。答案落 eval/harness_pack_v3/runs/{tag}/{id}.json，可断点续跑。
 """
 from __future__ import annotations
-import json, sys, time
+import contextlib, json, sys, time
 from pathlib import Path
 import torch
 import transformers
@@ -85,34 +85,48 @@ def main():
         all_out = {"results": {}}
 
     for tag in models:
-        tag_dir = RUNS_DIR / tag
-        tag_dir.mkdir(parents=True, exist_ok=True)
-        done = 0
-        for i, tid in enumerate(ids):
-            outp = tag_dir / f"{tid}.json"
-            if outp.exists():
+        # peft 0.18：load_adapter 不会自动激活新 adapter；from_pretrained 后 active 一直是 mix_v2。
+        # 旧版脚本漏了切换 → base/mix_v3 跑出来的其实都是 mix_v2 的答案（已隔离到 runs_bug_active_adapter）。
+        if tag == "base":
+            ctx = model.disable_adapter()
+            active_label = "none(base)"
+        elif tag in ("mix_v2", "mix_v3"):
+            model.set_adapter(tag)
+            ctx = contextlib.nullcontext()
+            active_label = tag
+        else:
+            raise SystemExit(f"unknown tag {tag!r} (expect base|mix_v2|mix_v3)")
+        with ctx:
+            print(f"[harness_v3:{tag}] adapter active = {active_label}", flush=True)
+            tag_dir = RUNS_DIR / tag
+            tag_dir.mkdir(parents=True, exist_ok=True)
+            done = 0
+            for i, tid in enumerate(ids):
+                outp = tag_dir / f"{tid}.json"
+                if outp.exists():
+                    done += 1
+                    continue
+                md = (TASKS_DIR / f"{tid}.md").read_text(encoding="utf-8")
+                msgs = [{"role": "system", "content": SYS}, {"role": "user", "content": md}]
+                is_t5 = any(x in tid for x in ("T4", "T5"))
+                raw = gen(msgs, max_new=1200 if is_t5 else 800)
+                parsed = extract_json(raw)
+                if parsed is None:
+                    parsed = {"id": tid, "behavior": "", "actions": [], "netlist": {}, "_raw": raw[:2000], "_parseFailed": True}
+                else:
+                    parsed.setdefault("id", tid)
+                    parsed.setdefault("behavior", "generate")
+                    parsed.setdefault("actions", [])
+                    parsed.setdefault("netlist", {})
+                outp.write_text(json.dumps(parsed, ensure_ascii=False, indent=2), encoding="utf-8")
                 done += 1
-                continue
-            md = (TASKS_DIR / f"{tid}.md").read_text(encoding="utf-8")
-            msgs = [{"role": "system", "content": SYS}, {"role": "user", "content": md}]
-            is_t5 = any(x in tid for x in ("T4", "T5"))
-            raw = gen(msgs, max_new=1200 if is_t5 else 800)
-            parsed = extract_json(raw)
-            if parsed is None:
-                parsed = {"id": tid, "behavior": "", "actions": [], "netlist": {}, "_raw": raw[:2000], "_parseFailed": True}
-            else:
-                parsed.setdefault("id", tid)
-                parsed.setdefault("behavior", "generate")
-                parsed.setdefault("actions", [])
-                parsed.setdefault("netlist", {})
-            outp.write_text(json.dumps(parsed, ensure_ascii=False, indent=2), encoding="utf-8")
-            done += 1
-            PROG.write_text(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "model": tag, "done": done,
-                                        "total": len(ids), "current": tid,
-                                        "elapsedSec": round(time.time() - t0)}, ensure_ascii=False), encoding="utf-8")
-            print(f"[harness_v3:{tag}] {done}/{len(ids)} {tid} parseOk={0 if parsed.get('_parseFailed') else 1} elapsed={round(time.time()-t0)}s", flush=True)
-        all_out["results"].setdefault(tag, {})["finishedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
-        OUT_REPORT.write_text(json.dumps(all_out, ensure_ascii=False, indent=2), encoding="utf-8")
+                PROG.write_text(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "model": tag, "done": done,
+                                            "total": len(ids), "current": tid,
+                                            "elapsedSec": round(time.time() - t0)}, ensure_ascii=False), encoding="utf-8")
+                print(f"[harness_v3:{tag}] {done}/{len(ids)} {tid} parseOk={0 if parsed.get('_parseFailed') else 1} elapsed={round(time.time()-t0)}s", flush=True)
+            all_out["results"].setdefault(tag, {})["finishedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            all_out["results"][tag]["adapter"] = active_label
+            OUT_REPORT.write_text(json.dumps(all_out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     PROG.write_text(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "doneAll": True,
                                 "wallMin": round((time.time() - t0) / 60, 2)}, ensure_ascii=False), encoding="utf-8")
