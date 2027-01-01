@@ -2,7 +2,7 @@
 严格沿用 eval_layered48.py 已验证的 Qwen3VLForConditionalGeneration + tokenizer + disable_adapter 调用方式。
 """
 from __future__ import annotations
-import json, time
+import json, time, sys
 from pathlib import Path
 import torch
 import transformers

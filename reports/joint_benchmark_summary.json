@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01 12:41:27",
+  "generatedAt": "2027-01-01 14:59:28",
   "externalSummaries": {
     "base": {
       "BFCL v3 simple (工具调用)": {
@@ -87,6 +87,35 @@
         "pass": 276,
         "acc": 0.7562
       }
+    },
+    "mix_v3": {
+      "BFCL v3 simple (工具调用)": {
+        "n": 30,
+        "pass": 16,
+        "acc": 0.5333,
+        "nameMatchRate": 1.0,
+        "schemaOkRate": 1.0
+      },
+      "CMMLU electrical_engineering (中文)": {
+        "n": 40,
+        "pass": 30,
+        "acc": 0.75
+      },
+      "MMLU electrical_engineering": {
+        "n": 145,
+        "pass": 96,
+        "acc": 0.6621
+      },
+      "PCB-Bench SCQ (ICLR2026)": {
+        "n": 150,
+        "pass": 129,
+        "acc": 0.86
+      },
+      "overall": {
+        "n": 365,
+        "pass": 271,
+        "acc": 0.7425
+      }
     }
   },
   "internal48Summaries": {
@@ -171,6 +200,38 @@
         "n": 16,
         "exactPass": 5,
         "exactRate": 0.3125,
+        "jsonParseRate": 1.0
+      },
+      "L4": {
+        "n": 16,
+        "exactPass": 11,
+        "exactRate": 0.6875,
+        "jsonParseRate": 1.0
+      },
+      "L6+": {
+        "n": 16,
+        "exactPass": 14,
+        "exactRate": 0.875,
+        "jsonParseRate": 1.0
+      }
+    },
+    "mix_v3": {
+      "all": {
+        "n": 48,
+        "exactPass": 28,
+        "exactRate": 0.5833,
+        "jsonParseRate": 1.0
+      },
+      "cleanHoldout_35": {
+        "n": 35,
+        "exactPass": 16,
+        "exactRate": 0.4571,
+        "jsonParseRate": 1.0
+      },
+      "L2": {
+        "n": 16,
+        "exactPass": 3,
+        "exactRate": 0.1875,
         "jsonParseRate": 1.0
       },
       "L4": {
