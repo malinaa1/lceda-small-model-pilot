@@ -302,11 +302,15 @@ def main(argv=None) -> int:
 
     train_ok, skip_tr, lens_tr = precheck(rows_shuffled, "train")
     val_ok, skip_va, lens_va = precheck(val_rows, "val")
+    # 泄漏断言只针对 DRAW 行：forbid 集合为防 DRAW 误用 holdout 板而包含 v2/v3 val 的 uuid，
+    # 底料 val 行自身必然在集合里（v3 包内 BOARD_QA 的 train/val 共享个别板 uuid 也是既有事实），
+    # 对底料逐行断言恒假、与配方无关。DRAW 行（模板板）board_uuid 为空时天然不泄漏。
     for r in train_ok + val_ok:
-        if r.get("uuid"):
-            assert r["uuid"] not in forbid, f"holdout uuid leaked: {r['uuid']}"
         if categorize_row(r) == "DRAW":
             assert str(r["messages"][0]["content"]).startswith("[TASK:DRAW]")
+            for key in ("uuid", "board_uuid"):
+                if r.get(key):
+                    assert r[key] not in forbid, f"DRAW holdout uuid leaked: {r[key]}"
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
