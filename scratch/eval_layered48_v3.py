@@ -13,6 +13,8 @@ ROOT = Path(r"D:\MOD\LCEDA-PILOT")
 BASE = r"D:\MOD\text\artifacts\base_model_v4"
 V2 = str(ROOT / "artifacts/lceda_4b_mix_v2")
 V3 = str(ROOT / "artifacts/lceda_4b_mix_v3")
+V4 = str(ROOT / "artifacts/lceda_4b_mix_v4")
+TAG_ADAPTERS = {"mix_v2": V2, "mix_v3": V3, "mix_v4": V4}
 OUT_REPORT = ROOT / "reports/eval_layered48_mix_v3.json"
 PROG = ROOT / "reports/eval_layered48_v3_progress.json"
 SYS = "[TASK:KNOW] 你是嘉立创EDA专业版PCB数据助手。只依据给定上下文作答，不编造。"
@@ -95,6 +97,17 @@ def summarize(details):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", default="base,mix_v2,mix_v3", help="逗号分隔，如 base,mix_v2,mix_v3 或 mix_v4")
+    ap.add_argument("--out", default=str(OUT_REPORT))
+    args = ap.parse_args()
+    tags = [t.strip() for t in args.models.split(",") if t.strip()]
+    out_path = Path(args.out)
+    valid_tags = {"base", "mix_v2", "mix_v3", "mix_v4"}
+    bad = [t for t in tags if t not in valid_tags]
+    if bad:
+        raise SystemExit(f"unknown tags {bad} (expect {sorted(valid_tags)})")
     t0 = time.time()
     sys.stdout.reconfigure(encoding="utf-8")
     items = json.loads((ROOT / "eval/holdout_layered_48.json").read_text(encoding="utf-8"))["items"]
@@ -105,6 +118,12 @@ def main():
     model.config.use_cache = True
     model = PeftModel.from_pretrained(model, V2, adapter_name="mix_v2")
     model.load_adapter(V3, adapter_name="mix_v3")
+    extra = [t for t in tags if t not in ("base", "mix_v2", "mix_v3")]
+    for tag in extra:
+        adp = TAG_ADAPTERS.get(tag)
+        if not adp or not Path(adp, "adapter_model.safetensors").exists():
+            raise SystemExit(f"adapter missing for {tag}: {adp}")
+        model.load_adapter(adp, adapter_name=tag)
     model.eval()
 
     @torch.no_grad()
@@ -116,24 +135,24 @@ def main():
         return proc.tokenizer.decode(out_ids[0][enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
     out = {"startedAt": time.strftime("%Y-%m-%d %H:%M:%S"), "note": "48题 exact_json；35 cleanHoldout + 13 规则题分开统计", "results": {}}
-    with model.disable_adapter():
-        det_base = run_group("base", items, gen)
-    out["results"]["base"] = {"summary": summarize(det_base), "details": det_base}
-    OUT_REPORT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("[done] base:", json.dumps(out["results"]["base"]["summary"], ensure_ascii=False), flush=True)
-
-    for tag in ("mix_v2", "mix_v3"):
-        model.set_adapter(tag)
-        model.eval()
-        det = run_group(tag, items, gen)
+    for tag in tags:
+        if tag == "base":
+            with model.disable_adapter():
+                det = run_group("base", items, gen)
+        else:
+            # peft 0.18：load_adapter 不会自动激活新 adapter，必须显式 set_adapter
+            model.set_adapter(tag)
+            model.eval()
+            det = run_group(tag, items, gen)
         out["results"][tag] = {"summary": summarize(det), "details": det}
-        OUT_REPORT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[done] {tag}:", json.dumps(out["results"][tag]["summary"], ensure_ascii=False), flush=True)
 
     out["finishedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
     out["wallMinutes"] = round((time.time() - t0) / 60, 2)
-    OUT_REPORT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    PROG.write_text(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "doneAll": True, "wallMinutes": out["wallMinutes"]}, ensure_ascii=False), encoding="utf-8")
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    PROG.write_text(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "models": tags, "doneAll": True,
+                                "wallMinutes": out["wallMinutes"], "out": str(out_path)}, ensure_ascii=False), encoding="utf-8")
     print("ALL_DONE", out["wallMinutes"], flush=True)
 
 

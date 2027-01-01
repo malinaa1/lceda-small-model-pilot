@@ -22,6 +22,7 @@ ADAPTERS = {
     "mix_v1": str(ROOT / "artifacts/lceda_4b_mix_v1"),
     "mix_v2": str(ROOT / "artifacts/lceda_4b_mix_v2"),
     "mix_v3": str(ROOT / "artifacts/lceda_4b_mix_v3"),
+    "mix_v4": str(ROOT / "artifacts/lceda_4b_mix_v4"),
 }
 SUITE_PATH = ROOT / "eval/external_benchmarks/external_suite.json"
 OUT_DIR = ROOT / "reports/external_bench"
