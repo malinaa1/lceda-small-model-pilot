@@ -1,0 +1,293 @@
+{
+ "sid": "687c8d19-2cb3-4928-b63e-1cf61959ca6c",
+ "passed": 19,
+ "total": 19,
+ "results": [
+  {
+   "tid": "breath555_typec_liion",
+   "n_actions": 53,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "cascade_ldo_5v_33_25",
+   "n_actions": 39,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "dcdc_buck_mt2492_3v3",
+   "n_actions": 26,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "diode_or_gate",
+   "n_actions": 16,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "dual_channel_adc_front",
+   "n_actions": 16,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "dual_led_555_pot",
+   "n_actions": 34,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "i2c_level_shifter_2n7002",
+   "n_actions": 22,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "ldo_with_enable_softstart",
+   "n_actions": 22,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "liion_charger_3v3_guard",
+   "n_actions": 97,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "lm393_low_batt_alarm",
+   "n_actions": 31,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "npn_lowside_driver_5v",
+   "n_actions": 12,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "opamp_lm358_noninv_gain2",
+   "n_actions": 18,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "pmos_reverse_protection",
+   "n_actions": 14,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "resistor_divider_rc",
+   "n_actions": 8,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "single_ldo_with_indicator",
+   "n_actions": 21,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "tl431_vref_2v5",
+   "n_actions": 13,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "two_stage_rc_lowpass",
+   "n_actions": 15,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": true,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "typec_16p_cc_5v_sink",
+   "n_actions": 27,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  },
+  {
+   "tid": "usb_uart_ch340c_5v",
+   "n_actions": 26,
+   "steps_ok": true,
+   "failed_step": null,
+   "mismatch": [],
+   "drc": {
+    "ok_effective": true,
+    "ok_strict": false,
+    "other_rule_counts": {},
+    "floating_errors": [],
+    "reason": ""
+   },
+   "passed": true
+  }
+ ],
+ "note": "liion first sweep run had NETOBJECTONGRID x4 (off-grid add_wire coords 352/366/712); snapped to 5-grid and re-verified PASS (second attempt after one transient 20s placement timeout)."
+}
