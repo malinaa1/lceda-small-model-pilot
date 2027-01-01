@@ -1,0 +1,57 @@
+{
+  "n_dirs": 505,
+  "n_missing_netlist": 1,
+  "n_parse_error": 0,
+  "n_with_netlist": 504,
+  "n_with_comps": 496,
+  "n_clean": 48,
+  "n_clean_after_leak": 47,
+  "exclusion_reasons": {
+    "missing_lcsc": 429,
+    "non_c_lcsc": 29,
+    "bad_designators": 92,
+    "empty": 8,
+    "too_few_multi_nets": 8,
+    "dup_designators": 2
+  },
+  "comp_buckets_clean": {
+    "31-60": 12,
+    "16-30": 7,
+    "8-15": 6,
+    "61+": 19,
+    "1-7": 4
+  },
+  "comp_buckets_all": {
+    "31-60": 136,
+    "61+": 279,
+    "16-30": 43,
+    "8-15": 22,
+    "1-7": 16
+  },
+  "leak_hits": [
+    {
+      "uuid": "fabb43892a2440e592c99d9d395c2f74",
+      "name": "【毕设】一只瓦力机器人",
+      "leaks": [
+        {
+          "style": "casual",
+          "kind": "designator",
+          "token": "SX1308"
+        },
+        {
+          "style": "spec",
+          "kind": "designator",
+          "token": "SX1308"
+        },
+        {
+          "style": "list",
+          "kind": "designator",
+          "token": "SX1308"
+        }
+      ]
+    }
+  ],
+  "n_candidates": 47,
+  "unique_lcsc": 813,
+  "n_boards_with_pin_table_hit": 21
+}
