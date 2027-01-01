@@ -1,0 +1,89 @@
+{
+  "ts": "2027-01-02 01:16:22",
+  "trainCount": 397,
+  "valCount": 90,
+  "skippedTrain": 0,
+  "skippedVal": 0,
+  "tokenLenMaxTrain": 1280,
+  "tokenLenP90Train": 1179,
+  "trainDist": {
+    "KNOW": 119,
+    "DRAW": 179,
+    "TOOL": 39,
+    "OTHER": 60
+  },
+  "trainRatios": {
+    "KNOW": 0.2997,
+    "DRAW": 0.4509,
+    "TOOL": 0.0982,
+    "OTHER": 0.1511
+  },
+  "valDist": {
+    "DRAW": 18,
+    "KNOW": 31,
+    "OTHER": 11,
+    "TOOL": 30
+  },
+  "drawStats": {
+    "budget": {
+      "total": 397,
+      "draw": 179,
+      "know": 119,
+      "tool": 39,
+      "other": 60
+    },
+    "pools": {
+      "know": 1014,
+      "tool": 600,
+      "other": 561,
+      "base_draw": 0,
+      "draw_candidates": 179
+    },
+    "draw_valid": 179,
+    "draw_rejected": 0,
+    "rejected_sample": [],
+    "rejected_reasons": {},
+    "result_counts": {
+      "TOOL": 39,
+      "DRAW": 179,
+      "OTHER": 60,
+      "KNOW": 119
+    },
+    "result_ratios": {
+      "TOOL": 0.0982,
+      "DRAW": 0.4509,
+      "OTHER": 0.1511,
+      "KNOW": 0.2997
+    },
+    "draw_kinds": {
+      "full": 3,
+      "segment": 176
+    },
+    "draw_templates": {
+      "resistor_divider_rc": 3,
+      "pmos_reverse_protection": 6,
+      "tl431_vref_2v5": 6,
+      "two_stage_rc_lowpass": 6,
+      "diode_or_gate": 4,
+      "dual_channel_adc_front": 6,
+      "opamp_lm358_noninv_gain2": 7,
+      "i2c_level_shifter_2n7002": 8,
+      "single_ldo_with_indicator": 8,
+      "ldo_with_enable_softstart": 8,
+      "dcdc_buck_mt2492_3v3": 12,
+      "usb_uart_ch340c_5v": 11,
+      "lm393_low_batt_alarm": 12,
+      "typec_16p_cc_5v_sink": 11,
+      "dual_led_555_pot": 12,
+      "cascade_ldo_5v_33_25": 15,
+      "breath555_typec_liion": 19,
+      "liion_charger_3v3_guard": 25
+    },
+    "draw_styles": {
+      "0": 63,
+      "1": 57,
+      "2": 59
+    }
+  },
+  "forbidHoldoutUuidsCount": 81
+}

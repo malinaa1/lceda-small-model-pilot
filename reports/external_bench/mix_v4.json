@@ -1,0 +1,4320 @@
+{
+  "tag": "mix_v4",
+  "complete": true,
+  "ts": "2027-01-02 02:24:28",
+  "wallSec": 178.8,
+  "summary": {
+    "BFCL v3 simple (工具调用)": {
+      "n": 30,
+      "pass": 17,
+      "acc": 0.5667,
+      "nameMatchRate": 1.0,
+      "schemaOkRate": 1.0
+    },
+    "CMMLU electrical_engineering (中文)": {
+      "n": 40,
+      "pass": 31,
+      "acc": 0.775
+    },
+    "MMLU electrical_engineering": {
+      "n": 145,
+      "pass": 104,
+      "acc": 0.7172
+    },
+    "PCB-Bench SCQ (ICLR2026)": {
+      "n": 150,
+      "pass": 131,
+      "acc": 0.8733
+    },
+    "overall": {
+      "n": 365,
+      "pass": 283,
+      "acc": 0.7753
+    }
+  },
+  "details": [
+    {
+      "id": "pcb_0",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_1",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_2",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_3",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_4",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_5",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_6",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_7",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_8",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_9",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_10",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_11",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_12",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_13",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_14",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_15",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_16",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_17",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_18",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_19",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_20",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_21",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_22",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_23",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_24",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_25",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_26",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_27",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_28",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_29",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_30",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_31",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_32",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_33",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_34",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_35",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_36",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_37",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_38",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_39",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_40",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_41",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_42",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_43",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_44",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_45",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_46",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_47",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_48",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_49",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_50",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_51",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_52",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_53",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_54",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_55",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_56",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_57",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_58",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_59",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_60",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_61",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_62",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_63",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_64",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_65",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_66",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_67",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_68",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_69",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_70",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_71",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_72",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_73",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_74",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_75",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_76",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_77",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_78",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_79",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_80",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_81",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_82",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_83",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_84",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_85",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_86",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_87",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_88",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_89",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_90",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_91",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_92",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_93",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_94",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_95",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_96",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_97",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_98",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_99",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_100",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_101",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_102",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_103",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_104",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "pcb_105",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_106",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_107",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_108",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_109",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_110",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_111",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_112",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_113",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_114",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_115",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_116",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_117",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_118",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_119",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_120",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_121",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_122",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_123",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_124",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_125",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_126",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_127",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_128",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_129",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_130",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_131",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_132",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_133",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_134",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_135",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_136",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_137",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_138",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "E",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "E"
+    },
+    {
+      "id": "pcb_139",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_140",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_141",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_142",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_143",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "pcb_144",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_145",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_146",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_147",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "pcb_148",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "pcb_149",
+      "bench": "PCB-Bench SCQ (ICLR2026)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_0",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_1",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_2",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_3",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_4",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_5",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_6",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_7",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_8",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_9",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_10",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_11",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_12",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_13",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_14",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_15",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_16",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_17",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_18",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_19",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_20",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_21",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_22",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_23",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_24",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_25",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_26",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_27",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_28",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_29",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_30",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_31",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_32",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_33",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_34",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_35",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_36",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_37",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_38",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_39",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_40",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_41",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_42",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_43",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_44",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_45",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_46",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_47",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_48",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_49",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_50",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_51",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_52",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_53",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_54",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_55",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_56",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_57",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_58",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_59",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_60",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_61",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_62",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_63",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_64",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_65",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_66",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_67",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_68",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_69",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_70",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_71",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_72",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_73",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_74",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_75",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_76",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_77",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_78",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_79",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_80",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_81",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_82",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_83",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_84",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_85",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_86",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_87",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_88",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_89",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_90",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_91",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_92",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_93",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_94",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_95",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_96",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_97",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_98",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_99",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_100",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_101",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_102",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_103",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_104",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_105",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_106",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_107",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_108",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_109",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_110",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_111",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_112",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_113",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_114",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_115",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_116",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_117",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_118",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_119",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_120",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_121",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_122",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_123",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_124",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_125",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_126",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_127",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_128",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_129",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_130",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "mmlu_131",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_132",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_133",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_134",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_135",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_136",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_137",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_138",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_139",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "mmlu_140",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_141",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "mmlu_142",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_143",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "mmlu_144",
+      "bench": "MMLU electrical_engineering",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_0",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "B",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_1",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_2",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_3",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_4",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "cmmlu_5",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_6",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_7",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_8",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_9",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_10",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_11",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_12",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "cmmlu_13",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "C",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_14",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_15",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_16",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_17",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_18",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_19",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_20",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_21",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_22",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_23",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_24",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "D",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "cmmlu_25",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_26",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "cmmlu_27",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_28",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_29",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_30",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_31",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_32",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_33",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_34",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "A",
+      "gt": "A",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_35",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_36",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": false,
+      "pred": "A",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "A"
+    },
+    {
+      "id": "cmmlu_37",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "C",
+      "gt": "C",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "C"
+    },
+    {
+      "id": "cmmlu_38",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "B",
+      "gt": "B",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "B"
+    },
+    {
+      "id": "cmmlu_39",
+      "bench": "CMMLU electrical_engineering (中文)",
+      "kind": "choice",
+      "pass": true,
+      "pred": "D",
+      "gt": "D",
+      "nameMatch": null,
+      "schemaOk": null,
+      "raw": "D"
+    },
+    {
+      "id": "bfcl_0",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"sports_db.find_athlete\", \"arguments\": {\"name\": \"Lebron James\", \"sport\": \"Basketball\"}}",
+      "got": {
+        "name": "sports_db.find_athlete",
+        "arguments": {
+          "name": "Lebron James",
+          "sport": "Basketball"
+        }
+      }
+    },
+    {
+      "id": "bfcl_1",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"prime_factorize\", \"arguments\": {\"number\": 60, \"return_type\": \"dictionary\"}}",
+      "got": {
+        "name": "prime_factorize",
+        "arguments": {
+          "number": 60,
+          "return_type": "dictionary"
+        }
+      }
+    },
+    {
+      "id": "bfcl_2",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"soccer_stat.get_player_stats\", \"arguments\": {\"player_name\": \"Cristiano Ronaldo\", \"season\": \"2019-2020\", \"league\": \"all\"}}",
+      "got": {
+        "name": "soccer_stat.get_player_stats",
+        "arguments": {
+          "player_name": "Cristiano Ronaldo",
+          "season": "2019-2020",
+          "league": "all"
+        }
+      }
+    },
+    {
+      "id": "bfcl_3",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_batting_average\", \"arguments\": {\"hits\": 180, \"at_bats\": 600, \"decimal_places\": 3}}",
+      "got": {
+        "name": "calculate_batting_average",
+        "arguments": {
+          "hits": 180,
+          "at_bats": 600,
+          "decimal_places": 3
+        }
+      }
+    },
+    {
+      "id": "bfcl_4",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"elephant_population_estimate\", \"arguments\": {\"current_population\": 35000, \"growth_rate\": 0.015, \"years\": 5}}",
+      "got": {
+        "name": "elephant_population_estimate",
+        "arguments": {
+          "current_population": 35000,
+          "growth_rate": 0.015,
+          "years": 5
+        }
+      }
+    },
+    {
+      "id": "bfcl_5",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"map_routing.fastest_route\", \"arguments\": {\"start_location\": \"San Francisco\", \"end_location\": \"Los Angeles\", \"avoid_tolls\": true}}",
+      "got": {
+        "name": "map_routing.fastest_route",
+        "arguments": {
+          "start_location": "San Francisco",
+          "end_location": "Los Angeles",
+          "avoid_tolls": true
+        }
+      }
+    },
+    {
+      "id": "bfcl_6",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"restaurant.find_nearby\", \"arguments\": {\"location\": \"Los Angeles, CA\", \"dietary_preference\": [\"Vegan\"]}}",
+      "got": {
+        "name": "restaurant.find_nearby",
+        "arguments": {
+          "location": "Los Angeles, CA",
+          "dietary_preference": [
+            "Vegan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bfcl_7",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"instrument_price.get\", \"arguments\": {\"brand\": \"Fender\", \"model\": \"American Professional II Stratocaster\", \"finish\": \"Rosewood Finish\"}}",
+      "got": {
+        "name": "instrument_price.get",
+        "arguments": {
+          "brand": "Fender",
+          "model": "American Professional II Stratocaster",
+          "finish": "Rosewood Finish"
+        }
+      }
+    },
+    {
+      "id": "bfcl_8",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"get_prime_factors\", \"arguments\": {\"number\": 450, \"formatted\": true}}",
+      "got": {
+        "name": "get_prime_factors",
+        "arguments": {
+          "number": 450,
+          "formatted": true
+        }
+      }
+    },
+    {
+      "id": "bfcl_9",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_triangle_area\", \"arguments\": {\"base\": 10, \"height\": 5, \"unit\": \"units\"}}",
+      "got": {
+        "name": "calculate_triangle_area",
+        "arguments": {
+          "base": 10,
+          "height": 5,
+          "unit": "units"
+        }
+      }
+    },
+    {
+      "id": "bfcl_10",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_electric_field_strength\", \"arguments\": {\"charge\": 0.01, \"distance\": 4, \"medium\": \"vacuum\"}}",
+      "got": {
+        "name": "calculate_electric_field_strength",
+        "arguments": {
+          "charge": 0.01,
+          "distance": 4,
+          "medium": "vacuum"
+        }
+      }
+    },
+    {
+      "id": "bfcl_11",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 180}}",
+      "got": {
+        "name": "calculate_bmi",
+        "arguments": {
+          "weight": 70,
+          "height": 180
+        }
+      }
+    },
+    {
+      "id": "bfcl_12",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_circle_dimensions\", \"arguments\": {\"radius\": 5}}",
+      "got": {
+        "name": "calculate_circle_dimensions",
+        "arguments": {
+          "radius": 5
+        }
+      }
+    },
+    {
+      "id": "bfcl_13",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"get_case_info\", \"arguments\": {\"docket\": \"2022/AL2562\", \"court\": \"California\", \"info_type\": \"victim\"}}",
+      "got": {
+        "name": "get_case_info",
+        "arguments": {
+          "docket": "2022/AL2562",
+          "court": "California",
+          "info_type": "victim"
+        }
+      }
+    },
+    {
+      "id": "bfcl_14",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"walmart.check_price\", \"arguments\": {\"items\": [\"pumpkin\", \"dozen eggs\"], \"quantities\": [3, 2], \"store_location\": \"all\"}}",
+      "got": {
+        "name": "walmart.check_price",
+        "arguments": {
+          "items": [
+            "pumpkin",
+            "dozen eggs"
+          ],
+          "quantities": [
+            3,
+            2
+          ],
+          "store_location": "all"
+        }
+      }
+    },
+    {
+      "id": "bfcl_15",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"portfolio_future_value\", \"arguments\": {\"stock\": \"X\", \"invested_amount\": 5000, \"expected_annual_return\": 0.05, \"years\": 7}}",
+      "got": {
+        "name": "portfolio_future_value",
+        "arguments": {
+          "stock": "X",
+          "invested_amount": 5000,
+          "expected_annual_return": 0.05,
+          "years": 7
+        }
+      }
+    },
+    {
+      "id": "bfcl_16",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"modify_painting\", \"arguments\": {\"size\": \"12x18\", \"medium\": \"oil\", \"dominant_color\": \"red\"}}",
+      "got": {
+        "name": "modify_painting",
+        "arguments": {
+          "size": "12x18",
+          "medium": "oil",
+          "dominant_color": "red"
+        }
+      }
+    },
+    {
+      "id": "bfcl_17",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"music_generation.create_chord_progression\", \"arguments\": {\"key\": \"C\", \"chords\": 4, \"progression_type\": \"major\"}}",
+      "got": {
+        "name": "music_generation.create_chord_progression",
+        "arguments": {
+          "key": "C",
+          "chords": 4,
+          "progression_type": "major"
+        }
+      }
+    },
+    {
+      "id": "bfcl_18",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculus.derivative\", \"arguments\": {\"function\": \"2*x**2\", \"value\": 1, \"function_variable\": \"x\"}}",
+      "got": {
+        "name": "calculus.derivative",
+        "arguments": {
+          "function": "2*x**2",
+          "value": 1,
+          "function_variable": "x"
+        }
+      }
+    },
+    {
+      "id": "bfcl_19",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"solve_quadratic\", \"arguments\": {\"a\": 2, \"b\": 5, \"c\": 3}}",
+      "got": {
+        "name": "solve_quadratic",
+        "arguments": {
+          "a": 2,
+          "b": 5,
+          "c": 3
+        }
+      }
+    },
+    {
+      "id": "bfcl_20",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"number_analysis.prime_factors\", \"arguments\": {\"number\": 123456}}",
+      "got": {
+        "name": "number_analysis.prime_factors",
+        "arguments": {
+          "number": 123456
+        }
+      }
+    },
+    {
+      "id": "bfcl_21",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"calculate_fitness\", \"arguments\": {\"trait_values\": [0.8, 0.7], \"trait_contributions\": [0.4, 0.6]}}",
+      "got": {
+        "name": "calculate_fitness",
+        "arguments": {
+          "trait_values": [
+            0.8,
+            0.7
+          ],
+          "trait_contributions": [
+            0.4,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "bfcl_22",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"nfl_data.player_record\", \"arguments\": {\"player_name\": \"Tom Brady\", \"season_year\": 2020}}",
+      "got": {
+        "name": "nfl_data.player_record",
+        "arguments": {
+          "player_name": "Tom Brady",
+          "season_year": 2020
+        }
+      }
+    },
+    {
+      "id": "bfcl_23",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"number_theory.gcd\", \"arguments\": {\"number1\": 36, \"number2\": 48}}",
+      "got": {
+        "name": "number_theory.gcd",
+        "arguments": {
+          "number1": 36,
+          "number2": 48
+        }
+      }
+    },
+    {
+      "id": "bfcl_24",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"math.power\", \"arguments\": {\"base\": 3, \"exponent\": 4}}",
+      "got": {
+        "name": "math.power",
+        "arguments": {
+          "base": 3,
+          "exponent": 4
+        }
+      }
+    },
+    {
+      "id": "bfcl_25",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"poker_game_winner\", \"arguments\": {\"players\": [\"Alex\", \"Sam\", \"Robert\", \"Steve\"], \"cards\": {\"Alex\": [\"A of spades\", \"K of spades\"], \"Sam\": [\"2 of diamonds\", \"3 of clubs\"], \"Robert\": [\"Q of hearts\", \"10 of hearts\"], \"Steve\": [\"4 of spades\", \"5 of spades\"]}, \"type\": \"Texas Holdem\"}}",
+      "got": {
+        "name": "poker_game_winner",
+        "arguments": {
+          "players": [
+            "Alex",
+            "Sam",
+            "Robert",
+            "Steve"
+          ],
+          "cards": {
+            "Alex": [
+              "A of spades",
+              "K of spades"
+            ],
+            "Sam": [
+              "2 of diamonds",
+              "3 of clubs"
+            ],
+            "Robert": [
+              "Q of hearts",
+              "10 of hearts"
+            ],
+            "Steve": [
+              "4 of spades",
+              "5 of spades"
+            ]
+          },
+          "type": "Texas Holdem"
+        }
+      }
+    },
+    {
+      "id": "bfcl_26",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"hotel_booking\", \"arguments\": {\"location\": \"Manhattan, New York\", \"room_type\": \"single\", \"duration\": 3, \"start_date\": \"2023-03-10\", \"preferences\": [\"pet_friendly\"]}}",
+      "got": {
+        "name": "hotel_booking",
+        "arguments": {
+          "location": "Manhattan, New York",
+          "room_type": "single",
+          "duration": 3,
+          "start_date": "2023-03-10",
+          "preferences": [
+            "pet_friendly"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bfcl_27",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"law.civil.get_case_details\", \"arguments\": {\"case_title\": \"Roe v. Wade\", \"include_dissent\": true}}",
+      "got": {
+        "name": "law.civil.get_case_details",
+        "arguments": {
+          "case_title": "Roe v. Wade",
+          "include_dissent": true
+        }
+      }
+    },
+    {
+      "id": "bfcl_28",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": true,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"identify_bird\", \"arguments\": {\"color\": \"green\", \"habitat\": \"forest\", \"size\": \"small\"}}",
+      "got": {
+        "name": "identify_bird",
+        "arguments": {
+          "color": "green",
+          "habitat": "forest",
+          "size": "small"
+        }
+      }
+    },
+    {
+      "id": "bfcl_29",
+      "bench": "BFCL v3 simple (工具调用)",
+      "kind": "tool",
+      "pass": false,
+      "pred": null,
+      "gt": null,
+      "nameMatch": true,
+      "schemaOk": true,
+      "raw": "{\"name\": \"parks.find_nearby\", \"arguments\": {\"location\": \"London, UK\", \"amenities\": [\"Tennis Court\"]}}",
+      "got": {
+        "name": "parks.find_nearby",
+        "arguments": {
+          "location": "London, UK",
+          "amenities": [
+            "Tennis Court"
+          ]
+        }
+      }
+    }
+  ]
+}

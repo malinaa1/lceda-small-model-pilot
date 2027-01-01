@@ -1,0 +1,402 @@
+{
+  "finishedAt": "2027-01-02 01:35:15",
+  "mode": "formal",
+  "outDir": "artifacts\\lceda_4b_mix_v4",
+  "config": {
+    "r": 8,
+    "max_len": 1280,
+    "quant": "4bit NF4",
+    "frozen_vit": true,
+    "lr": 0.0001,
+    "grad_accum": 4
+  },
+  "samples": {
+    "train_used": 397,
+    "skipped_long": 0
+  },
+  "steps": {
+    "done": 180,
+    "target": 180,
+    "micro": 304,
+    "stopReason": "max_steps"
+  },
+  "loss": {
+    "first10_avg": 0.984,
+    "last10_avg": 0.2044
+  },
+  "gpuMemory": {
+    "peakAllocMB": 7038.5,
+    "peakReservedMB": 9738.0
+  },
+  "greedyCompare": {
+    "gtJsonCount": 19,
+    "evalTotal": 20,
+    "baseJsonParseOk": 16,
+    "afterJsonParseOk": 17,
+    "baseDetail": [
+      {
+        "id": "drawseg#breath555_typec_liion#v2#s6",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"search_component\",\"args\":{\"query\":\"TP4056\"}},{\"tool\":\"place_symbol\",\"args\":{\"lcsc\":\"C183163\",\"designator\":\"C4\",\"x\":400,\"y\":600,\"rotation\":0}},{\"tool\":\"place_symbol\",\"args\":{\"lcsc\":\"C325627\",\"designat",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\n  \"pourMethod\": \"pad_connect\",\n  \"stitchingRequired\": true,\n  \"mustAvoidSmdPad\": true,\n  \"maxAllowedNewSpacingDrc\": 0\n}",
+        "gt_head": "{\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\n  \"gndNamedLayerCount\": 3,\n  \"pourMethod\": \"Direct-connected\",\n  \"stitchingRequired\": true\n}",
+        "gt_head": "{\"gndNamedLayerCount\":4,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      },
+      {
+        "id": "traj2#two_stage_rc_lowpass#v0#block1#rn2",
+        "task_type": "AGENT",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"place_symbol\",\"args\":{\"lcsc\":\"C183163\",\"designator\":\"C2\",\"x\":300,\"y\":400}},{\"tool\":\"place_symbol\",\"args\":{\"lcsc\":\"C2286\",\"designator\":\"D1\",\"x\":400,\"y\":400}},{\"tool\":\"place_symbol\",\"args\":{\"lcsc\":\"C58",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "drawseg#liion_charger_3v3_guard#v2#s1",
+        "task_type": "DRAW",
+        "json_parse": false,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"attach_port\",\"args\":{\"designator\":\"U4\",\"pin\":\"1\",\"net_name\":\"VCC\",\"style\":\"power\"}},{\"tool\":\"attach_port\",\"args\":{\"designator\":\"U4\",\"pin\":\"2\",\"net_name\":\"GND\",\"style\":\"gnd\"}},{\"tool\":\"attach_port\",\"a",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "kbtraj#C329455#pins_0",
+        "task_type": "AGENT_KB",
+        "json_parse": false,
+        "gt_is_json": false,
+        "struct_match": false,
+        "raw_head": "FINAL: LM358 的 1、2、3 脚分别是 OUT1、IN1-、IN1+。接法如下：  \n- 1 脚（OUT1）输出，需通过反馈电阻 Rf 连接到 2 脚（IN1-），再通过 Rg 连接到 GND（或参考电压），形成同相放大闭环。  \n- 2 脚（IN1-）为反相输入，3 脚（IN1+）为同相输入，不能悬空。  \n- 未用的 5、6、7 脚（IN2+、IN2-、OUT2）需按跟随器端接：IN2-(6) 接",
+        "gt_head": "FINAL: LM358（C329455）引脚说明：1脚（OUT1）：通道1输出（推挽，可拉源/吸电流，无开集上拉要求）；2脚（IN1-）：通道1反相输入；3脚（IN1+）：通道1同相输入。接线时请以手册外围要求为准，别凭经验把电源脚直接短接。"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\": 352, \"vias\": 86, \"connectionMethod\": \"Direct-connected\", \"viaDensityLevel\": \"low\"}",
+        "gt_head": "FINAL: {\"tracks\":352,\"vias\":86,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\n  \"hasDedicatedOrLabeledGroundPlane\": true,\n  \"copperLayerCount\": 4,\n  \"mustStitchGroundAfterPour\": true\n}",
+        "gt_head": "{\"copperLayerCount\":4,\"hasDedicatedOrLabeledGroundPlane\":true,\"mustStitchGroundAfterPour\":true}"
+      },
+      {
+        "id": "drawseg#breath555_typec_liion#v1#s4",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"run_sch_drc()\",\"args\":{}}]}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\": 715, \"vias\": 83, \"connectionMethod\": \"Direct-connected\", \"viaDensityLevel\": \"low\"}",
+        "gt_head": "FINAL: {\"tracks\":715,\"vias\":83,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\n  \"gndNamedLayerCount\": 4,\n  \"pourMethod\": \"Direct-connected\",\n  \"stitchingRequired\": true\n}",
+        "gt_head": "{\"gndNamedLayerCount\":5,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      },
+      {
+        "id": "drawseg#single_ldo_with_indicator#v1#s1",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"run_sch_drc()\",\"args\":{}}]}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}",
+        "gt_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}"
+      },
+      {
+        "id": "",
+        "task_type": "PCB_AGENT",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"check_detailed\",\"args\":{}}]}",
+        "gt_head": "FINAL: {\"drc_ok\":true,\"stitchingRemaining\":19,\"noConnGnd\":0,\"noConnNonGnd\":0,\"baselineOnlyViolations\":true}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}",
+        "gt_head": "FINAL: {\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+      },
+      {
+        "id": "drawseg#ldo_with_enable_softstart#v1#s1",
+        "task_type": "DRAW",
+        "json_parse": false,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"actions\":[{\"tool\":\"connect_pins\",\"args\":{\"a_designator\":\"C1\",\"a_pin\":\"2\",\"b_designator\":\"U1\",\"b_pin\":\"1\",\"net\":\"VIN5V_1\"}},{\"tool\":\"connect_pins\",\"args\":{\"a_designator\":\"C2\",\"a_pin\":\"1\",\"b_designator\":\"U1\",\"b_pin\":\"5\",",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}",
+        "gt_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}"
+      },
+      {
+        "id": "fd2d7a770aa441af9e61ee2ff1f23209#KNOW#482",
+        "task_type": "KNOW",
+        "json_parse": false,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "网络 GND 共连了 **10** 个焊盘。\n\n前 8 个焊盘为：\n- U7-2\n- R52-1\n- R170-2\n- R171-2\n- R47-2\n- R48-2\n- R54-2\n- C172-2",
+        "gt_head": "{\"count\": 183, \"sample\": [\"U7-2\", \"R52-1\", \"R170-2\", \"R171-2\", \"R47-2\", \"R48-2\", \"R54-2\", \"C172-2\"]}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\": 241, \"vias\": 124, \"connectionMethod\": \"Direct-connected\", \"viaDensityLevel\": \"high\"}",
+        "gt_head": "FINAL: {\"tracks\":241,\"vias\":124,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"high\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\n  \"gndNamedLayerCount\": 1,\n  \"pourMethod\": \"Direct-connected\",\n  \"stitchingRequired\": true\n}",
+        "gt_head": "{\"gndNamedLayerCount\":1,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      }
+    ],
+    "afterDetail": [
+      {
+        "id": "drawseg#breath555_typec_liion#v2#s6",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"pourMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}",
+        "gt_head": "{\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"gndNamedLayerCount\": 4, \"pourMethod\": \"Direct-connected\", \"stitchingRequired\": true}",
+        "gt_head": "{\"gndNamedLayerCount\":4,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      },
+      {
+        "id": "traj2#two_stage_rc_lowpass#v0#block1#rn2",
+        "task_type": "AGENT",
+        "json_parse": false,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "FINAL: {\"netlist\":{\"netCount\":5,\"pinTotal\":12,\"connectedPinCount\":12,\"nets\":{\"VIN5V_2\":[\"R1.1\"],\"N1_2\":[\"R1.2\",\"R2.1\"],\"N2_2\":[\"C1.1\",\"R2.2\",\"R3.1\"],\"GND\":[\"C1.2\",\"C2.2\",\"D1.2\"],\"N3_2\":[\"C2.1\",\"D1.1\",\"R3.2\"]}}}}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "drawseg#liion_charger_3v3_guard#v2#s1",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "kbtraj#C329455#pins_0",
+        "task_type": "AGENT_KB",
+        "json_parse": false,
+        "gt_is_json": false,
+        "struct_match": false,
+        "raw_head": "FINAL: C329455 的 1、2、3 脚分别是 OUT1、IN1-、IN1+，接法如下：OUT1(1) 经 Rf 接 IN-(2)，IN-(2) 再经 Rg 到 GND/参考电压，不能缺反馈或把反馈接到 VCC。VCC(8) 必须加 100nF 退耦电容到 GND，GND(4) 接 GND。未使用的第二通道按跟随器端接：OUT2(7) 接 IN2-(6)，IN2+(5) 接 GND（或中点参考），绝不能让输入悬空。",
+        "gt_head": "FINAL: LM358（C329455）引脚说明：1脚（OUT1）：通道1输出（推挽，可拉源/吸电流，无开集上拉要求）；2脚（IN1-）：通道1反相输入；3脚（IN1+）：通道1同相输入。接线时请以手册外围要求为准，别凭经验把电源脚直接短接。"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\":352,\"vias\":86,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}",
+        "gt_head": "FINAL: {\"tracks\":352,\"vias\":86,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"hasDedicatedOrLabeledGroundPlane\": true, \"copperLayerCount\": 4, \"mustStitchGroundAfterPour\": true}",
+        "gt_head": "{\"copperLayerCount\":4,\"hasDedicatedOrLabeledGroundPlane\":true,\"mustStitchGroundAfterPour\":true}"
+      },
+      {
+        "id": "drawseg#breath555_typec_liion#v1#s4",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\":715,\"vias\":83,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}",
+        "gt_head": "FINAL: {\"tracks\":715,\"vias\":83,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"low\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"gndNamedLayerCount\": 4, \"pourMethod\": \"Direct-connected\", \"stitchingRequired\": true}",
+        "gt_head": "{\"gndNamedLayerCount\":5,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      },
+      {
+        "id": "drawseg#single_ldo_with_indicator#v1#s1",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}",
+        "gt_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}"
+      },
+      {
+        "id": "",
+        "task_type": "PCB_AGENT",
+        "json_parse": false,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "FINAL:{\"board\":{\"tool\":\"PCB\",\"version\":\"1.0.0\",\"board\":{\"tool\":\"PCB\",\"version\":\"1.0.0\",\"board\":{\"tool\":\"PCB\",\"version\":\"1.0.0\",\"board\":{\"tool\":\"PCB\",\"version\":\"1.0.0\",\"board\":{\"tool\":\"PCB\",\"version\":\"1.0.0\",\"board\":{\"too",
+        "gt_head": "FINAL: {\"drc_ok\":true,\"stitchingRemaining\":19,\"noConnGnd\":0,\"noConnNonGnd\":0,\"baselineOnlyViolations\":true}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}",
+        "gt_head": "FINAL: {\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+      },
+      {
+        "id": "drawseg#ldo_with_enable_softstart#v1#s1",
+        "task_type": "DRAW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}",
+        "gt_head": "FINAL: {\"netlist_ok\":true,\"behavior\":\"generate\"}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}",
+        "gt_head": "FINAL: {\"copperLayerCount\":2,\"isFourLayer\":false,\"isHighLayerBoard\":false}"
+      },
+      {
+        "id": "fd2d7a770aa441af9e61ee2ff1f23209#KNOW#482",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": false,
+        "raw_head": "{\"count\": 10, \"list\": [\"U7-2\", \"R52-1\", \"R170-2\", \"R171-2\", \"R47-2\", \"R48-2\", \"R54-2\", \"C172-2\"]}",
+        "gt_head": "{\"count\": 183, \"sample\": [\"U7-2\", \"R52-1\", \"R170-2\", \"R171-2\", \"R47-2\", \"R48-2\", \"R54-2\", \"C172-2\"]}"
+      },
+      {
+        "id": "",
+        "task_type": "TOOL",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "FINAL: {\"tracks\":241,\"vias\":124,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"high\"}",
+        "gt_head": "FINAL: {\"tracks\":241,\"vias\":124,\"connectionMethod\":\"Direct-connected\",\"viaDensityLevel\":\"high\"}"
+      },
+      {
+        "id": "",
+        "task_type": "KNOW",
+        "json_parse": true,
+        "gt_is_json": true,
+        "struct_match": true,
+        "raw_head": "{\"gndNamedLayerCount\":1,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}",
+        "gt_head": "{\"gndNamedLayerCount\":1,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+      }
+    ]
+  },
+  "wallMinutesTotal": 16.86
+}

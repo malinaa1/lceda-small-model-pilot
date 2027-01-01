@@ -1,0 +1,926 @@
+{
+  "startedAt": "2027-01-02 01:36:35",
+  "note": "48题 exact_json；35 cleanHoldout + 13 规则题分开统计",
+  "results": {
+    "mix_v4": {
+      "summary": {
+        "all": {
+          "n": 48,
+          "exactPass": 23,
+          "exactRate": 0.4792,
+          "jsonParseRate": 1.0
+        },
+        "cleanHoldout": {
+          "n": 35,
+          "exactPass": 12,
+          "exactRate": 0.3429,
+          "jsonParseRate": 1.0
+        },
+        "rule13": {
+          "n": 13,
+          "exactPass": 11,
+          "exactRate": 0.8462,
+          "jsonParseRate": 1.0
+        },
+        "L2": {
+          "n": 16,
+          "exactPass": 3,
+          "exactRate": 0.1875,
+          "jsonParseRate": 1.0
+        },
+        "L4": {
+          "n": 16,
+          "exactPass": 8,
+          "exactRate": 0.5,
+          "jsonParseRate": 1.0
+        },
+        "L6+": {
+          "n": 16,
+          "exactPass": 12,
+          "exactRate": 0.75,
+          "jsonParseRate": 1.0
+        }
+      },
+      "details": [
+        {
+          "id": "L2_01",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.0,
+            "viaDensityLevel": "low"
+          },
+          "gt": {
+            "viasPerTrack": 0.0,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.000,\"viaDensityLevel\":\"low\"}"
+        },
+        {
+          "id": "L2_02",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_03",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.011,
+            "viaDensityLevel": "low"
+          },
+          "gt": {
+            "viasPerTrack": 0.011,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.011,\"viaDensityLevel\":\"low\"}"
+        },
+        {
+          "id": "L2_04",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_05",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.418,
+            "viaDensityLevel": "mid"
+          },
+          "gt": {
+            "viasPerTrack": 0.419,
+            "viaDensityLevel": "mid"
+          },
+          "raw": "{\"viasPerTrack\":0.418,\"viaDensityLevel\":\"mid\"}"
+        },
+        {
+          "id": "L2_06",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_07",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.567,
+            "viaDensityLevel": "high"
+          },
+          "gt": {
+            "viasPerTrack": 0.567,
+            "viaDensityLevel": "high"
+          },
+          "raw": "{\"viasPerTrack\":0.567,\"viaDensityLevel\":\"high\"}"
+        },
+        {
+          "id": "L2_08",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_09",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.179,
+            "viaDensityLevel": "mid"
+          },
+          "gt": {
+            "viasPerTrack": 0.18,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.179,\"viaDensityLevel\":\"mid\"}"
+        },
+        {
+          "id": "L2_10",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_11",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.055,
+            "viaDensityLevel": "mid"
+          },
+          "gt": {
+            "viasPerTrack": 0.056,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.055,\"viaDensityLevel\":\"mid\"}"
+        },
+        {
+          "id": "L2_12",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_13",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.156,
+            "viaDensityLevel": "mid"
+          },
+          "gt": {
+            "viasPerTrack": 0.155,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.156,\"viaDensityLevel\":\"mid\"}"
+        },
+        {
+          "id": "L2_14",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L2_15",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.096,
+            "viaDensityLevel": "mid"
+          },
+          "gt": {
+            "viasPerTrack": 0.096,
+            "viaDensityLevel": "low"
+          },
+          "raw": "{\"viasPerTrack\":0.096,\"viaDensityLevel\":\"mid\"}"
+        },
+        {
+          "id": "L2_16",
+          "group": "L2",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "connectionMethod": "auto",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "gt": {
+            "connectionMethod": "Direct-connected",
+            "stitchingRequired": true,
+            "mustAvoidSmdPad": true,
+            "maxAllowedNewSpacingDrc": 0
+          },
+          "raw": "{\"connectionMethod\":\"auto\",\"stitchingRequired\":true,\"mustAvoidSmdPad\":true,\"maxAllowedNewSpacingDrc\":0}"
+        },
+        {
+          "id": "L4_01",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.173,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.173,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.173,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_02",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.875,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 1.082,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.875,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_03",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.434,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.434,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.434,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_04",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.134,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.134,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.134,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_05",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.212,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.213,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.212,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_06",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.207,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.208,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.207,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_07",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.242,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.243,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.242,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_08",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.999,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 1.094,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.999,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_09",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.048,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.048,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.048,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_10",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.409,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.409,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.409,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_11",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.217,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.217,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.217,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_12",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.355,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.353,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.355,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_13",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.127,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.127,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.127,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_14",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerTrack": 0.518,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.518,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.518,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_15",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.15,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 1.527,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.150,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L4_16",
+          "group": "L4",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerTrack": 0.12,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "gt": {
+            "viasPerTrack": 0.122,
+            "isFourLayer": true,
+            "recommendedStitchingPitchMil": 200
+          },
+          "raw": "{\"viasPerTrack\":0.120,\"isFourLayer\":true,\"recommendedStitchingPitchMil\":200}"
+        },
+        {
+          "id": "L6_01",
+          "group": "L6+",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerPad": 0.963,
+            "stitchingRequired": true
+          },
+          "gt": {
+            "viasPerPad": 0.979,
+            "stitchingRequired": true
+          },
+          "raw": "{\"viasPerPad\":0.963,\"stitchingRequired\":true}"
+        },
+        {
+          "id": "L6_02",
+          "group": "L6+",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "viasPerPad": 0.462,
+            "stitchingRequired": true
+          },
+          "gt": {
+            "viasPerPad": 0.462,
+            "stitchingRequired": true
+          },
+          "raw": "{\"viasPerPad\":0.462,\"stitchingRequired\":true}"
+        },
+        {
+          "id": "L6_03",
+          "group": "L6+",
+          "cleanHoldout": true,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "viasPerPad": 0.553,
+            "stitchingRequired": true
+          },
+          "gt": {
+            "viasPerPad": 0.554,
+            "stitchingRequired": true
+          },
+          "raw": "{\"viasPerPad\":0.553,\"stitchingRequired\":true}"
+        },
+        {
+          "id": "L6_04",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "gndNamedLayerCount": 3,
+            "pourMethod": "Direct-connected",
+            "stitchingRequired": true
+          },
+          "gt": {
+            "gndNamedLayerCount": 2,
+            "pourMethod": "Direct-connected",
+            "stitchingRequired": true
+          },
+          "raw": "{\"gndNamedLayerCount\": 3, \"pourMethod\": \"Direct-connected\", \"stitchingRequired\": true}"
+        },
+        {
+          "id": "L6_05",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayerCount": 4,
+            "hasDedicatedOrLabeledGroundPlane": true,
+            "mustStitchGroundAfterPour": true
+          },
+          "gt": {
+            "copperLayerCount": 4,
+            "hasDedicatedOrLabeledGroundPlane": true,
+            "mustStitchGroundAfterPour": true
+          },
+          "raw": "{\"copperLayerCount\":4,\"hasDedicatedOrLabeledGroundPlane\":true,\"mustStitchGroundAfterPour\":true}"
+        },
+        {
+          "id": "L6_06",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": false,
+          "got": {
+            "gndNamedLayerCount": 2,
+            "pourMethod": "Direct-connected",
+            "stitchingRequired": true
+          },
+          "gt": {
+            "gndNamedLayerCount": 1,
+            "pourMethod": "Direct-connected",
+            "stitchingRequired": true
+          },
+          "raw": "{\"gndNamedLayerCount\":2,\"pourMethod\":\"Direct-connected\",\"stitchingRequired\":true}"
+        },
+        {
+          "id": "L6_07",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayerCount": 10,
+            "hasDedicatedOrLabeledGroundPlane": true,
+            "mustStitchGroundAfterPour": true
+          },
+          "gt": {
+            "copperLayerCount": 10,
+            "hasDedicatedOrLabeledGroundPlane": true,
+            "mustStitchGroundAfterPour": true
+          },
+          "raw": "{\"copperLayerCount\":10,\"hasDedicatedOrLabeledGroundPlane\":true,\"mustStitchGroundAfterPour\":true}"
+        },
+        {
+          "id": "L6_08",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 150,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 150,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":6,\"stitchingPitchMil\":150,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_09",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 8,
+            "stitchingPitchMil": 160,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 8,
+            "stitchingPitchMil": 160,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\": 8, \"stitchingPitchMil\": 160, \"connectionMethod\": \"Direct-connected\", \"avoidSlotRadiusMil\": 85}"
+        },
+        {
+          "id": "L6_10",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 180,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 180,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":6,\"stitchingPitchMil\":180,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_11",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 10,
+            "stitchingPitchMil": 200,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 10,
+            "stitchingPitchMil": 200,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":10,\"stitchingPitchMil\":200,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_12",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 200,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 200,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":6,\"stitchingPitchMil\":200,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_13",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 8,
+            "stitchingPitchMil": 180,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 8,
+            "stitchingPitchMil": 180,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\": 8, \"stitchingPitchMil\": 180, \"connectionMethod\": \"Direct-connected\", \"avoidSlotRadiusMil\": 85}"
+        },
+        {
+          "id": "L6_14",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 12,
+            "stitchingPitchMil": 220,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 12,
+            "stitchingPitchMil": 220,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":12,\"stitchingPitchMil\":220,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_15",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 170,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 6,
+            "stitchingPitchMil": 170,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":6,\"stitchingPitchMil\":170,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        },
+        {
+          "id": "L6_16",
+          "group": "L6+",
+          "cleanHoldout": false,
+          "jsonParseOk": true,
+          "exactPass": true,
+          "got": {
+            "copperLayers": 4,
+            "stitchingPitchMil": 140,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "gt": {
+            "copperLayers": 4,
+            "stitchingPitchMil": 140,
+            "connectionMethod": "Direct-connected",
+            "avoidSlotRadiusMil": 85
+          },
+          "raw": "{\"copperLayers\":4,\"stitchingPitchMil\":140,\"connectionMethod\":\"Direct-connected\",\"avoidSlotRadiusMil\":85}"
+        }
+      ]
+    }
+  },
+  "finishedAt": "2027-01-02 01:38:45",
+  "wallMinutes": 2.51
+}
