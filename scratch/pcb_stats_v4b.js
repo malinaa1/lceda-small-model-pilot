@@ -21,7 +21,7 @@ if (!boards.length) {
       for (const p of pages.slice(0, 12)) { await openDoc(p.uuid, 6000); pagesTried++; }
     }
     const raw = await eda.sch_Netlist.getNetlist();
-    const nl = (typeof raw === "string") ? JSON.parse(raw) : j(raw);
+    const nl = (typeof raw === "string") ? JSON.parse((raw || "").trim() || "{}") : j(raw);
     if (nl && nl.components) {
       const nets = nl.nets || nl.netlist || null;
       net = {
@@ -113,7 +113,7 @@ if (pages.length) {
   try {
     for (const p of pages.slice(0, 12)) { await openDoc(p.uuid, 6000); }
     const raw = await eda.sch_Netlist.getNetlist();
-    const nl = (typeof raw === "string") ? JSON.parse(raw) : j(raw);
+    const nl = (typeof raw === "string") ? JSON.parse((raw || "").trim() || "{}") : j(raw);
     if (nl && nl.components) {
       const nets = nl.nets || nl.netlist || null;
       net = {

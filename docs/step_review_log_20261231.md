@@ -114,3 +114,10 @@
 
 - 第 9 步（01:32 完成）：Qwen3-VL-4B 首轮多任务 QLoRA（严格 r=8 / max_len 1280 / 4bit NF4 / 冻结 ViT）完成 160 steps（778 micro 样本，15.9 分钟纯训练）。未训验证集 16 题同题 greedy 对照：JSON 可解析 2/12→8/12，期望字段结构命中率 0/16→8/16。修复 sft_v5 纯文本脱节（滤 1850 图片样本+支持多轮 tool mask）与 WDDM 换页卡死（token 预算 1800 + 超 8.5GB 自动清缓存）。训后守护自动重启 EDA、恢复带 18 缝合孔最优板（0/0/固有2/0盘中孔）并重启唯一通宵总控继续跑至 08:30。详见 docs/QLORA_4B_MIX_V1_REPORT.md。
 
+
+## 第 10 步（2027-01-01 09:10-09:24）：网页抓取风控检测 + 换回复用桌面登录会话补剖解
+- 状态检测：09:08 实测网页搜索接口 `POST /api/search/data` 连续 3 页仍全部 HTTP 418（反爬风控未解除），按用户“不行就换回来”指令立即停用该接口，不再触发风控。
+- 找到夜间 525 块失败根因：517 块报错为“尚未登录”。实测 CLI `open --headless true/false` 新开的会话 `getUserInfo()` 均为 `{"user":{}}`（不继承桌面登录态），而桌面主窗口会话已登录 `tangfljw`。
+- 换回来的方案：复用桌面已登录会话跑 `openProject` + `pcb_stats_v4b.js` 只读剖解，跑完自动关闭外来标签页并切回 PCB2，外来工程绝不 save。
+- 排障与优化：① 补上单块最多 3 次重试救回加载慢导致的瞬时失败（如 `USB充电器5V2A` 重试后 165 线成功）；② 修复 `pcb_stats_v4b.js` 中 `getNetlist()` 返回空字符串导致 `JSON.parse("")` 抛 SyntaxError 的 bug（改为 `JSON.parse((raw||"").trim() || "{}")`）；③ 加全局去重成功数达 **1020** 自动达标停机制。
+- 当前进度：全局去重成功工程数从 723 升至 729（目标 1000+），后台 worker（relogin_dissect_worker.py）持续运行，实时状态见 `reports/relogin_worker_status.json`，每满 100 块自动落盘统计快照至 `reports/dissect_100_snapshots.md`。
