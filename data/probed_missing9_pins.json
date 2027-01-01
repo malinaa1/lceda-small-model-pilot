@@ -1,0 +1,173 @@
+{
+  "C2049766": {
+    "label": "STM32F405 最小系统（简化符号）",
+    "dev_name": "B78148S1103K000",
+    "err": null,
+    "expected_count": 8,
+    "found_count": 2,
+    "count_ok": false,
+    "pin_names": {
+      "2": "2",
+      "1": "1"
+    },
+    "sides": {
+      "2": "right",
+      "1": "left"
+    },
+    "offsets": {
+      "1": [
+        -20,
+        0
+      ],
+      "2": [
+        20,
+        0
+      ]
+    }
+  },
+  "C22437": {
+    "label": "继电器线圈 5V SRD-05",
+    "dev_name": null,
+    "err": "no_device",
+    "expected_count": 2,
+    "found_count": 0,
+    "count_ok": false,
+    "pin_names": {},
+    "sides": {},
+    "offsets": {}
+  },
+  "C25137": {
+    "label": "500mA 自恢复保险丝 0805",
+    "dev_name": "0402WGF931JTCE",
+    "err": null,
+    "expected_count": 2,
+    "found_count": 2,
+    "count_ok": true,
+    "pin_names": {
+      "2": "2",
+      "1": "1"
+    },
+    "sides": {
+      "2": "right",
+      "1": "left"
+    },
+    "offsets": {
+      "1": [
+        -20,
+        0
+      ],
+      "2": [
+        20,
+        0
+      ]
+    }
+  },
+  "C277289": {
+    "label": "5V/3.3V 双路电源模块（简化） SOT-23-5",
+    "dev_name": null,
+    "err": "no_device",
+    "expected_count": 4,
+    "found_count": 0,
+    "count_ok": false,
+    "pin_names": {},
+    "sides": {},
+    "offsets": {}
+  },
+  "C291128": {
+    "label": "光耦（输入侧） DIP-4",
+    "dev_name": null,
+    "err": "no_device",
+    "expected_count": 2,
+    "found_count": 0,
+    "count_ok": false,
+    "pin_names": {},
+    "sides": {},
+    "offsets": {}
+  },
+  "C2935737": {
+    "label": "5V 电源入口 2P 1x2-2.54",
+    "dev_name": "X2/333K330VAC",
+    "err": null,
+    "expected_count": 2,
+    "found_count": 2,
+    "count_ok": true,
+    "pin_names": {
+      "1": "1",
+      "2": "2"
+    },
+    "sides": {
+      "1": "left",
+      "2": "right"
+    },
+    "offsets": {
+      "1": [
+        -20,
+        0
+      ],
+      "2": [
+        20,
+        0
+      ]
+    }
+  },
+  "C364140": {
+    "label": "I2C 传感器（如 TMP102） SOT-23-5",
+    "dev_name": "LTV816D",
+    "err": null,
+    "expected_count": 3,
+    "found_count": 4,
+    "count_ok": false,
+    "pin_names": {
+      "4": "COL",
+      "3": "EMIT",
+      "2": "C",
+      "1": "A"
+    },
+    "sides": {
+      "4": "right",
+      "3": "right",
+      "2": "left",
+      "1": "left"
+    },
+    "offsets": {
+      "1": [
+        -40,
+        10
+      ],
+      "2": [
+        -40,
+        -10
+      ],
+      "3": [
+        30,
+        -10
+      ],
+      "4": [
+        30,
+        10
+      ]
+    }
+  },
+  "C47315": {
+    "label": "5V 输入取电/开关 SOT-23",
+    "dev_name": null,
+    "err": "no_device",
+    "expected_count": 3,
+    "found_count": 0,
+    "count_ok": false,
+    "pin_names": {},
+    "sides": {},
+    "offsets": {}
+  },
+  "SWD3": {
+    "label": "SWD 调试口 3P 1x3-2.54",
+    "dev_name": null,
+    "err": "no_device",
+    "expected_count": 3,
+    "found_count": 0,
+    "count_ok": false,
+    "pin_names": {},
+    "sides": {},
+    "offsets": {}
+  }
+}

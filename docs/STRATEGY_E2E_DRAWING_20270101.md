@@ -97,7 +97,11 @@
 - 用法：`python scratch/eval_harness_v3_stage2.py --tag mix_v2 --sid <桌面EDA会话id>`（`--only W01,...` 子集、`--limit N`、`--dry-run` 只打印计划不碰 EDA、`--force` 重跑）；报告落 `reports/eval_harness_v3_stage2_<tag>.json`，断点续跑。
 - 离线单测 `scratch/test_stage2_unit.py` 24/24（MockEDA，不碰 EDA 不碰 GPU）。
 - **前置条件**：真机跑之前必须先停采集 worker（桌面 EDA 单写进程纪律）。dry-run 实测可用：`--tag mix_v2 --only W01 --dry-run` → `rubric=FAIL binding=OK places=6 ports=10`（binding 通过说明题面 BOM 解析与脚位校验自洽）。
-- **已知缺口**：v3 题包 BOM 里有 **9 个 LCSC 不在 `actions/pin_table.py` 的 PART_PINS（35 项）** 里：`C2049766, C22437, C25137, C277289, C291128, C2935737, C364140, C47315, SWD3`（SWD3 是 SWD 3P 排针的 LCSC 列值）。W01 还命中 C2935737（28 题用到）。真机执行前要么补 pin_table，要么确认 attach_port 按题面 BOM 的脚名即可工作——这是真机开跑前要验的第一件事。
+- **⚠️ 更正（18:50 真库核实）：不是 pin_table 漏录，是 v3 题包 BOM 料号写错了。** 用只读库探针 `scratch/probe_missing9_geom.py`（`eda.lib_Device.searchByProperties` + `lib_Symbol.getGeometry`，产物 `data/probed_missing9_pins.json`）在真实立创库查 9 个缺号：
+  - **查无此件（5）**：`C22437`(继电器)、`C277289`(双路电源模块)、`C291128`(光耦)、`C47315`(取电开关)、`SWD3`(SWD 3P，不是合法 LCSC 码)；
+  - **存在但完全是别的器件（4）**：`C2049766`→TDK 电感 B78148S1103K000（2 脚，题包当 8 脚 STM32F405 简化符号）、`C25137`→0402 电阻 0402WGF931JTCE（当保险丝）、`C2935737`→X2 安规电容 X2/333K330VAC（当 2P 电源入口）、`C364140`→光耦 LTV816D 4 脚 A/C/EMIT/COL（当 TMP102 传感器）。
+  - 其余 19 个料号都是真实库器件且与题包说明一致。**36 道 generate 题里只有 W07、W16 不含这 9 个错号；而这两题也用了 J1 Type-C 的 `A1`/`B1` 脚名，真实符号的脚名是 `A1B12`/`A4B9`/…，同样对不上。**
+  - 结论：**W01–W40 v3 题包是符号/网表级题库，按现稿无法在真机 EDA 上如实复现（34/36 题 BOM 含错号或不存在料号）**。原计划的「stage2 真机拿 L3/L4 零点」对 v3 不成立，应改为：要么做 v4 题包（全部换成真实 LCSC + 真实脚名并重跑第一段），要么把真机尺子的主战场放在已验证模板/抄画板（DRAW 录制）上。本次未对 v3 跑真机执行，避免用错件产出假 realize 数据。
 
 ### 6.2 P0-2 前哨：抄画候选板筛选 + 反泄漏需求（commit `9234426`）
 
@@ -154,6 +158,6 @@
 ### 6.8 下一窗口动作（按优先级）
 
 1. ✅ base/mix_v3 重跑完（mix_v3 40/40 18:36）→ `python scratch/report_layered_grading.py` 已重生成正式分层报告 `reports/layered_grading_report.{json,md}`，base / mix_v2 / mix_v3 三方真身基线见 6.7。
-2. EDA 空档（worker 停）→ ① 补 `actions/pin_table.py` 的 9 个缺 LCSC（或验证 attach_port 不依赖它）；② 跑 `eval_harness_v3_stage2.py --tag mix_v2 --sid …` 拿 L3/L4（预计几乎全 0，但这是端到端尺子的零点）；③ 跑 `build_draw_traj.py --sid …` 录第一批 DRAW。
+2. EDA 空档（worker 停）→ ① ~~补 pin_table 9 个缺 LCSC~~ → 真库核实后改为：**9 个是题包错号，pin_table 不动**（见 6.1 更正）；② stage2 真机对 v3 **暂不跑**（题包 BOM 无法如实复现）；③ ✅ 真机 DRAW 录制已开跑：18:42 冒烟 `resistor_divider_rc#v0` 整板 8 动作 **pass（tok=1144，回读一致，DRC 有效通过，0 失败动作，289s）**，已入 `data/draw_traj.jsonl`；18:44 起完整批次（57 工作项 = 3 full + 54 segment 变体）后台 `--append` 续跑（日志 `reports/draw_traj.log`，进度 `reports/draw_traj_progress.json`）。桌面会话 ddadad08 已切到测试工程 LCEDA-AI-TEST-PCB 原理图 P1（清板后作画布，不碰 PCB2）；worker 已达 1020 目标自停，遗留 headless 会话 715076b1 已关闭。
 3. 扩 pin_table（抄画候选 813 LCSC 只有 21 板命中）→ 做「网表→动作序列」抄画回放 builder，冲 DRAW 1500–2000 条。
 4. 录到第一批 DRAW 后 `python scratch/prep_4b_mix_v4.py --plan-only` → 真跑（非 plan-only）生成 `data/pcb_mix_4b_v4/{train,val}.jsonl` → 训 mix_v4 → 三把尺子门禁复测。
