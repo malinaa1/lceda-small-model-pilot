@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2027-01-01 12:41:27",
+  "externalSummaries": {
+    "base": {
+      "BFCL v3 simple (工具调用)": {
+        "n": 30,
+        "pass": 16,
+        "acc": 0.5333,
+        "nameMatchRate": 1.0,
+        "schemaOkRate": 1.0
+      },
+      "CMMLU electrical_engineering (中文)": {
+        "n": 40,
+        "pass": 30,
+        "acc": 0.75
+      },
+      "MMLU electrical_engineering": {
+        "n": 145,
+        "pass": 98,
+        "acc": 0.6759
+      },
+      "PCB-Bench SCQ (ICLR2026)": {
+        "n": 150,
+        "pass": 128,
+        "acc": 0.8533
+      },
+      "overall": {
+        "n": 365,
+        "pass": 272,
+        "acc": 0.7452
+      }
+    },
+    "mix_v1": {
+      "BFCL v3 simple (工具调用)": {
+        "n": 30,
+        "pass": 17,
+        "acc": 0.5667,
+        "nameMatchRate": 1.0,
+        "schemaOkRate": 1.0
+      },
+      "CMMLU electrical_engineering (中文)": {
+        "n": 40,
+        "pass": 30,
+        "acc": 0.75
+      },
+      "MMLU electrical_engineering": {
+        "n": 145,
+        "pass": 97,
+        "acc": 0.669
+      },
+      "PCB-Bench SCQ (ICLR2026)": {
+        "n": 150,
+        "pass": 126,
+        "acc": 0.84
+      },
+      "overall": {
+        "n": 365,
+        "pass": 270,
+        "acc": 0.7397
+      }
+    },
+    "mix_v2": {
+      "BFCL v3 simple (工具调用)": {
+        "n": 30,
+        "pass": 17,
+        "acc": 0.5667,
+        "nameMatchRate": 1.0,
+        "schemaOkRate": 1.0
+      },
+      "CMMLU electrical_engineering (中文)": {
+        "n": 40,
+        "pass": 31,
+        "acc": 0.775
+      },
+      "MMLU electrical_engineering": {
+        "n": 145,
+        "pass": 100,
+        "acc": 0.6897
+      },
+      "PCB-Bench SCQ (ICLR2026)": {
+        "n": 150,
+        "pass": 128,
+        "acc": 0.8533
+      },
+      "overall": {
+        "n": 365,
+        "pass": 276,
+        "acc": 0.7562
+      }
+    }
+  },
+  "internal48Summaries": {
+    "base": {
+      "all": {
+        "n": 48,
+        "exactPass": 22,
+        "exactRate": 0.4583,
+        "jsonParseRate": 1.0
+      },
+      "cleanHoldout_35": {
+        "n": 35,
+        "exactPass": 9,
+        "exactRate": 0.2571,
+        "jsonParseRate": 1.0
+      },
+      "L2": {
+        "n": 16,
+        "exactPass": 4,
+        "exactRate": 0.25,
+        "jsonParseRate": 1.0
+      },
+      "L4": {
+        "n": 16,
+        "exactPass": 4,
+        "exactRate": 0.25,
+        "jsonParseRate": 1.0
+      },
+      "L6+": {
+        "n": 16,
+        "exactPass": 14,
+        "exactRate": 0.875,
+        "jsonParseRate": 1.0
+      }
+    },
+    "mix_v1": {
+      "all": {
+        "n": 48,
+        "exactPass": 17,
+        "exactRate": 0.3542,
+        "jsonParseRate": 1.0
+      },
+      "cleanHoldout_35": {
+        "n": 35,
+        "exactPass": 6,
+        "exactRate": 0.1714,
+        "jsonParseRate": 1.0
+      },
+      "L2": {
+        "n": 16,
+        "exactPass": 3,
+        "exactRate": 0.1875,
+        "jsonParseRate": 1.0
+      },
+      "L4": {
+        "n": 16,
+        "exactPass": 2,
+        "exactRate": 0.125,
+        "jsonParseRate": 1.0
+      },
+      "L6+": {
+        "n": 16,
+        "exactPass": 12,
+        "exactRate": 0.75,
+        "jsonParseRate": 1.0
+      }
+    },
+    "mix_v2": {
+      "all": {
+        "n": 48,
+        "exactPass": 30,
+        "exactRate": 0.625,
+        "jsonParseRate": 1.0
+      },
+      "cleanHoldout_35": {
+        "n": 35,
+        "exactPass": 19,
+        "exactRate": 0.5429,
+        "jsonParseRate": 1.0
+      },
+      "L2": {
+        "n": 16,
+        "exactPass": 5,
+        "exactRate": 0.3125,
+        "jsonParseRate": 1.0
+      },
+      "L4": {
+        "n": 16,
+        "exactPass": 11,
+        "exactRate": 0.6875,
+        "jsonParseRate": 1.0
+      },
+      "L6+": {
+        "n": 16,
+        "exactPass": 14,
+        "exactRate": 0.875,
+        "jsonParseRate": 1.0
+      }
+    }
+  }
+}
