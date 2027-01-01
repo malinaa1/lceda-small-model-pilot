@@ -22,6 +22,8 @@
 | 训练准入保护 | `train_lceda_agent.py` 内置 `is_verified_record` 硬闸：默认拒绝一切未验证/失败轨迹（`passed=False` 或 `verified=False` 一律拦截） |
 
 > 详细逐日进展：`p2_progress.md`（含所有失败现场与可复用规则）；**当前唯一权威执行路线：`PLAN_CURRENT.md`**（含 2026-12-31 全项目体检、真实家底数字与自我对抗审查；旧 `PLAN_V3.md` 仅作历史存档）。
+>
+> 🧭 **开工必读（2027-01-01 起）**：`docs/PROJECT_CONSTRAINTS_AND_METHODS.md` —— 用户口述的方法论、硬约束与项目记忆总账；`docs/STRATEGY_E2E_DRAWING_20270101.md` —— 最新破局点与方向（换尺子 / 换数据 / 定分工）；`reports/JOINT_BENCHMARK_REPORT.md` —— 最新内外联合评测结果。根目录 `AGENTS.md` 为 Agent 入口索引。
 
 ---
 
