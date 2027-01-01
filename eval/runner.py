@@ -21,6 +21,8 @@ def _clear_board_once(session_id: str) -> dict[str, Any]:
         "tracks": [],
         "vias": [],
         "wires": [],
+        "texts": [],
+        "rects": [],
     }
 
     pcb = executor.execute_action("get_pcb_components", {}, session_id)
@@ -66,12 +68,28 @@ def _clear_board_once(session_id: str) -> dict[str, Any]:
             executor.execute_action("delete_primitives", {"type": "via", "primitiveIds": via_ids}, session_id)
             removed["vias"] = via_ids
 
+    # 装饰图元（图面标题/说明文字、虚线分区框）：不属于器件/导线，单独清，否则录完一块会残留到下一块
+    for key, api_name, del_type in (
+        ("texts", "sch_PrimitiveText", "text"),
+        ("rects", "sch_PrimitiveRectangle", "rectangle"),
+    ):
+        js = (
+            "const items = await eda.%s.getAll();"
+            "const ids = (items||[]).map(x => x.primitiveId).filter(Boolean);"
+            "return {ids};" % api_name
+        )
+        res = executor.invoke(session_id, js, {}, timeout_ms=15000)
+        ids = ((res.get("value") or {}).get("ids") if res.get("ok") else None) or []
+        if ids:
+            executor.execute_action("delete_schematic_primitives", {"type": del_type, "primitiveIds": ids}, session_id)
+            removed[key] = ids
+
     return removed
 
 
 def _clear_board(session_id: str) -> dict[str, Any]:
     """清板并复核：单次删除后偶发残留（EDA 删除有延迟/级联），循环到彻底干净或最多 4 次。"""
-    merged: dict[str, list[str]] = {"pcb": [], "schematic": [], "tracks": [], "vias": [], "wires": []}
+    merged: dict[str, list[str]] = {"pcb": [], "schematic": [], "tracks": [], "vias": [], "wires": [], "texts": [], "rects": []}
     for i in range(4):
         rem = _clear_board_once(session_id)
         any_removed = False

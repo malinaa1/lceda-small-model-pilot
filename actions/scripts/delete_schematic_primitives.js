@@ -14,6 +14,14 @@ if (type === "wire") {
   const ok = await eda.sch_PrimitiveWire.delete(primitiveIds);
   return { deleted: Boolean(ok), primitiveIds };
 }
+if (type === "text") {
+  const ok = await eda.sch_PrimitiveText.delete(primitiveIds);
+  return { deleted: Boolean(ok), primitiveIds };
+}
+if (type === "rectangle") {
+  const ok = await eda.sch_PrimitiveRectangle.delete(primitiveIds);
+  return { deleted: Boolean(ok), primitiveIds };
+}
 if (type === "netlabel") {
   const removed = [];
   for (const primitiveId of primitiveIds) {

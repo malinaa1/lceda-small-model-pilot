@@ -69,6 +69,57 @@ def jcompact(o) -> str:
     return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 
 
+def _snap5(v: float) -> int:
+    return int(round(v / 5.0)) * 5
+
+
+def decor_spec(tpl: dict, plan: dict) -> dict:
+    """图面装饰几何：虚线分区框 + 标题 + 说明文字（纯函数，可单测）。"""
+    from actions import pin_table
+    xs, ys = [], []
+    for p in plan.get("places") or []:
+        a = p.get("arguments") or p
+        x, y = float(a["x"]), float(a["y"])
+        xs.append(x); ys.append(y)
+        for q in pin_table.pins_of(a["lcsc"], int(x), int(y), int(a.get("rotation") or 0)) or []:
+            xs.append(q["x"]); ys.append(q["y"])
+    left = max(0, _snap5(min(xs) - 100))
+    right = min(1170, _snap5(max(xs) + 100))
+    bottom = max(0, _snap5(min(ys) - 110))
+    top = min(825, _snap5(max(ys) + 110))
+    title = str(tpl.get("name") or tpl.get("id") or "").strip() or "电路"
+    summary = str(tpl.get("summary") or "").strip()
+    if not summary or summary.startswith("由 "):
+        nets = tpl.get("nets") or {}
+        note = f"器件 {len(tpl.get('bom') or [])} · 网络 {len(nets)} · 引脚 {sum(len(v) for v in nets.values())}"
+    else:
+        note = summary
+    return {
+        "box": [left, top, right - left, top - bottom],
+        "tx": left + 15, "ty": min(815, top + 35), "title": title,
+        "nx": left + 15, "ny": max(10, bottom - 45), "note": note,
+    }
+
+
+_DECOR_JS = r"""
+const a = __CLI__.args || {};
+const out = {rect: false, title: false, note: false};
+try {
+  const r = await eda.sch_PrimitiveRectangle.create(a.box[0], a.box[1], a.box[2], a.box[3], 0, 0, '#6B7280', 'none', 2, 1);
+  out.rect = !!r;
+} catch (e) { out.rectErr = String(e).slice(0, 160); }
+try {
+  const t = await eda.sch_PrimitiveText.create(a.tx, a.ty, a.title, 0, '#111827', 'Microsoft YaHei', 22, true, false, false, 1);
+  out.title = !!t;
+} catch (e) { out.titleErr = String(e).slice(0, 160); }
+try {
+  const n = await eda.sch_PrimitiveText.create(a.nx, a.ny, a.note, 0, '#1F2937', 'Microsoft YaHei', 16, false, false, false, 1);
+  out.note = !!n;
+} catch (e) { out.noteErr = String(e).slice(0, 160); }
+return out;
+"""
+
+
 def _is_main(designator: str) -> bool:
     s = designator.upper()
     return any(s.startswith(p) for p in MAIN_PREFIXES) and not s.startswith("LED")
@@ -541,6 +592,15 @@ def main(argv=None) -> int:
     def run_action(action, arguments):
         return executor.execute_action(action, arguments, args.sid)
 
+    def _decorate(tpl_, plan_):
+        try:
+            spec = decor_spec(tpl_, plan_)
+            r = executor.invoke(args.sid, _DECOR_JS, spec, timeout_ms=30000)
+            ok = bool(r.get("ok")) and all(bool((r.get("value") or {}).get(k)) for k in ("rect", "title", "note"))
+            print(f"  [decor] {'ok' if ok else 'FAIL ' + json.dumps(r, ensure_ascii=False)[:220]}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"  [decor] EXC {type(e).__name__}: {e}", flush=True)
+
     prog_p = ROOT / "reports" / "draw_traj_progress.json"
     n_pass = n_fail = n_over = n_prep_fail = n_txn_fail = 0
     t0 = time.time()
@@ -590,6 +650,8 @@ def main(argv=None) -> int:
                 else:
                     ff.write(line); n_fail += 1
                 fo.flush(); ff.flush(); fv.flush()
+                if res["passed"]:
+                    _decorate(tpl, plan)
                 m = rec["meta"]
                 print(f"  -> {tag} tok={res['tokens']} readback_ok={m['readback_ok']} drc_ok={m['drc'].get('ok_effective')} "
                       f"failed_actions={len(m['failed_actions'])} kb={m['kb_queried']} ({time.time()-tv:.0f}s)", flush=True)
@@ -642,6 +704,7 @@ def main(argv=None) -> int:
                     expected = pin_map_from_nets(plan.get("nets") or {})
                     txn_ok = (last_ok and not _full_mismatch(expected, last_end_map))
                 if txn_ok:
+                    _decorate(tpl, plan)
                     for tag, rec, m in buf:
                         line = json.dumps(rec, ensure_ascii=False) + "\n"
                         if tag == "pass":
