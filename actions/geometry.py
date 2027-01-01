@@ -261,3 +261,60 @@ def first_clean_path(
             continue
         return cand, rejected
     return None, rejected
+
+
+# ---------------------------------------------------------------- 电源端口摆放
+PORT_STEM = 40      # 端口从引脚向外的标准引出长度
+GRID_STEP = 5       # 原理图栅格 0.05 inch = 5（单位 10 mil）；端口偏离会报 NETOBJECTONGRID
+GROUND_STYLES = {"gnd", "agnd", "pgnd"}
+
+
+def _snap5(v: float) -> int:
+    return int(round(v / GRID_STEP)) * GRID_STEP
+
+
+def _signed_shift(offset, default_sign: int) -> int:
+    """把 offset 变成带符号的 5 栅格位移：None→按默认方向 40；0→直出 0；非 0→保号对齐、最小 5。"""
+    if offset is None:
+        return default_sign * PORT_STEM
+    val = float(offset)
+    if val == 0:
+        return 0
+    sign = 1 if val > 0 else -1
+    mag = abs(_snap5(val))
+    if mag < GRID_STEP:
+        mag = GRID_STEP
+    return sign * mag
+
+
+def attach_port_geometry(x: float, y: float, side: str, style: str, offset=None) -> tuple[int, int, list[list[int]]]:
+    """电源/地端口摆放几何（纯函数）：返回 (端口x, 端口y, 导线折点列表)。
+
+    规则：
+      - 省略 offset：power 朝上、gnd 朝下（电源朝上、地朝下）；上下侧引脚则沿引脚向外直出。
+      - offset == 0：直出（左右脚水平、上下脚垂直）。
+      - 显式 offset≠0：正=上/右，负=下/左；幅值对齐 5 栅格，最小 5。
+      - 端口坐标一律对齐 5 栅格。
+    """
+    is_gnd = str(style or "").lower() in GROUND_STYLES
+    default_sign = -1 if is_gnd else 1
+    if side in ("left", "right"):
+        dy = _signed_shift(offset, default_sign)
+        ex = x - PORT_STEM if side == "left" else x + PORT_STEM
+        px, py = _snap5(ex), _snap5(y + dy)
+        if dy == 0:
+            pts = [[int(x), int(y)], [px, py]]
+        else:
+            pts = [[int(x), int(y)], [px, int(_snap5(y))], [px, py]]
+        return px, py, pts
+    # top / bottom（未知 side 按 top 处理）
+    dx = 0 if offset in (None, 0) else _signed_shift(offset, 1)
+    if offset is None:
+        dx = 0
+    ey = y + PORT_STEM if side not in ("bottom", "down") else y - PORT_STEM
+    px, py = _snap5(x + dx), _snap5(ey)
+    if dx == 0:
+        pts = [[int(x), int(y)], [px, py]]
+    else:
+        pts = [[int(x), int(y)], [int(_snap5(x)), py], [px, py]]
+    return px, py, pts

@@ -931,17 +931,8 @@ def _semantic_sch_action(action: str, session_id: str, arguments: dict[str, Any]
     if not p.get("ok"):
         return p
     x, y, side = p["value"]["x"], p["value"]["y"], p["value"]["side"]
-    off = int(arguments.get("offset", 40))
-    if off == 0:
-        off = 40
-    if side == "left":
-        px, py, pts = x - 40, y + off, [[x, y], [x - 40, y], [x - 40, y + off]]
-    elif side == "right":
-        px, py, pts = x + 40, y + off, [[x, y], [x + 40, y], [x + 40, y + off]]
-    elif side in {"bottom", "down"}:
-        px, py, pts = x + off, y - 40, [[x, y], [x, y - 40], [x + off, y - 40]]
-    else:
-        px, py, pts = x + off, y + 40, [[x, y], [x, y + 40], [x + off, y + 40]]
+    # 端口几何：省略 offset = 电源朝上/地朝下；0 = 直出；非 0 = 保号对齐 5 栅格（见 geometry.attach_port_geometry）
+    px, py, pts = geometry.attach_port_geometry(x, y, side, style, arguments.get("offset"))
     target = f"{des}.{pin}"
 
     # before 优先复用上一次 attach_port 写后真实回读的快照（TTL 60s 兜底；其它写画布动作均已主动清空该缓存）

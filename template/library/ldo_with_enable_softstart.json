@@ -167,7 +167,7 @@
         "pin": "5",
         "net_name": "V3V3",
         "style": "power",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -177,7 +177,7 @@
         "pin": "1",
         "net_name": "GND",
         "style": "gnd",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -187,7 +187,7 @@
         "pin": "2",
         "net_name": "VIN5V",
         "style": "power",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -197,7 +197,7 @@
         "pin": "1",
         "net_name": "V3V3",
         "style": "power",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -207,7 +207,7 @@
         "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -217,7 +217,7 @@
         "pin": "1",
         "net_name": "GND",
         "style": "gnd",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -227,7 +227,7 @@
         "pin": "2",
         "net_name": "EN_SW",
         "style": "power",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -237,7 +237,7 @@
         "pin": "1",
         "net_name": "V3V3",
         "style": "power",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -247,7 +247,7 @@
         "pin": "2",
         "net_name": "LED_NET",
         "style": "power",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -257,7 +257,7 @@
         "pin": "1",
         "net_name": "VIN5V",
         "style": "power",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -267,7 +267,7 @@
         "pin": "2",
         "net_name": "EN_SW",
         "style": "power",
-        "offset": -40
+        "offset": 0
       }
     },
     {
@@ -277,7 +277,7 @@
         "pin": "1",
         "net_name": "LED_NET",
         "style": "power",
-        "offset": 40
+        "offset": 0
       }
     },
     {
@@ -287,7 +287,7 @@
         "pin": "2",
         "net_name": "GND",
         "style": "gnd",
-        "offset": 40
+        "offset": 0
       }
     }
   ],
