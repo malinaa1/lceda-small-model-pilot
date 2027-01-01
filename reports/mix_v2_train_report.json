@@ -1,0 +1,41 @@
+{
+  "trainFinishedAt": "2027-01-01 11:38:04",
+  "returnCode": 0,
+  "adapterFiles": [
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_100\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_125\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_150\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_25\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_50\\adapter_model.safetensors",
+    "D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_75\\adapter_model.safetensors"
+  ],
+  "outTail": [
+    "[train] {'step': 65, 'micro': 146, 'loss': 1.1147, 'avg10_loss': 0.4926, 'alloc_mb': 6909.3, 'reserved_mb': 7432.0, 'elapsedSec': 314.3, 'ts': '11:23:09'}",
+    "[train] {'step': 70, 'micro': 192, 'loss': 3.417, 'avg10_loss': 2.4995, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 375.5, 'ts': '11:24:10'}",
+    "[train] {'step': 75, 'micro': 207, 'loss': 0.0003, 'avg10_loss': 0.0609, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 393.4, 'ts': '11:24:28'}",
+    "[ckpt] saved D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_75",
+    "[train] {'step': 80, 'micro': 222, 'loss': 1.5789, 'avg10_loss': 0.1893, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 411.5, 'ts': '11:24:46'}",
+    "[train] {'step': 85, 'micro': 237, 'loss': 0.0008, 'avg10_loss': 0.0012, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 429.3, 'ts': '11:25:04'}",
+    "[train] {'step': 90, 'micro': 279, 'loss': 2.5868, 'avg10_loss': 1.9277, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 477.0, 'ts': '11:25:52'}",
+    "[train] {'step': 95, 'micro': 301, 'loss': 0.0004, 'avg10_loss': 0.0076, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 502.4, 'ts': '11:26:17'}",
+    "[train] {'step': 100, 'micro': 319, 'loss': 0.901, 'avg10_loss': 0.6682, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 527.2, 'ts': '11:26:42'}",
+    "[ckpt] saved D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_100",
+    "[train] {'step': 105, 'micro': 360, 'loss': 1.0499, 'avg10_loss': 1.2459, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 585.8, 'ts': '11:27:41'}",
+    "[train] {'step': 110, 'micro': 370, 'loss': 0.2759, 'avg10_loss': 0.2966, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 615.9, 'ts': '11:28:11'}",
+    "[train] {'step': 115, 'micro': 380, 'loss': 0.256, 'avg10_loss': 0.2091, 'alloc_mb': 6909.3, 'reserved_mb': 7458.0, 'elapsedSec': 645.7, 'ts': '11:28:40'}",
+    "[train] {'step': 120, 'micro': 439, 'loss': 0.9373, 'avg10_loss': 1.2853, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 719.2, 'ts': '11:29:54'}",
+    "[train] {'step': 125, 'micro': 468, 'loss': 0.0774, 'avg10_loss': 0.1804, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 754.4, 'ts': '11:30:29'}",
+    "[ckpt] saved D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_125",
+    "[train] {'step': 130, 'micro': 502, 'loss': 0.9747, 'avg10_loss': 1.4543, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 795.5, 'ts': '11:31:10'}",
+    "[train] {'step': 135, 'micro': 538, 'loss': 0.0002, 'avg10_loss': 0.157, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 838.0, 'ts': '11:31:53'}",
+    "[train] {'step': 140, 'micro': 552, 'loss': 0.0719, 'avg10_loss': 0.0163, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 856.6, 'ts': '11:32:11'}",
+    "[train] {'step': 145, 'micro': 562, 'loss': 0.0845, 'avg10_loss': 0.1899, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 910.6, 'ts': '11:33:05'}",
+    "[train] {'step': 150, 'micro': 572, 'loss': 0.2821, 'avg10_loss': 0.1823, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 965.0, 'ts': '11:34:00'}",
+    "[ckpt] saved D:\\MOD\\LCEDA-PILOT\\artifacts\\lceda_4b_mix_v2\\ckpt_step_150",
+    "[train] {'step': 155, 'micro': 585, 'loss': 0.092, 'avg10_loss': 0.0782, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 999.9, 'ts': '11:34:35'}",
+    "[train] {'step': 160, 'micro': 600, 'loss': 0.0838, 'avg10_loss': 0.0773, 'alloc_mb': 6909.3, 'reserved_mb': 7466.0, 'elapsedSec': 1020.2, 'ts': '11:34:55'}",
+    "[done] report=D:\\MOD\\LCEDA-PILOT\\runs\\4b_mix_v1_train_report.json base_json_ok=8/16 after_json_ok=16/16 peak_reserved=10336.0MB"
+  ],
+  "nextStep": "训练完成：待主 Agent 验收 adapter 并跑 eval/holdout_layered_48.json 分层评测（对比 mix_v1 基线）"
+}

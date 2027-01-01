@@ -1,0 +1,16 @@
+{
+  "createdAt": "2027-01-01 11:51:59",
+  "trainCount": 400,
+  "valCount": 20,
+  "skippedByEncodeSample": 0,
+  "maxTokenLen": 228,
+  "sources": {
+    "v3_delta_gnd_bool": 55,
+    "v3_delta_vias_per_track": 70,
+    "v3_delta_gnd_count": 55,
+    "v3_delta_vias_per_pad": 60,
+    "v3_delta_pour_schema": 110,
+    "v3_delta_is4layer_ratio": 70
+  },
+  "leakGuard": "question 与 holdout_layered_48 零文本重合；(tracks,vias) 与 48 题零重合；不使用任何真实 holdout UUID"
+}
