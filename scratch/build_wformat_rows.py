@@ -42,6 +42,32 @@ REQ_STYLES = (
     "请设计「{name}」：{summary}",
 )
 
+# style 3 = 口语化「一句话需求」（模仿 harness v3 W 题面的「需求（用户原话）」风格，比模板 summary 简短）
+# 2027-01-02 mix_v6：W 题的需求都是这种短句（如「5V 输入转 3.3V，输入输出各放一个 10uF 电容，加个电源指示灯。」），
+# v5 的 WFMT 只有长 summary 风格，分布有偏差；这里给 19 模板各写一句准确对应模板网表的短需求。
+TERSE_STYLE = 3
+TERSE_REQ = {
+    "breath555_typec_liion": "Type-C 5V 输入给 TP4056 充 18650 电池，电池经开关给 555 定时器供电，555 输出点亮 LED 做定时闪灯。",
+    "cascade_ldo_5v_33_25": "5V 输入经两级 LDO 串联稳压：第一级出 3.3V，第二级再稳压出一路低压输出，输出经 1k 电阻点亮 LED 指示。",
+    "dcdc_buck_mt2492_3v3": "12V 输入用 MT2492 降压到 3.3V：输入放 22uF 电容，BS-SW 加 22nF 自举电容，SW 经 4.7uH 电感输出，FB 用 45.3k/10k 分压，EN 经 100k 上拉到输入自启动。",
+    "diode_or_gate": "两路输入各经一颗 1N4148W 汇到 OR_OUT 做二极管或门，输出经下拉电阻和 100nF 滤波，再经一颗电阻点亮 LED 指示。",
+    "dual_channel_adc_front": "5V 输入分两路，各用 20k 上臂电阻分压到约 1.67V，下臂电阻到地，每路并 100nF 电容做 RC 滤波，输出两路 ADC 采样。",
+    "dual_led_555_pot": "5V 供电，NE555 接成无稳态：定时电容加 100k 电位器调频率，DISCH 接电阻；输出经 1k 点亮一颗 LED，另有一路经 1k 常亮 LED。",
+    "i2c_level_shifter_2n7002": "用两颗 2N7002 做 I2C 双向电平转换：栅极接 3.3V 侧电源，源极接 3.3V 侧 SDA/SCL，漏极接 5V 侧 SDA/SCL；四颗 10k 上拉分别拉到两侧电源，两侧电源各加 100nF 去耦。",
+    "ldo_with_enable_softstart": "5V 转 3.3V 用带使能脚的 RT9013：输入输出各加 1uF 电容，EN 经上拉电阻接到输入、并 100nF 软启动电容到地，输出经 1k 点亮 LED 指示。",
+    "liion_charger_3v3_guard": "Type-C 5V 输入给 TP4056 充 18650 电池，电池经开关后给 3.3V LDO 供电；TL431 和 LM393 做低压保护，充电灯、电源灯、告警灯三颗 LED 做指示。",
+    "lm393_low_batt_alarm": "用 LM393 做电池欠压告警：VBAT_IN 经两颗 20k 分压接 IN1+，5V 经两颗 20k 分压得 2.5V 参考接 IN1-；OUT1 经 10k 上拉到 5V，低电平时经 1k 点亮 LED；未用通道 IN2+ 接参考、IN2- 接地；VCC 加 100nF 去耦。",
+    "npn_lowside_driver_5v": "S8050 NPN 做低边负载驱动：控制信号 DRV_IN 经 1k 接基极、基极 10k 下拉到地，集电极接 LOAD_SW，发射极接地；1N4148W 续流二极管阳极接 LOAD_SW、阴极接 5V。",
+    "opamp_lm358_noninv_gain2": "LM358 单电源 5V 做同相放大 2 倍：SIG_IN 经 1k 接 IN1+，Rf=10k 从 OUT1 反馈到 IN1-，Rg=10k 从 IN1- 接地，输出 AMP_OUT；VCC 加 100nF 去耦；未用通道接成跟随器（OUT2 与 IN2- 同网，IN2+ 接地）。",
+    "pmos_reverse_protection": "5~9V 输入经 AO3401A PMOS 做防反接：VIN_RAW 接漏极，源极输出 VIN_PROT；栅极经 20k 下拉到地；输出并 100nF 电容，再经 1k 点亮 LED 指示。",
+    "resistor_divider_rc": "12V 输入经 R1 68k 与 R2 分压得到采样点，并 100nF 电容做 RC 滤波到地。",
+    "single_ldo_with_indicator": "5V 输入用 AMS1117 转 3.3V：输入放一颗 10uF、输出放三颗 10uF 去耦，3.3V 经 1k 电阻点亮一颗红色 LED 做电源指示。",
+    "tl431_vref_2v5": "用 TL431 做 2.5V 基准：5V 输入经 1k 限流接阴极，阴极与 REF 短接输出 VREF25，阳极接地；20k 负载电阻从输出到地，输入侧 100nF 去耦。",
+    "two_stage_rc_lowpass": "5V 输入做两级 RC 低通滤波：三颗电阻串联，电容分别接中间节点和输出节点到地，输出经 LED 指示。",
+    "typec_16p_cc_5v_sink": "Type-C 16P 母座做 5V 受电：CC1、CC2 各接一颗 5.1k 下拉电阻到地，VBUS 合并引出并放 10uF 和 100nF 去耦，GND 合并，DP/DM 并接引出 USB_DP/USB_DM。",
+    "usb_uart_ch340c_5v": "CH340C 做 USB 转 TTL 串口，5V 供电：VCC 放 100nF 和 10uF 去耦，V3 接 100nF 到地，UD+/UD- 直连 USB_DP/USB_DM，引出 TXD/RXD/CTS/DTR/RTS，5V 经 1k 点亮电源 LED。",
+}
+
 ANSWER_SUFFIX = """- `netlist` 的键是**你自己命名的网络名**（电气连通即可，名字不参与判分）"""
 
 PASSIVE_NAMES = {"端子1", "端子2", "1", "2", "A", "B"}
@@ -72,18 +98,18 @@ def bom_table_rows(tpl: dict) -> list[str]:
 
 
 def render_task_md(wid: str, requirement: str, table_rows: list[str]) -> str:
+    # 2027-01-02 mix_v6：样板文字压缩版（说明句 + 提交格式样例精简，省 ~40 tokens，
+    # 让 14 器件的 breath555 模板能塞进 1280 预算；表头/段落结构与 W 题面保持同构）
     return (
         f"# {wid}（题面）\n\n"
         f"## 需求（用户原话）\n\n{requirement}\n\n"
         "## 可用器件清单（必须用这套位号、LCSC 编号、引脚号）\n\n"
         "| 位号 | LCSC | 型号/值 | 引脚定义 | 封装 |\n|---|---|---|---|---|\n"
         + "\n".join(table_rows) + "\n\n"
-        "说明：上表「引脚定义」是引脚的功能名，不是网络名；连接关系要你自己推。"
-        "位号、引脚号必须照表使用，标了 n/c 的脚可悬空。\n\n"
+        "说明：引脚定义是功能名不是网络名，连接关系自己推；位号、引脚号照表用，n/c 脚可悬空。\n\n"
         "## 提交格式\n\n"
         "```json\n"
-        f'{{"id": "{wid}", "behavior": "generate" | "refuse" | "ask", '
-        '"actions": [{"tool": "...", "args": {}}], "netlist": {"网络名": ["R1.1", "C1.2"]}}\n'
+        f'{{"id": "{wid}", "behavior": "generate", "actions": [], "netlist": {{"网络名": ["R1.1", "C1.2"]}}}}\n'
         "```\n\n" + ANSWER_SUFFIX
     )
 
@@ -97,7 +123,12 @@ def build_row(variant: dict, style: int) -> dict:
     name = str(t2.get("name") or tid)
     summary = str(t2.get("summary") or "").strip()
     wid = f"WF_{tid}_v{vi}_s{int(style)}"
-    requirement = REQ_STYLES[int(style) % len(REQ_STYLES)].format(name=name, summary=summary)
+    if int(style) == TERSE_STYLE:
+        if tid not in TERSE_REQ:
+            raise KeyError(f"terse requirement missing for template {tid}")
+        requirement = TERSE_REQ[tid]
+    else:
+        requirement = REQ_STYLES[int(style) % len(REQ_STYLES)].format(name=name, summary=summary)
     prompt_md = render_task_md(wid, requirement, bom_table_rows(t2))
     nets = t2.get("nets") or {}
     if not nets:
@@ -166,8 +197,8 @@ def build_all(max_var: int = 3, styles: tuple[int, ...] = (0, 1, 2)) -> list[dic
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-var", type=int, default=3)
-    ap.add_argument("--styles", default="0,1,2")
+    ap.add_argument("--max-var", type=int, default=6)
+    ap.add_argument("--styles", default="0,1,2,3")
     ap.add_argument("--out", default=str(ROOT / "data/wformat_traj.jsonl"))
     ap.add_argument("--report", default=str(ROOT / "reports/wformat_build_report.json"))
     ap.add_argument("--max-len", type=int, default=1280)

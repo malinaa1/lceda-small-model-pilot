@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "ts": "2027-01-02 13:49:46",
+  "policy": "keep_base_full+v3draw+WFMT",
+  "trainCount": 2955,
+  "valCount": 111,
+  "skippedTrain": 0,
+  "skippedVal": 0,
+  "tokenLenMaxTrain": 1280,
+  "tokenLenP90Train": 1104,
+  "trainDist": {
+    "KNOW": 1014,
+    "OTHER": 561,
+    "DRAW": 365,
+    "WFMT": 415,
+    "TOOL": 600
+  },
+  "trainRatios": {
+    "KNOW": 0.3431,
+    "OTHER": 0.1898,
+    "DRAW": 0.1235,
+    "WFMT": 0.1404,
+    "TOOL": 0.203
+  },
+  "tokenByCat": {
+    "KNOW": 287830,
+    "OTHER": 353607,
+    "DRAW": 408992,
+    "WFMT": 321031,
+    "TOOL": 230196
+  },
+  "tokenShareByCat": {
+    "KNOW": 0.1797,
+    "OTHER": 0.2208,
+    "DRAW": 0.2554,
+    "WFMT": 0.2004,
+    "TOOL": 0.1437
+  },
+  "totalTokens": 1601656,
+  "valDist": {
+    "OTHER": 11,
+    "DRAW": 39,
+    "KNOW": 31,
+    "TOOL": 30
+  },
+  "stats": {
+    "base_rows": 2175,
+    "draw_valid": 365,
+    "draw_rejected": 0,
+    "draw_rejected_reasons": {},
+    "draw_rejected_sample": [],
+    "wfmt_valid": 415,
+    "wfmt_rejected": 0,
+    "wfmt_rejected_reasons": {},
+    "wfmt_rejected_sample": [],
+    "result_counts": {
+      "KNOW": 1014,
+      "OTHER": 561,
+      "DRAW": 365,
+      "WFMT": 415,
+      "TOOL": 600
+    },
+    "result_ratios": {
+      "KNOW": 0.3431,
+      "OTHER": 0.1898,
+      "DRAW": 0.1235,
+      "WFMT": 0.1404,
+      "TOOL": 0.203
+    },
+    "draw_kinds": {
+      "full": 6,
+      "segment": 359
+    },
+    "draw_templates": {
+      "resistor_divider_rc": 6,
+      "pmos_reverse_protection": 10,
+      "tl431_vref_2v5": 11,
+      "two_stage_rc_lowpass": 12,
+      "diode_or_gate": 7,
+      "dual_channel_adc_front": 12,
+      "opamp_lm358_noninv_gain2": 15,
+      "i2c_level_shifter_2n7002": 15,
+      "single_ldo_with_indicator": 15,
+      "ldo_with_enable_softstart": 16,
+      "dcdc_buck_mt2492_3v3": 23,
+      "usb_uart_ch340c_5v": 22,
+      "lm393_low_batt_alarm": 24,
+      "typec_16p_cc_5v_sink": 23,
+      "dual_led_555_pot": 26,
+      "cascade_ldo_5v_33_25": 27,
+      "breath555_typec_liion": 38,
+      "liion_charger_3v3_guard": 54,
+      "npn_lowside_driver_5v": 9
+    },
+    "wfmt_templates": {
+      "breath555_typec_liion": 7,
+      "cascade_ldo_5v_33_25": 24,
+      "dcdc_buck_mt2492_3v3": 24,
+      "diode_or_gate": 24,
+      "dual_channel_adc_front": 24,
+      "dual_led_555_pot": 24,
+      "i2c_level_shifter_2n7002": 24,
+      "ldo_with_enable_softstart": 24,
+      "lm393_low_batt_alarm": 24,
+      "npn_lowside_driver_5v": 24,
+      "opamp_lm358_noninv_gain2": 24,
+      "pmos_reverse_protection": 24,
+      "resistor_divider_rc": 24,
+      "single_ldo_with_indicator": 24,
+      "tl431_vref_2v5": 24,
+      "two_stage_rc_lowpass": 24,
+      "typec_16p_cc_5v_sink": 24,
+      "usb_uart_ch340c_5v": 24
+    }
+  },
+  "forbidHoldoutUuidsCount": 81
+}

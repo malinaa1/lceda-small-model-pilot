@@ -1,0 +1,203 @@
+{
+  "ts": "2027-01-02 13:48:11",
+  "count": 415,
+  "skippedOverBudget": [
+    {
+      "id": "WF_breath555_typec_liion_v0_s0",
+      "tokens": 1296
+    },
+    {
+      "id": "WF_breath555_typec_liion_v0_s2",
+      "tokens": 1300
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s0",
+      "tokens": 1314
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s2",
+      "tokens": 1318
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s3",
+      "tokens": 1295
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s0",
+      "tokens": 1314
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s2",
+      "tokens": 1318
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s3",
+      "tokens": 1295
+    },
+    {
+      "id": "WF_breath555_typec_liion_v3_s0",
+      "tokens": 1314
+    },
+    {
+      "id": "WF_breath555_typec_liion_v3_s2",
+      "tokens": 1318
+    },
+    {
+      "id": "WF_breath555_typec_liion_v3_s3",
+      "tokens": 1295
+    },
+    {
+      "id": "WF_breath555_typec_liion_v4_s0",
+      "tokens": 1314
+    },
+    {
+      "id": "WF_breath555_typec_liion_v4_s2",
+      "tokens": 1318
+    },
+    {
+      "id": "WF_breath555_typec_liion_v4_s3",
+      "tokens": 1295
+    },
+    {
+      "id": "WF_breath555_typec_liion_v5_s0",
+      "tokens": 1314
+    },
+    {
+      "id": "WF_breath555_typec_liion_v5_s2",
+      "tokens": 1318
+    },
+    {
+      "id": "WF_breath555_typec_liion_v5_s3",
+      "tokens": 1295
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s0",
+      "tokens": 1793
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s1",
+      "tokens": 1751
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s2",
+      "tokens": 1797
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s3",
+      "tokens": 1785
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s0",
+      "tokens": 1817
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s1",
+      "tokens": 1775
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s2",
+      "tokens": 1821
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s3",
+      "tokens": 1809
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s0",
+      "tokens": 1817
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s1",
+      "tokens": 1775
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s2",
+      "tokens": 1821
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s3",
+      "tokens": 1809
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v3_s0",
+      "tokens": 1817
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v3_s1",
+      "tokens": 1775
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v3_s2",
+      "tokens": 1821
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v3_s3",
+      "tokens": 1809
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v4_s0",
+      "tokens": 1817
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v4_s1",
+      "tokens": 1775
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v4_s2",
+      "tokens": 1821
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v4_s3",
+      "tokens": 1809
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v5_s0",
+      "tokens": 1817
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v5_s1",
+      "tokens": 1775
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v5_s2",
+      "tokens": 1821
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v5_s3",
+      "tokens": 1809
+    }
+  ],
+  "templates": {
+    "breath555_typec_liion": 7,
+    "cascade_ldo_5v_33_25": 24,
+    "dcdc_buck_mt2492_3v3": 24,
+    "diode_or_gate": 24,
+    "dual_channel_adc_front": 24,
+    "dual_led_555_pot": 24,
+    "i2c_level_shifter_2n7002": 24,
+    "ldo_with_enable_softstart": 24,
+    "lm393_low_batt_alarm": 24,
+    "npn_lowside_driver_5v": 24,
+    "opamp_lm358_noninv_gain2": 24,
+    "pmos_reverse_protection": 24,
+    "resistor_divider_rc": 24,
+    "single_ldo_with_indicator": 24,
+    "tl431_vref_2v5": 24,
+    "two_stage_rc_lowpass": 24,
+    "typec_16p_cc_5v_sink": 24,
+    "usb_uart_ch340c_5v": 24
+  },
+  "styles": {
+    "1": 108,
+    "3": 103,
+    "0": 102,
+    "2": 102
+  },
+  "tokens": {
+    "min": 461,
+    "max": 1280,
+    "mean": 773.6
+  },
+  "max_len": 1280,
+  "out": "D:\\MOD\\LCEDA-PILOT\\data\\wformat_traj.jsonl"
+}

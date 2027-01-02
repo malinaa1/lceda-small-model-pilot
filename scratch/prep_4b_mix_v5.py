@@ -186,6 +186,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--plan-only", action="store_true", help="只落预演计划，不写混合包、不载 processor")
     ap.add_argument("--plan-out", default=str(ROOT / "reports/prep_4b_mix_v5_plan.json"))
+    ap.add_argument("--done-out", default=str(ROOT / "reports/prep_4b_mix_v5_done.json"))
     args = ap.parse_args(argv)
 
     base_train = read_jsonl(Path(args.base_dir) / "train.jsonl")
@@ -285,7 +286,9 @@ def main(argv=None) -> int:
     (out_dir / "train.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in train_ok) + "\n", encoding="utf-8")
     (out_dir / "val.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in val_ok) + "\n", encoding="utf-8")
     (out_dir / "mix_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    (ROOT / "reports/prep_4b_mix_v5_done.json").write_text(json.dumps({"ok": True, **meta}, ensure_ascii=False, indent=2), encoding="utf-8")
+    done_p = Path(args.done_out)
+    done_p.parent.mkdir(parents=True, exist_ok=True)
+    done_p.write_text(json.dumps({"ok": True, **meta}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: meta[k] for k in ("trainCount", "valCount", "skippedTrain", "trainDist",
                                            "trainRatios", "tokenShareByCat", "totalTokens")}, ensure_ascii=False, indent=2), flush=True)
     return 0
