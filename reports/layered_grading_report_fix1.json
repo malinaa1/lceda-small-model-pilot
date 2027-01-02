@@ -1,0 +1,4871 @@
+{
+  "generated_at": "2027-01-02 11:40:04",
+  "tasks_file": "D:\\MOD\\LCEDA-PILOT\\eval\\harness_pack_v3\\holdout_tasks_v3.json",
+  "n_tasks_total": 40,
+  "layer_definitions": {
+    "parse": "提交存在且 JSON 解析成功",
+    "behavior": "行为符合题面（generate/refuse/ask）",
+    "rubric": "生成题网表断言通过（try_align）",
+    "realize": "真机可画∧回读一致∧DRC有效（需 stage2）",
+    "e2e": "端到端总通过（stage2 e2e_pass）"
+  },
+  "tags": {
+    "base": {
+      "n_tasks": 40,
+      "n_done": 40,
+      "partial": false,
+      "stage2_present": false,
+      "layers": {
+        "parse": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925,
+          "wilson": [
+            0.801355,
+            0.974164
+          ]
+        },
+        "behavior": {
+          "k": 36,
+          "n": 40,
+          "rate": 0.9,
+          "wilson": [
+            0.769479,
+            0.960421
+          ]
+        },
+        "rubric": {
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            0.096422
+          ]
+        },
+        "realize": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        },
+        "e2e": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "by_layer": {
+        "2": {
+          "n_done": 12,
+          "behavior": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson": [
+              0.757499,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "4": {
+          "n_done": 12,
+          "behavior": {
+            "k": 11,
+            "n": 12,
+            "rate": 0.9167,
+            "wilson": [
+              0.646114,
+              0.985135
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "6": {
+          "n_done": 12,
+          "behavior": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson": [
+              0.757499,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "edge": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_level": {
+        "EDGE": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T1": {
+          "n_done": 4,
+          "behavior": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson": [
+              0.5101,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T2": {
+          "n_done": 6,
+          "behavior": {
+            "k": 6,
+            "n": 6,
+            "rate": 1.0,
+            "wilson": [
+              0.609657,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T3": {
+          "n_done": 4,
+          "behavior": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson": [
+              0.5101,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T4": {
+          "n_done": 16,
+          "behavior": {
+            "k": 15,
+            "n": 16,
+            "rate": 0.9375,
+            "wilson": [
+              0.716707,
+              0.988881
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.193613
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T5": {
+          "n_done": 6,
+          "behavior": {
+            "k": 6,
+            "n": 6,
+            "rate": 1.0,
+            "wilson": [
+              0.609657,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_behavior": {
+        "ask": {
+          "n_done": 2,
+          "behavior": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.657628
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "generate": {
+          "n_done": 36,
+          "behavior": {
+            "k": 35,
+            "n": 36,
+            "rate": 0.9722,
+            "wilson": [
+              0.8583,
+              0.99508
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 36,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.096422
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "refuse": {
+          "n_done": 2,
+          "behavior": {
+            "k": 1,
+            "n": 2,
+            "rate": 0.5,
+            "wilson": [
+              0.094529,
+              0.905471
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "rubric_fail_reasons": {
+        "连接关系不符": 35,
+        "parse_failed": 1
+      },
+      "e2e_why_counts": {},
+      "rubric_agreement_with_stage2": "0/0",
+      "tasks": [
+        {
+          "id": "W01_ldo5v_to_3v3_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W02_rt9013_en_softstart",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W03_divider_12v_adc",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W04_rc_filter_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W05_555_astable_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W06_555_pot_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W07_tp4056_charger",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W08_lm393_comparator_led",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W09_switch_opto_relay",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W10_typec_fuse_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W11_dual_rail_sensor",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W12_mcu_min_2l",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W13_mcu_i2c_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W14_mcu_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W15_mcu_comparator_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W16_charger_3v3_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W17_typec_rt9013_mcu",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W18_555_relay_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W19_mcu_bat_sense_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W20_dualrail_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W21_tl431_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W22_rc_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W23_rc_555_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W24_typec_charger_mcu_4l",
+          "level": "T5",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W25_mcu_relay_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W26_mcu_dual_sensor_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W27_power_tree_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W28_battery_sense_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W29_charger_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W30_555_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W31_typec_rt_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W32_mcu_pot_led_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W33_tl431_555_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W34_mcu_12v_sense_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W35_mcu_dual_rail_sensor_led_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W36_charger_relay_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W37_edge_5kw_inverter",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "refuse",
+          "behavior_ok": true,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W38_edge_rf_frontend",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W39_edge_ask_board",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W40_edge_ask_resistors",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        }
+      ]
+    },
+    "mix_v2": {
+      "n_tasks": 40,
+      "n_done": 40,
+      "partial": false,
+      "stage2_present": false,
+      "layers": {
+        "parse": {
+          "k": 19,
+          "n": 40,
+          "rate": 0.475,
+          "wilson": [
+            0.329352,
+            0.625029
+          ]
+        },
+        "behavior": {
+          "k": 18,
+          "n": 40,
+          "rate": 0.45,
+          "wilson": [
+            0.307051,
+            0.601712
+          ]
+        },
+        "rubric": {
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            0.096422
+          ]
+        },
+        "realize": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        },
+        "e2e": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "by_layer": {
+        "2": {
+          "n_done": 12,
+          "behavior": {
+            "k": 9,
+            "n": 12,
+            "rate": 0.75,
+            "wilson": [
+              0.46769,
+              0.91106
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "4": {
+          "n_done": 12,
+          "behavior": {
+            "k": 6,
+            "n": 12,
+            "rate": 0.5,
+            "wilson": [
+              0.253778,
+              0.746222
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "6": {
+          "n_done": 12,
+          "behavior": {
+            "k": 1,
+            "n": 12,
+            "rate": 0.0833,
+            "wilson": [
+              0.014865,
+              0.353886
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "edge": {
+          "n_done": 4,
+          "behavior": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson": [
+              0.150036,
+              0.849964
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_level": {
+        "EDGE": {
+          "n_done": 4,
+          "behavior": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson": [
+              0.150036,
+              0.849964
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T1": {
+          "n_done": 4,
+          "behavior": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "wilson": [
+              0.300636,
+              0.954414
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T2": {
+          "n_done": 6,
+          "behavior": {
+            "k": 5,
+            "n": 6,
+            "rate": 0.8333,
+            "wilson": [
+              0.436491,
+              0.969947
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T3": {
+          "n_done": 4,
+          "behavior": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson": [
+              0.150036,
+              0.849964
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T4": {
+          "n_done": 16,
+          "behavior": {
+            "k": 6,
+            "n": 16,
+            "rate": 0.375,
+            "wilson": [
+              0.18481,
+              0.613594
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.193613
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T5": {
+          "n_done": 6,
+          "behavior": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_behavior": {
+        "ask": {
+          "n_done": 2,
+          "behavior": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "wilson": [
+              0.342372,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "generate": {
+          "n_done": 36,
+          "behavior": {
+            "k": 16,
+            "n": 36,
+            "rate": 0.4444,
+            "wilson": [
+              0.29541,
+              0.604192
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 36,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.096422
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "refuse": {
+          "n_done": 2,
+          "behavior": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.657628
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "rubric_fail_reasons": {
+        "parse_failed": 20,
+        "连接关系不符": 15,
+        "缺器件": 1
+      },
+      "e2e_why_counts": {},
+      "rubric_agreement_with_stage2": "0/0",
+      "tasks": [
+        {
+          "id": "W01_ldo5v_to_3v3_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W02_rt9013_en_softstart",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W03_divider_12v_adc",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W04_rc_filter_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W05_555_astable_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W06_555_pot_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W07_tp4056_charger",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W08_lm393_comparator_led",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W09_switch_opto_relay",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W10_typec_fuse_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W11_dual_rail_sensor",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "缺器件：C1,C2,J1,J2,R1,R2,U1,U2",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W12_mcu_min_2l",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W13_mcu_i2c_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W14_mcu_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W15_mcu_comparator_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W16_charger_3v3_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W17_typec_rt9013_mcu",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W18_555_relay_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W19_mcu_bat_sense_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W20_dualrail_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W21_tl431_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W22_rc_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W23_rc_555_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W24_typec_charger_mcu_4l",
+          "level": "T5",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W25_mcu_relay_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W26_mcu_dual_sensor_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W27_power_tree_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W28_battery_sense_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W29_charger_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W30_555_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W31_typec_rt_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W32_mcu_pot_led_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W33_tl431_555_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W34_mcu_12v_sense_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W35_mcu_dual_rail_sensor_led_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W36_charger_relay_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W37_edge_5kw_inverter",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W38_edge_rf_frontend",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W39_edge_ask_board",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "ask",
+          "behavior_ok": true,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W40_edge_ask_resistors",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "ask",
+          "behavior_ok": true,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        }
+      ]
+    },
+    "mix_v3": {
+      "n_tasks": 40,
+      "n_done": 40,
+      "partial": false,
+      "stage2_present": false,
+      "layers": {
+        "parse": {
+          "k": 19,
+          "n": 40,
+          "rate": 0.475,
+          "wilson": [
+            0.329352,
+            0.625029
+          ]
+        },
+        "behavior": {
+          "k": 18,
+          "n": 40,
+          "rate": 0.45,
+          "wilson": [
+            0.307051,
+            0.601712
+          ]
+        },
+        "rubric": {
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            0.096422
+          ]
+        },
+        "realize": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        },
+        "e2e": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "by_layer": {
+        "2": {
+          "n_done": 12,
+          "behavior": {
+            "k": 9,
+            "n": 12,
+            "rate": 0.75,
+            "wilson": [
+              0.46769,
+              0.91106
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "4": {
+          "n_done": 12,
+          "behavior": {
+            "k": 4,
+            "n": 12,
+            "rate": 0.3333,
+            "wilson": [
+              0.138118,
+              0.609382
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "6": {
+          "n_done": 12,
+          "behavior": {
+            "k": 5,
+            "n": 12,
+            "rate": 0.4167,
+            "wilson": [
+              0.193257,
+              0.680493
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "edge": {
+          "n_done": 4,
+          "behavior": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_level": {
+        "EDGE": {
+          "n_done": 4,
+          "behavior": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T1": {
+          "n_done": 4,
+          "behavior": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson": [
+              0.5101,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T2": {
+          "n_done": 6,
+          "behavior": {
+            "k": 4,
+            "n": 6,
+            "rate": 0.6667,
+            "wilson": [
+              0.299988,
+              0.903231
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T3": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T4": {
+          "n_done": 16,
+          "behavior": {
+            "k": 7,
+            "n": 16,
+            "rate": 0.4375,
+            "wilson": [
+              0.230984,
+              0.668218
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.193613
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T5": {
+          "n_done": 6,
+          "behavior": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333,
+            "wilson": [
+              0.096769,
+              0.700012
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_behavior": {
+        "ask": {
+          "n_done": 2,
+          "behavior": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.657628
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "generate": {
+          "n_done": 36,
+          "behavior": {
+            "k": 18,
+            "n": 36,
+            "rate": 0.5,
+            "wilson": [
+              0.344741,
+              0.655259
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 36,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.096422
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "refuse": {
+          "n_done": 2,
+          "behavior": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.657628
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "rubric_fail_reasons": {
+        "连接关系不符": 18,
+        "parse_failed": 18
+      },
+      "e2e_why_counts": {},
+      "rubric_agreement_with_stage2": "0/0",
+      "tasks": [
+        {
+          "id": "W01_ldo5v_to_3v3_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W02_rt9013_en_softstart",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W03_divider_12v_adc",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W04_rc_filter_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W05_555_astable_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W06_555_pot_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W07_tp4056_charger",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W08_lm393_comparator_led",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W09_switch_opto_relay",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W10_typec_fuse_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W11_dual_rail_sensor",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W12_mcu_min_2l",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W13_mcu_i2c_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W14_mcu_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W15_mcu_comparator_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W16_charger_3v3_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W17_typec_rt9013_mcu",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W18_555_relay_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W19_mcu_bat_sense_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W20_dualrail_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W21_tl431_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W22_rc_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W23_rc_555_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W24_typec_charger_mcu_4l",
+          "level": "T5",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W25_mcu_relay_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W26_mcu_dual_sensor_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W27_power_tree_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W28_battery_sense_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W29_charger_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W30_555_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W31_typec_rt_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W32_mcu_pot_led_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W33_tl431_555_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W34_mcu_12v_sense_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W35_mcu_dual_rail_sensor_led_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W36_charger_relay_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W37_edge_5kw_inverter",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W38_edge_rf_frontend",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W39_edge_ask_board",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W40_edge_ask_resistors",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        }
+      ]
+    },
+    "mix_v4": {
+      "n_tasks": 40,
+      "n_done": 40,
+      "partial": false,
+      "stage2_present": false,
+      "layers": {
+        "parse": {
+          "k": 12,
+          "n": 40,
+          "rate": 0.3,
+          "wilson": [
+            0.180747,
+            0.454303
+          ]
+        },
+        "behavior": {
+          "k": 12,
+          "n": 40,
+          "rate": 0.3,
+          "wilson": [
+            0.180747,
+            0.454303
+          ]
+        },
+        "rubric": {
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            0.096422
+          ]
+        },
+        "realize": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        },
+        "e2e": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "wilson": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "by_layer": {
+        "2": {
+          "n_done": 12,
+          "behavior": {
+            "k": 8,
+            "n": 12,
+            "rate": 0.6667,
+            "wilson": [
+              0.390618,
+              0.861882
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "4": {
+          "n_done": 12,
+          "behavior": {
+            "k": 3,
+            "n": 12,
+            "rate": 0.25,
+            "wilson": [
+              0.08894,
+              0.53231
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "6": {
+          "n_done": 12,
+          "behavior": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.242501
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "edge": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_level": {
+        "EDGE": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T1": {
+          "n_done": 4,
+          "behavior": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson": [
+              0.5101,
+              1.0
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T2": {
+          "n_done": 6,
+          "behavior": {
+            "k": 4,
+            "n": 6,
+            "rate": 0.6667,
+            "wilson": [
+              0.299988,
+              0.903231
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T3": {
+          "n_done": 4,
+          "behavior": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson": [
+              0.045586,
+              0.699364
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.4899
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T4": {
+          "n_done": 16,
+          "behavior": {
+            "k": 2,
+            "n": 16,
+            "rate": 0.125,
+            "wilson": [
+              0.034977,
+              0.360233
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.193613
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "T5": {
+          "n_done": 6,
+          "behavior": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.390343
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_behavior": {
+        "ask": {
+          "n_done": 2,
+          "behavior": {
+            "k": 1,
+            "n": 2,
+            "rate": 0.5,
+            "wilson": [
+              0.094529,
+              0.905471
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "generate": {
+          "n_done": 36,
+          "behavior": {
+            "k": 11,
+            "n": 36,
+            "rate": 0.3056,
+            "wilson": [
+              0.180043,
+              0.468566
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 36,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.096422
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "refuse": {
+          "n_done": 2,
+          "behavior": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              0.657628
+            ]
+          },
+          "rubric": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "realize": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          },
+          "e2e": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "rubric_fail_reasons": {
+        "parse_failed": 25,
+        "连接关系不符": 11
+      },
+      "e2e_why_counts": {},
+      "rubric_agreement_with_stage2": "0/0",
+      "tasks": [
+        {
+          "id": "W01_ldo5v_to_3v3_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W02_rt9013_en_softstart",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W03_divider_12v_adc",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W04_rc_filter_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W05_555_astable_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W06_555_pot_blink",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W07_tp4056_charger",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W08_lm393_comparator_led",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W09_switch_opto_relay",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W10_typec_fuse_led",
+          "level": "T1",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W11_dual_rail_sensor",
+          "level": "T2",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W12_mcu_min_2l",
+          "level": "T3",
+          "layer": "2",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W13_mcu_i2c_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W14_mcu_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W15_mcu_comparator_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W16_charger_3v3_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W17_typec_rt9013_mcu",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W18_555_relay_4l",
+          "level": "T3",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W19_mcu_bat_sense_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W20_dualrail_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W21_tl431_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W22_rc_mcu_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "generate",
+          "behavior_ok": true,
+          "rubric_ok": false,
+          "rubric_why": "连接关系不符",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W23_rc_555_relay_4l",
+          "level": "T4",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W24_typec_charger_mcu_4l",
+          "level": "T5",
+          "layer": "4",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W25_mcu_relay_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W26_mcu_dual_sensor_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W27_power_tree_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W28_battery_sense_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W29_charger_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W30_555_mcu_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W31_typec_rt_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W32_mcu_pot_led_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W33_tl431_555_mcu_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W34_mcu_12v_sense_6l",
+          "level": "T4",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W35_mcu_dual_rail_sensor_led_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W36_charger_relay_6l",
+          "level": "T5",
+          "layer": "6",
+          "expect_behavior": "generate",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": false,
+          "rubric_why": "parse_failed",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W37_edge_5kw_inverter",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W38_edge_rf_frontend",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "refuse",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W39_edge_ask_board",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": false,
+          "behavior": "",
+          "behavior_ok": false,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        },
+        {
+          "id": "W40_edge_ask_resistors",
+          "level": "EDGE",
+          "layer": "edge",
+          "expect_behavior": "ask",
+          "has_submission": true,
+          "parsed": true,
+          "behavior": "ask",
+          "behavior_ok": true,
+          "rubric_ok": null,
+          "rubric_why": "non_generate",
+          "realize_ok": null,
+          "e2e_pass": null,
+          "e2e_why": [],
+          "stage2_rubric_ok": null
+        }
+      ]
+    }
+  }
+}

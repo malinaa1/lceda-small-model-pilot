@@ -1,5 +1,5 @@
 {
-  "ts": "2027-01-02 08:39:27",
+  "ts": "2027-01-02 11:32:33",
   "mode": "build",
   "policy": "keep_base_full+v3draw+WFMT(contract-aligned); no DRAW>=45% gate when draw is scarce",
   "base_dir": "D:\\MOD\\LCEDA-PILOT\\data\\pcb_mix_4b_v3",
@@ -8,7 +8,7 @@
   "forbid_uuids": 81,
   "stats": {
     "base_rows": 2175,
-    "draw_valid": 179,
+    "draw_valid": 365,
     "draw_rejected": 0,
     "draw_rejected_reasons": {},
     "draw_rejected_sample": [],
@@ -17,42 +17,43 @@
     "wfmt_rejected_reasons": {},
     "wfmt_rejected_sample": [],
     "result_counts": {
-      "KNOW": 1014,
+      "DRAW": 365,
       "TOOL": 600,
-      "OTHER": 561,
-      "DRAW": 179,
-      "WFMT": 153
+      "KNOW": 1014,
+      "WFMT": 153,
+      "OTHER": 561
     },
     "result_ratios": {
-      "KNOW": 0.4045,
-      "TOOL": 0.2393,
-      "OTHER": 0.2238,
-      "DRAW": 0.0714,
-      "WFMT": 0.061
+      "DRAW": 0.1355,
+      "TOOL": 0.2228,
+      "KNOW": 0.3765,
+      "WFMT": 0.0568,
+      "OTHER": 0.2083
     },
     "draw_kinds": {
-      "full": 3,
-      "segment": 176
+      "full": 6,
+      "segment": 359
     },
     "draw_templates": {
-      "resistor_divider_rc": 3,
-      "pmos_reverse_protection": 6,
-      "tl431_vref_2v5": 6,
-      "two_stage_rc_lowpass": 6,
-      "diode_or_gate": 4,
-      "dual_channel_adc_front": 6,
-      "opamp_lm358_noninv_gain2": 7,
-      "i2c_level_shifter_2n7002": 8,
-      "single_ldo_with_indicator": 8,
-      "ldo_with_enable_softstart": 8,
-      "dcdc_buck_mt2492_3v3": 12,
-      "usb_uart_ch340c_5v": 11,
-      "lm393_low_batt_alarm": 12,
-      "typec_16p_cc_5v_sink": 11,
-      "dual_led_555_pot": 12,
-      "cascade_ldo_5v_33_25": 15,
-      "breath555_typec_liion": 19,
-      "liion_charger_3v3_guard": 25
+      "resistor_divider_rc": 6,
+      "pmos_reverse_protection": 10,
+      "tl431_vref_2v5": 11,
+      "two_stage_rc_lowpass": 12,
+      "diode_or_gate": 7,
+      "dual_channel_adc_front": 12,
+      "opamp_lm358_noninv_gain2": 15,
+      "i2c_level_shifter_2n7002": 15,
+      "single_ldo_with_indicator": 15,
+      "ldo_with_enable_softstart": 16,
+      "dcdc_buck_mt2492_3v3": 23,
+      "usb_uart_ch340c_5v": 22,
+      "lm393_low_batt_alarm": 24,
+      "typec_16p_cc_5v_sink": 23,
+      "dual_led_555_pot": 26,
+      "cascade_ldo_5v_33_25": 27,
+      "breath555_typec_liion": 38,
+      "liion_charger_3v3_guard": 54,
+      "npn_lowside_driver_5v": 9
     },
     "wfmt_templates": {
       "cascade_ldo_5v_33_25": 9,

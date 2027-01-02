@@ -1,0 +1,40 @@
+{
+  "results": {
+    "mix_v4": {
+      "finishedAt": "2027-01-02 09:26:33",
+      "adapter": "mix_v4",
+      "runsDir": "eval\\harness_pack_v3\\runs_maxnew_fix1",
+      "maxNewByLevel": {
+        "T4/T5": 1200,
+        "other": 800
+      }
+    },
+    "base": {
+      "finishedAt": "2027-01-02 09:49:01",
+      "adapter": "none(base)",
+      "runsDir": "eval\\harness_pack_v3\\runs_maxnew_fix1",
+      "maxNewByLevel": {
+        "T4/T5": 1200,
+        "other": 800
+      }
+    },
+    "mix_v3": {
+      "finishedAt": "2027-01-02 10:38:49",
+      "adapter": "mix_v3",
+      "runsDir": "eval\\harness_pack_v3\\runs_maxnew_fix1",
+      "maxNewByLevel": {
+        "T4/T5": 1200,
+        "other": 800
+      }
+    },
+    "mix_v2": {
+      "finishedAt": "2027-01-02 11:38:56",
+      "adapter": "mix_v2",
+      "runsDir": "eval\\harness_pack_v3\\runs_maxnew_fix1",
+      "maxNewByLevel": {
+        "T4/T5": 1200,
+        "other": 800
+      }
+    }
+  }
+}

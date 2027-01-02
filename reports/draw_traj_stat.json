@@ -1,0 +1,10 @@
+{
+  "passed_in_train_file": 207,
+  "failed_isolated": 0,
+  "overlen_isolated": 12,
+  "prep_fail": 0,
+  "txn_fail_variants": 0,
+  "work_total": 114,
+  "seconds": 8306.3,
+  "out": "D:\\MOD\\LCEDA-PILOT\\data\\draw_traj.jsonl"
+}

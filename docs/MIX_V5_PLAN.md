@@ -59,8 +59,20 @@
 
 ## 3. mix_v4 结果复核（在修好的尺子上）
 
-- 已用修复版重跑 harness v3 四模型：`--models mix_v4,base,mix_v3,mix_v2 --runs-dir eval/harness_pack_v3/runs_maxnew_fix1 --out reports/eval_harness_v3_4b_fix1.json`（后台进行中，见 `reports/eval_harness_v3_4b_fix1.log`）。
-- 完成后用 `report_layered_grading.py --runs-dir eval/harness_pack_v3/runs_maxnew_fix1 --out reports/layered_grading_report_fix1.json --md reports/layered_grading_report_fix1.md` 出修正报告；旧 `reports/layered_grading_report.*` 标注为「800 截断版」保留。
+- 已用修复版重跑 harness v3 四模型（`runs_maxnew_fix1`，11:39 全部完成，wall 192.3 min）：
+  `--models mix_v4,base,mix_v3,mix_v2 --runs-dir eval/harness_pack_v3/runs_maxnew_fix1 --out reports/eval_harness_v3_4b_fix1.json`
+- 修正报告：`reports/layered_grading_report_fix1.{json,md}`；三层分解：`reports/harness_3level_fix1.json`。
+
+| 模型 | L0 解析（修正后） | 撞上限截断 | netlist 非空 | L2 rubric | （旧·800 截断版 L0） |
+|---|---:|---:|---:|---:|---:|
+| base | 37/40 | 2 | 35 | 0/36 | 37/40 |
+| mix_v2 | 19/40 | 20 | 15 | 0/36 | 19/40 |
+| mix_v3 | 19/40 | 16 | 18 | 0/36 | 19/40 |
+| mix_v4 | 12/40 | 27 | 11 | 0/36 | 11/40 |
+
+**读法**：修正 max_new（T4/T5 给 1200）后解析率几乎不变（v3 19→19、v4 11→12、v2 19→19）——v2/v3/v4 在 1200 上限下仍撞顶（v4 19 题撞 1200、8 题撞 800）。
+说明**主因不是评测 bug，而是 v2/v3/v4 真的在输出超长动作列表**；base 的短输出（最长 704 tokens、中位 282）证明 800/1200 预算对「只给 netlist」的契约足够。
+旧 `reports/layered_grading_report.*`（800 截断版）保留留档，不再引用。
 
 ## 4. mix_v5 方案（本轮）
 
@@ -83,6 +95,10 @@
   - 硬断言：DRAW 走 `validate_draw_record`（passed/readback/DRC/FINAL netlist_ok/≤1280）；WFMT 走 `validate_wfmt_row`；非本类行不得带 `[TASK:DRAW]`；holdout uuid 81 个禁撞；encode_sample 预检 0 跳过。
   - 明确取消「DRAW≥45% 行占比」门槛：179 条 DRAW 时该门槛只能靠砍底料实现（v4 已证伪）；等 DRAW 扩到 ~1800 条再按比例收口。
 - 产物：`data/pcb_mix_4b_v5/{train,val}.jsonl`、`mix_meta.json`、`reports/prep_4b_mix_v5_done.json`。
+- **11:31 DRAW 扩容批次完成后重建（当前实际训练包）**：DRAW 正样本 197→**404 条**（+207 通过、+12 overlen、0 失败 0 事务失败；`data/draw_traj.jsonl` 404 行，overlen 25），重建后
+  - train **2693 行**：KNOW 1014 / TOOL 600 / OTHER 561 / DRAW **365** / WFMT 153（val 111 = 底料 72 + DRAW val 39）。
+  - 行占比：KNOW 37.7% / TOOL 22.3% / OTHER 20.8% / DRAW 13.6% / WFMT 5.7%。
+  - **token 占比**：DRAW 29.1% / OTHER 25.2% / KNOW 20.5% / TOOL 16.4% / WFMT 8.7%（总 1.40M tokens，预检 0 跳过）。
 
 ### 4.3 训练配置（待 GPU 空闲后执行）
 
@@ -110,9 +126,10 @@
 
 **注意**：headless 会话不继承桌面登录态（历史实测「尚未登录」），DRAW/copy-draw 录制必须用桌面会话（需打开并登录嘉立创EDA专业版）；当前 EDA 已关闭（`doctor connected=false`、`session list=[]`）。
 
-## 6. 当前状态（2027-01-02 08:5x）
+## 6. 当前状态（2027-01-02 11:45）
 
-- ✅ V1 修复 + 单测；harness 四模型重测后台运行中（`runs_maxnew_fix1`）。
-- ✅ WFMT 153 行；✅ mix_v5 包 2507 行。
-- ⏳ 等 GPU 空闲 → 训 mix_v5 → 三把尺子 → 报告 → 提交。
-- ⏳ DRAW 扩容需 EDA 桌面会话（等用户打开或授权启动）。
+- ✅ V1 修复 + 单测；harness 四模型修正版重测完成（`runs_maxnew_fix1`，见 §3 表）。
+- ✅ WFMT 153 行；✅ DRAW 扩容批次完成（max-var 6 + npn 分段修复：+207 正样本，DRAW 正样本 404 条）；✅ mix_v5 包 2693 行（§4.2）。
+- ⏳ 11:41 起训 mix_v5（`artifacts/lceda_4b_mix_v5`，steps 700、LCEDA_TRAIN_MAX_MINUTES=45、token 预算 1800/step；日志 `reports/mix_v5_train.log`）。
+- ⏳ 训练完 → 内部 48 / 外部 365 / harness v3（runs_maxnew_fix1）→ 报告 → 提交推送。
+- ⏳ copy-draw 47 板：现有 pin_table 35 件下 0 板全覆盖，贪心探针前 59 个缺件仍覆盖不了任何一块（缺 987 处），成本高，排在变体扩容之后。
