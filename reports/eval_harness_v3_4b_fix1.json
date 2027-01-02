@@ -35,6 +35,15 @@
         "T4/T5": 1200,
         "other": 800
       }
+    },
+    "mix_v5": {
+      "finishedAt": "2027-01-02 13:03:01",
+      "adapter": "mix_v5",
+      "runsDir": "eval\\harness_pack_v3\\runs_maxnew_fix1",
+      "maxNewByLevel": {
+        "T4/T5": 1200,
+        "other": 800
+      }
     }
   }
 }
