@@ -15,6 +15,7 @@ BASE = r"D:\MOD\text\artifacts\base_model_v4"
 V2 = str(ROOT / "artifacts/lceda_4b_mix_v2")
 V3 = str(ROOT / "artifacts/lceda_4b_mix_v3")
 V4 = str(ROOT / "artifacts/lceda_4b_mix_v4")
+V5 = str(ROOT / "artifacts/lceda_4b_mix_v5")
 TASKS_DIR = ROOT / "eval/harness_pack_v3/tasks_v3"
 TASKS_JSON = ROOT / "eval/harness_pack_v3/holdout_tasks_v3.json"
 RUNS_DIR = ROOT / "eval/harness_pack_v3/runs"
@@ -96,6 +97,10 @@ def main():
         if not Path(V4, "adapter_model.safetensors").exists():
             raise SystemExit(f"mix_v4 adapter missing: {V4}")
         model.load_adapter(V4, adapter_name="mix_v4")
+    if "mix_v5" in models:
+        if not Path(V5, "adapter_model.safetensors").exists():
+            raise SystemExit(f"mix_v5 adapter missing: {V5}")
+        model.load_adapter(V5, adapter_name="mix_v5")
     model.eval()
 
     @torch.no_grad()
@@ -123,12 +128,12 @@ def main():
         if tag == "base":
             ctx = model.disable_adapter()
             active_label = "none(base)"
-        elif tag in ("mix_v2", "mix_v3", "mix_v4"):
+        elif tag in ("mix_v2", "mix_v3", "mix_v4", "mix_v5"):
             model.set_adapter(tag)
             ctx = contextlib.nullcontext()
             active_label = tag
         else:
-            raise SystemExit(f"unknown tag {tag!r} (expect base|mix_v2|mix_v3|mix_v4)")
+            raise SystemExit(f"unknown tag {tag!r} (expect base|mix_v2|mix_v3|mix_v4|mix_v5)")
         with ctx:
             print(f"[harness_v3:{tag}] adapter active = {active_label}", flush=True)
             tag_dir = runs_dir / tag

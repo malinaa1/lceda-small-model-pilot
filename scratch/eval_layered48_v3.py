@@ -14,7 +14,8 @@ BASE = r"D:\MOD\text\artifacts\base_model_v4"
 V2 = str(ROOT / "artifacts/lceda_4b_mix_v2")
 V3 = str(ROOT / "artifacts/lceda_4b_mix_v3")
 V4 = str(ROOT / "artifacts/lceda_4b_mix_v4")
-TAG_ADAPTERS = {"mix_v2": V2, "mix_v3": V3, "mix_v4": V4}
+V5 = str(ROOT / "artifacts/lceda_4b_mix_v5")
+TAG_ADAPTERS = {"mix_v2": V2, "mix_v3": V3, "mix_v4": V4, "mix_v5": V5}
 OUT_REPORT = ROOT / "reports/eval_layered48_mix_v3.json"
 PROG = ROOT / "reports/eval_layered48_v3_progress.json"
 SYS = "[TASK:KNOW] 你是嘉立创EDA专业版PCB数据助手。只依据给定上下文作答，不编造。"
@@ -104,7 +105,7 @@ def main():
     args = ap.parse_args()
     tags = [t.strip() for t in args.models.split(",") if t.strip()]
     out_path = Path(args.out)
-    valid_tags = {"base", "mix_v2", "mix_v3", "mix_v4"}
+    valid_tags = {"base", "mix_v2", "mix_v3", "mix_v4", "mix_v5"}
     bad = [t for t in tags if t not in valid_tags]
     if bad:
         raise SystemExit(f"unknown tags {bad} (expect {sorted(valid_tags)})")
