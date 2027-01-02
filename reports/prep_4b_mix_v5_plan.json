@@ -1,0 +1,77 @@
+{
+  "ts": "2027-01-02 08:39:27",
+  "mode": "build",
+  "policy": "keep_base_full+v3draw+WFMT(contract-aligned); no DRAW>=45% gate when draw is scarce",
+  "base_dir": "D:\\MOD\\LCEDA-PILOT\\data\\pcb_mix_4b_v3",
+  "draw_files": "data/draw_traj.jsonl",
+  "wfmt_files": "data/wformat_traj.jsonl",
+  "forbid_uuids": 81,
+  "stats": {
+    "base_rows": 2175,
+    "draw_valid": 179,
+    "draw_rejected": 0,
+    "draw_rejected_reasons": {},
+    "draw_rejected_sample": [],
+    "wfmt_valid": 153,
+    "wfmt_rejected": 0,
+    "wfmt_rejected_reasons": {},
+    "wfmt_rejected_sample": [],
+    "result_counts": {
+      "KNOW": 1014,
+      "TOOL": 600,
+      "OTHER": 561,
+      "DRAW": 179,
+      "WFMT": 153
+    },
+    "result_ratios": {
+      "KNOW": 0.4045,
+      "TOOL": 0.2393,
+      "OTHER": 0.2238,
+      "DRAW": 0.0714,
+      "WFMT": 0.061
+    },
+    "draw_kinds": {
+      "full": 3,
+      "segment": 176
+    },
+    "draw_templates": {
+      "resistor_divider_rc": 3,
+      "pmos_reverse_protection": 6,
+      "tl431_vref_2v5": 6,
+      "two_stage_rc_lowpass": 6,
+      "diode_or_gate": 4,
+      "dual_channel_adc_front": 6,
+      "opamp_lm358_noninv_gain2": 7,
+      "i2c_level_shifter_2n7002": 8,
+      "single_ldo_with_indicator": 8,
+      "ldo_with_enable_softstart": 8,
+      "dcdc_buck_mt2492_3v3": 12,
+      "usb_uart_ch340c_5v": 11,
+      "lm393_low_batt_alarm": 12,
+      "typec_16p_cc_5v_sink": 11,
+      "dual_led_555_pot": 12,
+      "cascade_ldo_5v_33_25": 15,
+      "breath555_typec_liion": 19,
+      "liion_charger_3v3_guard": 25
+    },
+    "wfmt_templates": {
+      "cascade_ldo_5v_33_25": 9,
+      "dcdc_buck_mt2492_3v3": 9,
+      "diode_or_gate": 9,
+      "dual_channel_adc_front": 9,
+      "dual_led_555_pot": 9,
+      "i2c_level_shifter_2n7002": 9,
+      "ldo_with_enable_softstart": 9,
+      "lm393_low_batt_alarm": 9,
+      "npn_lowside_driver_5v": 9,
+      "opamp_lm358_noninv_gain2": 9,
+      "pmos_reverse_protection": 9,
+      "resistor_divider_rc": 9,
+      "single_ldo_with_indicator": 9,
+      "tl431_vref_2v5": 9,
+      "two_stage_rc_lowpass": 9,
+      "typec_16p_cc_5v_sink": 9,
+      "usb_uart_ch340c_5v": 9
+    }
+  }
+}

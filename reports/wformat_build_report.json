@@ -1,0 +1,109 @@
+{
+  "ts": "2027-01-02 08:33:18",
+  "count": 153,
+  "skippedOverBudget": [
+    {
+      "id": "WF_breath555_typec_liion_v0_s0",
+      "tokens": 1325
+    },
+    {
+      "id": "WF_breath555_typec_liion_v0_s1",
+      "tokens": 1291
+    },
+    {
+      "id": "WF_breath555_typec_liion_v0_s2",
+      "tokens": 1329
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s0",
+      "tokens": 1343
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s1",
+      "tokens": 1309
+    },
+    {
+      "id": "WF_breath555_typec_liion_v1_s2",
+      "tokens": 1347
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s0",
+      "tokens": 1343
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s1",
+      "tokens": 1309
+    },
+    {
+      "id": "WF_breath555_typec_liion_v2_s2",
+      "tokens": 1347
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s0",
+      "tokens": 1822
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s1",
+      "tokens": 1780
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v0_s2",
+      "tokens": 1826
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s0",
+      "tokens": 1846
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s1",
+      "tokens": 1804
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v1_s2",
+      "tokens": 1850
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s0",
+      "tokens": 1846
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s1",
+      "tokens": 1804
+    },
+    {
+      "id": "WF_liion_charger_3v3_guard_v2_s2",
+      "tokens": 1850
+    }
+  ],
+  "templates": {
+    "cascade_ldo_5v_33_25": 9,
+    "dcdc_buck_mt2492_3v3": 9,
+    "diode_or_gate": 9,
+    "dual_channel_adc_front": 9,
+    "dual_led_555_pot": 9,
+    "i2c_level_shifter_2n7002": 9,
+    "ldo_with_enable_softstart": 9,
+    "lm393_low_batt_alarm": 9,
+    "npn_lowside_driver_5v": 9,
+    "opamp_lm358_noninv_gain2": 9,
+    "pmos_reverse_protection": 9,
+    "resistor_divider_rc": 9,
+    "single_ldo_with_indicator": 9,
+    "tl431_vref_2v5": 9,
+    "two_stage_rc_lowpass": 9,
+    "typec_16p_cc_5v_sink": 9,
+    "usb_uart_ch340c_5v": 9
+  },
+  "styles": {
+    "0": 51,
+    "1": 51,
+    "2": 51
+  },
+  "tokens": {
+    "min": 490,
+    "max": 1059,
+    "mean": 802.0
+  },
+  "max_len": 1280,
+  "out": "D:\\MOD\\LCEDA-PILOT\\data\\wformat_traj.jsonl"
+}
